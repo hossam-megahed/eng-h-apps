@@ -81,6 +81,16 @@
   "news": [
     {
       "date": "2026-12-25",
+      "ar": "Stein Viewer 2.9: لوغو وأيقونة أوضح، وموقع Stein Apps جوّه التطبيق، وزر التحديث بيفتح صفحة التطبيق.",
+      "en": "Stein Viewer 2.9: a clearer logo and icon, the Stein Apps site inside the app, and an update button that opens the app page."
+    },
+    {
+      "date": "2026-12-25",
+      "ar": "Stein Weather 1.2.0: التطبيق بقى يفحص التحديث من موقع Stein Apps، ولوغو وأيقونة أوضح.",
+      "en": "Stein Weather 1.2.0: the app now checks for updates from the Stein Apps site, with a clearer logo and icon."
+    },
+    {
+      "date": "2026-12-25",
       "ar": "انطلاق Stein Weather 1.1.0 على المنصة: طقس ذكي لكل مدنك، بتنيهات محلية وتوقعات 14 يوماً.",
       "en": "Stein Weather 1.1.0 arrives on the platform: smart weather for all your cities, with local alerts and a 14-day forecast."
     },
@@ -134,14 +144,14 @@
         "documents"
       ],
       "logo": "assets/stein-viewer-logo.jpg",
-      "version": "2.8",
-      "versionCode": 28,
-      "size": 283954,
+      "version": "2.9",
+      "versionCode": 29,
+      "size": 271666,
       "released": "2026-12-25",
       "updated": "2026-12-25",
-      "file": "releases/SteinViewer-2.8.apk",
-      "fileName": "SteinViewer-2.8.apk",
-      "sha256": "1281c3700ead1cbeda5e5116562c82a4c35f12258c2195035690269a1aba059a",
+      "file": "releases/SteinViewer-2.9.apk",
+      "fileName": "SteinViewer-2.9.apk",
+      "sha256": "f1815f6fa0798d973271ee90830f5cd71f5c68a6f8f150bf5a53e0b87a710f50",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -169,15 +179,31 @@
       },
       "whatsNew": {
         "ar": [
-          "اسم التطبيق صار Stein Viewer على كل شاشاته",
-          "لوغو جديد: شعار Stein Viewer الجديد، وعلى شاشة البداية و«عن التطبيق»"
+          "لوغو جديد وأيقونة أوضح بكل الكثافات",
+          "بنود موقع Stein Apps وصفحة Stein Viewer جوّه التطبيق",
+          "زر التحديث بيفتح صفحة التطبيق على الموقع"
         ],
         "en": [
-          "The app is now Stein Viewer on every screen",
-          "A new logo: the new Stein Viewer mark, on the splash and in About"
+          "A new logo and a clearer icon at every density",
+          "Stein Apps site links and the Stein Viewer page inside the app",
+          "The update button opens the app page on the site"
         ]
       },
       "history": [
+        {
+          "version": "2.8",
+          "date": "2026-12-25",
+          "notes": {
+            "ar": [
+              "اسم التطبيق صار Stein Viewer على كل شاشاته",
+              "لوغو جديد: شعار Stein Viewer الجديد، وعلى شاشة البداية و«عن التطبيق»"
+            ],
+            "en": [
+              "The app is now Stein Viewer on every screen",
+              "A new logo: the new Stein Viewer mark, on the splash and in About"
+            ]
+          }
+        },
         {
           "version": "2.7",
           "date": "2026-12-25",
@@ -295,14 +321,14 @@
       ],
       "requirements": {
         "ar": [
-          "أندرويد 5.0 (API 21) وأحدث، مُختبَر حتى أندرويد 15",
-          "الأذونات: التخزين لفتح ملفاتك وحفظها، الإنترنت لفحص التحديثات، والإشعارات لتنبيهك عند وجود تحديث",
-          "مساحة فارغة حوالي 278 كيلوبايت"
+          "أندرويد 5.0 (API 21) وأحدث",
+          "الأذونات: التخزين لفتح ملفاتك وحفظها، والإنترنت لفحص التحديثات فقط",
+          "مساحة فارغة حوالي 265 كيلوبايت"
         ],
         "en": [
-          "Android 5.0 (API 21) and newer, tested up to Android 15",
-          "Permissions: storage to open and save your files, internet to check for updates, and notifications to alert you when one is available",
-          "About 278 KB of free space"
+          "Android 5.0 (API 21) and newer",
+          "Permissions: storage to open and save your files, and internet only to check for updates",
+          "About 265 KB of free space"
         ]
       },
       "install": {
@@ -321,28 +347,28 @@
       },
       "screenshots": [
         {
-          "src": "assets/shots/steinviewer-28-splash.webp",
+          "src": "assets/shots/steinviewer-29-splash.webp",
           "cap": {
-            "ar": "شاشة البداية بالاسم واللوغو الجديد: شعار Stein Viewer، وتحته Stein Viewer و«All File Viewer»",
-            "en": "The splash with the new name and logo: the Stein Viewer mark, then Stein Viewer and \"All File Viewer\""
+            "ar": "شاشة البداية باللوغو والأيقونة الجديدة: شعار Stein Viewer، وتحته Stein Viewer و«All File Viewer»",
+            "en": "The splash with the new logo and icon: the Stein Viewer mark, then Stein Viewer and \"All File Viewer\""
           }
         },
         {
-          "src": "assets/shots/steinviewer-28-home.webp",
+          "src": "assets/shots/steinviewer-29-about.webp",
           "cap": {
-            "ar": "الشاشة الرئيسية باسم Stein Viewer، مع زر فتح ملف والبحث ومرشّحات النوع والمفضلة وآخر الملفات",
-            "en": "Home under the Stein Viewer name, with open a file, search, type filters, starred and recent files"
+            "ar": "ورقة «عن التطبيق»: اللوغو الجديد، والوصف الشامل بصيغ الملفات المدعومة، وقسم «موقع Stein Apps» بزرّي صفحة Stein Viewer والموقع",
+            "en": "The About sheet: the new logo, the universal description with the supported formats, and the Stein Apps section with buttons for the Stein Viewer page and the site"
           }
         },
         {
-          "src": "assets/shots/steinviewer-28-about.webp",
+          "src": "assets/shots/steinviewer-29-aboutsite.webp",
           "cap": {
-            "ar": "ورقة «عن التطبيق»: الاسم الجديد والوصف الشامل بصيغ الملفات المدعومة، والإصدار 2.8",
-            "en": "The About sheet: the new name, the universal description with the supported formats, and version 2.8"
+            "ar": "«عن التطبيق» تحت: قسم موقع Stein Apps، وتفاصيل الملف مع الإصدار 2.9",
+            "en": "Further down About: the Stein Apps section, and the file details showing version 2.9"
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v2.8/SteinViewer-2.8.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v2.9/SteinViewer-2.9.apk",
       "releasePrefix": "SteinViewer-"
     },
     {
@@ -367,15 +393,15 @@
         "utilities"
       ],
       "logo": "assets/stein-weather-logo.png",
-      "version": "1.1.0",
-      "versionCode": 2,
-      "size": 1193971,
+      "version": "1.2.0",
+      "versionCode": 3,
+      "size": 1198067,
       "released": "2026-12-25",
       "updated": "2026-12-25",
-      "file": "releases/SteinWeather-1.1.0.apk",
-      "fileName": "SteinWeather-1.1.0.apk",
-      "sha256": "24cd7ecfacd354d65c6bc822eaab0b25debb4abf6de75c1b08017c25069c87af",
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/weather-v1.1.0/SteinWeather-1.1.0.apk",
+      "file": "releases/SteinWeather-1.2.0.apk",
+      "fileName": "SteinWeather-1.2.0.apk",
+      "sha256": "6908b82e8d603e75db3164ddfd1310571bcc4ac3e60aa1aa9e60aec769ceed5a",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/weather-v1.2.0/SteinWeather-1.2.0.apk",
       "releasePrefix": "SteinWeather-",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
@@ -404,15 +430,30 @@
       },
       "whatsNew": {
         "ar": [
-          "اسم التطبيق صار Stein Weather على كل شاشاته",
-          "لوغو جديد: شعار Stein Weather الجديد، وعلى شاشة البداية و«عن التطبيق»"
+          "فحص التحديث من موقع Stein Apps جوّه التطبيق، مع زر يفتح صفحة Stein Weather",
+          "لوغو وأيقونة أوضح بكل الكثافات"
         ],
         "en": [
-          "The app is now Stein Weather on every screen",
-          "A new logo: the new Stein Weather mark, on the splash and in About"
+          "The app now checks for updates from the Stein Apps site, with a button that opens the Stein Weather page",
+          "A clearer logo and icon at every density"
         ]
       },
-      "history": [],
+      "history": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-25",
+          "notes": {
+            "ar": [
+              "اسم التطبيق صار Stein Weather على كل شاشاته",
+              "لوغو جديد: شعار Stein Weather الجديد، وعلى شاشة البداية و«عن التطبيق»"
+            ],
+            "en": [
+              "The app is now Stein Weather on every screen",
+              "A new logo: the new Stein Weather mark, on the splash and in About"
+            ]
+          }
+        }
+      ],
       "requirements": {
         "ar": [
           "أندرويد 5.0 (API 21) وأحدث",
@@ -441,24 +482,17 @@
       },
       "screenshots": [
         {
-          "src": "assets/shots/steinweather-11-splash.webp",
+          "src": "assets/shots/steinweather-12-splash.webp",
           "cap": {
-            "ar": "شاشة البداية بالاسم واللوغو الجديد: Stein Weather، وتحته «طقس ذكي - في أي وقت، في أي مكان»",
-            "en": "The splash with the new name and logo: Stein Weather, and \"smart weather, any time, anywhere\" underneath"
+            "ar": "شاشة البداية باللوغو والأيقونة الجديدة، وتحتها Stein Weather و«طقس ذكي - في أي وقت، في أي مكان» والإصدار 1.2.0",
+            "en": "The splash with the new logo and icon, with Stein Weather, \"smart weather, any time, anywhere\" and version 1.2.0 underneath"
           }
         },
         {
-          "src": "assets/shots/steinweather-11-home.webp",
+          "src": "assets/shots/steinweather-12-about.webp",
           "cap": {
-            "ar": "الشاشة الرئيسية: الحالة الحالية للقاهرة، والرطوبة والضغط واحتمال الأمطار والرياح والشروق والغروب ومؤشر UV وجودة الهوا، والتوقعات بالساعة و14 يوماً",
-            "en": "Home: current conditions for Cairo, with humidity, pressure, rain chance, wind, sunrise and sunset, UV and air quality, plus the hourly and 14-day forecasts"
-          }
-        },
-        {
-          "src": "assets/shots/steinweather-11-about.webp",
-          "cap": {
-            "ar": "ورقة «عن التطبيق»: الاسم واللوغو، وسطر المؤسس، والإصدار 1.1.0 (2)، وروابط الخصوصية والشروط ومصادر البيانات",
-            "en": "The About sheet: name and logo, the founder line, version 1.1.0 (2), and links to privacy, terms and data sources"
+            "ar": "ورقة «عن التطبيق»: اللوغو، والإصدار 1.2.0 (3)، وسطر المؤسس، وروابط موقع Stein Apps وصفحة Stein Weather والخصوصية والشروط ومصادر البيانات",
+            "en": "The About sheet: the logo, version 1.2.0 (3), the founder line, and links to the Stein Apps site, the Stein Weather page, privacy, terms and data sources"
           }
         }
       ]
