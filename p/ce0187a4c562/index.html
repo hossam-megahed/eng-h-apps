@@ -11,14 +11,13 @@
   :root{
     --bg:#07080C; --card:#11131A; --card2:#0D0F15; --line:#1F2430;
     --fg:#E8ECF4; --fg2:#8A94A6; --accent:#8B5CF6; --accent2:#3B82F6;
-    --ok:#34D399; --warn:#FBBF24; --info:#60A5FA; --bad:#F87171;
+    --ok:#34D399; --warn:#FBBF24; --info:#60A5FA;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--bg);color:var(--fg);
     font-family:"Segoe UI","Noto Kufi Arabic",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
     -webkit-text-size-adjust:100%}
-  body{padding:0 0 env(safe-area-inset-bottom)}
-  .wrap{max-width:900px;margin:0 auto;padding:22px 16px 40px}
+  .wrap{max-width:900px;margin:0 auto;padding:22px 16px 46px}
   header{display:flex;gap:14px;align-items:center;padding:6px 0 18px}
   .logo{width:58px;height:58px;border-radius:50%;flex:0 0 auto;
     background:#000 url("../../assets/maya-panel-logo.webp") center/cover no-repeat;
@@ -27,41 +26,67 @@
   .sub{font-size:12px;color:var(--fg2);margin-top:4px}
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 22px}
   @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
-  .stat{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);
-    border-radius:16px;padding:14px 12px}
+  .stat{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:16px;padding:14px 12px}
   .stat b{display:block;font-size:22px;line-height:1.1}
   .stat span{font-size:11px;color:var(--fg2);display:block;margin-top:6px}
   h2{font-size:14px;margin:26px 0 12px;color:var(--fg2);font-weight:600;letter-spacing:.3px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-  .card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);
-    border-radius:18px;padding:15px;display:flex;flex-direction:column;gap:10px}
+  .card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:18px;padding:15px;display:flex;flex-direction:column;gap:10px}
   .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .name{font-size:15px;font-weight:700}
-  .ver{font-size:11px;color:#C4B5FD;background:rgba(139,92,246,.14);
-    border:1px solid rgba(139,92,246,.35);padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .ver{font-size:11px;color:#C4B5FD;background:rgba(139,92,246,.14);border:1px solid rgba(139,92,246,.35);padding:3px 9px;border-radius:999px;white-space:nowrap}
   .meta{font-size:11px;color:var(--fg2);display:flex;gap:10px;flex-wrap:wrap}
   .btns{display:flex;gap:8px;margin-top:2px}
-  a.btn{flex:1;text-align:center;text-decoration:none;font-size:12.5px;padding:10px 8px;border-radius:12px;
-    color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));font-weight:600}
+  a.btn{flex:1;text-align:center;text-decoration:none;font-size:12.5px;padding:10px 8px;border-radius:12px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));font-weight:600}
   a.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--fg);font-weight:500}
-  .task{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
-    border-radius:16px;padding:13px 14px;margin-bottom:9px}
+  .task{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:9px}
+  .task.has-note{border-color:rgba(139,92,246,.5)}
+  .t-top{display:flex;gap:12px;align-items:flex-start}
   .dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:0 0 auto}
   .t-body{flex:1;min-width:0}
   .t-title{font-size:13.5px;font-weight:600;line-height:1.45}
   .t-note{font-size:11.5px;color:var(--fg2);margin-top:4px;line-height:1.6}
   .t-date{font-size:10.5px;color:#5F6A7C;margin-top:6px}
+  .t-saved{font-size:11.5px;color:#C4B5FD;margin-top:8px;background:rgba(139,92,246,.08);
+    border:1px dashed rgba(139,92,246,.35);border-radius:10px;padding:7px 9px;line-height:1.6;
+    white-space:pre-wrap;overflow:hidden;max-height:88px}
   .chip{font-size:10.5px;padding:3px 9px;border-radius:999px;white-space:nowrap;flex:0 0 auto}
-  .done{color:#0B1512;background:var(--ok)}
-  .active{color:#04121F;background:var(--info)}
-  .waiting{color:#1B1300;background:var(--warn)}
-  .dot.done{background:var(--ok)} .dot.active{background:var(--info)} .dot.waiting{background:var(--warn)}
+  .done{color:#0B1512;background:var(--ok)} .active{color:#04121F;background:var(--info)}
+  .waiting{color:#1B1300;background:var(--warn)} .local{color:#0B1512;background:#A78BFA}
+  .dot.done{background:var(--ok)} .dot.active{background:var(--info)}
+  .dot.waiting{background:var(--warn)} .dot.local{background:#A78BFA}
+  .t-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  button.mini{font-family:inherit;font-size:11.5px;padding:7px 11px;border-radius:10px;cursor:pointer;
+    background:transparent;border:1px solid var(--line);color:var(--fg)}
+  button.mini:hover{border-color:#39405a}
+  button.mini.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:0;color:#fff;font-weight:600}
+  .newtask{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);
+    border-radius:16px;padding:14px;margin-top:14px}
+  .newtask h3{margin:0 0 10px;font-size:13px;color:var(--fg2);font-weight:600}
+  input,textarea{width:100%;font-family:inherit;font-size:13px;color:var(--fg);background:#0A0C11;
+    border:1px solid var(--line);border-radius:11px;padding:10px 12px;outline:none}
+  input:focus,textarea:focus{border-color:var(--accent)}
+  textarea{resize:vertical;line-height:1.6}
+  .newtask input{margin-bottom:8px}
+  .form-btns{display:flex;gap:8px;margin-top:10px}
+  .modal{position:fixed;inset:0;background:rgba(3,4,8,.78);display:flex;align-items:center;
+    justify-content:center;padding:18px;z-index:50}
+  .modal[hidden]{display:none}
+  .modal-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;
+    width:100%;max-width:440px;max-height:80vh;overflow:auto}
+  .modal-title{font-size:14px;font-weight:700;margin-bottom:10px}
+  .modal-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .modal-btns button{flex:1;min-width:96px;font-family:inherit;font-size:12.5px;padding:11px 10px;
+    border-radius:11px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--fg)}
+  .modal-btns button.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:0;color:#fff;font-weight:600}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#1B2030;
+    border:1px solid #2C3448;color:var(--fg);font-size:12.5px;padding:11px 16px;border-radius:12px;
+    z-index:60;max-width:88vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .toast[hidden]{display:none}
   footer{margin-top:30px;font-size:11px;color:#5B6474;line-height:1.8;text-align:center}
-  .msg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;
-    font-size:12.5px;color:var(--fg2);text-align:center}
+  .msg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:12.5px;color:var(--fg2);text-align:center}
   .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-  button.refresh{background:transparent;border:1px solid var(--line);color:var(--fg2);border-radius:10px;
-    padding:7px 12px;font-size:11.5px;cursor:pointer;font-family:inherit}
+  button.refresh{background:transparent;border:1px solid var(--line);color:var(--fg2);border-radius:10px;padding:7px 12px;font-size:11.5px;cursor:pointer;font-family:inherit}
 </style>
 </head>
 <body>
@@ -70,7 +95,7 @@
     <div class="logo" role="img" aria-label="Maya Panel"></div>
     <div style="flex:1">
       <h1 id="title">لوحة المتابعة</h1>
-      <div class="sub" id="sub">نسخة ثابتة — بتقرأ نسخ التطبيقات لايف من الموقع</div>
+      <div class="sub" id="sub">اكتب ملاحظاتك على أي مهمة وابعتها لمايا من هنا</div>
     </div>
     <button class="refresh" id="refresh" type="button">تحديث</button>
   </header>
@@ -88,23 +113,45 @@
   <h2>المهام</h2>
   <div id="tasks"><div class="msg">بيتم التحميل…</div></div>
 
+  <div class="newtask">
+    <h3>+ مهمة جديدة</h3>
+    <input id="nt-title" type="text" placeholder="عنوان المهمة" autocomplete="off">
+    <textarea id="nt-body" rows="3" placeholder="التفاصيل اللي عايزها فيها…"></textarea>
+    <div class="form-btns">
+      <button class="mini primary" id="nt-send" type="button">✉️ ابعت لمايا</button>
+      <button class="mini" id="nt-save" type="button">حفظ عندي</button>
+    </div>
+  </div>
+
   <footer>
     صفحة خاصة — بتتفتح باللينك بس، ومش مفهرسة في محركات البحث.<br>
-    مفيش أي بيانات شخصية هنا: أسماء مهام وحالات ونسخ وروابط تحميل بس.
+    الملاحظات والمهام بتتخزن على جهازك بس (localStorage) — مفيش سيرفر ومفيش بيانات مرفوعة.
   </footer>
 </div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <div class="modal-title" id="m-title">ملاحظات</div>
+    <textarea id="m-text" rows="6" placeholder="اكتب ملاحظاتك أو التفاصيل اللي عايزها…"></textarea>
+    <div class="modal-btns">
+      <button class="primary" id="m-save" type="button">حفظ</button>
+      <button id="m-del" type="button">مسح</button>
+      <button id="m-cancel" type="button">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
 
 <script>
 (function () {
   var AR = {
-    "hos-viewer": "Stein Viewer",
-    "stein-weather": "Stein Weather",
-    "stein-apps": "Stein Apps",
-    "zaker": "Zaker",
-    "stein-browser": "Stein Browser Lite",
-    "stein-browser-chromium": "Stein Browser",
-    "maya-panel": "Maya Panel"
+    "hos-viewer":"Stein Viewer","stein-weather":"Stein Weather","stein-apps":"Stein Apps",
+    "zaker":"Zaker","stein-browser":"Stein Browser Lite","stein-browser-chromium":"Stein Browser",
+    "maya-panel":"Maya Panel"
   };
+  var state = { apps: [], tasks: [] };
+
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -116,8 +163,255 @@
     if (n < 1024 * 1024) return Math.round(n / 1024) + " كيلو";
     return (n / (1024 * 1024)).toFixed(1) + " ميجا";
   }
-  function date(s) { return s || ""; }
+  function statusLabel(st) { return st === "done" ? "منشور" : (st === "waiting" ? "منتظر" : (st === "local" ? "مقترح" : "شغّال")); }
+  function versionOf(t) {
+    var m = String(t.title || "").match(/\b\d+\.\d+\.\d+\b/);
+    return m ? m[0] : "";
+  }
+  function toast(text) {
+    var t = document.getElementById("toast");
+    t.textContent = text;
+    t.hidden = false;
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.hidden = true; }, 3200);
+  }
 
+  /* ---------- local storage ---------- */
+  function nkey(id) { return "note:" + id; }
+  function getNote(id) { try { return localStorage.getItem(nkey(id)) || ""; } catch (e) { return ""; } }
+  function setNote(id, v) {
+    try {
+      if (v && v.trim()) localStorage.setItem(nkey(id), v.trim());
+      else localStorage.removeItem(nkey(id));
+    } catch (e) {}
+  }
+  function getLocalTasks() { try { return JSON.parse(localStorage.getItem("localTasks") || "[]"); } catch (e) { return []; } }
+  function setLocalTasks(a) { try { localStorage.setItem("localTasks", JSON.stringify(a)); } catch (e) {} }
+
+  /* ---------- clipboard / share ---------- */
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; })
+        .catch(function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function showTextModal(title, text) {
+    var m = document.getElementById("modal");
+    document.getElementById("m-title").textContent = title;
+    var ta = document.getElementById("m-text");
+    ta.value = text;
+    ta.readOnly = true;
+    document.getElementById("m-save").textContent = "انسخ";
+    document.getElementById("m-del").hidden = true;
+    m.hidden = false;
+    m.dataset.mode = "copy";
+  }
+
+  function sendToMaya(text) {
+    if (navigator.share) {
+      navigator.share({ title: "Maya Panel", text: text }).then(function () {
+        toast("اتبعتت — اختار شات مايا");
+      }).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        copyThenToast(text);
+      });
+      return;
+    }
+    copyThenToast(text);
+  }
+  function copyThenToast(text) {
+    copyText(text).then(function (ok) {
+      if (ok) toast("اتنسخت — الصقها في شات مايا");
+      else { toast("تعذّر النسخ — انسخ النص من الرسالة"); showTextModal("انسخ الرسالة", text); }
+    });
+  }
+
+  function buildMessage(title, note, status) {
+    var lines = [];
+    lines.push("📌 مهمة: " + (title || "").trim());
+    var v = String(title || "").match(/\b\d+\.\d+\.\d+\b/);
+    if (v) lines.push("النسخة: " + v[0]);
+    if (status) lines.push("الحالة: " + statusLabel(status));
+    if (note && note.trim()) lines.push("📝 ملاحظاتي: " + note.trim());
+    return lines.join("\n");
+  }
+
+  /* ---------- notes modal ---------- */
+  var editId = null;
+  function openNotes(id, title, status) {
+    editId = id;
+    var m = document.getElementById("modal");
+    m.dataset.mode = "note";
+    document.getElementById("m-title").textContent = "📝 ملاحظات: " + title;
+    var ta = document.getElementById("m-text");
+    ta.readOnly = false;
+    ta.value = getNote(id);
+    document.getElementById("m-save").textContent = "حفظ";
+    document.getElementById("m-del").hidden = false;
+    m.hidden = false;
+    setTimeout(function () { ta.focus(); }, 50);
+  }
+  function closeModal() {
+    document.getElementById("modal").hidden = true;
+    editId = null;
+  }
+  document.getElementById("m-cancel").addEventListener("click", closeModal);
+  document.getElementById("m-save").addEventListener("click", function () {
+    var m = document.getElementById("modal");
+    var ta = document.getElementById("m-text");
+    if (m.dataset.mode === "copy") {
+      copyText(ta.value).then(function (ok) { toast(ok ? "اتنسخ" : "تعذّر النسخ"); closeModal(); });
+      return;
+    }
+    if (editId) setNote(editId, ta.value);
+    closeModal();
+    renderTasks();
+    toast("اتحفظت على جهازك");
+  });
+  document.getElementById("m-del").addEventListener("click", function () {
+    if (editId) setNote(editId, "");
+    closeModal();
+    renderTasks();
+    toast("اتمسحت");
+  });
+  document.getElementById("modal").addEventListener("click", function (e) {
+    if (e.target === this) closeModal();
+  });
+
+  /* ---------- render ---------- */
+  function renderApps(list) {
+    var box = document.getElementById("apps");
+    box.innerHTML = "";
+    if (!list.length) { box.appendChild(el("div", "msg", "مفيش بيانات تطبيقات دلوقتي.")); return; }
+    list.sort(function (a, b) { return (b.versionCode || 0) - (a.versionCode || 0); });
+    list.forEach(function (a) {
+      var c = el("div", "card");
+      var r1 = el("div", "row");
+      r1.appendChild(el("div", "name", (a.name && (a.name.ar || a.name.en)) || AR[a.id] || a.id));
+      r1.appendChild(el("div", "ver", "v" + (a.version || "—")));
+      c.appendChild(r1);
+      var m = el("div", "meta");
+      if (a.size) m.appendChild(el("span", null, size(a.size)));
+      if (a.updated) m.appendChild(el("span", null, "آخر تحديث " + a.updated));
+      c.appendChild(m);
+      var b = el("div", "btns");
+      if (a.downloadUrl) { var d = el("a", "btn", "تحميل APK"); d.href = a.downloadUrl; d.rel = "noopener"; b.appendChild(d); }
+      var p = el("a", "btn ghost", "الصفحة"); p.href = "../../app.html?id=" + encodeURIComponent(a.id); b.appendChild(p);
+      c.appendChild(b);
+      box.appendChild(c);
+    });
+    document.getElementById("s-apps").textContent = list.length;
+  }
+
+  function taskRow(t, isLocal) {
+    var st = t.status === "done" ? "done" : (t.status === "waiting" ? "waiting" : (t.status === "local" ? "local" : "active"));
+    var note = getNote(t.id);
+    var row = el("div", "task" + (note ? " has-note" : ""));
+    var top = el("div", "t-top");
+    top.appendChild(el("div", "dot " + st));
+    var body = el("div", "t-body");
+    body.appendChild(el("div", "t-title", t.title || ""));
+    if (t.note) body.appendChild(el("div", "t-note", t.note));
+    if (note) body.appendChild(el("div", "t-saved", "📝 " + note));
+    if (t.updated) body.appendChild(el("div", "t-date", "آخر تحديث " + t.updated));
+    top.appendChild(body);
+    top.appendChild(el("div", "chip " + st, isLocal ? "مقترح" : statusLabel(t.status)));
+    row.appendChild(top);
+
+    var acts = el("div", "t-actions");
+    var bNote = el("button", "mini", note ? "📝 عدّل الملاحظة" : "📝 ملاحظات");
+    bNote.type = "button";
+    bNote.addEventListener("click", function () { openNotes(t.id, t.title || "", t.status); });
+    acts.appendChild(bNote);
+
+    var bSend = el("button", "mini primary", "✉️ ابعت لمايا");
+    bSend.type = "button";
+    bSend.addEventListener("click", function () {
+      sendToMaya(buildMessage(t.title, getNote(t.id), isLocal ? "local" : t.status));
+    });
+    acts.appendChild(bSend);
+
+    if (isLocal) {
+      var bDel = el("button", "mini", "🗑 احذف");
+      bDel.type = "button";
+      bDel.addEventListener("click", function () {
+        var all = getLocalTasks().filter(function (x) { return x.id !== t.id; });
+        setLocalTasks(all);
+        setNote(t.id, "");
+        renderTasks();
+      });
+      acts.appendChild(bDel);
+    }
+    row.appendChild(acts);
+    return row;
+  }
+
+  function renderTasks() {
+    var box = document.getElementById("tasks");
+    box.innerHTML = "";
+    var locals = getLocalTasks();
+    var tasks = state.tasks.slice();
+    var done = 0;
+    tasks.forEach(function (t) { if (t.status === "done") done++; });
+    if (!tasks.length && !locals.length) {
+      box.appendChild(el("div", "msg", "مفيش مهام مسجّلة."));
+      return;
+    }
+    locals.forEach(function (t) { box.appendChild(taskRow(t, true)); });
+
+    var order = { active: 0, waiting: 1, done: 2 };
+    tasks.sort(function (a, b) {
+      var oa = order[a.status] != null ? order[a.status] : 0;
+      var ob = order[b.status] != null ? order[b.status] : 0;
+      if (oa !== ob) return oa - ob;
+      return String(b.updated || "").localeCompare(String(a.updated || ""));
+    });
+    tasks.forEach(function (t) { box.appendChild(taskRow(t, false)); });
+
+    document.getElementById("s-done").textContent = done;
+    document.getElementById("s-open").textContent = tasks.length - done;
+    document.getElementById("s-upd").textContent = state.updated || "—";
+  }
+
+  /* ---------- new task ---------- */
+  document.getElementById("nt-send").addEventListener("click", function () {
+    var title = document.getElementById("nt-title").value.trim();
+    var body = document.getElementById("nt-body").value.trim();
+    if (!title) { toast("اكتب عنوان المهمة الأول"); return; }
+    var msg = "📌 مهمة جديدة مقترحة:\n" + title + (body ? "\n\n" + body : "");
+    sendToMaya(msg);
+  });
+  document.getElementById("nt-save").addEventListener("click", function () {
+    var title = document.getElementById("nt-title").value.trim();
+    var body = document.getElementById("nt-body").value.trim();
+    if (!title) { toast("اكتب عنوان المهمة الأول"); return; }
+    var all = getLocalTasks();
+    all.unshift({ id: "local-" + Date.now(), title: title, note: body, status: "local", updated: new Date().toISOString().slice(0, 10) });
+    setLocalTasks(all);
+    document.getElementById("nt-title").value = "";
+    document.getElementById("nt-body").value = "";
+    renderTasks();
+    toast("اتحفظت عندك");
+  });
+
+  /* ---------- data ---------- */
   function loadApps() {
     return fetch("../../apps.json?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
@@ -129,82 +423,15 @@
       .catch(function () { return null; });
   }
 
-  function renderApps(list) {
-    var box = document.getElementById("apps");
-    box.innerHTML = "";
-    if (!list.length) { box.appendChild(el("div", "msg", "مفيش بيانات تطبيقات دلوقتي.")); return; }
-    list.sort(function (a, b) { return (b.versionCode || 0) - (a.versionCode || 0); });
-    list.forEach(function (a) {
-      var c = el("div", "card");
-      var r1 = el("div", "row");
-      var nm = (a.name && (a.name.ar || a.name.en)) || AR[a.id] || a.id;
-      r1.appendChild(el("div", "name", nm));
-      r1.appendChild(el("div", "ver", "v" + (a.version || "—")));
-      c.appendChild(r1);
-
-      var m = el("div", "meta");
-      if (a.size) m.appendChild(el("span", null, size(a.size)));
-      if (a.updated) m.appendChild(el("span", null, "آخر تحديث " + date(a.updated)));
-      c.appendChild(m);
-
-      var b = el("div", "btns");
-      if (a.downloadUrl) {
-        var d = el("a", "btn", "تحميل APK");
-        d.href = a.downloadUrl;
-        d.rel = "noopener";
-        b.appendChild(d);
-      }
-      var p = el("a", "btn ghost", "الصفحة");
-      p.href = "../../app.html?id=" + encodeURIComponent(a.id);
-      b.appendChild(p);
-      c.appendChild(b);
-      box.appendChild(c);
-    });
-    document.getElementById("s-apps").textContent = list.length;
-  }
-
-  function renderTasks(data) {
-    var box = document.getElementById("tasks");
-    box.innerHTML = "";
-    var tasks = (data && data.tasks) || [];
-    if (!tasks.length) {
-      box.appendChild(el("div", "msg", "مفيش مهام مسجّلة."));
-      return;
-    }
-    var done = 0;
-    var order = { active: 0, waiting: 1, done: 2 };
-    tasks.sort(function (a, b) {
-      var oa = order[a.status] != null ? order[a.status] : 0;
-      var ob = order[b.status] != null ? order[b.status] : 0;
-      if (oa !== ob) return oa - ob;
-      return String(b.updated || "").localeCompare(String(a.updated || ""));
-    });
-    tasks.forEach(function (t) {
-      var st = t.status === "done" ? "done" : (t.status === "waiting" ? "waiting" : "active");
-      if (st === "done") done++;
-      var row = el("div", "task");
-      row.appendChild(el("div", "dot " + st));
-      var body = el("div", "t-body");
-      body.appendChild(el("div", "t-title", t.title || ""));
-      if (t.note) body.appendChild(el("div", "t-note", t.note));
-      if (t.updated) body.appendChild(el("div", "t-date", "آخر تحديث " + t.updated));
-      row.appendChild(body);
-      var label = st === "done" ? "منشور" : (st === "waiting" ? "منتظر" : "شغّال");
-      row.appendChild(el("div", "chip " + st, label));
-      box.appendChild(row);
-    });
-    document.getElementById("s-done").textContent = done;
-    document.getElementById("s-open").textContent = tasks.length - done;
-    document.getElementById("s-upd").textContent = (data && data.updated) || "—";
-  }
-
   function boot() {
     loadPanel().then(function (p) {
       if (p && p.title) document.getElementById("title").textContent = p.title;
-      renderTasks(p);
-      if (p && p.updated) document.getElementById("s-upd").textContent = p.updated;
+      state.tasks = (p && p.tasks) || [];
+      state.updated = (p && p.updated) || "";
+      renderTasks();
+      document.getElementById("s-upd").textContent = state.updated || "—";
     });
-    loadApps().then(renderApps).catch(function () {
+    loadApps().then(function (l) { state.apps = l; renderApps(l); }).catch(function () {
       var box = document.getElementById("apps");
       box.innerHTML = "";
       box.appendChild(el("div", "msg", "تعذّر تحميل نسخ التطبيقات — جرّب زر تحديث."));
