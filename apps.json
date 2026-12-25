@@ -81,8 +81,8 @@
   "news": [
     {
       "date": "2026-12-25",
-      "ar": "انطلاق تطبيق Stein Apps 1.0.0 على أندرويد: الكتالوج والأخبار وصفحات التطبيقات من الموقع جوّه التطبيق، ببحث فوري وتصنيفات وتصفح بدون نت.",
-      "en": "Stein Apps 1.0.0 arrives on Android: the catalogue, news and app pages from the site inside the app, with instant search, categories and offline browsing."
+      "ar": "انطلاق تطبيق Stein Apps 1.0.1 على أندرويد: الكتالوج والأخبار وصفحات التطبيقات من الموقع جوّه التطبيق، ببحث فوري وتصنيفات وتصفح بدون نت.",
+      "en": "Stein Apps 1.0.1 arrives on Android: the catalogue, news and app pages from the site inside the app, with instant search, categories and offline browsing."
     },
     {
       "date": "2026-12-25",
@@ -525,15 +525,15 @@
         "productivity"
       ],
       "logo": "assets/stein-apps-logo.jpg",
-      "version": "1.0.0",
-      "versionCode": 1,
+      "version": "1.0.1",
+      "versionCode": 2,
       "size": 160902,
       "released": "2026-12-25",
       "updated": "2026-12-25",
-      "file": "releases/SteinApps-1.0.0.apk",
-      "fileName": "SteinApps-1.0.0.apk",
-      "sha256": "d206bb67f1f1e1c102aefbba6fbf3a1b986b57657b385b4bcb8dc084c725f03e",
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v1.0.0/SteinApps-1.0.0.apk",
+      "file": "releases/SteinApps-1.0.1.apk",
+      "fileName": "SteinApps-1.0.1.apk",
+      "sha256": "2d3cca7aeff104f98aea2b7687a814be3ac65e6a6c73ad5c2f29d50cc13dafdc",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v1.0.1/SteinApps-1.0.1.apk",
       "releasePrefix": "SteinApps-",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
@@ -570,7 +570,24 @@
           "Instant search and categories, with the last copy cached for offline use"
         ]
       },
-      "history": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "notes": {
+            "ar": [
+              "أول إصدار: 1.0.0 من متجر Stein Apps على أندرويد",
+              "الكتالوج والأخبار وصفحات التطبيقات من الموقع مباشرة",
+              "بحث فوري وتصنيفات، وتخزين آخر نسخة للعمل بدون نت"
+            ],
+            "en": [
+              "First release: Stein Apps 1.0.0 for Android",
+              "The catalogue, news and app pages come straight from the site",
+              "Instant search and categories, with the last copy cached for offline use"
+            ]
+          }
+        }
+      ],
       "requirements": {
         "ar": [
           "أندرويد 6.0 (API 23) وأحدث",
@@ -599,24 +616,31 @@
       },
       "screenshots": [
         {
-          "src": "assets/shots/steinapps-10-splash.webp",
+          "src": "assets/shots/steinapps-10-home.webp",
           "cap": {
-            "ar": "شاشة البداية: شعار Stein Apps، وتحته Stein Apps والشعار «رؤية إنسانية. ذكاء اصطناعي. ابتكار بلا حدود.»",
-            "en": "The splash: the Stein Apps mark, then Stein Apps and the slogan \"Human Vision. Artificial Intelligence. Endless Innovation.\""
+            "ar": "الصفحة الرئيسية: التطبيقات المميّزة وآخر الأخبار من الموقع",
+            "en": "Home: the featured apps and the latest news from the site"
           }
         },
         {
-          "src": "assets/shots/steinapps-10-about.webp",
+          "src": "assets/shots/steinapps-10-apps.webp",
           "cap": {
-            "ar": "صفحة «عن»: اللوغو والرؤية، وقسم المؤسس والمطوّر مع صورة المهندس حسام مجاهد",
-            "en": "The About page: the logo and the vision, and the founder and developer section with Eng. Hossam Megahed's photo"
+            "ar": "صفحة كل التطبيقات: بحث فوري وشرائح التصنيفات، وكل تطبيق بلوغوه وإصداره",
+            "en": "All apps: instant search and category chips, with each app's logo and version"
           }
         },
         {
-          "src": "assets/shots/steinapps-10-news.webp",
+          "src": "assets/shots/steinapps-10-app.webp",
           "cap": {
-            "ar": "صفحة الأخبار: آخر أخبار التطبيقات من الموقع، كل خبر بتاريخه",
-            "en": "The news page: the latest app news from the site, each item with its date"
+            "ar": "صفحة تطبيق: الإصدار ورقم البناء والحجم وتاريخ آخر تحديث، وزر تحميل مباشر، وما الجديد في النسخة",
+            "en": "An app page: version, build number, size and last update, a direct download button, and what's new in the release"
+          }
+        },
+        {
+          "src": "assets/shots/steinapps-10-offline.webp",
+          "cap": {
+            "ar": "بدون نت: شريط بيقول آخر تحديث للكتالوج من الموقع، والتصفح بيفضل شغال بآخر نسخة محفوظة",
+            "en": "Offline: a bar showing when the catalogue was last updated from the site, and browsing keeps working from the last saved copy"
           }
         }
       ]
