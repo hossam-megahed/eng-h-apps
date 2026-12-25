@@ -680,7 +680,7 @@
       "updated": "2026-12-25",
       "file": "releases/Zaker-0.1.0.apk",
       "fileName": "Zaker-0.1.0.apk",
-      "sha256": "3d546ae455ae66ad25f4aa3b98357771a4d0fa9096898ae1964f78b9ba334165",
+      "sha256": "889b3bcaa4b5039b050551990527bc306385da73b1c278de8d3b23a127b10f44",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -736,7 +736,57 @@
           "Open the app and allow location so prayer times are accurate"
         ]
       },
-      "screenshots": [],
+      "screenshots": [
+        {
+          "src": "assets/shots/zaker-01-home.webp",
+          "cap": {
+            "ar": "الرئيسية: الصلاة القادمة والعدّاد، مواقيت اليوم كاملة، واستكمال آخر صفحة قراءة، وبطاقات المصحف والمواقيت والقبلة والأذكار والسبحة والتقويم",
+            "en": "Home: the next prayer with its countdown, the full day's times, continue-reading, and the Quran, prayer times, qibla, adhkar, tasbih and calendar tiles"
+          }
+        },
+        {
+          "src": "assets/shots/zaker-02-prayer.webp",
+          "cap": {
+            "ar": "مواقيت الصلاة: الفجر والشروق والظهر والعصر والمغرب والعشاء بالموقع المحسوب وطريقة الحساب (الهيئة المصرية)",
+            "en": "Prayer times: fajr, sunrise, dhuhr, asr, maghrib and isha for the detected location, with the calculation method (Egyptian)"
+          }
+        },
+        {
+          "src": "assets/shots/zaker-03-quran.webp",
+          "cap": {
+            "ar": "فهرس المصحف: كل السور بأرقامها وعدد آياتها، وتبويبات السور والأجزاء والصفحات والعلامة، وبحث في النص",
+            "en": "The Quran index: every surah with its number and verse count, tabs for surahs, juz, pages and the bookmark, and full-text search"
+          }
+        },
+        {
+          "src": "assets/shots/zaker-04-reader.webp",
+          "cap": {
+            "ar": "المصحف بالرسم العثماني على صفحة مصحف المدينة، بأرقام الآيات وأزرار الصفحة السابقة والتالية والعلامة المرجعية",
+            "en": "The mushaf in Uthmani script on a Madinah-mushaf page, with verse numbers and previous, next and bookmark controls"
+          }
+        },
+        {
+          "src": "assets/shots/zaker-05-adhkar.webp",
+          "cap": {
+            "ar": "الأذكار: 133 بابًا من حصن المسلم — أذكار الاستيقاظ واللبس والوضوء والمنزل — مع المفضلة",
+            "en": "Adhkar: 133 chapters from Hisn al-Muslim — waking, clothing, wudu and home — plus favourites"
+          }
+        },
+        {
+          "src": "assets/shots/zaker-06-tasbih.webp",
+          "cap": {
+            "ar": "السبحة: عدّاد كبير بلمسة، هدف 33 قابل للتعديل، اهتزاز عند الوصول، وإحصاء اليوم والإجمالي",
+            "en": "Tasbih: a large one-tap counter, an adjustable target of 33, vibration on reaching it, and today's and total counts"
+          }
+        },
+        {
+          "src": "assets/shots/zaker-07-calendar.webp",
+          "cap": {
+            "ar": "التقويم الهجري: التاريخ الهجري والميلادي، باقي رمضان، والمناسبات الإسلامية بمواعيدها الميلادية",
+            "en": "Hijri calendar: the Hijri and Gregorian date, the Ramadan countdown, and the Islamic occasions with their Gregorian dates"
+          }
+        }
+      ],
       "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v0.1.0/Zaker-0.1.0.apk",
       "releasePrefix": "Zaker-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/zaker/"
