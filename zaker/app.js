@@ -578,13 +578,16 @@ function renderPage(hlS, hlA) {
   save();
   if (AUD.on) { markAyah(AUD.surah, AUD.ayah, false); renderABar(); }
 }
+var lastSurah = 0;
 function openSurah(n) {
   buildPages();
   var s = QURAN.surahs[n - 1];
   var p = s.ayahs[0].p;
+  lastSurah = n;
   openPage(p);
 }
 function turnPage(dir) {
+  lastSurah = 0;
   var np = reader.page + dir;
   if (np < 1 || np > 604) return;
   reader.page = np;
@@ -604,6 +607,7 @@ function toggleRBar(force) {
     if (AUD.on) { audToggle(); return; }
     var ay = (PAGES && PAGES[reader.page]) || [];
     var s = ay.length ? ay[0].s : 1, a = ay.length ? ay[0].a : 1;
+    if (lastSurah && (AYAPAGE[lastSurah] || {})[1] === reader.page) { s = lastSurah; a = 1; }
     audStart(s, a);
   };
   var dbtn = $('#r-dl');
