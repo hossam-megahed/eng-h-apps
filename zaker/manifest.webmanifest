@@ -1,0 +1,19 @@
+{
+  "name": "ذَكِر | Zaker",
+  "short_name": "ذَكِر",
+  "description": "رفيق المسلم: المصحف، مواقيت الصلاة، القبلة، الأذكار، السبحة، التقويم الهجري — يعمل أوفلاين.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F4EC",
+  "theme_color": "#185B46",
+  "categories": ["lifestyle", "books", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -81,6 +81,11 @@
   "news": [
     {
       "date": "2026-12-25",
+      "ar": "انطلاق تطبيق ذَكِر | Zaker 0.1: المصحف بالرسم العثماني أوفلاين، مواقيت الصلاة، القبلة، 133 باب أذكار، السبحة والتقويم الهجري — ونسخة ويب (PWA) تشتغل على الآيفون من الموقع.",
+      "en": "Zaker 0.1 arrives: the Quran in Uthmani script offline, prayer times, qibla, 133 adhkar chapters, tasbih and the Hijri calendar — plus a web (PWA) version for iPhone on the site."
+    },
+    {
+      "date": "2026-12-25",
       "ar": "انطلاق تطبيق Stein Apps 1.0.1 على أندرويد: الكتالوج والأخبار وصفحات التطبيقات من الموقع جوّه التطبيق، ببحث فوري وتصنيفات وتصفح بدون نت.",
       "en": "Stein Apps 1.0.1 arrives on Android: the catalogue, news and app pages from the site inside the app, with instant search, categories and offline browsing."
     },
@@ -644,6 +649,97 @@
           }
         }
       ]
+    },
+    {
+      "id": "zaker",
+      "name": {
+        "ar": "ذَكِر | Zaker",
+        "en": "Zaker"
+      },
+      "tagline": {
+        "ar": "رفيق المسلم في حياته اليومية — صدقة جارية.",
+        "en": "Your daily companion in worship — a lasting charity."
+      },
+      "shortDesc": {
+        "ar": "المصحف بالرسم العثماني أوفلاين، مواقيت الصلاة بحساب كامل، القبلة بالحساسات، 133 باب أذكار بعدّادات، السبحة، والتقويم الهجري — بدون نت وبدون إعلانات وبدون تسجيل دخول.",
+        "en": "The Quran in Uthmani script offline, full prayer-time calculation, sensor qibla, 133 adhkar chapters with counters, tasbih and the Hijri calendar — offline, no ads, no sign-in."
+      },
+      "longDesc": {
+        "ar": "ذَكِر تطبيق إسلامي متكامل يجمع احتياجات المسلم اليومية في مكان واحد.\n\nالمصحف: نص المصحف كامل (6236 آية) بالرسم العثماني جوّه التطبيق، بتقسيم صفحات مصحف المدينة (604 صفحة) والأجزاء والسور، مع بحث في نص الآيات، علامة مرجعية، حفظ آخر موضع قراءة، وضع ليلي، وتكبير خط.\n\nمواقيت الصلاة: حساب فلكي أوفلاين كامل (12 طريقة حساب: مصر، أم القرى، رابطة العالم الإسلامي، ISNA، كراتشي، دبي، الكويت، قطر، سنغافورة، تركيا، طهران، فرنسا) مع مذهب العصر وتعديل دقائق لكل صلاة، تحديد الموقع بالـGPS أو يدويًا.\n\nالقبلة: بوصلة من حساسات الهاتف بدرجة الاتجاه ومسافة الكعبة ومعايرة.\n\nالأذكار: 133 بابًا و302 ذكر من «حصن المسلم» مع العدد والمصدر وعدّاد لكل ذكر ومفضلة.\n\nالسبحة: عدّاد بهدف قابل للتعديل واهتزاز وإحصاء يومي.\n\nالتقويم الهجري: أم القرى مع تعديل الرؤية والمناسبات وعدّاد رمضان وتذكيرات الاثنين والخميس والأيام البيض والكهف.\n\nإشعارات محلية لمواقيت الصلاة والتذكير قبلها وأذكار الصباح والمساء — بدون إنترنت.",
+        "en": "Zaker brings the Muslim's daily needs into one app.\n\nQuran: the complete text (6,236 verses) in Uthmani script inside the app, laid out on Madinah mushaf pages (604), with juz and surah indexes, verse search, a bookmark, automatic last-position saving, night mode and font scaling.\n\nPrayer times: a full offline astronomical calculation (12 methods: Egyptian, Umm al-Qura, MWL, ISNA, Karachi, Dubai, Kuwait, Qatar, Singapore, Turkey, Tehran, France) with asr madhhab and per-prayer minute adjustments, located by GPS or set manually.\n\nQibla: a compass from the phone sensors with the bearing, distance to the Kaaba and calibration.\n\nAdhkar: 133 chapters and 302 adhkar from Hisn al-Muslim with the count, the source, a counter for each and favourites.\n\nTasbih: a counter with an adjustable target, vibration and daily stats.\n\nHijri calendar: Umm al-Qura with a sighting offset, Islamic occasions, a Ramadan countdown and Monday/Thursday, white-days and al-Kahf reminders.\n\nLocal notifications for prayer times, pre-prayer reminders and morning/evening adhkar — no internet needed."
+      },
+      "categories": [
+        "utilities",
+        "education"
+      ],
+      "logo": "assets/zaker-logo.webp",
+      "version": "0.1.0",
+      "versionCode": 1,
+      "size": 509773,
+      "released": "2026-12-25",
+      "updated": "2026-12-25",
+      "file": "releases/Zaker-0.1.0.apk",
+      "fileName": "Zaker-0.1.0.apk",
+      "sha256": "3d546ae455ae66ad25f4aa3b98357771a4d0fa9096898ae1964f78b9ba334165",
+      "os": {
+        "ar": "أندرويد 6.0 وأحدث",
+        "en": "Android 6.0 and newer"
+      },
+      "featured": true,
+      "features": {
+        "ar": [
+          "المصحف كامل بالرسم العثماني أوفلاين على 604 صفحة بترتيب مصحف المدينة، مع بحث في الآيات وعلامة مرجعية وحفظ آخر موضع",
+          "مواقيت الصلاة بحساب أوفلاين و12 طريقة حساب ومذهب العصر وتعديل دقائق لكل صلاة",
+          "القبلة ببوصلة من حساسات الهاتف مع درجة الاتجاه ومسافة الكعبة",
+          "133 باب أذكار و302 ذكر من حصن المسلم بالعدد والمصدر وعدّاد لكل ذكر",
+          "السبحة بهدف واهتزاز وإحصاء يومي، والتقويم الهجري بالمناسبات وعدّاد رمضان",
+          "إشعارات محلية لمواقيت الصلاة والأذكار — بدون إنترنت",
+          "بدون إعلانات، بدون تسجيل دخول، وكل بياناتك على جهازك"
+        ],
+        "en": [
+          "The complete Quran in Uthmani script offline across 604 Madinah-mushaf pages, with verse search, a bookmark and last-position saving",
+          "Prayer times calculated offline with 12 methods, asr madhhab and per-prayer minute adjustments",
+          "Qibla compass from the phone sensors with bearing and distance to the Kaaba",
+          "133 adhkar chapters and 302 adhkar from Hisn al-Muslim with counts, sources and a counter each",
+          "Tasbih with a target, vibration and daily stats; Hijri calendar with occasions and a Ramadan countdown",
+          "Local prayer-time and adhkar notifications — no internet needed",
+          "No ads, no sign-in, and all your data stays on your device"
+        ]
+      },
+      "whatsNew": {
+        "ar": [
+          "الإصدار الأول 0.1: المصحف، المواقيت، القبلة، الأذكار، السبحة، التقويم الهجري، الإعدادات وقسم Stein Apps"
+        ],
+        "en": [
+          "First release 0.1: Quran, prayer times, qibla, adhkar, tasbih, Hijri calendar, settings and the Stein Apps section"
+        ]
+      },
+      "requirements": {
+        "ar": [
+          "أندرويد 6.0 (API 23) أو أحدث",
+          "لا يحتاج إنترنت للقراءة أو المواقيت (الإنترنت لقسم Stein Apps فقط)"
+        ],
+        "en": [
+          "Android 6.0 (API 23) or newer",
+          "No internet needed for reading or prayer times (internet only for the Stein Apps section)"
+        ]
+      },
+      "install": {
+        "ar": [
+          "نزّل ملف APK واضغط عليه",
+          "اسمح بتثبيت التطبيقات من هذا المصدر لو طلب منك",
+          "افتح التطبيق واسمح بالموقع عشان المواقيت تُحسب بدقة"
+        ],
+        "en": [
+          "Download the APK and tap it",
+          "Allow installing from this source if your phone asks",
+          "Open the app and allow location so prayer times are accurate"
+        ]
+      },
+      "screenshots": [],
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v0.1.0/Zaker-0.1.0.apk",
+      "releasePrefix": "Zaker-",
+      "webUrl": "https://hossam-megahed.github.io/eng-h-apps/zaker/"
     }
   ]
 }

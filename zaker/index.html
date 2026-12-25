@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#185B46">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ذَكِر">
+<meta name="description" content="ذَكِر | Zaker — رفيق المسلم: المصحف، مواقيت الصلاة، القبلة، الأذكار، السبحة، التقويم الهجري. يعمل أوفلاين.">
+<title>ذَكِر | Zaker</title>
+<style>
+:root{
+  --green:#185B46; --green-2:#12483a; --green-3:#0d3529;
+  --gold:#B69850; --gold-2:#d9be7f;
+  --ivory:#F5F4EC; --card:#ffffff; --ink:#101C19; --ink-2:#3c4a45; --muted:#7c8a85;
+  --line:rgba(24,91,70,.12); --shadow:0 6px 18px rgba(16,28,25,.08);
+  --radius:18px; --nav-h:62px;
+}
+html[data-theme="dark"]{
+  --ivory:#0b1512; --card:#13211d; --ink:#eef2ee; --ink-2:#c3cec9; --muted:#8b9a94;
+  --line:rgba(182,152,80,.18); --shadow:0 6px 18px rgba(0,0,0,.35); --green:#1d6a52;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:var(--ivory); color:var(--ink);
+  font-family:"Noto Naskh Arabic","Segoe UI","Droid Arabic Naskh",system-ui,-apple-system,"Roboto",sans-serif;
+  font-size:16px; line-height:1.6; overscroll-behavior-y:none;
+  -webkit-user-select:none; user-select:none;
+}
+@font-face{font-family:"Amiri Quran";src:url("fonts/amiri-quran.woff2") format("woff2");font-display:swap}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:var(--green);text-decoration:none}
+.q{font-family:"Amiri Quran","Noto Naskh Arabic",serif}
+#app{min-height:100%;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom))}
+.view{display:none;padding:0 0 8px}
+.view.active{display:block}
+.pad{padding:0 16px}
+
+/* ---------- splash ---------- */
+#splash{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(120% 90% at 50% 0%,#1d6a52 0%,#12483a 55%,#0d3529 100%);color:#fff;transition:opacity .45s}
+#splash img{width:168px;height:168px;border-radius:34px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+#splash .s-name{margin-top:18px;font-size:26px;font-weight:700;letter-spacing:.5px}
+#splash .s-sub{margin-top:6px;color:var(--gold-2);font-size:14px}
+#splash.hide{opacity:0;pointer-events:none}
+
+/* ---------- header ---------- */
+.hero{
+  position:relative;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 18px;
+  background:linear-gradient(160deg,#1d6a52 0%,#185B46 45%,#0f3f32 100%);
+  border-bottom-left-radius:26px;border-bottom-right-radius:26px;overflow:hidden;
+}
+.hero:before{content:"";position:absolute;inset:0;opacity:.14;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><g fill='none' stroke='%23ffffff' stroke-width='1'><path d='M30 2l28 28-28 28L2 30z'/><circle cx='30' cy='30' r='12'/></g></svg>");
+  background-size:60px 60px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;position:relative}
+.hero-top .brand{display:flex;align-items:center;gap:10px}
+.hero-top img{width:36px;height:36px;border-radius:10px}
+.hero-top .nm{font-weight:700;font-size:18px}
+.hero-top .nm span{display:block;font-weight:400;font-size:11px;color:var(--gold-2);letter-spacing:1px}
+.icon-btn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.12);color:#fff}
+.hero-greet{position:relative;margin-top:14px;font-size:13px;color:rgba(255,255,255,.85)}
+.hero-next{position:relative;display:flex;align-items:flex-end;justify-content:space-between;margin-top:2px}
+.hero-next .lbl{font-size:12px;color:var(--gold-2)}
+.hero-next .pname{font-size:30px;font-weight:700;line-height:1.25}
+.hero-next .ptime{font-size:22px;font-weight:700;letter-spacing:.5px;direction:ltr}
+.countdown{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:6px 12px;border-radius:999px;
+  background:rgba(0,0,0,.22);font-size:13px}
+.countdown b{direction:ltr;font-variant-numeric:tabular-nums;color:var(--gold-2)}
+.times{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:14px}
+.times .t{padding:8px 2px;border-radius:12px;text-align:center;background:rgba(255,255,255,.08)}
+.times .t.now{background:var(--gold);color:#1a1a1a}
+.times .t .n{font-size:11px;opacity:.85}
+.times .t .v{font-size:12px;font-weight:700;direction:ltr}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line)}
+.section{margin-top:16px}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:0 16px 10px;font-size:14px;color:var(--muted)}
+.section-title b{font-size:16px;color:var(--ink)}
+
+.resume{display:flex;align-items:center;gap:12px;padding:14px 16px;margin:16px 16px 0}
+.resume .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(24,91,70,.1);color:var(--green)}
+.resume .txt{flex:1;min-width:0}
+.resume .txt b{display:block;font-size:15px}
+.resume .txt span{font-size:12px;color:var(--muted)}
+.resume .go{color:var(--gold);font-size:22px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 6px;text-align:center;box-shadow:var(--shadow)}
+.tile .ic{width:42px;height:42px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:rgba(24,91,70,.09);color:var(--green)}
+.tile .nm{font-size:12.5px;font-weight:600;line-height:1.35}
+.verse{margin:16px;padding:18px 16px;border-radius:var(--radius);text-align:center;
+  background:linear-gradient(180deg,rgba(182,152,80,.10),rgba(182,152,80,.04));border:1px solid rgba(182,152,80,.35)}
+.verse .q{font-size:21px;line-height:2;color:var(--green)}
+html[data-theme="dark"] .verse .q{color:var(--gold-2)}
+.verse .src{margin-top:6px;font-size:12px;color:var(--muted)}
+
+/* ---------- bottom nav ---------- */
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:40;height:calc(var(--nav-h) + env(safe-area-inset-bottom));
+  padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(4,1fr);
+  background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+#nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--muted)}
+#nav button.on{color:var(--green)}
+html[data-theme="dark"] #nav button.on{color:var(--gold-2)}
+#nav .dot{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:0}
+#nav button.on .dot{opacity:1}
+
+/* ---------- generic list ---------- */
+.row{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.row:last-child{border-bottom:0}
+.row .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(24,91,70,.08);color:var(--green);flex:none}
+.row .tt{flex:1;min-width:0}
+.row .tt b{display:block;font-size:14.5px;font-weight:600}
+.row .tt span{display:block;font-size:12px;color:var(--muted)}
+.row .chev{color:var(--muted);font-size:18px}
+.wrap{margin:14px 16px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--card)}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;
+  background:var(--green);color:#fff}
+.topbar h1{flex:1;margin:0;font-size:17px;font-weight:700;text-align:center}
+.topbar .icon-btn{background:rgba(255,255,255,.14)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:12.5px;
+  background:var(--card);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.search{display:flex;align-items:center;gap:8px;margin:10px 16px;padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.search input{flex:1;border:0;background:none;font:inherit;color:var(--ink);outline:none;min-width:0}
+.muted{color:var(--muted);font-size:12.5px}
+.center{text-align:center}
+.btn{display:block;width:100%;padding:14px;border-radius:14px;background:var(--green);color:#fff;font-weight:700;text-align:center}
+.btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+.btn.gold{background:var(--gold);color:#1a1a1a}
+.seg{display:flex;background:rgba(24,91,70,.08);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;padding:8px;border-radius:9px;font-size:13px;color:var(--ink-2)}
+.seg button.on{background:var(--card);color:var(--green);font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+.spin{width:26px;height:26px;border-radius:50%;border:3px solid rgba(24,91,70,.2);border-top-color:var(--green);animation:sp 1s linear infinite;margin:20px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="splash">
+  <img src="logo.webp" alt="Zaker">
+  <div class="s-name">ذَكِر | Zaker</div>
+  <div class="s-sub">رفيقك في طريقك إلى الله</div>
+</div>
+
+<div id="app">
+  <!-- ============ HOME ============ -->
+  <section class="view active" id="v-home">
+    <div class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <img src="logo.webp" alt="">
+          <div class="nm">ذَكِر <span>ZAKER</span></div>
+        </div>
+        <button class="icon-btn" id="btn-theme" aria-label="theme">◐</button>
+      </div>
+      <div class="hero-greet" id="greet">السلام عليكم ورحمة الله وبركاته</div>
+      <div class="hero-next">
+        <div>
+          <div class="lbl" id="next-lbl">الصلاة القادمة</div>
+          <div class="pname" id="next-name">—</div>
+        </div>
+        <div class="ptime" id="next-time">--:--</div>
+      </div>
+      <div class="countdown" id="countdown">متبقي <b id="cd">--:--:--</b></div>
+      <div class="times" id="times"></div>
+    </div>
+
+    <div class="card resume" id="resume">
+      <div class="ic">❖</div>
+      <div class="txt"><b id="resume-title">ابدأ قراءة القرآن</b><span id="resume-sub">افتح المصحف واختر سورة</span></div>
+      <div class="go">‹</div>
+    </div>
+
+    <div class="grid" id="tiles"></div>
+
+    <div class="verse">
+      <div class="q">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</div>
+      <div class="src">سورة الرعد – الآية 28</div>
+    </div>
+    <div class="pad muted center" style="padding-bottom:6px">Powered by Stein Apps</div>
+  </section>
+
+  <!-- ============ QURAN ============ -->
+  <section class="view" id="v-quran">
+    <div class="topbar"><button class="icon-btn" data-back>›</button><h1>المصحف</h1>
+      <button class="icon-btn" id="q-search-btn">⌕</button></div>
+    <div class="seg" style="margin:10px 16px" id="q-tabs">
+      <button data-qt="surah" class="on">السور</button>
+      <button data-qt="juz">الأجزاء</button>
+      <button data-qt="page">الصفحات</button>
+      <button data-qt="book">العلامة</button>
+    </div>
+    <div id="q-list"></div>
+  </section>
+
+  <!-- reader -->
+  <section class="view" id="v-read">
+    <div class="topbar"><button class="icon-btn" data-back>›</button><h1 id="r-title">—</h1>
+      <button class="icon-btn" id="r-font">A</button></div>
+    <div id="r-body" class="pad" style="padding-top:14px"></div>
+    <div id="r-nav" style="position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);z-index:30">
+      <button class="btn ghost" id="r-prev">السابق</button>
+      <button class="btn" id="r-book">علامة</button>
+      <button class="btn ghost" id="r-next">التالي</button>
+    </div>
+  </section>
+
+  <!-- ============ PRAYER ============ -->
+  <section class="view" id="v-prayer">
+    <div class="topbar"><button class="icon-btn" data-back>›</button><h1>مواقيت الصلاة</h1><span style="width:38px"></span></div>
+    <div class="pad" style="padding-top:12px">
+      <div class="card" style="padding:16px">
+        <div class="muted" id="p-loc">—</div>
+        <div id="p-list" style="margin-top:10px"></div>
+        <div class="muted" id="p-method" style="margin-top:10px"></div>
+      </div>
+      <div class="wrap" style="margin:14px 0 0">
+        <div class="row" data-go="settings-loc"><div class="ic">◎</div><div class="tt"><b>الموقع</b><span id="p-loc-sub">تلقائي عبر GPS أو يدوي</span></div><div class="chev">‹</div></div>
+        <div class="row" data-go="settings-calc"><div class="ic">⚙</div><div class="tt"><b>طريقة الحساب</b><span id="p-calc-sub">—</span></div><div class="chev">‹</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QIBLA ============ -->
+  <section class="view" id="v-qibla">
+    <div class="topbar"><button class="icon-btn" data-back>›</button><h1>اتجاه القبلة</h1><span style="width:38px"></span></div>
+    <div class="pad center" style="padding-top:18px">
+      <div id="qibla-wrap" style="position:relative;width:min(78vw,320px);aspect-ratio:1;margin:0 auto">
+        <canvas id="qibla-canvas" width="640" height="640" style="width:100%;height:100%"></canvas>
+      </div>
+      <div style="margin-top:14px;font-size:22px;font-weight:700" id="qb-deg">—</div>
+      <div class="muted" id="qb-hint">وجّه هاتفك حتى تنطبق السهم مع الإطار الذهبي</div>
+      <div style="display:flex;gap:10px;margin:16px 0">
+        <button class="btn ghost" id="qb-cal">معايرة البوصلة</button>
+        <button class="btn" id="qb-refresh">تحديث الموقع</button>
+      </div>
+      <div class="muted" id="qb-dist"></div>
+    </div>
+  </section>
+
+  <!-- ============ ADHKAR ============ -->
+  <section class="view" id="v-adhkar">
+    <div class="topbar"><button class="icon-btn" data-back>›</button><h1>الأذكار والأدعية</h1><button class="icon-btn" id="a-fav">♥</button></div>
+    <div id="a-list"></div>
+  </section>
+  <section class="view" id="v-adhkar-ch">
+    <div class="topbar"><button class="icon-btn" data-back>›</button><h1 id="a-title">—</h1><span style="width:38px"></span></div>
+    <div id="a-body" class="pad" style="padding-top:12px;padding-bottom:20px"></div>
+  </section>
+
+  <!-- ============ TASBIH ============ -->
+  <section class="view" id="v-tasbih">
+    <div class="topbar"><button class="icon-btn" data-back>›</button><h1>السبحة</h1><button class="icon-btn" id="t-reset">↺</button></div>
+    <div class="pad center" style="padding-top:20px">
+      <div class="chips" id="t-dhikr" style="justify-content:center"></div>
+      <button id="t-btn" style="width:min(70vw,260px);aspect-ratio:1;border-radius:50%;margin:18px auto;display:grid;place-items:center;
+        background:radial-gradient(120% 120% at 30% 20%,#1d6a52,#12483a 70%,#0d3529);color:#fff;box-shadow:0 14px 40px rgba(24,91,70,.35)">
+        <span style="font-size:64px;font-weight:700;line-height:1;direction:ltr" id="t-count">0</span>
+        <span style="font-size:13px;color:var(--gold-2);margin-top:6px" id="t-target">من 33</span>
+      </button>
+      <div class="muted" id="t-today">—</div>
+      <div style="display:flex;gap:10px;margin:16px 0">
+        <button class="btn ghost" id="t-minus">−</button>
+        <button class="btn" id="t-set">تحديد الهدف</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALENDAR ============ -->
+  <section class="view" id="v-cal">
+    <div class="topbar"><button class="icon-btn" data-back>›</button><h1>التقويم الهجري</h1><span style="width:38px"></span></div>
+    <div class="pad" style="padding-top:12px">
+      <div class="card" style="padding:18px;text-align:center">
+        <div style="font-size:26px;font-weight:700;color:var(--green)" id="c-hijri">—</div>
+        <div class="muted" id="c-greg">—</div>
+        <div style="margin-top:10px;font-size:13px" id="c-ramadan"></div>
+      </div>
+      <div class="section-title"><b>المناسبات</b><span class="muted" id="c-adj">تعديل ±<span id="c-offset">0</span></span></div>
+      <div class="wrap" id="c-events" style="margin-top:0"></div>
+      <div class="section-title"><b>تذكيرات الأسبوع</b><span class="muted">حسب اليوم</span></div>
+      <div class="wrap" id="c-week" style="margin-top:0"></div>
+    </div>
+  </section>
+
+  <!-- ============ REMINDERS ============ -->
+  <section class="view" id="v-remind">
+    <div class="topbar"><button class="icon-btn" data-back>›</button><h1>التذكيرات</h1><span style="width:38px"></span></div>
+    <div class="wrap" id="rem-list" style="margin-top:14px"></div>
+    <div class="pad" style="margin-top:12px"><button class="btn" id="rem-apply">تطبيق التذكيرات</button></div>
+    <div class="pad muted center" style="margin-top:10px" id="rem-status"></div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section class="view" id="v-settings">
+    <div class="topbar"><h1>الإعدادات</h1><span style="width:38px"></span></div>
+    <div id="s-body"></div>
+  </section>
+
+  <!-- sub pages for settings -->
+  <section class="view" id="v-sub">
+    <div class="topbar"><button class="icon-btn" data-back>›</button><h1 id="sub-title">—</h1><span style="width:38px"></span></div>
+    <div id="sub-body" class="pad" style="padding-top:14px;padding-bottom:24px"></div>
+  </section>
+</div>
+
+<div id="install-hint" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 10px);z-index:60;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);font-size:13px;line-height:1.7">
+  <b style="color:var(--green)">ثبّت ذَكِر على شاشتك</b>
+  <div class="muted" style="margin-top:4px" id="ih-txt">من Safari: زر المشاركة ⤴ ثم «إضافة إلى الشاشة الرئيسية».</div>
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="ih-ok" style="padding:8px">تم</button><button class="btn ghost" id="ih-no" style="padding:8px">لاحقًا</button></div>
+</div>
+<nav id="nav">
+  <button data-nav="home" class="on"><span style="font-size:20px">⌂</span><span>الرئيسية</span><i class="dot"></i></button>
+  <button data-nav="quran"><span style="font-size:20px">❖</span><span>المصحف</span><i class="dot"></i></button>
+  <button data-nav="remind"><span style="font-size:20px">🔔</span><span>التذكيرات</span><i class="dot"></i></button>
+  <button data-nav="settings"><span style="font-size:20px">⚙</span><span>الإعدادات</span><i class="dot"></i></button>
+</nav>
+
+<script src="quran.js"></script>
+<script src="adhkar.js"></script>
+<script src="web.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
