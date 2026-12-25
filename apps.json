@@ -673,14 +673,14 @@
         "education"
       ],
       "logo": "assets/zaker-logo.webp",
-      "version": "0.2.1",
-      "versionCode": 4,
-      "size": 513869,
+      "version": "0.3.1",
+      "versionCode": 6,
+      "size": 517965,
       "released": "2026-12-25",
       "updated": "2026-12-25",
-      "file": "releases/Zaker-0.2.1.apk",
-      "fileName": "Zaker-0.2.1.apk",
-      "sha256": "10a1494a2fa1bb178e16e18c5b02cd4141ab6a1376952c39889cb9128dc542bf",
+      "file": "releases/Zaker-0.3.1.apk",
+      "fileName": "Zaker-0.3.1.apk",
+      "sha256": "08f8fbecfd4f6fc5d70960189d84946946b98363fd8ac74e6fa21d053f58bf85",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -708,12 +708,14 @@
       },
       "whatsNew": {
         "ar": [
-          "شاشتين جديدتين: «المطوّر» (Eng. Hossam Megahed — مؤسس Stein Apps، نبذة، إصدار ورقم البناء) و«تواصل معنا» (إيميل + GitHub + الموقع + حسابات التواصل نفسها اللي في تطبيقات Stein التانية)",
-          "زرّي «اقتراح» و«إبلاغ عن مشكلة» بيفتحوا رسالة جاهزة فيها إصدار التطبيق ورقم البناء ونوع الجهاز تلقائيًا"
+          "مجموعة أيقونات SVG واحدة (خط 1.8) لكل الأزرار السريعة والشريط السفلي والشاشات الداخلية: مصحف، جامع، بوصلة، مسبحة خرزات، تقويم، قلب، جرس، ترس حقيقي، منزل",
+          "الحالة النشطة في الشريط السفلي بقت ذهبية، والأيقونات على مربع فاتح #EAF1EC في الفاتح و#172823 في الداكن",
+          "شيل سطر «Powered by Stein Apps» من أسفل الرئيسية"
         ],
         "en": [
-          "Two new screens: Developer (Eng. Hossam Megahed — founder of Stein Apps, bio, version and build) and Contact (email + GitHub + site + the same social accounts as the other Stein apps)",
-          "Suggestion and Report-a-problem buttons open a ready message carrying the app version, build number and device model automatically"
+          "One SVG icon set (1.8 stroke) across the quick tiles, the bottom bar and the inner screens: Quran, mosque, compass, prayer beads, calendar, heart, bell, a real gear and home",
+          "The active bottom-bar item is now gold, and icons sit on #EAF1EC in light mode and #172823 in dark mode",
+          "The Powered by Stein Apps line is gone from the home screen"
         ]
       },
       "requirements": {
@@ -796,10 +798,18 @@
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v0.2.1/Zaker-0.2.1.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v0.3.1/Zaker-0.3.1.apk",
       "releasePrefix": "Zaker-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/zaker/",
       "history": [
+        {
+          "version": "0.3.1",
+          "versionCode": 6,
+          "date": "2026-12-25",
+          "size": 517965,
+          "sha256": "08f8fbecfd4f6fc5d70960189d84946946b98363fd8ac74e6fa21d053f58bf85",
+          "file": "releases/Zaker-0.3.1.apk"
+        },
         {
           "version": "0.2.1",
           "versionCode": 4,
