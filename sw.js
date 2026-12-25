@@ -34,7 +34,7 @@ function networkFirst(request, fallback) {
     }
     return response;
   }).catch(function () {
-    return caches.match(request).then(function (hit) { return hit || (fallback ? caches.match(fallback) : undefined); });
+    return caches.match(request, { ignoreSearch: true }).then(function (hit) { return hit || (fallback ? caches.match(fallback, { ignoreSearch: true }) : undefined); });
   });
 }
 
@@ -53,7 +53,7 @@ self.addEventListener("fetch", function (event) {
     return;
   }
   event.respondWith(
-    caches.match(request).then(function (hit) {
+    caches.match(request, { ignoreSearch: true }).then(function (hit) {
       if (hit) return hit;
       return fetch(request).then(function (response) {
         if (response && response.ok) {
