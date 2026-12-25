@@ -1128,7 +1128,13 @@ function subQuranSet() {
 var CONTACT = {
   email: 'hosamk2000@gmail.com',
   github: 'https://github.com/hossam-megahed',
-  site: SITE
+  site: SITE,
+  // قنوات التواصل الاجتماعي: أي قناة من غير رابط مؤكد ما بتظهرش.
+  social: [
+    { k: 'instagram', label: 'Instagram', ic: '◉', url: 'https://www.instagram.com/mediastein1' },
+    { k: 'facebook', label: 'Facebook — MediaStein Agency', ic: 'f', url: null },
+    { k: 'linkedin', label: 'LinkedIn', ic: 'in', url: null }
+  ]
 };
 function appInfo() { try { return JSON.parse((N && N.info) ? N.info() : '{}'); } catch (e) { return {}; } }
 function mailWith(subject, intro) {
@@ -1178,6 +1184,10 @@ function subContact() {
   cRow('✉', 'البريد الإلكتروني', CONTACT.email, function () { mailWith('ذَكِر | Zaker — رسالة من مستخدم', 'السلام عليكم،'); });
   cRow('◧', 'GitHub', 'github.com/hossam-megahed', function () { if (N) N.openUrl(CONTACT.github); else location.href = CONTACT.github; });
   cRow('◈', 'موقع Stein Apps', 'hossam-megahed.github.io/eng-h-apps', function () { if (N) N.openUrl(CONTACT.site); else location.href = CONTACT.site; });
+  (CONTACT.social || []).forEach(function (c) {
+    if (!c.url) return;
+    cRow(c.ic, c.label, c.url.replace('https://', ''), function () { if (N) N.openUrl(c.url); else location.href = c.url; });
+  });
   b.appendChild(rows);
   var act = el('div', 'wrap');
   act.style.marginTop = '14px';
