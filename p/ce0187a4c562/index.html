@@ -34,6 +34,7 @@
   .card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:18px;padding:15px;display:flex;flex-direction:column;gap:10px}
   .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .name{font-size:15px;font-weight:700}
+  .star{color:#A78BFA;font-size:12px;margin-inline-end:5px;vertical-align:middle}
   .ver{font-size:11px;color:#C4B5FD;background:rgba(139,92,246,.14);border:1px solid rgba(139,92,246,.35);padding:3px 9px;border-radius:999px;white-space:nowrap}
   .meta{font-size:11px;color:var(--fg2);display:flex;gap:10px;flex-wrap:wrap}
   .btns{display:flex;gap:8px;margin-top:2px}
@@ -308,9 +309,14 @@
     list.forEach(function (a) {
       var c = el("div", "card");
       var r1 = el("div", "row");
-      r1.appendChild(el("div", "name", (a.name && (a.name.ar || a.name.en)) || AR[a.id] || a.id));
+      var nmEl = el("div", "name", (a.name && (a.name.ar || a.name.en)) || AR[a.id] || a.id);
+      if (a["default"]) {
+        var star = el("span", "star", "★");
+        star.title = "النسخة الافتراضية";
+        nmEl.insertBefore(star, nmEl.firstChild);
+      }
+      r1.appendChild(nmEl);
       var vr = el("div", "ver", "v" + (a.version || "—"));
-      if (a["default"]) vr.textContent = "الافتراضية · v" + (a.version || "—");
       r1.appendChild(vr);
       c.appendChild(r1);
       var m = el("div", "meta");
