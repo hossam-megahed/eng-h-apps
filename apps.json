@@ -843,6 +843,108 @@
           "file": "releases/Zaker-0.2.0.apk"
         }
       ]
+    },
+    {
+      "id": "stein-browser",
+      "name": {
+        "ar": "Stein Browser",
+        "en": "Stein Browser"
+      },
+      "tagline": {
+        "ar": "سريع. ذكي. آمن.",
+        "en": "Fast. Smart. Secure."
+      },
+      "shortDesc": {
+        "ar": "متصفح أندرويد بواجهة أصلية: تبويبات متعددة وتصفح خفي، Stein Shield لحجب الإعلانات والمتتبعات، وضع قراءة وسطح مكتب وLite، بحث داخل الصفحة، حفظ PDF ولقطة صفحة كاملة، مدير تحميلات، و6 محركات بحث — عربي وإنجليزي.\n\nتم تطوير هذا التطبيق بهندسة الأوامر (Prompt Engineering) — دون كتابة سطر كود واحد.",
+        "en": "An Android browser with a native UI: multiple tabs and incognito, Stein Shield ad and tracker blocking, reading mode, desktop and Lite modes, find in page, PDF export and full-page screenshots, a download manager and 6 search engines — Arabic and English.\n\nBuilt with prompt engineering — not a single line of code written by hand."
+      },
+      "longDesc": {
+        "ar": "Stein Browser متصفح أندرويد بواجهة أصلية مبنية بـJava فوق محرك Android System WebView (Chromium المدمج في النظام) — مش تغليف لصفحة ويب.\n\nالتبويبات: تبويبات متعددة بعدّاد وقائمة وإغلاق، تبويب خفي مش بيسجّل في السجل، وضع سطح المكتب، واستعادة التبويبات المغلقة.\n\nStein Shield: قائمة حجب محلية مدمجة (أكثر من 3500 دومين إعلانات ومتتبعات)، منع النوافذ المنبثقة، وHTTPS-Only، وحذف الكوكيز والسجل.\n\nالقراءة والتصفح: وضع قراءة يستخرج نص المقال، Lite Mode بيمنع تحميل الصور، بحث داخل الصفحة، مشاركة الصفحة، حفظ PDF، ولقطة صفحة كاملة.\n\nالإعدادات: مظهر فاتح/غامق/تلقائي، لغة عربية وإنجليزية كاملة مع اتجاه RTL، 6 محركات بحث، إدارة التحميلات، شاشة المطوّر والتواصل، سياسة الخصوصية، وتراخيص المصادر المفتوحة.\n\nملاحظة صريحة: التطبيق واجهة أندرويد أصلية فوق محرك WebView المدمج في النظام — مش بناء مستقل لمحرك Chromium. ومش في 0.1.0: Stein AI، المزامنة، مدير كلمات المرور، الترجمة، PiP، وقسم الأخبار.",
+        "en": "Stein Browser is an Android browser with a native Java UI over the Android System WebView engine (the Chromium engine built into Android) — not a wrapped web page.\n\nTabs: multiple tabs with a counter, list and close, an incognito tab that is not saved to history, desktop mode, and reopen-closed-tab.\n\nStein Shield: a bundled local blocklist (3500+ ad and tracker domains), popup blocking, HTTPS-only, and cookie/history clearing.\n\nReading and browsing: reading mode that extracts the article text, Lite Mode that stops images loading, find in page, share, PDF export and full-page screenshots.\n\nSettings: light/dark/auto theme, full Arabic and English with correct RTL, 6 search engines, downloads, developer and contact screens, privacy policy and open source licenses.\n\nStated plainly: this is a native Android shell over the system WebView engine — not an independent Chromium build. Not in 0.1.0: Stein AI, sync, password manager, translation, picture-in-picture, and the news feed."
+      },
+      "categories": [
+        "productivity",
+        "utilities"
+      ],
+      "logo": "assets/stein-browser-logo.webp",
+      "version": "0.1.0",
+      "versionCode": 1,
+      "size": 237587,
+      "released": "2026-12-25",
+      "updated": "2026-12-25",
+      "file": "releases/SteinBrowser-0.1.0.apk",
+      "fileName": "SteinBrowser-0.1.0.apk",
+      "sha256": "715417c0f7a013cf9912317cbacdab13bd31b6c9517bfc96ca83e4b596b3b015",
+      "os": {
+        "ar": "أندرويد 6.0 وأحدث",
+        "en": "Android 6.0 and newer"
+      },
+      "featured": true,
+      "features": {
+        "ar": [
+          "واجهة أندرويد أصلية (Java) فوق محرك WebView — مش صفحة ويب مغلّفة",
+          "تبويبات متعددة + تبويب خفي + وضع سطح المكتب + استعادة التبويبات المغلقة",
+          "Stein Shield: حجب إعلانات ومتتبعات بقائمة محلية مدمجة + منع النوافذ المنبثقة + HTTPS-Only",
+          "وضع قراءة، Lite Mode، بحث داخل الصفحة، مشاركة، حفظ PDF، ولقطة صفحة كاملة",
+          "مدير تحميلات مع التقدّم والفتح والحذف",
+          "6 محركات بحث: Google وBing وDuckDuckGo وBrave وYahoo وYandex",
+          "عربي وإنجليزي كامل مع اتجاه RTL، وثيم فاتح/غامق/تلقائي",
+          "شاشات المطوّر والتواصل وموقع Stein Apps وسياسة الخصوصية وتراخيص المصادر المفتوحة"
+        ],
+        "en": [
+          "A native Android UI (Java) over the WebView engine — not a wrapped web page",
+          "Multiple tabs, incognito, desktop mode and reopen closed tabs",
+          "Stein Shield: ad and tracker blocking from a bundled local list, popup blocking, HTTPS-only",
+          "Reading mode, Lite Mode, find in page, share, PDF export and full-page screenshots",
+          "A download manager with progress, open and delete",
+          "6 search engines: Google, Bing, DuckDuckGo, Brave, Yahoo and Yandex",
+          "Full Arabic and English with RTL, and light/dark/auto themes",
+          "Developer, contact, Stein Apps site, privacy policy and open source licenses screens"
+        ]
+      },
+      "whatsNew": {
+        "ar": [
+          "أول إصدار: متصفح بواجهة أصلية، تبويبات وتصفح خفي، Stein Shield، وضع قراءة، تحميلات، 6 محركات بحث، عربي وإنجليزي"
+        ],
+        "en": [
+          "First release: a browser with a native UI, tabs and incognito, Stein Shield, reading mode, downloads, 6 search engines, Arabic and English"
+        ]
+      },
+      "requirements": {
+        "ar": [
+          "أندرويد 6.0 (API 23) أو أحدث",
+          "محرك Android System WebView محدّث (موجود في كل أجهزة أندرويد الحديثة)"
+        ],
+        "en": [
+          "Android 6.0 (API 23) or newer",
+          "An up-to-date Android System WebView (present on modern Android devices)"
+        ]
+      },
+      "install": {
+        "ar": [
+          "نزّل ملف APK واضغط عليه",
+          "اسمح بتثبيت التطبيقات من هذا المصدر لو طلب منك",
+          "افتح التطبيق وابدأ التصفح"
+        ],
+        "en": [
+          "Download the APK and tap it",
+          "Allow installing from this source if your phone asks",
+          "Open the app and start browsing"
+        ]
+      },
+      "screenshots": [],
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/sb-v0.1.0/SteinBrowser-0.1.0.apk",
+      "releasePrefix": "SteinBrowser-",
+      "history": [
+        {
+          "version": "0.1.0",
+          "versionCode": 1,
+          "date": "2026-12-25",
+          "size": 237587,
+          "sha256": "715417c0f7a013cf9912317cbacdab13bd31b6c9517bfc96ca83e4b596b3b015",
+          "file": "releases/SteinBrowser-0.1.0.apk"
+        }
+      ]
     }
   ]
 }
