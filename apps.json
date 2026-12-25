@@ -114,14 +114,14 @@
         "documents"
       ],
       "logo": "assets/hos-viewer-logo.jpg",
-      "version": "2.4",
-      "versionCode": 24,
-      "size": 193406,
+      "version": "2.5",
+      "versionCode": 25,
+      "size": 217982,
       "released": "2026-12-25",
       "updated": "2026-12-25",
-      "file": "releases/HosViewer-2.4.apk",
-      "fileName": "HosViewer-2.4.apk",
-      "sha256": "9c70c357afc6b40fa419604b7a8aacda0cdbe9d3229283bcb1ce7cfba317fff0",
+      "file": "releases/HosViewer-2.5.apk",
+      "fileName": "HosViewer-2.5.apk",
+      "sha256": "dbbb6f0dbd4f659b8d8814f249c07d80a2e555c0029709314f964ebc17a729dd",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -149,13 +149,29 @@
       },
       "whatsNew": {
         "ar": [
-          "عدّاد كلمات «تفاصيل الملف» صار يعطي نفس الرقم من أي مكان تفتحه منه — كان يعطي 55 من القارئ و36 من «عن التطبيق»"
+          "هوية جديدة مبنية على الشعار: أيقونة وشاشة بداية محدّثة",
+          "تصحيح جملة «مفيش إنترنت» في «عن التطبيق»: الإنترنت يُستخدم لفحص التحديثات فقط",
+          "إشعارات أوضح: التطبيق يطلب إذن الإشعارات ويشرح ليش، ويخبرك عند نزول نسخة جديدة"
         ],
         "en": [
-          "The file-details word count is now the same wherever you open it from — it used to report 55 from the reader and 36 from About"
+          "A new identity built from the mark: refreshed icon and splash",
+          "The \"no internet\" line in About is corrected: the internet is used only to check for updates",
+          "Clearer notifications: the app asks for notification permission and says why, and tells you when a new version is out"
         ]
       },
       "history": [
+        {
+          "version": "2.4",
+          "date": "2026-12-25",
+          "notes": {
+            "ar": [
+              "عدّاد كلمات «تفاصيل الملف» صار يعطي نفس الرقم من أي مكان تفتحه منه — كان يعطي 55 من القارئ و36 من «عن التطبيق»"
+            ],
+            "en": [
+              "The file-details word count is now the same wherever you open it from — it used to report 55 from the reader and 36 from About"
+            ]
+          }
+        },
         {
           "version": "2.3",
           "date": "2026-12-25",
@@ -241,49 +257,35 @@
       },
       "screenshots": [
         {
-          "src": "assets/shots/hos-viewer-24-home.webp",
+          "src": "assets/shots/hos-viewer-25-splash.webp",
           "cap": {
-            "ar": "الشاشة الرئيسية: فتح ملف، بحث، مرشّحات النوع، المفضلة وآخر الملفات",
-            "en": "Home: open a file, search, type filters, starred and recent files"
+            "ar": "شاشة البداية بالهوية الجديدة: شعار Hos Viewer، وتحته «All Your Files. One Powerful App.» و«Created by Eng. Hossam Megahed — Proudly Egyptian»",
+            "en": "The new-identity splash: the Hos Viewer mark, then \"All Your Files. One Powerful App.\" and \"Created by Eng. Hossam Megahed — Proudly Egyptian\""
           }
         },
         {
-          "src": "assets/shots/hos-viewer-24-reader.webp",
+          "src": "assets/shots/hos-viewer-25-home.webp",
           "cap": {
-            "ar": "مستند ODT مفتوح في القارئ مع شريط أدواته",
-            "en": "An ODT document open in the reader, with its toolbar"
+            "ar": "الشاشة الرئيسية: زر فتح ملف، بحث، مرشّحات النوع، ثم المفضلة وآخر الملفات",
+            "en": "Home: open a file, search, type filters, then starred and recent files"
           }
         },
         {
-          "src": "assets/shots/hos-viewer-24-tools.webp",
+          "src": "assets/shots/hos-viewer-25-about.webp",
           "cap": {
-            "ar": "أدوات الملف: التفاصيل، الطباعة أو الحفظ PDF، التحويل إلى PDF، الدمج، والصفحات كصور",
-            "en": "File tools: details, print or save as PDF, convert to PDF, merge, and pages as images"
+            "ar": "ورقة «عن التطبيق»: الوصف بعد تصحيح جملة الإنترنت، وجدول تفاصيل الملف كامل، والإصدار 2.5",
+            "en": "The About sheet: the description with the corrected internet wording, the full file details table, and version 2.5"
           }
         },
         {
-          "src": "assets/shots/hos-viewer-24-details.webp",
+          "src": "assets/shots/hos-viewer-25-notif.webp",
           "cap": {
-            "ar": "تفاصيل الملف: النوع والحجم بالبايت والصفحات والفقرات والكلمات والأسطر والحروف وخطوط القلم والعلامات",
-            "en": "File details: type, size in bytes, pages, paragraphs, words, lines, characters, pen strokes and bookmarks"
-          }
-        },
-        {
-          "src": "assets/shots/hos-viewer-24-online.webp",
-          "cap": {
-            "ar": "الإعدادات، قسم أونلاين: فحص التحديثات ورابط موقع Eng.H Apps",
-            "en": "Settings, the Online section: update check and the Eng.H Apps site link"
-          }
-        },
-        {
-          "src": "assets/shots/hos-viewer-24-about.webp",
-          "cap": {
-            "ar": "عن التطبيق: الوصف وجدول تفاصيل الملف، والإصدار 2.4",
-            "en": "About: the description, the file details table, and version 2.4"
+            "ar": "ورقة إذن الإشعارات: شرح أن الإشعار يخبرك عند نزول نسخة جديدة، وخيارا «تمام، فعّل الإشعارات» و«مش دلوقتي»",
+            "en": "The notification permission sheet: why the alert exists, with \"Okay, enable notifications\" and \"Not now\""
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v2.4/HosViewer-2.4.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v2.5/HosViewer-2.5.apk",
       "releasePrefix": "HosViewer-"
     },
     {
