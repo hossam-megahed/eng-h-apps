@@ -673,14 +673,14 @@
         "education"
       ],
       "logo": "assets/zaker-logo.webp",
-      "version": "0.3.1",
-      "versionCode": 6,
-      "size": 517965,
+      "version": "0.4.0",
+      "versionCode": 7,
+      "size": 542604,
       "released": "2026-12-25",
       "updated": "2026-12-25",
-      "file": "releases/Zaker-0.3.1.apk",
-      "fileName": "Zaker-0.3.1.apk",
-      "sha256": "08f8fbecfd4f6fc5d70960189d84946946b98363fd8ac74e6fa21d053f58bf85",
+      "file": "releases/Zaker-0.4.0.apk",
+      "fileName": "Zaker-0.4.0.apk",
+      "sha256": "5d13759082c2a4d58d5cdf7845c6ca823ddf4de97b0ab290040cb62f45f4b5de",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -708,14 +708,22 @@
       },
       "whatsNew": {
         "ar": [
-          "مجموعة أيقونات SVG واحدة (خط 1.8) لكل الأزرار السريعة والشريط السفلي والشاشات الداخلية: مصحف، جامع، بوصلة، مسبحة خرزات، تقويم، قلب، جرس، ترس حقيقي، منزل",
-          "الحالة النشطة في الشريط السفلي بقت ذهبية، والأيقونات على مربع فاتح #EAF1EC في الفاتح و#172823 في الداكن",
-          "شيل سطر «Powered by Stein Apps» من أسفل الرئيسية"
+          "تلاوة صوتية بـ21 قارئًا (العفاسي، عبد الباسط مرتل ومجود، الحصري، المعيقلي، السديس، الشريم، الدوسري، المنشاوي، الغامدي وغيرهم)",
+          "الصوت يكمل والشاشة مقفولة: خدمة تشغيل في الخلفية مع إشعار تحكّم (تشغيل/إيقاف مؤقت، الآية السابقة/التالية، إيقاف)",
+          "تمييز الآية اللي بتتقرأ بلون فاتح والانتقال التلقائي للصفحة اللي فيها الآية",
+          "تحميل السور للاستماع بدون إنترنت مع نسبة التقدم والحجم والحذف من داخل التطبيق",
+          "سرعة التلاوة 0.75× و1× و1.25× و1.5×، واختيار القارئ الافتراضي من الإعدادات",
+          "شعار Stein Apps الحقيقي في شاشة المطوّر، ووضوح زر «إبلاغ عن مشكلة»",
+          "النسخة الويب /zaker/ اتصححت: شاشة المطوّر بقت 0.4.0، وروابط التواصل بقت مختصرة، والتلاوة بتشتغل من المتصفح"
         ],
         "en": [
-          "One SVG icon set (1.8 stroke) across the quick tiles, the bottom bar and the inner screens: Quran, mosque, compass, prayer beads, calendar, heart, bell, a real gear and home",
-          "The active bottom-bar item is now gold, and icons sit on #EAF1EC in light mode and #172823 in dark mode",
-          "The Powered by Stein Apps line is gone from the home screen"
+          "Recitation with 21 verified reciters (Alafasy, Abdul Basit, Al-Husary, Al-Muaiqly, Al-Sudais, Ash-Shuraym, Al-Dossari, Al-Minshawi, Al-Ghamdi and more)",
+          "Playback continues with the screen off: a background playback service with a media notification (play/pause, previous/next ayah, stop)",
+          "The ayah being recited is highlighted and the reader turns to its page automatically",
+          "Download surahs for offline listening with progress, size and delete built in",
+          "Recitation speed 0.75x / 1x / 1.25x / 1.5x and a default reciter setting",
+          "The real Stein Apps logo on the developer screen, and a readable 'report a problem' button",
+          "The web build at /zaker/ is fixed too: version 0.4.0, short contact links, and recitation in the browser"
         ]
       },
       "requirements": {
@@ -798,10 +806,18 @@
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v0.3.1/Zaker-0.3.1.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v0.4.0/Zaker-0.4.0.apk",
       "releasePrefix": "Zaker-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/zaker/",
       "history": [
+        {
+          "version": "0.4.0",
+          "versionCode": 7,
+          "date": "2026-12-25",
+          "size": 542604,
+          "sha256": "5d13759082c2a4d58d5cdf7845c6ca823ddf4de97b0ab290040cb62f45f4b5de",
+          "file": "releases/Zaker-0.4.0.apk"
+        },
         {
           "version": "0.3.1",
           "versionCode": 6,
