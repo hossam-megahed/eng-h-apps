@@ -292,6 +292,8 @@ function routeGo(k) {
   else if (k === 'appearance') subAppearance();
   else if (k === 'quran-set') subQuranSet();
   else if (k === 'update') checkUpdate();
+  else if (k === 'dev') subDeveloper();
+  else if (k === 'contact') subContact();
 }
 function nextPrayer() {
   var now = new Date(), tt = todayTimes(0);
@@ -899,6 +901,8 @@ function renderSettings() {
   g1.appendChild(row('❖', 'المصحف والقراءة', 'حجم الخط ' + Math.round((S.fontScale || 1) * 100) + '%', 'quran-set'));
   b.appendChild(g1);
   var g2 = el('div', 'wrap');
+  g2.appendChild(row('👤', 'المطوّر', 'Eng. Hossam Megahed', 'dev'));
+  g2.appendChild(row('✉', 'تواصل معنا', 'إيميل · GitHub · الموقع', 'contact'));
   g2.appendChild(row('◈', 'Stein Apps', 'التطبيقات والموقع', 'stein'));
   g2.appendChild(row('ⓘ', 'حول التطبيق والمطور', 'Eng. Hossam Megahed', 'about'));
   g2.appendChild(row('🔒', 'سياسة الخصوصية', '', 'privacy'));
@@ -911,10 +915,7 @@ function renderSettings() {
   var up = row('⟳', 'التحقق من التحديثات', 'الإصدار ' + ((N && N.info) ? (JSON.parse(N.info() || '{}').version || '0.2.0') : '0.2.0'), 'update');
   g2.appendChild(up);
   b.appendChild(g2);
-  var g3 = el('div', 'wrap');
-  g3.appendChild(row('✉', 'تواصل مع المطور', 'اقتراحات وإبلاغ عن مشكلات', 'contact'));
-  b.appendChild(g3);
-  b.appendChild(el('div', 'muted center', 'ذَكِر | Zaker — إصدار 0.2.0 · صدقة جارية 🤍<br>Powered by Stein Apps'));
+  b.appendChild(el('div', 'muted center', 'ذَكِر | Zaker — إصدار 0.2.1 · صدقة جارية 🤍<br>Powered by Stein Apps'));
 }
 function subShell(title) {
   $('#sub-title').textContent = title;
@@ -1123,6 +1124,73 @@ function subQuranSet() {
   r2.onclick = function () { S.bookmark = null; save(); subQuranSet(); };
   c.appendChild(r2);
   b.appendChild(c);
+}
+var CONTACT = {
+  email: 'hosamk2000@gmail.com',
+  github: 'https://github.com/hossam-megahed',
+  site: SITE
+};
+function appInfo() { try { return JSON.parse((N && N.info) ? N.info() : '{}'); } catch (e) { return {}; } }
+function mailWith(subject, intro) {
+  var i = appInfo();
+  var body = intro + '\n\n' + '————————————' + '\n' +
+    'الإصدار: ' + (i.version || '0.2.1') + '\n' +
+    'رقم البناء: ' + (i.build || '4') + '\n' +
+    'الجهاز: ' + (i.model || 'غير معروف') + '\n' +
+    'أندرويد API: ' + (i.sdk || '-') + '\n' +
+    'التطبيق: ' + (i.pkg || 'com.steinapps.zaker');
+  if (N && N.mail) N.mail(CONTACT.email, subject, body);
+  else location.href = 'mailto:' + CONTACT.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function subDeveloper() {
+  var b = subShell('المطوّر');
+  b.innerHTML =
+    '<div class="card" style="padding:20px;text-align:center">' +
+      '<div style="width:74px;height:74px;margin:0 auto;border-radius:20px;display:grid;place-items:center;background:linear-gradient(160deg,#1d6a52,#0f3f32);color:#fff;font-size:30px;font-weight:700">S</div>' +
+      '<div style="margin-top:12px;font-size:19px;font-weight:700">Eng. Hossam Megahed</div>' +
+      '<div class="muted">مهندس الاتصالات والإلكترونيات<br>Telecommunications &amp; Electronics Engineer</div>' +
+      '<div style="margin-top:10px;display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(182,152,80,.16);color:var(--gold);font-size:12.5px;font-weight:700">مؤسس Stein Apps</div>' +
+    '</div>' +
+    '<div class="card" style="padding:16px;margin-top:12px;line-height:1.9">' +
+      'أبني تطبيقات صغيرة، سريعة، وتعمل بدون إنترنت — بلا إعلانات ولا تسجيل دخول. ذَكِر جزء من منصة <b>Stein Apps</b> اللي بتجمع تطبيقاتي في مكان واحد.' +
+    '</div>' +
+    '<div class="card" style="padding:16px;margin-top:12px">' +
+      '<div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px"><span class="muted">الإصدار</span><b>' + (appInfo().version || '0.2.1') + '</b></div>' +
+      '<div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px"><span class="muted">رقم البناء</span><b>' + (appInfo().build || '4') + '</b></div>' +
+      '<div style="display:flex;justify-content:space-between;font-size:13.5px"><span class="muted">سنة الإصدار</span><b>2026</b></div>' +
+    '</div>' +
+    '<div style="display:flex;gap:10px;margin-top:14px">' +
+      '<button class="btn ghost" id="dev-contact">تواصل معي</button>' +
+      '<button class="btn" id="dev-site">موقع Stein Apps</button>' +
+    '</div>';
+  b.querySelector('#dev-contact').onclick = function () { subContact(); };
+  b.querySelector('#dev-site').onclick = function () { if (N) N.openUrl(CONTACT.site); else location.href = CONTACT.site; };
+}
+function subContact() {
+  var b = subShell('تواصل معنا');
+  var rows = el('div', 'wrap');
+  function cRow(ic, title, sub, fn) {
+    var r = el('div', 'row');
+    r.innerHTML = '<div class="ic">' + ic + '</div><div class="tt"><b>' + title + '</b><span>' + sub + '</span></div><div class="chev">‹</div>';
+    r.onclick = fn;
+    rows.appendChild(r);
+  }
+  cRow('✉', 'البريد الإلكتروني', CONTACT.email, function () { mailWith('ذَكِر | Zaker — رسالة من مستخدم', 'السلام عليكم،'); });
+  cRow('◧', 'GitHub', 'github.com/hossam-megahed', function () { if (N) N.openUrl(CONTACT.github); else location.href = CONTACT.github; });
+  cRow('◈', 'موقع Stein Apps', 'hossam-megahed.github.io/eng-h-apps', function () { if (N) N.openUrl(CONTACT.site); else location.href = CONTACT.site; });
+  b.appendChild(rows);
+  var act = el('div', 'wrap');
+  act.style.marginTop = '14px';
+  var s1 = el('button', 'btn');
+  s1.textContent = 'اقتراح';
+  s1.style.margin = '0 0 10px';
+  s1.onclick = function () { mailWith('اقتراح لتطبيق ذَكِر | Zaker', 'السلام عليكم، عندي اقتراح لتطبيق ذَكِر:\n\n'); };
+  var s2 = el('button', 'btn ghost');
+  s2.textContent = 'إبلاغ عن مشكلة';
+  s2.onclick = function () { mailWith('إبلاغ عن مشكلة — ذَكِر | Zaker', 'السلام عليكم، لقيت مشكلة في تطبيق ذَكِر:\n\nالوصف:\n\nخطوات التكرار:\n1.\n2.\n'); };
+  act.appendChild(s1); act.appendChild(s2);
+  b.appendChild(act);
+  b.appendChild(el('div', 'muted center', 'الرسالة بتتفتح جاهزة على بريدك وفيها إصدار التطبيق ورقم البناء ونوع جهازك تلقائيًا — مش بنجمع أي بيانات.'));
 }
 function subAbout() {
   var b = subShell('حول التطبيق');
