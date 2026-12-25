@@ -1,0 +1,67 @@
+/* Eng.H Apps service worker: offline shell, fresh HTML when online */
+const CACHE = "eng-h-apps-v1";
+const SHELL = [
+  "./", "./index.html", "./apps.html", "./app.html", "./story.html", "./founder.html",
+  "./ai.html", "./support.html", "./contact.html", "./privacy.html", "./terms.html",
+  "./404.html", "./apps.json", "./manifest.webmanifest", "./assets/site.css", "./assets/site.js",
+  "./assets/founder.jpg", "./assets/hos-viewer-logo.jpg", "./assets/icon-192.png",
+  "./assets/icon-512.png", "./assets/favicon.svg"
+];
+
+self.addEventListener("install", function (event) {
+  event.waitUntil(
+    caches.open(CACHE).then(function (cache) {
+      return Promise.all(SHELL.map(function (url) {
+        return cache.add(url).catch(function () { return null; });
+      }));
+    }).then(function () { return self.skipWaiting(); })
+  );
+});
+
+self.addEventListener("activate", function (event) {
+  event.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+function networkFirst(request, fallback) {
+  return fetch(request).then(function (response) {
+    if (response && response.ok) {
+      const copy = response.clone();
+      caches.open(CACHE).then(function (cache) { cache.put(request, copy); });
+    }
+    return response;
+  }).catch(function () {
+    return caches.match(request).then(function (hit) { return hit || (fallback ? caches.match(fallback) : undefined); });
+  });
+}
+
+self.addEventListener("fetch", function (event) {
+  const request = event.request;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/")) {
+    event.respondWith(networkFirst(request, "./index.html"));
+    return;
+  }
+  if (url.pathname.endsWith("/apps.json")) {
+    event.respondWith(networkFirst(request));
+    return;
+  }
+  event.respondWith(
+    caches.match(request).then(function (hit) {
+      if (hit) return hit;
+      return fetch(request).then(function (response) {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE).then(function (cache) { cache.put(request, copy); });
+        }
+        return response;
+      });
+    })
+  );
+});

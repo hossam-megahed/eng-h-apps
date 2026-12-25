@@ -1,19 +1,217 @@
 {
-  "site": "Eng.H Apps",
-  "updated": "2026-12-25",
+  "site": {
+    "name": "Eng.H Apps",
+    "founder": {
+      "ar": "المهندس حسام مجاهد",
+      "en": "Eng. Hossam Megahed"
+    },
+    "email": "hosamk2000@gmail.com",
+    "launched": "2026-12-25",
+    "slogan": {
+      "ar": "رؤية إنسانية. ذكاء اصطناعي. ابتكار بلا حدود.",
+      "en": "Human Vision. Artificial Intelligence. Endless Innovation."
+    },
+    "slogan2": {
+      "ar": "وُلد في مصر. صُمّم للعالم.",
+      "en": "Born in Egypt. Designed for the World."
+    },
+    "social": {
+      "facebook": "",
+      "instagram": "",
+      "linkedin": ""
+    }
+  },
+  "categories": [
+    {
+      "id": "productivity",
+      "ar": "الإنتاجية",
+      "en": "Productivity"
+    },
+    {
+      "id": "ai",
+      "ar": "الذكاء الاصطناعي",
+      "en": "AI"
+    },
+    {
+      "id": "business",
+      "ar": "الأعمال",
+      "en": "Business"
+    },
+    {
+      "id": "education",
+      "ar": "التعليم",
+      "en": "Education"
+    },
+    {
+      "id": "engineering",
+      "ar": "الهندسة",
+      "en": "Engineering"
+    },
+    {
+      "id": "documents",
+      "ar": "إدارة المستندات",
+      "en": "Document Management"
+    },
+    {
+      "id": "photography",
+      "ar": "التصوير",
+      "en": "Photography"
+    },
+    {
+      "id": "media",
+      "ar": "الوسائط والتصميم",
+      "en": "Media & Design"
+    },
+    {
+      "id": "utilities",
+      "ar": "الأدوات",
+      "en": "Utilities"
+    },
+    {
+      "id": "communication",
+      "ar": "التواصل",
+      "en": "Communication"
+    },
+    {
+      "id": "devtools",
+      "ar": "أدوات المطورين",
+      "en": "Developer Tools"
+    }
+  ],
+  "news": [
+    {
+      "date": "2026-12-25",
+      "ar": "انطلاق منصة Eng.H Apps، وأول تطبيق عليها: Hos Viewer 2.2.",
+      "en": "Eng.H Apps launches, with Hos Viewer 2.2 as the first app on the platform."
+    },
+    {
+      "date": "2026-12-25",
+      "ar": "Hos Viewer 2.2: جدول تفاصيل الملف صار يعرض الحجم والفقرات والكلمات والأسطر وخطوط القلم.",
+      "en": "Hos Viewer 2.2: the file details sheet now shows size, paragraphs, words, lines and pen strokes."
+    }
+  ],
   "apps": [
     {
       "id": "hos-viewer",
-      "name": "Hos Viewer",
+      "name": {
+        "ar": "Hos Viewer",
+        "en": "Hos Viewer"
+      },
+      "tagline": {
+        "ar": "كل ملفاتك. تطبيق واحد قوي.",
+        "en": "All Your Files. One Powerful App."
+      },
+      "shortDesc": {
+        "ar": "قارئ وكاتب ملفات شامل: يعرض المستند، تعدّل نصه، تكتب فوقه بالقلم، وتحفظه — مع كل تفاصيل الملف.",
+        "en": "A universal file reader and writer: view a document, edit its text, write on it with a pen, and save it — with every file detail in view."
+      },
+      "longDesc": {
+        "ar": "Hos Viewer تطبيق عرض وقراءة ملفات شامل: يفتح PDF وWord وExcel وPowerPoint والصور والنصوص وغيرها من الصيغ المدعومة — كلها في مكان واحد على جهازك.\n\nأسّسه وطوّره المهندس حسام مجاهد بالذكاء الاصطناعي وهندسة الأوامر، من دون كتابة سطر كود واحد يدوياً.\n\nالتطبيق يعمل بدون إنترنت، ويطلب إذن التخزين فقط لفتح ملفاتك وحفظها على جهازك.",
+        "en": "Hos Viewer is an intelligent universal file viewer: it opens PDF, Word, Excel, PowerPoint, images, text and other compatible formats — all in one place on your device.\n\nIt was founded and developed by Eng. Hossam Megahed using artificial intelligence and Prompt Engineering, without manually writing a single line of code.\n\nThe app works without internet and asks only for storage permission, so it can open your files and save them back to your device."
+      },
+      "categories": [
+        "productivity",
+        "documents"
+      ],
+      "logo": "assets/hos-viewer-logo.jpg",
       "version": "2.2",
       "versionCode": 22,
       "size": 189310,
+      "released": "2026-12-25",
       "updated": "2026-12-25",
       "file": "releases/HosViewer-2.2.apk",
       "fileName": "HosViewer-2.2.apk",
       "sha256": "bb5d8cb410062dd407c218fd85390774e1b508c8a5f25a95a465470df6cdc8b1",
-      "logo": "assets/logo-hosviewer.svg",
-      "changelog": []
+      "os": {
+        "ar": "أندرويد 9 (API 28) وما قبله",
+        "en": "Android 9 (API 28) and older"
+      },
+      "featured": true,
+      "features": {
+        "ar": [
+          "يفتح PDF وWord وExcel وPowerPoint والصور والنصوص والصيغ المدعومة",
+          "تحرير نص المستند وحفظه في مكانه",
+          "الكتابة بالقلم فوق المستند مع خطوط قلم متعددة",
+          "جدول تفاصيل الملف: النوع، الحجم بالبايت، الفقرات، الكلمات، الأسطر، الحروف، خطوط القلم، العلامات، آخر فتح، وآخر تعديل",
+          "العلامات والملفات المفضّلة وقائمة الملفات الأخيرة",
+          "يعمل بدون إنترنت، وإذن التخزين فقط",
+          "واجهة عربية وإنجليزية"
+        ],
+        "en": [
+          "Opens PDF, Word, Excel, PowerPoint, images, text and other supported formats",
+          "Edit the document text and save it in place",
+          "Write on the document with a pen, with multiple pen strokes",
+          "File details sheet: type, exact size in bytes, paragraphs, words, lines, characters, pen strokes, bookmarks, last opened and last modified",
+          "Bookmarks, starred files and a recent files list",
+          "Works offline, with storage permission only",
+          "Arabic and English interface"
+        ]
+      },
+      "whatsNew": {
+        "ar": [
+          "جدول تفاصيل الملف صار يعرض قيم حقيقية بدل الشرطات: الاسم، النوع، الحجم بالبايت، الصفحات، الفقرات، الكلمات، الأسطر، الحروف، خطوط القلم، العلامات، آخر فتح، مفضّل، وآخر تعديل",
+          "زر «تفاصيل الملف» في قائمة أدوات القارئ يفتح نفس الجدول فوق المستند",
+          "عند عدم وجود ملف مفتوح يظهر سطر واضح بدل الجدول الفارغ"
+        ],
+        "en": [
+          "The file details sheet now shows real values instead of dashes: name, type, exact size in bytes, pages, paragraphs, words, lines, characters, pen strokes, bookmarks, last opened, starred and last modified",
+          "A \"File details\" item in the reader's tools menu opens the same sheet over the document",
+          "With no document open, one clear line appears instead of an empty table"
+        ]
+      },
+      "history": [
+        {
+          "version": "2.1",
+          "date": "2026-12-25",
+          "notes": {
+            "ar": [
+              "أُضيف إلى وصف التطبيق أنه مبني بهندسة الأوامر."
+            ],
+            "en": [
+              "The app description now states it is built with prompt engineering."
+            ]
+          }
+        },
+        {
+          "version": "2.0",
+          "date": "2026-12-25",
+          "notes": {
+            "ar": [
+              "ترقيم الإصدارات صار عشرياً: 2.0، ثم 2.1، ثم 2.2."
+            ],
+            "en": [
+              "Version numbers became decimal: 2.0, then 2.1, then 2.2."
+            ]
+          }
+        }
+      ],
+      "requirements": {
+        "ar": [
+          "أندرويد 9 (API 28) أو أقدم",
+          "إذن التخزين فقط — بدون إذن إنترنت",
+          "مساحة فارغة حوالي 185 كيلوبايت"
+        ],
+        "en": [
+          "Android 9 (API 28) or older",
+          "Storage permission only — no internet permission",
+          "About 185 KB of free space"
+        ]
+      },
+      "install": {
+        "ar": [
+          "نزّل ملف APK من الزر أعلاه.",
+          "افتح الملف من إشعار التنزيل أو من مجلد التنزيلات.",
+          "إذا طلب الجهاز السماح بالتركيب من مصدر غير معروف، فعّل الإذن للتطبيق الذي تفتح منه الملف (المتصفح أو مدير الملفات)، ثم أكمل.",
+          "اضغط «تثبيت»، وبعدها افتح التطبيق واسمح بإذن التخزين ليقرأ ملفاتك."
+        ],
+        "en": [
+          "Download the APK from the button above.",
+          "Open the file from the download notification or your Downloads folder.",
+          "If Android asks about installing from an unknown source, allow it for the app you opened the file from (your browser or file manager), then continue.",
+          "Tap Install, then open the app and allow storage access so it can read your files."
+        ]
+      },
+      "screenshots": []
     }
   ]
 }
