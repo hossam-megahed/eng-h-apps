@@ -21,7 +21,7 @@ Old APKs can stay in `releases/` so old links keep working.
 
 ## Add a new app
 
-Add one object to the `apps` array in `apps.json` (copy the H.Stein Viewer entry and change the values),
+Add one object to the `apps` array in `apps.json` (copy the Stein Viewer entry and change the values),
 put its APK in `releases/`, and its logo in `assets/`. Set `"featured": true` on the one app you want
 in the home hero. Categories already exist in the `categories` array; an app lists the ids it belongs
 to, and a category only shows up on the site once an app uses it.
