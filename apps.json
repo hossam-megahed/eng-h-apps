@@ -81,6 +81,11 @@
   "news": [
     {
       "date": "2026-12-25",
+      "ar": "انطلاق تطبيق Stein Apps 1.0.0 على أندرويد: الكتالوج والأخبار وصفحات التطبيقات من الموقع جوّه التطبيق، ببحث فوري وتصنيفات وتصفح بدون نت.",
+      "en": "Stein Apps 1.0.0 arrives on Android: the catalogue, news and app pages from the site inside the app, with instant search, categories and offline browsing."
+    },
+    {
+      "date": "2026-12-25",
       "ar": "Stein Viewer 2.9: لوغو وأيقونة أوضح، وموقع Stein Apps جوّه التطبيق، وزر التحديث بيفتح صفحة التطبيق.",
       "en": "Stein Viewer 2.9: a clearer logo and icon, the Stein Apps site inside the app, and an update button that opens the app page."
     },
@@ -493,6 +498,125 @@
           "cap": {
             "ar": "ورقة «عن التطبيق»: اللوغو، والإصدار 1.2.0 (3)، وسطر المؤسس، وروابط موقع Stein Apps وصفحة Stein Weather والخصوصية والشروط ومصادر البيانات",
             "en": "The About sheet: the logo, version 1.2.0 (3), the founder line, and links to the Stein Apps site, the Stein Weather page, privacy, terms and data sources"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stein-apps",
+      "name": {
+        "ar": "Stein Apps",
+        "en": "Stein Apps"
+      },
+      "tagline": {
+        "ar": "كل تطبيقات Stein في مكان واحد.",
+        "en": "Every Stein app in one place."
+      },
+      "shortDesc": {
+        "ar": "متجر تطبيقات Stein: تصفّح كل التطبيقات، واقرأ آخر الأخبار، ونزّل أي تطبيق من صفحته، ببحث فوري وتصنيفات.",
+        "en": "The Stein app store: browse every app, read the latest news, and download any app from its page, with instant search and categories."
+      },
+      "longDesc": {
+        "ar": "Stein Apps نسخة الأندرويد من موقع Stein Apps: نفس الكتالوج ونفس الأخبار ونفس صفحات التطبيقات، جوّا التطبيق.\n\nكل البيانات بتتقرأ من apps.json على الموقع وقت الفتح: الاسم والوصف والإصدار والحجم والتاريخ والجديد في كل إصدار، مفيش أي رقم مكتوب جوه التطبيق.\n\nآخر نسخة ناجحة من الكتالوج بتتخزن على جهازك، فلو النت قطع تفضل تتصفح نفس المحتوى مع شريط بيقول آخر تحديث من الموقع إمتى.\n\nعربي وإنجليزي مع اتجاه RTL كامل، وثيم فاتح وغامق وحسب النظام.",
+        "en": "Stein Apps is the Android version of the Stein Apps website: the same catalogue, the same news and the same app pages, inside the app.\n\nAll data is read from apps.json on the site at launch: name, description, version, size, date and what's new for every release. No number is written inside the app.\n\nThe last good copy of the catalogue is kept on your device, so when the network drops you keep browsing the same content with a bar showing when it was last updated from the site.\n\nArabic and English with full RTL, light, dark and system themes."
+      },
+      "categories": [
+        "utilities",
+        "productivity"
+      ],
+      "logo": "assets/stein-apps-logo.jpg",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "size": 160902,
+      "released": "2026-12-25",
+      "updated": "2026-12-25",
+      "file": "releases/SteinApps-1.0.0.apk",
+      "fileName": "SteinApps-1.0.0.apk",
+      "sha256": "d206bb67f1f1e1c102aefbba6fbf3a1b986b57657b385b4bcb8dc084c725f03e",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v1.0.0/SteinApps-1.0.0.apk",
+      "releasePrefix": "SteinApps-",
+      "os": {
+        "ar": "أندرويد 6.0 وأحدث",
+        "en": "Android 6.0 and newer"
+      },
+      "featured": true,
+      "features": {
+        "ar": [
+          "كل تطبيقات Stein في قائمة واحدة، ببحث فوري وتصنيفات",
+          "صفحة لكل تطبيق: الوصف والمزايا والحجم وتاريخ التحديث وما الجديد في النسخة، وزر تنزيل مباشر",
+          "آخر الأخبار من الموقع، وكل خبر بتاريخه",
+          "البيانات كلها من apps.json على الموقع، مفيش أي رقم مكتوب جوه التطبيق",
+          "آخر نسخة ناجحة من الكتالوج محفوظة على جهازك، فالتصفح بيفضل شغال بدون نت",
+          "عربي وإنجليزي مع RTL كامل، وثيم فاتح وغامق وحسب النظام"
+        ],
+        "en": [
+          "Every Stein app in one list, with instant search and categories",
+          "A page for each app: description, features, size, update date, what's new in the version, and a direct download button",
+          "The latest news from the site, each item with its date",
+          "All data comes from apps.json on the site; no number is written inside the app",
+          "The last good catalogue is kept on your device, so browsing keeps working offline",
+          "Arabic and English with full RTL, and light, dark and system themes"
+        ]
+      },
+      "whatsNew": {
+        "ar": [
+          "أول إصدار: 1.0.0 من متجر Stein Apps على أندرويد",
+          "الكتالوج والأخبار وصفحات التطبيقات من الموقع مباشرة",
+          "بحث فوري وتصنيفات، وتخزين آخر نسخة للعمل بدون نت"
+        ],
+        "en": [
+          "First release: Stein Apps 1.0.0 for Android",
+          "The catalogue, news and app pages come straight from the site",
+          "Instant search and categories, with the last copy cached for offline use"
+        ]
+      },
+      "history": [],
+      "requirements": {
+        "ar": [
+          "أندرويد 6.0 (API 23) وأحدث",
+          "الإنترنت لجلب الكتالوج والأخبار وصفحات التطبيقات من الموقع",
+          "مساحة فارغة حوالي 157 كيلوبايت"
+        ],
+        "en": [
+          "Android 6.0 (API 23) and newer",
+          "Internet to load the catalogue, news and app pages from the site",
+          "About 157 KB of free space"
+        ]
+      },
+      "install": {
+        "ar": [
+          "نزّل ملف APK من الزر أعلاه.",
+          "افتح الملف من إشعار التنزيل أو من مجلد التنزيلات.",
+          "إذا طلب الجهاز السماح بالتركيب من مصدر غير معروف، فعّل الإذن للتطبيق الذي تفتح منه الملف (المتصفح أو مدير الملفات)، ثم أكمل.",
+          "اضغط «تثبيت»، وبعدها افتح التطبيق؛ أول فتح محتاج نت عشان يجيب الكتالوج من الموقع."
+        ],
+        "en": [
+          "Download the APK from the button above.",
+          "Open the file from the download notification or your Downloads folder.",
+          "If Android asks about installing from an unknown source, allow it for the app you opened the file from (your browser or file manager), then continue.",
+          "Tap Install, then open the app; the first launch needs a connection to fetch the catalogue from the site."
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "assets/shots/steinapps-10-splash.webp",
+          "cap": {
+            "ar": "شاشة البداية: شعار Stein Apps، وتحته Stein Apps والشعار «رؤية إنسانية. ذكاء اصطناعي. ابتكار بلا حدود.»",
+            "en": "The splash: the Stein Apps mark, then Stein Apps and the slogan \"Human Vision. Artificial Intelligence. Endless Innovation.\""
+          }
+        },
+        {
+          "src": "assets/shots/steinapps-10-about.webp",
+          "cap": {
+            "ar": "صفحة «عن»: اللوغو والرؤية، وقسم المؤسس والمطوّر مع صورة المهندس حسام مجاهد",
+            "en": "The About page: the logo and the vision, and the founder and developer section with Eng. Hossam Megahed's photo"
+          }
+        },
+        {
+          "src": "assets/shots/steinapps-10-news.webp",
+          "cap": {
+            "ar": "صفحة الأخبار: آخر أخبار التطبيقات من الموقع، كل خبر بتاريخه",
+            "en": "The news page: the latest app news from the site, each item with its date"
           }
         }
       ]
