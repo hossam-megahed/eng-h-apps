@@ -18,7 +18,8 @@
       notFound: "ما لقينا هالتطبيق.", all: "الكل", whatsNew: "ما الجديد", features: "المزايا",
       history: "سجل الإصدارات", install: "طريقة التثبيت", about: "عن التطبيق", privacy: "سياسة الخصوصية",
       browse: "تصفّح كل التطبيقات", latest: "أحدث الإصدارات", featured: "تطبيق مميّز",
-      appCount: function (n) { return n === 1 ? "تطبيق واحد" : n + " تطبيقات"; }
+      appCount: function (n) { return n === 1 ? "تطبيق واحد" : n + " تطبيقات"; },
+      counts: { apps: ["تطبيق", "تطبيق واحد", "تطبيقان", "تطبيقات", "تطبيقاً"], releases: ["إصدار", "إصدار واحد", "إصداران", "إصدارات", "إصداراً"], categories: ["قسم", "قسم واحد", "قسمان", "أقسام", "قسماً"], languages: ["لغة", "لغة واحدة", "لغتان", "لغات", "لغة"] }
     },
     en: {
       apps: "Apps", releases: "Releases", categories: "Categories", languages: "Languages",
@@ -30,7 +31,8 @@
       notFound: "App not found.", all: "All", whatsNew: "What's new", features: "Features",
       history: "Version history", install: "How to install", about: "About this app", privacy: "Privacy policy",
       browse: "Browse all apps", latest: "Latest releases", featured: "Featured app",
-      appCount: function (n) { return n === 1 ? "1 app" : n + " apps"; }
+      appCount: function (n) { return n === 1 ? "1 app" : n + " apps"; },
+      counts: { apps: ["App", "App", "Apps", "Apps", "Apps"], releases: ["Release", "Release", "Releases", "Releases", "Releases"], categories: ["Category", "Category", "Categories", "Categories", "Categories"], languages: ["Language", "Language", "Languages", "Languages", "Languages"] }
     }
   };
 
@@ -223,15 +225,21 @@
     if (page === "app") renderAppPage();
   }
 
+  function countLabel(n, kind) {
+    var forms = UI[state.lang].counts[kind];
+    var idx = n === 1 ? 1 : n === 2 ? 2 : (n >= 3 && n <= 10) ? 3 : 4;
+    return forms[idx];
+  }
+
   function renderStats() {
     var box = document.getElementById("stats");
     if (!box) return;
     box.textContent = "";
     var items = [
-      [apps().length, t("apps")],
-      [totalReleases(), t("releases")],
-      [usedCategories().length, t("categories")],
-      [2, t("languages")]
+      [apps().length, countLabel(apps().length, "apps")],
+      [totalReleases(), countLabel(totalReleases(), "releases")],
+      [usedCategories().length, countLabel(usedCategories().length, "categories")],
+      [2, countLabel(2, "languages")]
     ];
     items.forEach(function (pair) {
       var s = el("div", "stat");
