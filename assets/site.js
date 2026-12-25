@@ -291,7 +291,7 @@
     Object.keys(live.perApp).forEach(function (name) {
       if (name.indexOf(prefix) === 0) { total += live.perApp[name]; seen = true; }
     });
-    return seen ? total : null;
+    return (seen && total > 0) ? total : null; /* a real zero stays hidden, same as no data */
   }
 
   function dlCount(app) {
