@@ -118,7 +118,7 @@
     <input id="nt-title" type="text" placeholder="عنوان المهمة" autocomplete="off">
     <textarea id="nt-body" rows="3" placeholder="التفاصيل اللي عايزها فيها…"></textarea>
     <div class="form-btns">
-      <button class="mini primary" id="nt-send" type="button">✉️ ابعت لمايا</button>
+      <button class="mini primary" id="nt-send" type="button" aria-label="ابعت مهمة جديدة لمايا">✉️ ابعت لمايا</button>
       <button class="mini" id="nt-save" type="button">حفظ عندي</button>
     </div>
   </div>
@@ -338,11 +338,13 @@
     var acts = el("div", "t-actions");
     var bNote = el("button", "mini", note ? "📝 عدّل الملاحظة" : "📝 ملاحظات");
     bNote.type = "button";
+    bNote.setAttribute("aria-label", "ملاحظات مهمة " + (t.title || ""));
     bNote.addEventListener("click", function () { openNotes(t.id, t.title || "", t.status); });
     acts.appendChild(bNote);
 
     var bSend = el("button", "mini primary", "✉️ ابعت لمايا");
     bSend.type = "button";
+    bSend.setAttribute("aria-label", "ابعت مهمة " + (t.title || "") + " لمايا");
     bSend.addEventListener("click", function () {
       sendToMaya(buildMessage(t.title, getNote(t.id), isLocal ? "local" : t.status));
     });
