@@ -673,14 +673,14 @@
         "education"
       ],
       "logo": "assets/zaker-logo.webp",
-      "version": "0.2.0",
-      "versionCode": 3,
+      "version": "0.2.1",
+      "versionCode": 4,
       "size": 513869,
       "released": "2026-12-25",
       "updated": "2026-12-25",
-      "file": "releases/Zaker-0.2.0.apk",
-      "fileName": "Zaker-0.2.0.apk",
-      "sha256": "4bbc4e081b8198f130a44615640a6dc875a2390cc56c5fefd4cf16c510e424d1",
+      "file": "releases/Zaker-0.2.1.apk",
+      "fileName": "Zaker-0.2.1.apk",
+      "sha256": "10a1494a2fa1bb178e16e18c5b02cd4141ab6a1376952c39889cb9128dc542bf",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -708,16 +708,12 @@
       },
       "whatsNew": {
         "ar": [
-          "تنبيه اهتزاز/صوت قبل كل صلاة — لكل صلاة على حدة: تفعيل، الدقائق قبل (0–60)، والنوع (اهتزاز / صوت / اهتزاز+صوت / صامت) مع زر «جرّب التنبيه»",
-          "الاهتزاز بيشتغل حتى لو رنين الهاتف صامت (يتوقف فقط مع «عدم الإزعاج») وبصلاحية إشعارات أندرويد 13+",
-          "أسماء السور بقت بالإملاء العادي وبخط النظام — مفيش حروف ناقصة في الفهرس أو الهيدر أو البحث",
-          "المصحف: تقليب الصفحات بالسحب يمين/شمال، وشريط التقليب مخفي افتراضيًا ويظهر بلمسة، وعلامة آخر صفحة بزر «كمّل من صفحة X»"
+          "شاشتين جديدتين: «المطوّر» (Eng. Hossam Megahed — مؤسس Stein Apps، نبذة، إصدار ورقم البناء) و«تواصل معنا» (إيميل + GitHub + الموقع + حسابات التواصل نفسها اللي في تطبيقات Stein التانية)",
+          "زرّي «اقتراح» و«إبلاغ عن مشكلة» بيفتحوا رسالة جاهزة فيها إصدار التطبيق ورقم البناء ونوع الجهاز تلقائيًا"
         ],
         "en": [
-          "A vibrate/sound alert before every prayer — per prayer: on/off, minutes before (0–60) and type (vibrate / sound / vibrate+sound / silent), with a Try button",
-          "Vibration keeps working when the phone is on silent (stopped only by Do Not Disturb), plus the Android 13+ notification permission",
-          "Surah names now use plain spelling and the system font — no missing letters in the index, header or search",
-          "Quran reader: swipe right/left to turn pages, the pager bar is hidden by default and shows on a tap, and a bookmark button plus a continue-from-page-X strip"
+          "Two new screens: Developer (Eng. Hossam Megahed — founder of Stein Apps, bio, version and build) and Contact (email + GitHub + site + the same social accounts as the other Stein apps)",
+          "Suggestion and Report-a-problem buttons open a ready message carrying the app version, build number and device model automatically"
         ]
       },
       "requirements": {
@@ -800,10 +796,18 @@
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v0.2.0/Zaker-0.2.0.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v0.2.1/Zaker-0.2.1.apk",
       "releasePrefix": "Zaker-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/zaker/",
       "history": [
+        {
+          "version": "0.2.1",
+          "versionCode": 4,
+          "date": "2026-12-25",
+          "size": 513869,
+          "sha256": "10a1494a2fa1bb178e16e18c5b02cd4141ab6a1376952c39889cb9128dc542bf",
+          "file": "releases/Zaker-0.2.1.apk"
+        },
         {
           "version": "0.2.0",
           "versionCode": 3,
