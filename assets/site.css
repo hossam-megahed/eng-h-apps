@@ -252,10 +252,17 @@ html[data-lang="ar"] .blk[data-lang-block="en"], html[data-lang="en"] .blk[data-
   .hero{padding-top:36px}
 }
 
-/* ---------- hero media ---------- */
+/* ---------- hero band + media ---------- */
+/* The band is the artwork's own background colour (#061525), so the image sits flush with no seam.
+   The last 110px fade the band into the page behind it, in both themes. */
+.hero-band{
+  background:linear-gradient(180deg,#061525 0%,#061525 calc(100% - 110px),rgba(6,21,37,0) 100%);
+  padding-bottom:110px; color:var(--ink);
+  --ink:#F1F6FC; --muted:#A6B4C6; --line:rgba(197,206,219,.16); --line-strong:rgba(197,206,219,.28);
+  --panel:rgba(255,255,255,.06); --panel-2:rgba(255,255,255,.035);
+}
 .hero{display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:46px; align-items:center}
-.hero-media img{width:100%; height:auto; border-radius:26px; display:block; box-shadow:0 26px 70px rgba(0,140,255,.26)}
-html[data-theme="light"] .hero-media img{box-shadow:0 24px 56px rgba(6,21,37,.16)}
+.hero-media img{width:100%; height:auto; display:block; border:0; border-radius:0; box-shadow:none}
 @media (max-width:900px){
   .hero{grid-template-columns:minmax(0,1fr); gap:26px}
   .hero-media{max-width:520px; margin-inline:auto}
