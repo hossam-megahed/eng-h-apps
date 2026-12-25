@@ -4,7 +4,7 @@ const SHELL = [
   "./", "./index.html", "./apps.html", "./app.html", "./story.html", "./founder.html",
   "./ai.html", "./support.html", "./contact.html", "./privacy.html", "./terms.html",
   "./404.html", "./apps.json", "./manifest.webmanifest", "./assets/site.css", "./assets/site.js",
-  "./assets/founder.jpg", "./assets/stein-viewer-logo.jpg", "./assets/icon-192.png",
+  "./assets/founder.jpg", "./assets/stein-viewer-logo.jpg", "./assets/stein-weather-logo.png", "./assets/icon-192.png",
   "./assets/icon-512.png", "./assets/mark-80.png", "./assets/mark-160.png", "./assets/favicon.svg"
 ];
 

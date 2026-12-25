@@ -81,6 +81,11 @@
   "news": [
     {
       "date": "2026-12-25",
+      "ar": "انطلاق Stein Weather 1.1.0 على المنصة: طقس ذكي لكل مدنك، بتنيهات محلية وتوقعات 14 يوماً.",
+      "en": "Stein Weather 1.1.0 arrives on the platform: smart weather for all your cities, with local alerts and a 14-day forecast."
+    },
+    {
+      "date": "2026-12-25",
       "ar": "Stein Viewer 2.8: الاسم الجديد «Stein Viewer» واللوغو الجديد، والنسخة 2.8 صارت متاحة للتحميل.",
       "en": "Stein Viewer 2.8: the new Stein Viewer name and logo, and version 2.8 is now available to download."
     },
@@ -506,6 +511,124 @@
           "cap": {
             "ar": "سجل الإصدارات: 0.5 — كل موضوع نافذة، ورقم الإصدار في الشاشة الرئيسية وصفحة «عن التطبيق» صار مقروءاً من البناء نفسه",
             "en": "Version history: 0.5 — one window per topic, and the version number on the splash and the About page now read from the build itself"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stein-weather",
+      "name": {
+        "ar": "Stein Weather",
+        "en": "Stein Weather"
+      },
+      "tagline": {
+        "ar": "طقس ذكي — في أي وقت، في أي مكان.",
+        "en": "Smart weather, any time, anywhere."
+      },
+      "shortDesc": {
+        "ar": "طقسك الآن: الحالة الحالية، والتوقعات بالساعة ولـ14 يوماً، وجودة الهوا ومؤشر UV، وتنبيهات محلية عن الأمطار والعواصف وتغيّر الحرارة — لكل مدنك.",
+        "en": "Your weather now: current conditions, hourly and 14-day forecasts, air quality and UV, and local alerts for rain, storms and temperature swings — for all your cities."
+      },
+      "longDesc": {
+        "ar": "Stein Weather تطبيق طقس عربي: يعرض الحالة الحالية — درجة الحرارة والمحسوسة والعظمى والصغرى، الرطوبة، الضغط، احتمال الأمطار، الرياح، الشروق والغروب، مؤشر UV، وجودة الهوا — مع التوقعات بالساعة وتوقعات 14 يوماً، لكل مدينة تضيفها.\n\nالتنبيهات محلية بالكامل: التطبيق يبنيها من آخر بيانات وصلته (أمطار، عواصف رعدية، تغيّر كبير في الحرارة خلال 24 ساعة)، مفيش سيرفر ولا إعلانات. أندرويد بيسمح بتحديث دوري في الخلفية كل 15 دقيقة على الأقل، وبيقلّله أو يوقفه لما البطارية تخلص أو التطبيق يفضل مكتوم من إعدادات النظام، فممكن التنبيه يتأخر.\n\nالبيانات من Open-Meteo (مفتوح المصدر ومجاني، بدون مفتاح)، وبيانات نموذجية من نماذج أرصاد وطنية، ورموز حالة الطقس بتصنيف WMO، وجودة الهوا من Open-Meteo Air Quality. لو سمحت بصلاحية الموقع، الإحداثيات بس هي اللي بتتبعت لمزوّد الطقس، ومفيش أي تتبّع؛ ولو رفضت الصلاحية، تضيف مدنك يدوياً والتطبيق يشتغل عادي.\n\nمفيش جمع بيانات: مفيش حسابات ولا اسم أو إيميل، ولا إعلانات ولا تحليلات، ومفيش نسخ احتياطي على السحابة — المدن وآخر بيانات الطقس والإعدادات كلها على جهازك، وبتفضل مقروءة بدون إنترنت.\n\nأسّسه وطوّره المهندس حسام مجاهد، والتطبيق من تطوير Stein Apps.\n\nالتوقعات تقديرية وممكن تختلف عن الواقع، وما ينفعش تعتمد عليها كلياً في قرارات سلامة أو طيران أو بحر.",
+        "en": "Stein Weather is an Arabic weather app: it shows current conditions — temperature, feels like, high and low, humidity, pressure, rain chance, wind, sunrise and sunset, the UV index and air quality — with an hourly forecast and a 14-day forecast, for every city you add.\n\nAlerts are fully local: the app builds them from the last data it received (rain, thunderstorms, a big temperature swing within 24 hours), with no server and no ads. Android allows periodic background refresh no more often than every 15 minutes, and slows or stops it when the battery is low or the app is restricted in system settings, so an alert can arrive late.\n\nData comes from Open-Meteo (open source, free, no API key), with model data from national weather services, WMO weather codes, and air quality from Open-Meteo Air Quality. If you allow location, only the coordinates go to the weather provider and nothing is tracked; if you decline, you add your cities by hand and the app works the same.\n\nNo data collection: no accounts, no name or email, no ads and no analytics, and no cloud backup — your cities, the last weather data and your settings all stay on your device, and keep working without internet.\n\nFounded and developed by Eng. Hossam Megahed; the app is developed by Stein Apps.\n\nForecasts are estimates and can differ from reality; do not rely on them alone for safety, aviation or marine decisions."
+      },
+      "categories": [
+        "utilities"
+      ],
+      "logo": "assets/stein-weather-logo.png",
+      "version": "1.1.0",
+      "versionCode": 2,
+      "size": 1193971,
+      "released": "2026-12-25",
+      "updated": "2026-12-25",
+      "file": "releases/SteinWeather-1.1.0.apk",
+      "fileName": "SteinWeather-1.1.0.apk",
+      "sha256": "24cd7ecfacd354d65c6bc822eaab0b25debb4abf6de75c1b08017c25069c87af",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/weather-v1.1.0/SteinWeather-1.1.0.apk",
+      "releasePrefix": "SteinWeather-",
+      "os": {
+        "ar": "أندرويد 5.0 وأحدث",
+        "en": "Android 5.0 and newer"
+      },
+      "featured": false,
+      "features": {
+        "ar": [
+          "الحالة الحالية: الحرارة والمحسوسة والعظمى والصغرى، الرطوبة، الضغط، احتمال الأمطار، الرياح، الشروق والغروب",
+          "مؤشر UV وجودة الهوا جنب التوقعات",
+          "التوقعات بالساعة، وتوقعات 14 يوماً",
+          "تنبيهات محلية عن الأمطار والعواصف الرعدية وتغيّر كبير في الحرارة خلال 24 ساعة",
+          "مدن متعددة تضيفها بنفسك، وبيانات محفوظة تفضل مقروءة بدون إنترنت",
+          "الموقع اختياري: الإحداثيات بس بتتبعت لمزوّد الطقس، ومفيش تتبّع",
+          "مفيش إعلانات ولا تحليلات ولا حسابات"
+        ],
+        "en": [
+          "Current conditions: temperature, feels like, high and low, humidity, pressure, rain chance, wind, sunrise and sunset",
+          "UV index and air quality alongside the forecast",
+          "Hourly forecast and a 14-day forecast",
+          "Local alerts for rain, thunderstorms and a big temperature swing within 24 hours",
+          "Several cities you add yourself, with saved data that stays readable offline",
+          "Optional location: only coordinates go to the weather provider, with no tracking",
+          "No ads, no analytics and no accounts"
+        ]
+      },
+      "whatsNew": {
+        "ar": [
+          "اسم التطبيق صار Stein Weather على كل شاشاته",
+          "لوغو جديد: شعار Stein Weather الجديد، وعلى شاشة البداية و«عن التطبيق»"
+        ],
+        "en": [
+          "The app is now Stein Weather on every screen",
+          "A new logo: the new Stein Weather mark, on the splash and in About"
+        ]
+      },
+      "history": [],
+      "requirements": {
+        "ar": [
+          "أندرويد 5.0 (API 21) وأحدث",
+          "الأذونات: الموقع (اختياري) لجلب طقس مكانك، الإنترنت لجلب التوقعات، والإشعارات لتنبيهات الطقس",
+          "مساحة فارغة حوالي 1.2 ميجابايت"
+        ],
+        "en": [
+          "Android 5.0 (API 21) and newer",
+          "Permissions: location (optional) for the weather where you are, internet for forecasts, and notifications for weather alerts",
+          "About 1.2 MB of free space"
+        ]
+      },
+      "install": {
+        "ar": [
+          "نزّل ملف APK من الزر أعلاه.",
+          "افتح الملف من إشعار التنزيل أو من مجلد التنزيلات.",
+          "إذا طلب الجهاز السماح بالتركيب من مصدر غير معروف، فعّل الإذن للتطبيق الذي تفتح منه الملف (المتصفح أو مدير الملفات)، ثم أكمل.",
+          "اضغط «تثبيت»، وبعدها افتح التطبيق؛ لو حبيت طقس مكانك اسمح بصلاحية الموقع، أو ضيف مدينتك يدوياً."
+        ],
+        "en": [
+          "Download the APK from the button above.",
+          "Open the file from the download notification or your Downloads folder.",
+          "If Android asks about installing from an unknown source, allow it for the app you opened the file from (your browser or file manager), then continue.",
+          "Tap Install, then open the app; allow location for the weather where you are, or add your city by hand."
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "assets/shots/steinweather-11-splash.webp",
+          "cap": {
+            "ar": "شاشة البداية بالاسم واللوغو الجديد: Stein Weather، وتحته «طقس ذكي - في أي وقت، في أي مكان»",
+            "en": "The splash with the new name and logo: Stein Weather, and \"smart weather, any time, anywhere\" underneath"
+          }
+        },
+        {
+          "src": "assets/shots/steinweather-11-home.webp",
+          "cap": {
+            "ar": "الشاشة الرئيسية: الحالة الحالية للقاهرة، والرطوبة والضغط واحتمال الأمطار والرياح والشروق والغروب ومؤشر UV وجودة الهوا، والتوقعات بالساعة و14 يوماً",
+            "en": "Home: current conditions for Cairo, with humidity, pressure, rain chance, wind, sunrise and sunset, UV and air quality, plus the hourly and 14-day forecasts"
+          }
+        },
+        {
+          "src": "assets/shots/steinweather-11-about.webp",
+          "cap": {
+            "ar": "ورقة «عن التطبيق»: الاسم واللوغو، وسطر المؤسس، والإصدار 1.1.0 (2)، وروابط الخصوصية والشروط ومصادر البيانات",
+            "en": "The About sheet: name and logo, the founder line, version 1.1.0 (2), and links to privacy, terms and data sources"
           }
         }
       ]
