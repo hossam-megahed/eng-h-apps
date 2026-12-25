@@ -1,0 +1,19 @@
+{
+  "site": "Eng.H Apps",
+  "updated": "2026-12-25",
+  "apps": [
+    {
+      "id": "hos-viewer",
+      "name": "Hos Viewer",
+      "version": "2.2",
+      "versionCode": 22,
+      "size": 189310,
+      "updated": "2026-12-25",
+      "file": "releases/HosViewer-2.2.apk",
+      "fileName": "HosViewer-2.2.apk",
+      "sha256": "bb5d8cb410062dd407c218fd85390774e1b508c8a5f25a95a465470df6cdc8b1",
+      "logo": "assets/logo-hosviewer.svg",
+      "changelog": []
+    }
+  ]
+}
