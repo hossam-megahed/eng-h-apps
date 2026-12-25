@@ -17,7 +17,7 @@
       loadError: "ما قدرنا نحمّل قائمة التطبيقات. حدّث الصفحة وحاول مرة تانية.",
       notFound: "ما لقينا هالتطبيق.", all: "الكل", whatsNew: "ما الجديد", features: "المزايا",
       history: "سجل الإصدارات", install: "طريقة التثبيت", about: "عن التطبيق", privacy: "سياسة الخصوصية",
-      browse: "تصفّح كل التطبيقات", latest: "أحدث الإصدارات", featured: "تطبيق مميّز",
+      screenshots: "صور من التطبيق", browse: "تصفّح كل التطبيقات", latest: "أحدث الإصدارات", featured: "تطبيق مميّز",
       appCount: function (n) { return n === 1 ? "تطبيق واحد" : n + " تطبيقات"; },
       counts: { apps: ["تطبيق", "تطبيق واحد", "تطبيقان", "تطبيقات", "تطبيقاً"], releases: ["إصدار", "إصدار واحد", "إصداران", "إصدارات", "إصداراً"], categories: ["قسم", "قسم واحد", "قسمان", "أقسام", "قسماً"], languages: ["لغة", "لغة واحدة", "لغتان", "لغات", "لغة"] }
     },
@@ -30,7 +30,7 @@
       loadError: "Could not load the app list. Refresh and try again.",
       notFound: "App not found.", all: "All", whatsNew: "What's new", features: "Features",
       history: "Version history", install: "How to install", about: "About this app", privacy: "Privacy policy",
-      browse: "Browse all apps", latest: "Latest releases", featured: "Featured app",
+      screenshots: "Screenshots", browse: "Browse all apps", latest: "Latest releases", featured: "Featured app",
       appCount: function (n) { return n === 1 ? "1 app" : n + " apps"; },
       counts: { apps: ["App", "App", "Apps", "Apps", "Apps"], releases: ["Release", "Release", "Releases", "Releases", "Releases"], categories: ["Category", "Category", "Categories", "Categories", "Categories"], languages: ["Language", "Language", "Languages", "Languages", "Languages"] }
     }
@@ -481,10 +481,21 @@
     if (app.screenshots && app.screenshots.length) {
       var shots = el("section", "section");
       var h = el("div", "section-head");
-      h.appendChild(el("h2", null, "Screenshots"));
+      h.appendChild(el("h2", null, t("screenshots")));
       shots.appendChild(h);
       var box = el("div", "shots");
-      app.screenshots.forEach(function (s) { var im = el("img"); im.src = s; im.alt = loc(app.name) + " screenshot"; im.loading = "lazy"; box.appendChild(im); });
+      app.screenshots.forEach(function (s) {
+        var fig = el("figure");
+        var im = el("img");
+        im.src = s.src || s;
+        var cap = s.cap ? loc(s.cap) : "";
+        im.alt = loc(app.name) + (cap ? " — " + cap : " screenshot");
+        im.loading = "lazy";
+        im.width = 232;
+        fig.appendChild(im);
+        if (cap) fig.appendChild(el("figcaption", null, cap));
+        box.appendChild(fig);
+      });
       shots.appendChild(box);
       root.appendChild(shots);
     }

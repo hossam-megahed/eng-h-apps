@@ -16,9 +16,9 @@
       "en": "Born in Egypt. Designed for the World."
     },
     "social": {
-      "facebook": "",
-      "instagram": "",
-      "linkedin": ""
+      "facebook": "https://www.facebook.com/share/1A6xPcqRA9/",
+      "instagram": "https://www.instagram.com/7os.h1?gwpx=MXhka2Njc2x6YW9xZA==",
+      "linkedin": "https://www.linkedin.com/in/hossam-megahed-828a95177?utm_source=share_via&utm_content=profile&utm_medium=member_android"
     }
   },
   "categories": [
@@ -123,8 +123,8 @@
       "fileName": "HosViewer-2.2.apk",
       "sha256": "bb5d8cb410062dd407c218fd85390774e1b508c8a5f25a95a465470df6cdc8b1",
       "os": {
-        "ar": "أندرويد 9 (API 28) وما قبله",
-        "en": "Android 9 (API 28) and older"
+        "ar": "أندرويد 5.0 وأحدث",
+        "en": "Android 5.0 and newer"
       },
       "featured": true,
       "features": {
@@ -187,12 +187,12 @@
       ],
       "requirements": {
         "ar": [
-          "أندرويد 9 (API 28) أو أقدم",
+          "أندرويد 5.0 (API 21) وأحدث — مُختبَر حتى أندرويد 15",
           "إذن التخزين فقط — بدون إذن إنترنت",
           "مساحة فارغة حوالي 185 كيلوبايت"
         ],
         "en": [
-          "Android 9 (API 28) or older",
+          "Android 5.0 (API 21) and newer — tested up to Android 15",
           "Storage permission only — no internet permission",
           "About 185 KB of free space"
         ]
@@ -211,7 +211,43 @@
           "Tap Install, then open the app and allow storage access so it can read your files."
         ]
       },
-      "screenshots": []
+      "screenshots": [
+        {
+          "src": "assets/shots/hos-viewer-home.webp",
+          "cap": {
+            "ar": "الشاشة الرئيسية",
+            "en": "Home"
+          }
+        },
+        {
+          "src": "assets/shots/hos-viewer-tools.webp",
+          "cap": {
+            "ar": "أدوات القارئ",
+            "en": "Reader tools"
+          }
+        },
+        {
+          "src": "assets/shots/hos-viewer-file-details.webp",
+          "cap": {
+            "ar": "تفاصيل الملف",
+            "en": "File details"
+          }
+        },
+        {
+          "src": "assets/shots/hos-viewer-about.webp",
+          "cap": {
+            "ar": "عن التطبيق مع ملف مفتوح",
+            "en": "About, with a document open"
+          }
+        },
+        {
+          "src": "assets/shots/hos-viewer-founder.webp",
+          "cap": {
+            "ar": "صفحة المؤسس",
+            "en": "Founder page"
+          }
+        }
+      ]
     }
   ]
 }

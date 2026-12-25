@@ -1,5 +1,5 @@
 /* Eng.H Apps service worker: offline shell, fresh HTML when online */
-const CACHE = "eng-h-apps-v3";
+const CACHE = "eng-h-apps-v4";
 const SHELL = [
   "./", "./index.html", "./apps.html", "./app.html", "./story.html", "./founder.html",
   "./ai.html", "./support.html", "./contact.html", "./privacy.html", "./terms.html",
