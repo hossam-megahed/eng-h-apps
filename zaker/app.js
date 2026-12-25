@@ -1129,13 +1129,32 @@ var CONTACT = {
   email: 'hosamk2000@gmail.com',
   github: 'https://github.com/hossam-megahed',
   site: SITE,
-  // قنوات التواصل الاجتماعي: أي قناة من غير رابط مؤكد ما بتظهرش.
+  // نفس قنوات التطبيقات التانية: بتُقرأ من apps.json على الموقع (نفس المصدر) وتُخزَّن للعمل أوفلاين.
   social: [
-    { k: 'instagram', label: 'Instagram', ic: '◉', url: 'https://www.instagram.com/mediastein1' },
-    { k: 'facebook', label: 'Facebook — MediaStein Agency', ic: 'f', url: null },
-    { k: 'linkedin', label: 'LinkedIn', ic: 'in', url: null }
+    { k: 'facebook', label: 'Facebook', ic: 'f', url: 'https://www.facebook.com/share/1A6xPcqRA9/' },
+    { k: 'instagram', label: 'Instagram', ic: '◉', url: 'https://www.instagram.com/7os.h1?gwpx=MXhka2Nqc2x6YW9xZA==' },
+    { k: 'linkedin', label: 'LinkedIn', ic: 'in', url: 'https://www.linkedin.com/in/hossam-megahed-828a95177?utm_source=share_via&utm_content=profile&utm_medium=member_android' }
   ]
 };
+function loadSocial() {
+  try {
+    var c = JSON.parse(localStorage.getItem('zaker.social') || 'null');
+    if (c && c.social && c.social.length) CONTACT.social = c.social;
+    if (c && c.email) CONTACT.email = c.email;
+  } catch (e) {}
+  fetch(APPS_JSON, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+    var site = d.site || {};
+    var so = site.social || {};
+    var order = ['facebook', 'instagram', 'linkedin'];
+    var out = [];
+    order.forEach(function (k) {
+      if (so[k]) out.push({ k: k, label: k.charAt(0).toUpperCase() + k.slice(1), ic: k === 'instagram' ? '◉' : (k === 'linkedin' ? 'in' : 'f'), url: so[k] });
+    });
+    if (out.length) CONTACT.social = out;
+    if (site.email) CONTACT.email = site.email;
+    try { localStorage.setItem('zaker.social', JSON.stringify({ social: CONTACT.social, email: CONTACT.email })); } catch (e) {}
+  }).catch(function () {});
+}
 function appInfo() { try { return JSON.parse((N && N.info) ? N.info() : '{}'); } catch (e) { return {}; } }
 function mailWith(subject, intro) {
   var i = appInfo();
@@ -1283,6 +1302,7 @@ function askLocation(cb) {
 function boot() {
   applyTheme();
   applyLang();
+  loadSocial();
   renderHome();
   var st = (N && N.info) ? JSON.parse(N.info() || '{}') : {};
   if (!window.ZAKER_WEB && (S.notif.prayer || S.notif.adhkar)) {
