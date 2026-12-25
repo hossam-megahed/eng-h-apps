@@ -867,14 +867,14 @@
         "utilities"
       ],
       "logo": "assets/stein-browser-logo.webp",
-      "version": "0.2.1",
-      "versionCode": 3,
+      "version": "0.2.2",
+      "versionCode": 4,
       "size": 250372,
       "released": "2026-12-25",
       "updated": "2026-12-25",
-      "file": "releases/SteinBrowser-0.2.1.apk",
-      "fileName": "SteinBrowser-0.2.1.apk",
-      "sha256": "ad590a1b289145f2a8f0eb582fb86149c6684ef15000fedb505b1ceb08b78f90",
+      "file": "releases/SteinBrowser-0.2.2.apk",
+      "fileName": "SteinBrowser-0.2.2.apk",
+      "sha256": "b5040307a0924074cbfa09e8a57fcd44ecf346ea47aa6daa30df76c5158b0399",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -906,18 +906,14 @@
       },
       "whatsNew": {
         "ar": [
-          "إصلاح مسار البحث والتصفح: تمييز ذكي بين العنوان والبحث (والعربي مُرمّز صح)، وEnter يبدأ البحث فورًا",
-          "شريط العنوان بيعرض الـURL الحقيقي بعد التحميل ويتحدّث مع التنقل، والرجوع/التقدم شغالين",
-          "روابط target=_blank تفتح تبويب جديد، والنوافذ المنبثقة اللي مش ناتجة عن ضغط المستخدم هي اللي بتتحجب",
-          "صفحة خطأ واضحة فيها «حاول تاني» بدل شاشة بيضا، والـprogress مبيعلّقش",
-          "كارت الطقس في الشاشة الرئيسية + إذن الموقع للمواقع + إشعارات التحميل (من 0.2.0)"
+          "إصلاح البحث: ضبط UA بحيث Google ما يعاملش التطبيق كـWebView ويطلع صفحة بيضا",
+          "بناء رابط البحث بشكل مضمون (?q= مع ترميز UTF-8) ورفض أي بحث فاضي بدل ما يفتح صفحة بيضا",
+          "قائمة استثناءات في Stein Shield لأهم المواقع (Google وYouTube وFacebook وغيرها) عشان الحجب ما يمسّهاش"
         ],
         "en": [
-          "Search and browsing path fixed: smarter address-vs-search detection (Arabic encoded correctly), Enter starts the search immediately",
-          "The address bar shows the real URL after loading and follows navigation; back and forward work",
-          "target=_blank links open in a new tab; only popups the user did not click get blocked",
-          "A clear error page with a Try again button instead of a blank screen, and the progress bar no longer hangs",
-          "Weather card on the home screen, website location permission and download notifications (from 0.2.0)"
+          "Search fixed: the user agent no longer carries the WebView markers Google answers with a blank page",
+          "The search URL is built reliably (?q= with UTF-8 encoding) and an empty search is refused instead of opening a blank page",
+          "Stein Shield now has an allow list for major sites (Google, YouTube, Facebook and others) so blocking never touches them"
         ]
       },
       "requirements": {
@@ -943,9 +939,17 @@
         ]
       },
       "screenshots": [],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/sb-v0.2.1/SteinBrowser-0.2.1.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/sb-v0.2.2/SteinBrowser-0.2.2.apk",
       "releasePrefix": "SteinBrowser-",
       "history": [
+        {
+          "version": "0.2.2",
+          "versionCode": 4,
+          "date": "2026-12-25",
+          "size": 250372,
+          "sha256": "b5040307a0924074cbfa09e8a57fcd44ecf346ea47aa6daa30df76c5158b0399",
+          "file": "releases/SteinBrowser-0.2.2.apk"
+        },
         {
           "version": "0.2.1",
           "versionCode": 3,
