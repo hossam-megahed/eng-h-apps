@@ -81,21 +81,26 @@
   "news": [
     {
       "date": "2026-12-25",
-      "ar": "انطلاق منصة Eng.H Apps، وأول تطبيق عليها: Hos Viewer 2.2.",
-      "en": "Eng.H Apps launches, with Hos Viewer 2.2 as the first app on the platform."
+      "ar": "انطلاق منصة Eng.H Apps، وأول تطبيق عليها: H.Stein 2.2.",
+      "en": "Eng.H Apps launches, with H.Stein 2.2 as the first app on the platform."
     },
     {
       "date": "2026-12-25",
-      "ar": "Hos Viewer 2.2: جدول تفاصيل الملف صار يعرض الحجم والفقرات والكلمات والأسطر وخطوط القلم.",
-      "en": "Hos Viewer 2.2: the file details sheet now shows size, paragraphs, words, lines and pen strokes."
+      "ar": "H.Stein 2.2: جدول تفاصيل الملف صار يعرض الحجم والفقرات والكلمات والأسطر وخطوط القلم.",
+      "en": "H.Stein 2.2: the file details sheet now shows size, paragraphs, words, lines and pen strokes."
+    },
+    {
+      "date": "2026-12-25",
+      "ar": "H.Stein 2.6: الاسم واللوغو والأيقونة الجديدة، والنسخة 2.6 صارت متاحة للتحميل.",
+      "en": "H.Stein 2.6: the new name, logo and icon, and version 2.6 is now available to download."
     }
   ],
   "apps": [
     {
       "id": "hos-viewer",
       "name": {
-        "ar": "Hos Viewer",
-        "en": "Hos Viewer"
+        "ar": "H.Stein",
+        "en": "H.Stein"
       },
       "tagline": {
         "ar": "كل ملفاتك. تطبيق واحد قوي.",
@@ -106,22 +111,22 @@
         "en": "A universal file reader and writer: view a document, edit its text, write on it with a pen, and save it — with every file detail in view."
       },
       "longDesc": {
-        "ar": "Hos Viewer تطبيق عرض وقراءة ملفات شامل: يفتح PDF وWord وExcel وPowerPoint والصور والنصوص وغيرها من الصيغ المدعومة — كلها في مكان واحد على جهازك.\n\nأسّسه وطوّره المهندس حسام مجاهد بالذكاء الاصطناعي وهندسة الأوامر، من دون كتابة سطر كود واحد يدوياً.\n\nالتطبيق يعمل بدون إنترنت. إذن التخزين لفتح ملفاتك وحفظها على جهازك، وإذن الإنترنت لفحص التحديثات فقط — ملفاتك تبقى على جهازك ولا تُرفع لأي جهة.",
-        "en": "Hos Viewer is an intelligent universal file viewer: it opens PDF, Word, Excel, PowerPoint, images, text and other compatible formats — all in one place on your device.\n\nIt was founded and developed by Eng. Hossam Megahed using artificial intelligence and Prompt Engineering, without manually writing a single line of code.\n\nThe app works without internet. Storage permission is for opening your files and saving them back to your device; internet permission is used only to check for updates. Your files stay on your device and are not uploaded anywhere."
+        "ar": "H.Stein عارض وكاتب ملفات شامل: يفتح PDF وWord وExcel وPowerPoint وODT وODS وCSV وRTF والنصوص والصور وملفات ZIP، كلها في مكان واحد على جهازك.\n\nتعرض المستند، وتعدّل نص Word وODT والنص العادي وتحفظه في مكانه، وتكتب بالقلم فوق أي ملف، وتصدّر الكتابة PDF أو صورة.\n\nأسّسه وطوّره المهندس حسام مجاهد بالذكاء الاصطناعي وهندسة الأوامر، من دون كتابة سطر كود واحد يدوياً.\n\nاللي مش مدعوم: الفيديو والصوت، التطبيق ما بيفتحهم ولا بيشغّلهم.\n\nالتطبيق يعمل بدون إنترنت. إذن التخزين لفتح ملفاتك وحفظها على جهازك، وإذن الإنترنت لفحص التحديثات فقط، وملفاتك تبقى على جهازك ولا تُرفع لأي جهة.",
+        "en": "H.Stein is a universal file viewer and writer: it opens PDF, Word, Excel, PowerPoint, ODT, ODS, CSV, RTF, text, images and ZIP files, all in one place on your device.\n\nView a document, edit the text of Word, ODT and plain-text files and save it in place, write on any file with a pen, and export your writing as a PDF or an image.\n\nIt was founded and developed by Eng. Hossam Megahed using artificial intelligence and Prompt Engineering, without manually writing a single line of code.\n\nNot supported: video and audio. The app does not open or play them.\n\nThe app works without internet. Storage permission is for opening your files and saving them back to your device; internet permission is used only to check for updates. Your files stay on your device and are not uploaded anywhere."
       },
       "categories": [
         "productivity",
         "documents"
       ],
-      "logo": "assets/hos-viewer-logo.jpg",
-      "version": "2.5",
-      "versionCode": 25,
-      "size": 217982,
+      "logo": "assets/hstein-logo.jpg",
+      "version": "2.6",
+      "versionCode": 26,
+      "size": 292146,
       "released": "2026-12-25",
       "updated": "2026-12-25",
-      "file": "releases/HosViewer-2.5.apk",
-      "fileName": "HosViewer-2.5.apk",
-      "sha256": "dbbb6f0dbd4f659b8d8814f249c07d80a2e555c0029709314f964ebc17a729dd",
+      "file": "releases/H-Stein-2.6.apk",
+      "fileName": "H-Stein-2.6.apk",
+      "sha256": "8f4ffdc13fd45bb4742b7f1e9eed636dcc1d8802ba4685dc2433da25490d6951",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -129,19 +134,19 @@
       "featured": true,
       "features": {
         "ar": [
-          "يفتح PDF وWord وExcel وPowerPoint والصور والنصوص والصيغ المدعومة",
-          "تحرير نص المستند وحفظه في مكانه",
-          "الكتابة بالقلم فوق المستند مع خطوط قلم متعددة",
-          "جدول تفاصيل الملف: النوع، الحجم بالبايت، الفقرات، الكلمات، الأسطر، الحروف، خطوط القلم، العلامات، آخر فتح، وآخر تعديل",
+          "يفتح PDF وWord وExcel وPowerPoint وODT وODS وCSV وRTF والنصوص والصور وملفات ZIP",
+          "تعديل نص Word وODT والنص العادي وحفظه في مكانه",
+          "الكتابة بالقلم فوق أي ملف، وتصدير الكتابة PDF أو صورة",
+          "جدول تفاصيل الملف: النوع، الحجم بالبايت، الصفحات، الفقرات، الكلمات، الأسطر، الحروف، خطوط القلم، العلامات، آخر فتح، وآخر تعديل",
           "العلامات والملفات المفضّلة وقائمة الملفات الأخيرة",
           "يعمل بدون إنترنت، والإنترنت يُستخدم فقط لفحص التحديثات",
           "واجهة عربية وإنجليزية"
         ],
         "en": [
-          "Opens PDF, Word, Excel, PowerPoint, images, text and other supported formats",
-          "Edit the document text and save it in place",
-          "Write on the document with a pen, with multiple pen strokes",
-          "File details sheet: type, exact size in bytes, paragraphs, words, lines, characters, pen strokes, bookmarks, last opened and last modified",
+          "Opens PDF, Word, Excel, PowerPoint, ODT, ODS, CSV, RTF, text, images and ZIP files",
+          "Edit the text of Word, ODT and plain-text files and save it in place",
+          "Write on any file with a pen, and export the writing as a PDF or an image",
+          "File details sheet: type, exact size in bytes, pages, paragraphs, words, lines, characters, pen strokes, bookmarks, last opened and last modified",
           "Bookmarks, starred files and a recent files list",
           "Works offline; the internet is used only to check for updates",
           "Arabic and English interface"
@@ -149,17 +154,33 @@
       },
       "whatsNew": {
         "ar": [
-          "هوية جديدة مبنية على الشعار: أيقونة وشاشة بداية محدّثة",
-          "تصحيح جملة «مفيش إنترنت» في «عن التطبيق»: الإنترنت يُستخدم لفحص التحديثات فقط",
-          "إشعارات أوضح: التطبيق يطلب إذن الإشعارات ويشرح ليش، ويخبرك عند نزول نسخة جديدة"
+          "الاسم الجديد H.Stein، مع لوغو وهوية بصرية جديدة للتطبيق",
+          "أيقونة جديدة عند 48 و72dp",
+          "شاشة البداية و«عن التطبيق» بالاسم واللوغو الجديد"
         ],
         "en": [
-          "A new identity built from the mark: refreshed icon and splash",
-          "The \"no internet\" line in About is corrected: the internet is used only to check for updates",
-          "Clearer notifications: the app asks for notification permission and says why, and tells you when a new version is out"
+          "The new name H.Stein, with a new logo and visual identity",
+          "A new app icon at 48 and 72dp",
+          "Splash and About now carry the new name and logo"
         ]
       },
       "history": [
+        {
+          "version": "2.5",
+          "date": "2026-12-25",
+          "notes": {
+            "ar": [
+              "هوية جديدة مبنية على الشعار: أيقونة وشاشة بداية محدّثة",
+              "تصحيح جملة «مفيش إنترنت» في «عن التطبيق»: الإنترنت يُستخدم لفحص التحديثات فقط",
+              "إشعارات أوضح: التطبيق يطلب إذن الإشعارات ويشرح ليش، ويخبرك عند نزول نسخة جديدة"
+            ],
+            "en": [
+              "A new identity built from the mark: refreshed icon and splash",
+              "The \"no internet\" line in About is corrected: the internet is used only to check for updates",
+              "Clearer notifications: the app asks for notification permission and says why, and tells you when a new version is out"
+            ]
+          }
+        },
         {
           "version": "2.4",
           "date": "2026-12-25",
@@ -231,14 +252,14 @@
       ],
       "requirements": {
         "ar": [
-          "أندرويد 5.0 (API 21) وأحدث — مُختبَر حتى أندرويد 15",
+          "أندرويد 5.0 (API 21) وأحدث، مُختبَر حتى أندرويد 15",
           "الأذونات: التخزين لفتح ملفاتك وحفظها، الإنترنت لفحص التحديثات، والإشعارات لتنبيهك عند وجود تحديث",
-          "مساحة فارغة حوالي 190 كيلوبايت"
+          "مساحة فارغة حوالي 285 كيلوبايت"
         ],
         "en": [
-          "Android 5.0 (API 21) and newer — tested up to Android 15",
+          "Android 5.0 (API 21) and newer, tested up to Android 15",
           "Permissions: storage to open and save your files, internet to check for updates, and notifications to alert you when one is available",
-          "About 190 KB of free space"
+          "About 285 KB of free space"
         ]
       },
       "install": {
@@ -257,36 +278,36 @@
       },
       "screenshots": [
         {
-          "src": "assets/shots/hos-viewer-25-splash.webp",
+          "src": "assets/shots/hstein-26-splash.webp",
           "cap": {
-            "ar": "شاشة البداية بالهوية الجديدة: شعار Hos Viewer، وتحته «All Your Files. One Powerful App.» و«Created by Eng. Hossam Megahed — Proudly Egyptian»",
-            "en": "The new-identity splash: the Hos Viewer mark, then \"All Your Files. One Powerful App.\" and \"Created by Eng. Hossam Megahed — Proudly Egyptian\""
+            "ar": "شاشة البداية بالهوية الجديدة: شعار H.Stein، وتحته «All File Viewer» و«Created by Eng. Hossam Megahed, Proudly Egyptian»",
+            "en": "The new-identity splash: the H.Stein mark, then \"All File Viewer\" and \"Created by Eng. Hossam Megahed, Proudly Egyptian\""
           }
         },
         {
-          "src": "assets/shots/hos-viewer-25-home.webp",
+          "src": "assets/shots/hstein-26-home.webp",
           "cap": {
             "ar": "الشاشة الرئيسية: زر فتح ملف، بحث، مرشّحات النوع، ثم المفضلة وآخر الملفات",
             "en": "Home: open a file, search, type filters, then starred and recent files"
           }
         },
         {
-          "src": "assets/shots/hos-viewer-25-about.webp",
+          "src": "assets/shots/hstein-26-about.webp",
           "cap": {
-            "ar": "ورقة «عن التطبيق»: الوصف بعد تصحيح جملة الإنترنت، وجدول تفاصيل الملف كامل، والإصدار 2.5",
-            "en": "The About sheet: the description with the corrected internet wording, the full file details table, and version 2.5"
+            "ar": "ورقة «عن التطبيق»: الوصف الشامل بصيغ الملفات المدعومة، وجدول تفاصيل الملف، والإصدار 2.6",
+            "en": "The About sheet: the universal description with the supported formats, the file details table, and version 2.6"
           }
         },
         {
-          "src": "assets/shots/hos-viewer-25-notif.webp",
+          "src": "assets/shots/hstein-26-icon.webp",
           "cap": {
-            "ar": "ورقة إذن الإشعارات: شرح أن الإشعار يخبرك عند نزول نسخة جديدة، وخيارا «تمام، فعّل الإشعارات» و«مش دلوقتي»",
-            "en": "The notification permission sheet: why the alert exists, with \"Okay, enable notifications\" and \"Not now\""
+            "ar": "الأيقونة الجديدة للتطبيق عند 48 و72dp",
+            "en": "The new app icon at 48 and 72dp"
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v2.5/HosViewer-2.5.apk",
-      "releasePrefix": "HosViewer-"
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v2.6/H-Stein-2.6.apk",
+      "releasePrefix": "H-Stein-"
     },
     {
       "id": "hos-ai",

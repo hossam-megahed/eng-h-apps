@@ -1,10 +1,10 @@
 /* Eng.H Apps service worker: offline shell, fresh HTML when online */
-const CACHE = "eng-h-apps-v15";
+const CACHE = "eng-h-apps-v16";
 const SHELL = [
   "./", "./index.html", "./apps.html", "./app.html", "./story.html", "./founder.html",
   "./ai.html", "./support.html", "./contact.html", "./privacy.html", "./terms.html",
   "./404.html", "./apps.json", "./manifest.webmanifest", "./assets/site.css", "./assets/site.js",
-  "./assets/founder.jpg", "./assets/hos-viewer-logo.jpg", "./assets/icon-192.png",
+  "./assets/founder.jpg", "./assets/hstein-logo.jpg", "./assets/icon-192.png",
   "./assets/icon-512.png", "./assets/mark-80.png", "./assets/mark-160.png", "./assets/favicon.svg"
 ];
 

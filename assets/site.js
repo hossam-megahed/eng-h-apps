@@ -161,7 +161,7 @@
     var card = el("article", "app-card" + (featured ? " featured" : ""));
     var top = el("div", "top");
     var logo = el("img", "logo");
-    logo.src = app.logo || "assets/hos-viewer-logo.jpg";
+    logo.src = app.logo || "assets/hstein-logo.jpg";
     logo.alt = loc(app.name) + " logo";
     logo.loading = "lazy";
     logo.width = featured ? 96 : 58; logo.height = featured ? 96 : 58;
