@@ -13,7 +13,7 @@
   }
   window.ZakerNative = {
     info: function () {
-      return JSON.stringify({ version: '0.1.0-web', sdk: 0, model: 'web', notif: false, exact: false, pkg: 'web' });
+      return JSON.stringify({ version: '0.3.1', sdk: 0, model: 'متصفح', notif: false, exact: false, pkg: 'web', build: '6' });
     },
     getLocation: function () {
       if (!navigator.geolocation) { window.__onLocation && window.__onLocation({ error: 'unsupported' }); return; }
