@@ -103,9 +103,17 @@
 
   function fmtSize(b){
     if(typeof b !== "number") return "";
-    if(b < 1024) return b + " B";
+    if(lang === "ar"){
+      if(b < 1024) return b + " بايت";
+      var k = b/1024;
+      return k >= 1024 ? (k/1024).toFixed(1) + " ميجابايت" : Math.round(k) + " كيلوبايت";
+    }
+    if(b < 1024) return b + " bytes";
     var kb = b/1024;
-    return (kb >= 1024 ? (kb/1024).toFixed(1) + " MB" : Math.round(kb) + " KB") + " (" + b.toLocaleString("en-US") + " " + (lang==="ar"?"بايت":"bytes") + ")";
+    return kb >= 1024 ? (kb/1024).toFixed(1) + " MB" : Math.round(kb) + " KB";
+  }
+  function exactBytes(b){
+    return typeof b === "number" ? b.toLocaleString("en-US") + (lang==="ar" ? " بايت" : " bytes") : "";
   }
   function fmtDate(d){
     if(!d) return "";
@@ -123,6 +131,8 @@
       b.classList.toggle("on", b.getAttribute("data-set-lang")===lang);
       b.setAttribute("aria-pressed", b.getAttribute("data-set-lang")===lang ? "true":"false");
     });
+    var foot = document.getElementById("footRight");
+    if(foot) foot.textContent = t.foot;
     var box = document.getElementById("apps");
     box.textContent = "";
     var apps = (data && data.apps) || [];
@@ -141,6 +151,7 @@
       if(app.size) bits.push(fmtSize(app.size));
       if(app.updated) bits.push(t.updated + " " + fmtDate(app.updated));
       bits.forEach(function(b,i){ if(i) meta.appendChild(document.createTextNode(" ")); meta.appendChild(el("span",null,b)); });
+      if(app.size) meta.title = exactBytes(app.size);
       body.appendChild(meta);
       var cl = app.changelog && app.changelog[lang];
       if(cl && cl.length){
@@ -167,7 +178,6 @@
     b.addEventListener("click", function(){ setLang(b.getAttribute("data-set-lang")); });
   });
 
-  document.getElementById("footRight").textContent = T[lang].foot;
   render();
 
   fetch("apps.json", {cache:"no-cache"})
