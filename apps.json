@@ -1015,8 +1015,133 @@
         "en": "A full Chromium browser — Fast. Smart. Secure."
       },
       "shortDesc": {
-        "ar": "متصفح كامل مبني على Chromium (نسخة Cromite 153) بالاسم والهوية الجديدة — **نسخة universal** بتتركّب على أجهزة 64-bit و32-bit (arm64-v8a + armeabi-v7a)، من أندرويد 8.0 (minSdk 26)، ومحاذاة 16 كيلوبايت للصفحات عشان تشتغل على أندرويد 15/16.",
-        "en": "A full Chromium browser (Cromite 153 base) under the new name and identity — a **universal** build that installs on 64-bit and 32-bit phones (arm64-v8a + armeabi-v7a), from Android 8.0 (minSdk 26), with 16 KB page alignment for Android 15/16."
+        "ar": "متصفح كامل مبني على Chromium (نسخة Cromite 153) بالاسم والهوية الجديدة — بحزمة `com.steinapps.browser` فبيتركّب جنب Cromite من غير تعارض توقيع. universal: arm64 + 32-bit، من أندرويد 8، ومحاذاة 16 كيلوبايت.",
+        "en": "A full Chromium browser (Cromite 153 base) under the new name and identity — packaged as `com.steinapps.browser` so it installs next to Cromite with no signature conflict. Universal: arm64 + 32-bit, from Android 8, 16 KB page aligned."
+      },
+      "longDesc": {
+        "ar": "Stein Browser (Chromium) مبني على Cromite — نسخة Chromium مفتوحة المصدر بترخيص GPLv3 — ومُعاد تلبيسه بالكامل بهوية Stein Apps: الاسم والأيقونة والنصوص. الكود نفسه لم يُعدّل.\n\nإيه اللي جوّاه: محرك Chromium كامل (نفس عائلة كروم) بميزاته الأصلية — حجب إعلانات ومتتبعات مدمج، حماية من البصمة الرقمية، وضع ليلي، إدارة تبويبات ومجموعات، ترجمة صفحات، تصفح خفي، مدير تحميلات، وقراءة أوفلاين.\n\nالحجم: 309 ميجابايت لأن محرك Chromium مضمّن داخل التطبيق (مش معتمد على WebView النظام).\n\nمهم: التحديثات يدوية — كل إصدار جديد من Cromite يُعاد تلبيسه وننشره من جديد. التطبيق موقّع بمفتاح Stein Apps، فمحدّث Cromite الذاتي مش شغال، وممكن Play Protect ينبّه إن التطبيق معدّل.\n\nالسورس المطابق: https://github.com/uazo/cromite عند الإصدار v153.0.8010.37، والتغييرات موثّقة في ملف السورس المرفق بالـrelease (BUILD.md وCHANGES.md) بترخيص GPLv3.\n\nتم تطوير التلبيس بهندسة الأوامر (Prompt Engineering) — دون كتابة سطر كود واحد.",
+        "en": "Stein Browser (Chromium) is built on Cromite — an open-source Chromium fork under GPLv3 — and fully rebranded for Stein Apps: name, icon and text. The code itself is unmodified.\n\nWhat you get: a full Chromium engine (the same family as Chrome) with its features — built-in ad and tracker blocking, fingerprinting protection, dark mode, tabs and tab groups, page translation, incognito, a download manager and offline reading.\n\nSize: 309 MB because the Chromium engine ships inside the app instead of relying on the system WebView.\n\nImportant: updates are manual — each new Cromite release is rebranded and published again. The app is signed with the Stein Apps key, so Cromite's own updater does not work, and Play Protect may warn that the app has been modified.\n\nCorresponding source: https://github.com/uazo/cromite at v153.0.8010.37; the modifications are documented in the source archive attached to this release (BUILD.md and CHANGES.md) under GPLv3.\n\nThe rebranding was built with prompt engineering — not a single line of code written by hand."
+      },
+      "categories": [
+        "utilities",
+        "productivity"
+      ],
+      "logo": "assets/stein-browser-logo.webp",
+      "version": "153.0.8010.37",
+      "versionCode": 1,
+      "size": 489268364,
+      "released": "2026-12-25",
+      "updated": "2026-12-26",
+      "file": "releases/SteinBrowser-steinpkg-153.0.8010.37.apk",
+      "fileName": "SteinBrowser-steinpkg-153.0.8010.37.apk",
+      "sha256": "c7a2f6a261d4e4698586069e91b177ee313e2a4be5953af38d117ef28992e533",
+      "os": {
+        "ar": "أندرويد 10 وأحدث (arm64)",
+        "en": "Android 10 and newer (arm64)"
+      },
+      "featured": true,
+      "features": {
+        "ar": [
+          "محرك Chromium كامل مضمّن (مبني على Cromite مفتوح المصدر، GPLv3)",
+          "حجب إعلانات ومتتبعات مدمج + حماية من البصمة الرقمية",
+          "وضع ليلي، تبويبات ومجموعات، تصفح خفي، ترجمة صفحات، قراءة أوفلاين",
+          "مدير تحميلات وإدارة صلاحيات المواقع",
+          "هوية Stein Apps: الاسم والأيقونة والنصوص",
+          "التحديثات يدوية — السورس المطابق منشور مع الـrelease"
+        ],
+        "en": [
+          "A full embedded Chromium engine (built on open-source Cromite, GPLv3)",
+          "Built-in ad and tracker blocking plus fingerprinting protection",
+          "Dark mode, tabs and tab groups, incognito, page translation, offline reading",
+          "A download manager and per-site permission control",
+          "Stein Apps identity: name, icon and text",
+          "Manual updates — the corresponding source ships with the release"
+        ]
+      },
+      "whatsNew": {
+        "ar": [
+          "حزمة جديدة `com.steinapps.browser` — بتتركّب حتى لو Cromite أو نسخة قديمة متثبّتة بتوقيع تاني",
+          "كل الـproviders والصلاحيات اتسمّت من جديد فمفيش تعارض بين النسختين",
+          "universal: arm64-v8a + armeabi-v7a · minSdk 26 · محاذاة 16 كيلوبايت",
+          "توقيع stein-release.jks، versionCode 1"
+        ],
+        "en": [
+          "New package `com.steinapps.browser` — installs even when Cromite or an older copy signed with another key is already there",
+          "Every provider authority and custom permission renamed, so both builds can live side by side",
+          "Universal: arm64-v8a + armeabi-v7a · minSdk 26 · 16 KB page aligned",
+          "Signed with stein-release.jks, versionCode 1"
+        ]
+      },
+      "requirements": {
+        "ar": [
+          "أندرويد 10 (API 29) أو أحدث",
+          "معمارية arm64-v8a",
+          "مساحة فاضية ~350 ميجابايت للتثبيت"
+        ],
+        "en": [
+          "Android 10 (API 29) or newer",
+          "arm64-v8a architecture",
+          "About 350 MB of free space to install"
+        ]
+      },
+      "install": {
+        "ar": [
+          "نزّل ملف APK (309 ميجا) واضغط عليه",
+          "اسمح بتثبيت التطبيقات من هذا المصدر لو طلب منك",
+          "لو ظهر تنبيه Play Protect عن تطبيق معدّل، اختر «تثبيت على أي حال»"
+        ],
+        "en": [
+          "Download the APK (309 MB) and tap it",
+          "Allow installing from this source if your phone asks",
+          "If Play Protect warns about a modified app, choose 'Install anyway'"
+        ]
+      },
+      "screenshots": [],
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/sb-chromium-stein-v153.0.8010.37/SteinBrowser-steinpkg-153.0.8010.37.apk",
+      "sourceUrl": "https://github.com/uazo/cromite/tree/v153.0.8010.37-11507ac1061b5ea227806f5e84db5a57df6ccf6a",
+      "license": "GPLv3",
+      "releasePrefix": "SteinBrowser-chromium-",
+      "history": [
+        {
+          "version": "153.0.8010.37",
+          "versionCode": 1,
+          "date": "2026-12-26",
+          "size": 489268364,
+          "sha256": "c7a2f6a261d4e4698586069e91b177ee313e2a4be5953af38d117ef28992e533",
+          "file": "releases/SteinBrowser-steinpkg-153.0.8010.37.apk"
+        },
+        {
+          "version": "153.0.8010.37",
+          "versionCode": 801003703,
+          "date": "2026-12-25",
+          "size": 489268364,
+          "sha256": "7c903fb26dce855798a3aebd64b366e1601a549f040743b1a69448d37cd182ba",
+          "file": "releases/SteinBrowser-universal-153.0.8010.37.apk"
+        },
+        {
+          "version": "153.0.8010.37",
+          "versionCode": 801003702,
+          "date": "2026-12-25",
+          "size": 324256739,
+          "sha256": "734c6a5171e14711ba4d67354d581b9302fbb6ae73cbec50bfdcaa5bc8dba4eb",
+          "file": "releases/SteinBrowser-chromium-153.0.8010.37.apk"
+        }
+      ],
+      "default": true
+    },
+    {
+      "id": "stein-browser-chromium-orig",
+      "name": {
+        "ar": "Stein Browser (حزمة Cromite)",
+        "en": "Stein Browser (Cromite package)"
+      },
+      "tagline": {
+        "ar": "متصفح كامل بمحرك Chromium — سريع. ذكي. آمن.",
+        "en": "A full Chromium browser — Fast. Smart. Secure."
+      },
+      "shortDesc": {
+        "ar": "نفس Stein Browser لكن بحزمة `org.cromite.cromite` الأصلية. لو Cromite متثبّت على الجهاز لازم تشيله الأول، وإلا أندرويد هيرفض التثبيت بتعارض توقيع. استخدم النسخة الافتراضية إلا لو عندك سبب.",
+        "en": "The same Stein Browser but under the original `org.cromite.cromite` package. If Cromite is installed you must uninstall it first, otherwise Android refuses the install with a signature conflict. Use the default build unless you have a reason."
       },
       "longDesc": {
         "ar": "Stein Browser (Chromium) مبني على Cromite — نسخة Chromium مفتوحة المصدر بترخيص GPLv3 — ومُعاد تلبيسه بالكامل بهوية Stein Apps: الاسم والأيقونة والنصوص. الكود نفسه لم يُعدّل.\n\nإيه اللي جوّاه: محرك Chromium كامل (نفس عائلة كروم) بميزاته الأصلية — حجب إعلانات ومتتبعات مدمج، حماية من البصمة الرقمية، وضع ليلي، إدارة تبويبات ومجموعات، ترجمة صفحات، تصفح خفي، مدير تحميلات، وقراءة أوفلاين.\n\nالحجم: 309 ميجابايت لأن محرك Chromium مضمّن داخل التطبيق (مش معتمد على WebView النظام).\n\nمهم: التحديثات يدوية — كل إصدار جديد من Cromite يُعاد تلبيسه وننشره من جديد. التطبيق موقّع بمفتاح Stein Apps، فمحدّث Cromite الذاتي مش شغال، وممكن Play Protect ينبّه إن التطبيق معدّل.\n\nالسورس المطابق: https://github.com/uazo/cromite عند الإصدار v153.0.8010.37، والتغييرات موثّقة في ملف السورس المرفق بالـrelease (BUILD.md وCHANGES.md) بترخيص GPLv3.\n\nتم تطوير التلبيس بهندسة الأوامر (Prompt Engineering) — دون كتابة سطر كود واحد.",
@@ -1031,7 +1156,7 @@
       "versionCode": 801003703,
       "size": 489268364,
       "released": "2026-12-25",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "file": "releases/SteinBrowser-universal-153.0.8010.37.apk",
       "fileName": "SteinBrowser-universal-153.0.8010.37.apk",
       "sha256": "7c903fb26dce855798a3aebd64b366e1601a549f040743b1a69448d37cd182ba",
@@ -1060,18 +1185,12 @@
       },
       "whatsNew": {
         "ar": [
-          "نسخة universal: arm64-v8a + armeabi-v7a — بتتركّب على 32-bit و64-bit",
-          "minSdk 26 بدل 29: بتتركّب من أندرويد 8.0",
-          "محاذاة 16 كيلوبايت للـnative libs (كانت 4 كيلو) — دي كانت سبب رفض التثبيت على أجهزة أندرويد 15/16",
-          "توقيع واحد بمفتاح Stein Apps بعد إزالة توقيع Cromite الأصلي",
-          "versionCode 801003703 — أعلى من النسخة القديمة فبتحدّثها"
+          "universal: arm64-v8a + armeabi-v7a · minSdk 26 · محاذاة 16 كيلوبايت · توقيع واحد بمفتاح Stein Apps",
+          "الحزمة لسه org.cromite.cromite — بتتعارض مع Cromite المتثبّت"
         ],
         "en": [
-          "Universal build: arm64-v8a + armeabi-v7a, so it installs on both 32-bit and 64-bit phones",
-          "minSdk 26 instead of 29: installs from Android 8.0",
-          "16 KB alignment for the native libraries (was 4 KB) — this was why Android 15/16 devices rejected the install",
-          "A single Stein Apps signature after removing the upstream Cromite signature",
-          "versionCode 801003703, above the previous build, so it updates it"
+          "Universal: arm64-v8a + armeabi-v7a · minSdk 26 · 16 KB page aligned · a single Stein Apps signature",
+          "Package is still org.cromite.cromite — it conflicts with an installed Cromite"
         ]
       },
       "requirements": {
@@ -1111,16 +1230,9 @@
           "size": 489268364,
           "sha256": "7c903fb26dce855798a3aebd64b366e1601a549f040743b1a69448d37cd182ba",
           "file": "releases/SteinBrowser-universal-153.0.8010.37.apk"
-        },
-        {
-          "version": "153.0.8010.37",
-          "versionCode": 801003702,
-          "date": "2026-12-25",
-          "size": 324256739,
-          "sha256": "734c6a5171e14711ba4d67354d581b9302fbb6ae73cbec50bfdcaa5bc8dba4eb",
-          "file": "releases/SteinBrowser-chromium-153.0.8010.37.apk"
         }
-      ]
+      ],
+      "default": false
     },
     {
       "id": "maya-panel",

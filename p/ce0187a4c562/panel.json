@@ -4,6 +4,13 @@
   "note": "أسماء مهام وحالات ونسخ بس — مفيش أي بيانات شخصية أو أسرار.",
   "tasks": [
     {
+      "id": "browser-stein-pkg",
+      "title": "Stein Browser — نسختين (com.steinapps.browser الافتراضية + الأصلية)",
+      "status": "done",
+      "note": "نسخة بحزمة com.steinapps.browser بتركّب جنب Cromite من غير تعارض توقيع — هي الافتراضية في اللوحة. والنسخة الأصلية بحزمة org.cromite.cromite موجودة كخيار تاني.",
+      "updated": "2026-12-26"
+    },
+    {
       "id": "maya-panel-030",
       "title": "Maya Panel 0.3.0 — لوحة ثابتة من غير تسجيل دخول",
       "status": "active",

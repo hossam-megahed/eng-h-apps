@@ -300,12 +300,18 @@
     var box = document.getElementById("apps");
     box.innerHTML = "";
     if (!list.length) { box.appendChild(el("div", "msg", "مفيش بيانات تطبيقات دلوقتي.")); return; }
-    list.sort(function (a, b) { return (b.versionCode || 0) - (a.versionCode || 0); });
+    list.sort(function (a, b) {
+      var da = a["default"] ? 1 : 0, db = b["default"] ? 1 : 0;
+      if (da !== db) return db - da;
+      return (b.versionCode || 0) - (a.versionCode || 0);
+    });
     list.forEach(function (a) {
       var c = el("div", "card");
       var r1 = el("div", "row");
       r1.appendChild(el("div", "name", (a.name && (a.name.ar || a.name.en)) || AR[a.id] || a.id));
-      r1.appendChild(el("div", "ver", "v" + (a.version || "—")));
+      var vr = el("div", "ver", "v" + (a.version || "—"));
+      if (a["default"]) vr.textContent = "الافتراضية · v" + (a.version || "—");
+      r1.appendChild(vr);
       c.appendChild(r1);
       var m = el("div", "meta");
       if (a.size) m.appendChild(el("span", null, size(a.size)));
