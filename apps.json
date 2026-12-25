@@ -685,14 +685,14 @@
         "education"
       ],
       "logo": "assets/zaker-logo.webp",
-      "version": "0.4.0",
-      "versionCode": 7,
-      "size": 542604,
+      "version": "0.4.1",
+      "versionCode": 8,
+      "size": 1185664,
       "released": "2026-12-25",
-      "updated": "2026-12-25",
-      "file": "releases/Zaker-0.4.0.apk",
-      "fileName": "Zaker-0.4.0.apk",
-      "sha256": "5d13759082c2a4d58d5cdf7845c6ca823ddf4de97b0ab290040cb62f45f4b5de",
+      "updated": "2026-12-26",
+      "file": "releases/Zaker-0.4.1.apk",
+      "fileName": "Zaker-0.4.1.apk",
+      "sha256": "61d536870b592447e084b899989b6376bc45b278253af0039aedf895091783c3",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -720,22 +720,18 @@
       },
       "whatsNew": {
         "ar": [
-          "تلاوة صوتية بـ21 قارئًا (العفاسي، عبد الباسط مرتل ومجود، الحصري، المعيقلي، السديس، الشريم، الدوسري، المنشاوي، الغامدي وغيرهم)",
-          "الصوت يكمل والشاشة مقفولة: خدمة تشغيل في الخلفية مع إشعار تحكّم (تشغيل/إيقاف مؤقت، الآية السابقة/التالية، إيقاف)",
-          "تمييز الآية اللي بتتقرأ بلون فاتح والانتقال التلقائي للصفحة اللي فيها الآية",
-          "تحميل السور للاستماع بدون إنترنت مع نسبة التقدم والحجم والحذف من داخل التطبيق",
-          "سرعة التلاوة 0.75× و1× و1.25× و1.5×، واختيار القارئ الافتراضي من الإعدادات",
-          "شعار Stein Apps الحقيقي في شاشة المطوّر، ووضوح زر «إبلاغ عن مشكلة»",
-          "النسخة الويب /zaker/ اتصححت: شاشة المطوّر بقت 0.4.0، وروابط التواصل بقت مختصرة، والتلاوة بتشتغل من المتصفح"
+          "تشغيل متواصل بلا فواصل: الآية اللي بعدها بتتجهّز وهي شغّالة (double buffering) وبتدخل فورًا عند نهاية الحالية",
+          "استخدام MediaPlayer.setNextMediaPlayer عشان الانتقال يحصل على مستوى النظام من غير سكوت",
+          "شيل أي انتظار بين الآيات — مفيش وقفة قصيرة بعد كل آية",
+          "نفس التحسين في نسخة الويب: عنصرين صوت واللي بعدها بيتحمّل مقدمًا",
+          "الهايلايت والسكرول بيكملوا مع الآية الحالية من غير ما يوقفوا الصوت"
         ],
         "en": [
-          "Recitation with 21 verified reciters (Alafasy, Abdul Basit, Al-Husary, Al-Muaiqly, Al-Sudais, Ash-Shuraym, Al-Dossari, Al-Minshawi, Al-Ghamdi and more)",
-          "Playback continues with the screen off: a background playback service with a media notification (play/pause, previous/next ayah, stop)",
-          "The ayah being recited is highlighted and the reader turns to its page automatically",
-          "Download surahs for offline listening with progress, size and delete built in",
-          "Recitation speed 0.75x / 1x / 1.25x / 1.5x and a default reciter setting",
-          "The real Stein Apps logo on the developer screen, and a readable 'report a problem' button",
-          "The web build at /zaker/ is fixed too: version 0.4.0, short contact links, and recitation in the browser"
+          "Continuous playback with no gaps: the next ayah is prepared while the current one plays and starts the moment it ends",
+          "MediaPlayer.setNextMediaPlayer does the hand-off at platform level, with no silence",
+          "No waiting between ayahs - the short pause after every ayah is gone",
+          "The same fix in the web build: two audio elements, the next one preloaded",
+          "Highlight and scrolling follow the current ayah without touching playback"
         ]
       },
       "requirements": {
@@ -818,10 +814,18 @@
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v0.4.0/Zaker-0.4.0.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.4.1/Zaker-0.4.1.apk",
       "releasePrefix": "Zaker-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/zaker/",
       "history": [
+        {
+          "version": "0.4.1",
+          "versionCode": 8,
+          "date": "2026-12-26",
+          "size": 1185664,
+          "sha256": "61d536870b592447e084b899989b6376bc45b278253af0039aedf895091783c3",
+          "file": "releases/Zaker-0.4.1.apk"
+        },
         {
           "version": "0.4.0",
           "versionCode": 7,

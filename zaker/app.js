@@ -666,7 +666,7 @@ var RECITERS = [
   { d: 'aziz_alili_128kbps', ar: 'عزيز العليلي' },
   { d: 'khalefa_al_tunaiji_64kbps', ar: 'خليفة الطنيجي' }
 ];
-var AUD = { on: false, playing: false, surah: 1, ayah: 1, pos: 0, dur: 0, el: null, speed: 1 };
+var AUD = { on: false, playing: false, surah: 1, ayah: 1, pos: 0, dur: 0, el: null, nxt: null, speed: 1 };
 function pad3(n) { return ('00' + n).slice(-3); }
 function recName(d) { for (var i = 0; i < RECITERS.length; i++) { if (RECITERS[i].d === d) return RECITERS[i].ar; } return d; }
 function recUrl(d, s, a) { return 'https://everyayah.com/data/' + d + '/' + pad3(s) + pad3(a) + '.mp3'; }
@@ -689,18 +689,59 @@ function audStart(s, a) {
   }
   followAyah(true); renderABar();
 }
+function mkAudio() {
+  var a = new Audio();
+  a.preload = 'auto';
+  return a;
+}
+function webPrefetch() {
+  try {
+    var total = surahAyahs(AUD.surah);
+    if (AUD.ayah >= total) { AUD.nxt = null; return; }
+    var want = recUrl(curReciter(), AUD.surah, AUD.ayah + 1);
+    if (AUD.nxt && AUD.nxt.src && AUD.nxt.src.indexOf(want) >= 0) return;
+    var n = mkAudio();
+    n.src = want;
+    try { n.load(); } catch (e) {}
+    AUD.nxt = n;
+  } catch (e) {}
+}
 function webPlay() {
   try {
-    if (!AUD.el) { AUD.el = new Audio(); AUD.el.preload = 'auto'; }
-    var el = AUD.el;
-    el.onended = function () { audStep(1, true); };
+    var el = AUD.el || mkAudio();
+    AUD.el = el;
+    el.onended = function () { webNext(); };
     el.onerror = function () { AUD.playing = false; renderABar(); toastMsg('تعذّر تشغيل التلاوة — تحقق من الاتصال'); };
     el.ontimeupdate = function () { AUD.pos = el.currentTime || 0; AUD.dur = el.duration || 0; };
     el.src = recUrl(curReciter(), AUD.surah, AUD.ayah);
     try { el.playbackRate = AUD.speed; } catch (e) {}
     var p = el.play();
     if (p && p.catch) p.catch(function () { AUD.playing = false; renderABar(); });
+    webPrefetch();
   } catch (e) {}
+}
+/* the next ayah is already buffered, so the switch is immediate */
+function webNext() {
+  var total = surahAyahs(AUD.surah);
+  if (AUD.ayah >= total) { audStop(); return; }
+  var want = recUrl(curReciter(), AUD.surah, AUD.ayah + 1);
+  AUD.ayah = AUD.ayah + 1;
+  var use = (AUD.nxt && AUD.nxt.src && AUD.nxt.src.indexOf(want) >= 0) ? AUD.nxt : null;
+  AUD.nxt = null;
+  if (use) {
+    var old = AUD.el;
+    AUD.el = use;
+    AUD.el.onended = function () { webNext(); };
+    AUD.el.onerror = function () { AUD.playing = false; renderABar(); toastMsg('تعذّر تشغيل التلاوة — تحقق من الاتصال'); };
+    AUD.el.ontimeupdate = function () { AUD.pos = AUD.el.currentTime || 0; AUD.dur = AUD.el.duration || 0; };
+    try { AUD.el.playbackRate = AUD.speed; } catch (e) {}
+    try { if (old) { old.onended = null; old.pause(); old.removeAttribute('src'); } } catch (e) {}
+    try { var q = AUD.el.play(); if (q && q.catch) q.catch(function () {}); } catch (e) {}
+  } else {
+    webPlay();
+  }
+  followAyah(true); renderABar();
+  webPrefetch();
 }
 function audToggle() {
   if (!AUD.on) { audStart(AUD.surah, AUD.ayah); return; }
@@ -711,7 +752,7 @@ function audToggle() {
   } else {
     AUD.playing = true;
     if (nativeAudio()) N.audioResume();
-    else if (AUD.el && AUD.el.src) { try { AUD.el.play(); } catch (e) {} }
+    else if (AUD.el && AUD.el.src) { try { AUD.el.play(); } catch (e) {} webPrefetch(); }
     else webPlay();
   }
   renderABar();
@@ -720,6 +761,7 @@ function audStop() {
   AUD.playing = false; AUD.on = false; AUD.pos = 0;
   if (nativeAudio()) N.audioStop();
   else if (AUD.el) { try { AUD.el.pause(); AUD.el.removeAttribute('src'); } catch (e) {} }
+  if (AUD.nxt) { try { AUD.nxt.pause(); AUD.nxt.removeAttribute('src'); } catch (e) {} AUD.nxt = null; }
   markAyah(0, 0); renderABar();
 }
 function audStep(dir, auto) {
