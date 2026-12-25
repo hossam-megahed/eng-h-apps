@@ -1,8 +1,8 @@
 /* Zaker PWA service worker — offline first */
-var CACHE = 'zaker-v1';
+var CACHE = 'zaker-v2';
 var FILES = [
   './', 'index.html', 'app.js', 'web.js', 'quran.js', 'adhkar.js',
-  'assets/logo.webp', 'assets/fonts/amiri-quran.woff2',
+  'logo.webp', 'fonts/amiri-quran.woff2',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];
 self.addEventListener('install', function (e) {
