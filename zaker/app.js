@@ -8,6 +8,47 @@ function pad2(n) { return (n < 10 ? '0' : '') + n; }
 function fmt(h, m) { return pad2(h) + ':' + pad2(m); }
 function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
+
+/* ---------- icon set (inline SVG, 1.8 stroke, currentColor) ---------- */
+var ICO = {
+  quran: '<path d="M12 6.2C9.4 4.9 6.2 4.7 3.2 6v12.2c3-1.3 6.2-1.1 8.8.2 2.6-1.3 5.8-1.5 8.8-.2V6c-3-1.3-6.2-1.1-8.8.2Z"/><path d="M12 6.2v12.2"/>',
+  prayer: '<path d="M12 3.2c-1.5 1.3-2.4 2.7-2.4 4.2 0 .9.4 1.6.9 2.1H6.3c-.7 0-1.2.5-1.2 1.2V20h13.8v-9.3c0-.7-.5-1.2-1.2-1.2h-4.2c.5-.5.9-1.2.9-2.1 0-1.5-.9-2.9-2.4-4.2Z"/><path d="M10.6 20v-3.1a1.4 1.4 0 0 1 2.8 0V20"/>',
+  qibla: '<circle cx="12" cy="12" r="8.4"/><path d="m14.9 9.1-1.6 4.2-4.2 1.6 1.6-4.2 4.2-1.6Z"/><path d="M12 3.6v1.6M12 18.8v1.6M3.6 12h1.6M18.8 12h1.6"/>',
+  adhkar: '<path d="M12 19.4s-6.6-4-6.6-8.4a3.6 3.6 0 0 1 6.6-2.2 3.6 3.6 0 0 1 6.6 2.2c0 4.4-6.6 8.4-6.6 8.4Z"/>',
+  tasbih: '<path d="M12 4.4c-3.9 0-7 2.9-7 6.6 0 3.6 3.1 6.6 7 6.6s7-3 7-6.6c0-3.7-3.1-6.6-7-6.6Z" stroke-dasharray="0.1 2.6"/><circle cx="12" cy="18.9" r="1.5"/>',
+  cal: '<rect x="3.6" y="5.4" width="16.8" height="15" rx="2.4"/><path d="M3.6 9.6h16.8M8.2 3.4v3.4M15.8 3.4v3.4"/><path d="M8 13.4h.02M12 13.4h.02M16 13.4h.02M8 16.8h.02M12 16.8h.02"/>',
+  bell: '<path d="M18.2 16.2H5.8l1.1-1.6V10a5.1 5.1 0 0 1 10.2 0v4.6l1.1 1.6Z"/><path d="M10.2 19.2a2 2 0 0 0 3.6 0"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3.6v2.1M12 18.3v2.1M4.9 12H2.8M21.2 12h-2.1M6.6 6.6 5.1 5.1M18.9 18.9l-1.5-1.5M6.6 17.4 5.1 18.9M18.9 5.1l-1.5 1.5"/>',
+  home: '<path d="M4.4 10.6 12 4.2l7.6 6.4V19a1.4 1.4 0 0 1-1.4 1.4H5.8A1.4 1.4 0 0 1 4.4 19v-8.4Z"/><path d="M9.8 20.4v-5.6h4.4v5.6"/>',
+  search: '<circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4 4"/>',
+  bookmark: '<path d="M6.6 4.6h10.8v15.2L12 15.8l-5.4 4V4.6Z"/>',
+  chevron: '<path d="m14.4 7.2-4.8 4.8 4.8 4.8"/>',
+  dev: '<circle cx="12" cy="8.6" r="3.6"/><path d="M4.8 20.2c0-3.6 3.2-6 7.2-6s7.2 2.4 7.2 6"/>',
+  mail: '<rect x="3.2" y="5.6" width="17.6" height="12.8" rx="2.2"/><path d="m3.8 7.2 8.2 5.8 8.2-5.8"/>',
+  github: '<path d="M9.4 20.2c-3.6 1-3.6-1.9-5-2.4m10 4.4v-3.3c0-1 .1-1.4-.5-2 2.3-.3 4.5-1.2 4.5-5a4 4 0 0 0-1.1-2.8 3.7 3.7 0 0 0-.1-2.8s-.9-.3-3 1.1a10.3 10.3 0 0 0-5.4 0C6.7 4.9 5.8 5.2 5.8 5.2a3.7 3.7 0 0 0-.1 2.8A4 4 0 0 0 4.6 10.8c0 3.8 2.2 4.7 4.5 5-.6.6-.6 1.2-.5 2v3.4"/>',
+  globe: '<circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8M12 3.6c2.2 2.3 3.3 5.2 3.3 8.4s-1.1 6.1-3.3 8.4c-2.2-2.3-3.3-5.2-3.3-8.4S9.8 5.9 12 3.6Z"/>',
+  stein: '<path d="M12 3.2 20.8 12 12 20.8 3.2 12 12 3.2Z"/><path d="M12 7.6 16.4 12 12 16.4 7.6 12 12 7.6Z"/>',
+  info: '<circle cx="12" cy="12" r="8.4"/><path d="M12 11v5.4M12 7.9h.02"/>',
+  shield: '<path d="M12 3.6 5.2 6.4v5.2c0 4.2 2.9 7.3 6.8 8.8 3.9-1.5 6.8-4.6 6.8-8.8V6.4L12 3.6Z"/>',
+  share: '<path d="M12 15.6V4.8m0 0L8.4 8.4M12 4.8l3.6 3.6"/><path d="M5.6 13.2v5.4a1.4 1.4 0 0 0 1.4 1.4h10a1.4 1.4 0 0 0 1.4-1.4v-5.4"/>',
+  star: '<path d="m12 4.4 2.3 4.9 5.3.7-3.9 3.7.9 5.3-4.6-2.5-4.6 2.5.9-5.3L4.4 10l5.3-.7L12 4.4Z"/>',
+  refresh: '<path d="M19.2 12a7.2 7.2 0 1 1-2.1-5.1"/><path d="M19.6 4.6v4.2h-4.2"/>',
+  theme: '<circle cx="12" cy="12" r="4.2"/><path d="M12 3.4v2M12 18.6v2M3.4 12h2M18.6 12h2M6.2 6.2 7.6 7.6M16.4 16.4l1.4 1.4M6.2 17.8l1.4-1.4M16.4 7.6l1.4-1.4"/>',
+  location: '<path d="M12 20.4s6-5.3 6-9.6a6 6 0 1 0-12 0c0 4.3 6 9.6 6 9.6Z"/><circle cx="12" cy="10.6" r="2.2"/>',
+  clock: '<circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3.2 1.9"/>',
+  calc: '<rect x="4.4" y="3.6" width="15.2" height="16.8" rx="2.2"/><path d="M8 8h8M8 12h.02M12 12h.02M16 12h.02M8 15.6h.02M12 15.6h.02M16 15.6h.02"/>',
+  book: '<path d="M5.2 5.2h9a2.6 2.6 0 0 1 2.6 2.6v11H7.8a2.6 2.6 0 0 1-2.6-2.6V5.2Z"/><path d="M7.8 15.6h9"/>',
+  sun: '<circle cx="12" cy="12" r="3.6"/><path d="M12 4v1.8M12 18.2V20M4 12h1.8M18.2 12H20M6.6 6.6 7.9 7.9M16.1 16.1l1.3 1.3M6.6 17.4l1.3-1.3M16.1 7.9l1.3-1.3"/>',
+  hands: '<path d="M8.4 12.6V6.4a1.4 1.4 0 0 1 2.8 0v5.2"/><path d="M11.2 11.4V5.4a1.4 1.4 0 0 1 2.8 0v6"/><path d="M14 11.6V7.4a1.4 1.4 0 0 1 2.8 0v7.2c0 3.2-2.2 5.4-5.4 5.4s-5.4-2.2-5.4-5.4v-2.4a1.4 1.4 0 0 1 2.8 0"/>',
+  tasbihBeads: '<circle cx="12" cy="12" r="2.2"/><path d="M12 4.4v2.6M12 17v2.6M4.4 12h2.6M17 12h2.6M6.6 6.6l1.8 1.8M15.6 15.6l1.8 1.8M6.6 17.4l1.8-1.8M15.6 8.4l1.8-1.8"/>'
+};
+function svgIcon(name, size) {
+  var d = ICO[name] || ICO.stein;
+  var sz = size || 24;
+  return '<svg viewBox="0 0 24 24" width="' + sz + '" height="' + sz + '" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+}
+
 /* ---------- storage ---------- */
 var DEF = {
   lang: 'ar', theme: 'auto', method: 'egypt', madhab: 1,
@@ -258,18 +299,18 @@ $$('#nav button').forEach(function (b) {
 
 /* ---------- home ---------- */
 var TILE = [
-  { k: 'quran', ic: '❖', go: 'quran' },
-  { k: 'prayer', ic: '◷', go: 'prayer' },
-  { k: 'qibla', ic: '◎', go: 'qibla' },
-  { k: 'adhkar', ic: '♥', go: 'adhkar' },
-  { k: 'tasbih', ic: '❁', go: 'tasbih' },
-  { k: 'cal', ic: '▤', go: 'cal' }
+  { k: 'quran', ic: 'quran', go: 'quran' },
+  { k: 'prayer', ic: 'prayer', go: 'prayer' },
+  { k: 'qibla', ic: 'qibla', go: 'qibla' },
+  { k: 'adhkar', ic: 'adhkar', go: 'adhkar' },
+  { k: 'tasbih', ic: 'tasbih', go: 'tasbih' },
+  { k: 'cal', ic: 'cal', go: 'cal' }
 ];
 function renderTiles() {
   var g = $('#tiles'); g.innerHTML = '';
   TILE.forEach(function (x) {
     var d = el('button', 'tile');
-    d.innerHTML = '<div class="ic">' + x.ic + '</div><div class="nm">' + t('tiles_' + x.k) + '</div>';
+    d.innerHTML = '<div class="ic">' + svgIcon(x.ic, 30) + '</div><div class="nm">' + t('tiles_' + x.k) + '</div>';
     d.onclick = function () { routeGo(x.go); };
     g.appendChild(d);
   });
@@ -381,7 +422,7 @@ function renderQuran() {
     if (S.bookmark) {
       var bk = el('div', 'card');
       bk.style.cssText = 'margin:8px 16px 0;padding:12px 14px;display:flex;align-items:center;gap:10px';
-      bk.innerHTML = '<div style="flex:1;min-width:0"><b style="font-size:14.5px">🔖 علامتك — صفحة ' + S.bookmark.p + '</b>' +
+      bk.innerHTML = '<div style="flex:1;min-width:0"><b style="font-size:14.5px">علامتك — صفحة ' + S.bookmark.p + '</b>' +
         '<div class="muted">' + pageLabel(S.bookmark.p) + '</div></div><div style="color:var(--gold);font-size:22px">‹</div>';
       bk.onclick = function () { openPage(S.bookmark.p); };
       box.appendChild(bk);
@@ -511,7 +552,7 @@ function renderPage(hlS, hlA) {
   var bm = (S.bookmark && S.bookmark.p === reader.page);
   var chip = '<div style="display:flex;align-items:center;justify-content:space-between;margin:2px 0 10px">' +
     '<span class="muted">' + t('page') + ' ' + reader.page + ' / 604</span>' +
-    '<button class="chip' + (bm ? ' on' : '') + '" id="r-bm">' + (bm ? '🔖 محفوظة' : '🔖 احفظ الصفحة') + '</button></div>';
+    '<button class="chip' + (bm ? ' on' : '') + '" id="r-bm" style="display:inline-flex;gap:6px;align-items:center">' + svgIcon('bookmark', 16) + (bm ? 'محفوظة' : 'احفظ الصفحة') + '</button></div>';
   body.innerHTML = chip + head + '<div class="q" style="font-size:' + (23 * fs) + 'px;line-height:2.35;text-align:justify;direction:rtl">' + txt + '</div>' +
     '<div class="muted center" style="margin:18px 0 8px">' + t('page') + ' ' + reader.page + ' / 604 · اسحب لليمين أو لليسار لتقليب الصفحة</div>';
   var bmb = $('#r-bm');
@@ -576,7 +617,7 @@ function renderPrayer() {
   PKEYS.forEach(function (k) {
     var d = el('div', 'row');
     d.style.borderBottom = '1px solid var(--line)';
-    d.innerHTML = '<div class="ic">' + (k === 'sunrise' ? '☀' : '◷') + '</div><div class="tt"><b>' + t(k) + '</b></div><div style="font-weight:700;direction:ltr">' + fmt(tt[k].getHours(), tt[k].getMinutes()) + '</div>';
+    d.innerHTML = '<div class="ic">' + svgIcon(k === 'sunrise' ? 'sun' : 'clock', 20) + '</div><div class="tt"><b>' + t(k) + '</b></div><div style="font-weight:700;direction:ltr">' + fmt(tt[k].getHours(), tt[k].getMinutes()) + '</div>';
     if (k === np.key) d.style.background = 'rgba(182,152,80,.12)';
     box.appendChild(d);
   });
@@ -669,7 +710,7 @@ function renderAdhkar() {
     var isFav = S.favs.indexOf(i) >= 0;
     if (aFavOnly && !isFav) return;
     var r = el('div', 'row');
-    r.innerHTML = '<div class="ic">' + (isFav ? '♥' : '❁') + '</div><div class="tt"><b>' + ch.name + '</b><span>' + ch.items.length + ' ذكر</span></div><div class="chev">‹</div>';
+    r.innerHTML = '<div class="ic">' + svgIcon(isFav ? 'adhkar' : 'hands', 20) + '</div><div class="tt"><b>' + ch.name + '</b><span>' + ch.items.length + ' ذكر</span></div><div class="chev">‹</div>';
     r.onclick = function () { openChapter(i); };
     list.appendChild(r);
   });
@@ -764,7 +805,7 @@ function renderCal() {
   }).sort(function (a, b) { return a.days - b.days; });
   list.forEach(function (x) {
     var r = el('div', 'row');
-    r.innerHTML = '<div class="ic">' + (x.days === 0 ? '★' : '▤') + '</div><div class="tt"><b>' + (S.lang === 'ar' ? x.e.ar : x.e.en) + '</b><span>' + x.dt.toLocaleDateString(S.lang === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '</span></div><div class="muted">' + (x.days === 0 ? 'اليوم' : x.days + ' يوم') + '</div>';
+    r.innerHTML = '<div class="ic">' + svgIcon(x.days === 0 ? 'star' : 'cal', 20) + '</div><div class="tt"><b>' + (S.lang === 'ar' ? x.e.ar : x.e.en) + '</b><span>' + x.dt.toLocaleDateString(S.lang === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '</span></div><div class="muted">' + (x.days === 0 ? 'اليوم' : x.days + ' يوم') + '</div>';
     ev.appendChild(r);
   });
   var wk = $('#c-week'); wk.innerHTML = '';
@@ -777,11 +818,11 @@ function renderCal() {
   rows.forEach(function (x) {
     var diff = (x.d - dow + 7) % 7;
     var r = el('div', 'row');
-    r.innerHTML = '<div class="ic">' + (diff === 0 ? '✓' : '◷') + '</div><div class="tt"><b>' + (S.lang === 'ar' ? x.ar : x.en) + '</b><span>' + (diff === 0 ? 'اليوم' : 'بعد ' + diff + ' يوم') + '</span></div>';
+    r.innerHTML = '<div class="ic">' + svgIcon(diff === 0 ? 'star' : 'clock', 20) + '</div><div class="tt"><b>' + (S.lang === 'ar' ? x.ar : x.en) + '</b><span>' + (diff === 0 ? 'اليوم' : 'بعد ' + diff + ' يوم') + '</span></div>';
     wk.appendChild(r);
   });
   var wh = el('div', 'row');
-  wh.innerHTML = '<div class="ic">☾</div><div class="tt"><b>الأيام البيض (13–15)</b><span>من كل شهر هجري</span></div>';
+  wh.innerHTML = '<div class="ic">' + svgIcon('cal', 20) + '</div><div class="tt"><b>الأيام البيض (13–15)</b><span>من كل شهر هجري</span></div>';
   wk.appendChild(wh);
 }
 
@@ -887,35 +928,35 @@ var SITE = 'https://hossam-megahed.github.io/eng-h-apps/';
 var APPS_JSON = SITE + 'apps.json';
 function row(ic, title, sub, go) {
   var r = el('div', 'row');
-  r.innerHTML = '<div class="ic">' + ic + '</div><div class="tt"><b>' + title + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</div><div class="chev">‹</div>';
+  r.innerHTML = '<div class="ic">' + svgIcon(ic, 20) + '</div><div class="tt"><b>' + title + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</div><div class="chev">‹</div>';
   if (go) r.onclick = function () { routeGo(go); };
   return r;
 }
 function renderSettings() {
   var b = $('#s-body'); b.innerHTML = '';
   var g1 = el('div', 'wrap');
-  g1.appendChild(row('◐', 'المظهر واللغة', S.theme === 'auto' ? 'تلقائي' : (S.theme === 'dark' ? 'ليلي' : 'نهاري'), 'appearance'));
-  g1.appendChild(row('◎', 'الموقع الجغرافي', S.locName, 'location'));
-  g1.appendChild(row('◷', 'مواقيت الصلاة والحساب', (METHODS[S.method] || {}).ar || '', 'calc'));
-  g1.appendChild(row('🔔', 'الإشعارات والتذكيرات', '', 'notif'));
-  g1.appendChild(row('❖', 'المصحف والقراءة', 'حجم الخط ' + Math.round((S.fontScale || 1) * 100) + '%', 'quran-set'));
+  g1.appendChild(row('theme', 'المظهر واللغة', S.theme === 'auto' ? 'تلقائي' : (S.theme === 'dark' ? 'ليلي' : 'نهاري'), 'appearance'));
+  g1.appendChild(row('location', 'الموقع الجغرافي', S.locName, 'location'));
+  g1.appendChild(row('clock', 'مواقيت الصلاة والحساب', (METHODS[S.method] || {}).ar || '', 'calc'));
+  g1.appendChild(row('bell', 'الإشعارات والتذكيرات', '', 'notif'));
+  g1.appendChild(row('quran', 'المصحف والقراءة', 'حجم الخط ' + Math.round((S.fontScale || 1) * 100) + '%', 'quran-set'));
   b.appendChild(g1);
   var g2 = el('div', 'wrap');
-  g2.appendChild(row('👤', 'المطوّر', 'Eng. Hossam Megahed', 'dev'));
-  g2.appendChild(row('✉', 'تواصل معنا', 'إيميل · GitHub · الموقع', 'contact'));
-  g2.appendChild(row('◈', 'Stein Apps', 'التطبيقات والموقع', 'stein'));
-  g2.appendChild(row('ⓘ', 'حول التطبيق والمطور', 'Eng. Hossam Megahed', 'about'));
-  g2.appendChild(row('🔒', 'سياسة الخصوصية', '', 'privacy'));
-  var sh = row('↗', 'مشاركة التطبيق', '', null);
+  g2.appendChild(row('dev', 'المطوّر', 'Eng. Hossam Megahed', 'dev'));
+  g2.appendChild(row('mail', 'تواصل معنا', 'إيميل · GitHub · الموقع', 'contact'));
+  g2.appendChild(row('stein', 'Stein Apps', 'التطبيقات والموقع', 'stein'));
+  g2.appendChild(row('info', 'حول التطبيق والمطور', 'Eng. Hossam Megahed', 'about'));
+  g2.appendChild(row('shield', 'سياسة الخصوصية', '', 'privacy'));
+  var sh = row('share', 'مشاركة التطبيق', '', null);
   sh.onclick = function () { if (N) N.share('ذَكِر | Zaker — رفيق المسلم في حياته اليومية\n' + SITE); };
   g2.appendChild(sh);
-  var rt = row('★', 'تقييم التطبيق', '', null);
+  var rt = row('star', 'تقييم التطبيق', '', null);
   rt.onclick = function () { if (N) N.rate(); };
   g2.appendChild(rt);
-  var up = row('⟳', 'التحقق من التحديثات', 'الإصدار ' + ((N && N.info) ? (JSON.parse(N.info() || '{}').version || '0.2.0') : '0.2.0'), 'update');
+  var up = row('refresh', 'التحقق من التحديثات', 'الإصدار ' + ((N && N.info) ? (JSON.parse(N.info() || '{}').version || '0.2.0') : '0.2.0'), 'update');
   g2.appendChild(up);
   b.appendChild(g2);
-  b.appendChild(el('div', 'muted center', 'ذَكِر | Zaker — إصدار 0.2.1 · صدقة جارية 🤍<br>Powered by Stein Apps'));
+  b.appendChild(el('div', 'muted center', 'ذَكِر | Zaker — إصدار 0.3.0 · صدقة جارية 🤍<br>Powered by Stein Apps'));
 }
 function subShell(title) {
   $('#sub-title').textContent = title;
@@ -1076,7 +1117,7 @@ function subNotif() {
   if (N && N.askNotifPermission) N.askNotifPermission();
   var pre = el('div', 'wrap');
   var pr = el('div', 'row');
-  pr.innerHTML = '<div class="ic">〰</div><div class="tt"><b>التنبيه قبل الصلاة</b><span>لكل صلاة: اهتزاز / صوت / صامت، والدقائق قبل الأذان</span></div><div class="chev">‹</div>';
+  pr.innerHTML = '<div class="ic">' + svgIcon('bell', 20) + '</div><div class="tt"><b>التنبيه قبل الصلاة</b><span>لكل صلاة: اهتزاز / صوت / صامت، والدقائق قبل الأذان</span></div><div class="chev">‹</div>';
   pr.onclick = function () { subPreAlert(); };
   pre.appendChild(pr);
   b.appendChild(pre);
@@ -1196,16 +1237,16 @@ function subContact() {
   var rows = el('div', 'wrap');
   function cRow(ic, title, sub, fn) {
     var r = el('div', 'row');
-    r.innerHTML = '<div class="ic">' + ic + '</div><div class="tt"><b>' + title + '</b><span>' + sub + '</span></div><div class="chev">‹</div>';
+    r.innerHTML = '<div class="ic">' + svgIcon(ic, 20) + '</div><div class="tt"><b>' + title + '</b><span>' + sub + '</span></div><div class="chev">‹</div>';
     r.onclick = fn;
     rows.appendChild(r);
   }
-  cRow('✉', 'البريد الإلكتروني', CONTACT.email, function () { mailWith('ذَكِر | Zaker — رسالة من مستخدم', 'السلام عليكم،'); });
-  cRow('◧', 'GitHub', 'github.com/hossam-megahed', function () { if (N) N.openUrl(CONTACT.github); else location.href = CONTACT.github; });
-  cRow('◈', 'موقع Stein Apps', 'hossam-megahed.github.io/eng-h-apps', function () { if (N) N.openUrl(CONTACT.site); else location.href = CONTACT.site; });
+  cRow('mail', 'البريد الإلكتروني', CONTACT.email, function () { mailWith('ذَكِر | Zaker — رسالة من مستخدم', 'السلام عليكم،'); });
+  cRow('github', 'GitHub', 'github.com/hossam-megahed', function () { if (N) N.openUrl(CONTACT.github); else location.href = CONTACT.github; });
+  cRow('globe', 'موقع Stein Apps', 'hossam-megahed.github.io/eng-h-apps', function () { if (N) N.openUrl(CONTACT.site); else location.href = CONTACT.site; });
   (CONTACT.social || []).forEach(function (c) {
     if (!c.url) return;
-    cRow(c.ic, c.label, c.url.replace('https://', ''), function () { if (N) N.openUrl(c.url); else location.href = c.url; });
+    cRow(c.k === 'instagram' ? 'globe' : (c.k === 'facebook' ? 'share' : 'globe'), c.label, c.url.replace('https://', ''), function () { if (N) N.openUrl(c.url); else location.href = c.url; });
   });
   b.appendChild(rows);
   var act = el('div', 'wrap');
@@ -1259,7 +1300,7 @@ function subStein() {
     apps.forEach(function (a) {
       if (a.id === 'zaker') return;
       var r = el('div', 'row');
-      r.innerHTML = '<div class="ic">▣</div><div class="tt"><b>' + (a.name || a.id) + '</b><span>' + (a.version ? 'إصدار ' + a.version : '') + (a.tagline ? ' • ' + a.tagline : '') + '</span></div><div class="chev">‹</div>';
+      r.innerHTML = '<div class="ic">' + svgIcon('stein', 20) + '</div><div class="tt"><b>' + (a.name || a.id) + '</b><span>' + (a.version ? 'إصدار ' + a.version : '') + (a.tagline ? ' • ' + a.tagline : '') + '</span></div><div class="chev">‹</div>';
       r.onclick = function () { if (N) N.openUrl(SITE + 'app.html?id=' + a.id); };
       w.appendChild(r);
     });
