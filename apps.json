@@ -867,14 +867,14 @@
         "utilities"
       ],
       "logo": "assets/stein-browser-logo.webp",
-      "version": "0.2.2",
-      "versionCode": 4,
-      "size": 250372,
+      "version": "0.3.0",
+      "versionCode": 6,
+      "size": 258633,
       "released": "2026-12-25",
       "updated": "2026-12-25",
-      "file": "releases/SteinBrowser-0.2.2.apk",
-      "fileName": "SteinBrowser-0.2.2.apk",
-      "sha256": "b5040307a0924074cbfa09e8a57fcd44ecf346ea47aa6daa30df76c5158b0399",
+      "file": "releases/SteinBrowser-0.3.0.apk",
+      "fileName": "SteinBrowser-0.3.0.apk",
+      "sha256": "90b634096734f34f423f8eccd0bdd3555123abc001bc097f0156e9a46f6267d4",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -906,14 +906,22 @@
       },
       "whatsNew": {
         "ar": [
-          "إصلاح البحث: ضبط UA بحيث Google ما يعاملش التطبيق كـWebView ويطلع صفحة بيضا",
-          "بناء رابط البحث بشكل مضمون (?q= مع ترميز UTF-8) ورفض أي بحث فاضي بدل ما يفتح صفحة بيضا",
-          "قائمة استثناءات في Stein Shield لأهم المواقع (Google وYouTube وFacebook وغيرها) عشان الحجب ما يمسّهاش"
+          "أحدث الأخبار في الرئيسية (تقنية/العالم/رياضة/عربي) من RSS، قابلة للإخفاء من الإعدادات",
+          "بحث صوتي في الرئيسية (RecognizerIntent) + اختيار لغة التعرّف حسب لغة التطبيق",
+          "ترجمة الصفحة بضغطة عبر Google Translate (بدون مفتاح API) + صورة داخل صورة (أندرويد 8+)",
+          "حفظ الصفحة للقراءة أوفلاين (MHTML) وقائمة الصفحات المحفوظة",
+          "قراءة المقال بصوت عالٍ (TTS) في وضع القراءة، وإيقاف التبويبات غير المستخدمة لتوفير الذاكرة",
+          "محرك بحث مخصص (اسم + رابط فيه %s)، وتصنيف التحميلات حسب النوع",
+          "سرعة وأمان: طبقة hardware للـWebView، تهيئة القائمة الحاجبة في الخلفية، cleartext مقفول، منع file access، ومفيش صلاحيات كاميرا/ميكروفون"
         ],
         "en": [
-          "Search fixed: the user agent no longer carries the WebView markers Google answers with a blank page",
-          "The search URL is built reliably (?q= with UTF-8 encoding) and an empty search is refused instead of opening a blank page",
-          "Stein Shield now has an allow list for major sites (Google, YouTube, Facebook and others) so blocking never touches them"
+          "A latest-news section on the home screen (Technology / World / Sport / Arabic) from RSS, hideable in settings",
+          "Voice search on the home screen (RecognizerIntent) with the recognition language following the app language",
+          "One-tap page translation through Google Translate (no API key) and picture-in-picture (Android 8+)",
+          "Save a page for offline reading (MHTML) with a saved-pages list",
+          "Read an article aloud (TTS) in reading mode, and suspend unused tabs to free memory",
+          "A custom search engine (name + URL containing %s), and downloads labelled by file type",
+          "Speed and security: hardware layer for the WebView, blocklist initialised off the main thread, cleartext traffic off, file access off, and no camera or microphone permissions"
         ]
       },
       "requirements": {
@@ -939,9 +947,17 @@
         ]
       },
       "screenshots": [],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/sb-v0.2.2/SteinBrowser-0.2.2.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/sb-v0.3.0/SteinBrowser-0.3.0.apk",
       "releasePrefix": "SteinBrowser-",
       "history": [
+        {
+          "version": "0.3.0",
+          "versionCode": 6,
+          "date": "2026-12-25",
+          "size": 258633,
+          "sha256": "90b634096734f34f423f8eccd0bdd3555123abc001bc097f0156e9a46f6267d4",
+          "file": "releases/SteinBrowser-0.3.0.apk"
+        },
         {
           "version": "0.2.2",
           "versionCode": 4,
