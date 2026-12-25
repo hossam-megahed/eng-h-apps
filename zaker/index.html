@@ -191,7 +191,7 @@ html[data-theme="dark"] #nav button.on{color:var(--gold-2)}
   <!-- ============ QURAN ============ -->
   <section class="view" id="v-quran">
     <div class="topbar"><button class="icon-btn" data-back>›</button><h1>المصحف</h1>
-      <button class="icon-btn" id="q-search-btn">⌕</button></div>
+      <button class="icon-btn" id="q-search-btn" style="font-size:12px">بحث</button></div>
     <div class="seg" style="margin:10px 16px" id="q-tabs">
       <button data-qt="surah" class="on">السور</button>
       <button data-qt="juz">الأجزاء</button>
@@ -206,7 +206,7 @@ html[data-theme="dark"] #nav button.on{color:var(--gold-2)}
     <div class="topbar"><button class="icon-btn" data-back>›</button><h1 id="r-title">—</h1>
       <button class="icon-btn" id="r-font">A</button></div>
     <div id="r-body" class="pad" style="padding-top:14px"></div>
-    <div id="r-nav" style="position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);z-index:30">
+    <div id="r-nav" style="position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));display:flex;gap:8px;padding:10px 16px;background:var(--card);border-top:1px solid var(--line);z-index:45">
       <button class="btn ghost" id="r-prev">السابق</button>
       <button class="btn" id="r-book">علامة</button>
       <button class="btn ghost" id="r-next">التالي</button>
