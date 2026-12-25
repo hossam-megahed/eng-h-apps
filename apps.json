@@ -1117,25 +1117,25 @@
         "en": "Your dashboard, in your pocket."
       },
       "shortDesc": {
-        "ar": "تطبيق صغير (141 كيلوبايت) بيفتح لوحة تحكم مايا على طول من غير تسجيل دخول — بملء الشاشة، سحب للتحديث، زر رجوع، وصفحة خطأ بزر «حاول تاني»، وبيحتفظ بآخر نسخة محفوظة تشتغل أوفلاين.\n\nتم تطوير هذا التطبيق بهندسة الأوامر (Prompt Engineering) — دون كتابة سطر كود واحد.",
-        "en": "A tiny app (141 KB) that opens the Maya dashboard instantly with no sign-in — full screen, pull to refresh, a back button, an error page with Try again, and the last saved copy kept for offline use.\n\nBuilt with prompt engineering — not a single line of code written by hand."
+        "ar": "تطبيق صغير (166 كيلوبايت) بيفتح لوحة تحكم مايا على طول من غير تسجيل دخول — باللوجو الجديد، وبملء الشاشة على أندرويد 15 و16 (edge-to-edge)، سحب للتحديث، زر رجوع، وصفحة خطأ بزر «حاول تاني»، وبيحتفظ بآخر نسخة محفوظة تشتغل أوفلاين.\n\nتم تطوير هذا التطبيق بهندسة الأوامر (Prompt Engineering) — دون كتابة سطر كود واحد.",
+        "en": "A tiny app (166 KB) that opens the Maya dashboard instantly with no sign-in — with the new logo, edge-to-edge on Android 15 and 16, pull to refresh, a back button, an error page with Try again, and the last saved copy kept for offline use.\n\nBuilt with prompt engineering — not a single line of code written by hand."
       },
       "longDesc": {
-        "ar": "لوحة مايا غلاف خفيف جدًا للوحة التحكم: بيفتح على طول، بملء الشاشة، وبيسحب آخر نسخة ناجحة من الصفحة ويحتفظ بها على الجهاز — فلو النت قطع بتفتح آخر نسخة محفوظة مع تنبيه.\n\nالمميزات: سحب لأسفل للتحديث، زر رجوع جوّه الصفحة بيظهر لما يكون فيه صفحة سابقة، صفحة خطأ واضحة بزر «حاول تاني»، وضع ليلي/نهاري حسب النظام، وواجهة عربية باتجاه RTL.\n\nالصلاحيات: الإنترنت فقط. التطبيق ما بيقرأش ولا بيبعت أي بيانات، ومفيش أي SDK تتبّع.\n\nتم تطوير التطبيق بهندسة الأوامر (Prompt Engineering) — دون كتابة سطر كود واحد.",
-        "en": "Maya Panel is a very thin shell around the dashboard: it opens instantly, runs full screen, and keeps the last successfully loaded copy on the device, so when the network drops it opens that copy with a notice.\n\nFeatures: pull to refresh, an in-page back button that appears when there is somewhere to go back to, a clear error page with Try again, dark/light following the system, and an Arabic RTL interface.\n\nPermissions: internet only. The app does not read or send any data, and there is no tracking SDK.\n\nBuilt with prompt engineering — not a single line of code written by hand."
+        "ar": "لوحة مايا غلاف خفيف جدًا للوحة التحكم: بيفتح على طول، بملء الشاشة، وبيسحب آخر نسخة ناجحة من الصفحة ويحتفظ بها على الجهاز — فلو النت قطع بتفتح آخر نسخة محفوظة مع تنبيه.\n\nالجديد في 0.2.0: اللوجو الجديد (Maia Instinct) كأيقونة للتطبيق وللسبلاش بكل الكثافات مع أيقونة تكيفية بخلفية سوداء، ودعم كامل لأحدث نسخ أندرويد — edge-to-edge على أندرويد 15 و16 مع معالجة insets عشان المحتوى ما يدخلش تحت شريط الحالة أو التنقل أو القواطع، ودعم الشاشات الكبيرة والطي والتدوير، وزر رجوع متوافق مع إيماءة الرجوع الجديدة.\n\nالمميزات: سحب لأسفل للتحديث، زر رجوع جوّه الصفحة، صفحة خطأ واضحة بزر «حاول تاني»، وضع ليلي/نهاري حسب النظام، وواجهة عربية RTL.\n\nالصلاحيات: الإنترنت فقط، ومنع الاتصال غير المشفّر. التطبيق ما بيقرأش ولا بيبعت أي بيانات، ومفيش أي SDK تتبّع.\n\nتم تطوير التطبيق بهندسة الأوامر (Prompt Engineering) — دون كتابة سطر كود واحد.",
+        "en": "Maya Panel is a very thin shell around the dashboard: it opens instantly, runs full screen, and keeps the last successfully loaded copy on the device, so when the network drops it opens that copy with a notice.\n\nNew in 0.2.0: the new Maia Instinct logo as the app icon and splash at every density with an adaptive icon on a black background, and full support for the newest Android releases — edge-to-edge on Android 15 and 16 with proper inset handling so the page never sits under the status bar, navigation bar or a display cutout, plus large screens, resizing and rotation, and back that works with the new back gesture.\n\nFeatures: pull to refresh, an in-page back button, a clear error page with Try again, dark/light following the system, and an Arabic RTL interface.\n\nPermissions: internet only, with cleartext traffic blocked. The app does not read or send any data, and there is no tracking SDK.\n\nBuilt with prompt engineering — not a single line of code written by hand."
       },
       "categories": [
         "productivity"
       ],
       "logo": "assets/maya-panel-logo.webp",
-      "version": "0.1.0",
-      "versionCode": 1,
-      "size": 144777,
+      "version": "0.2.0",
+      "versionCode": 2,
+      "size": 170000,
       "released": "2026-12-25",
       "updated": "2026-12-25",
-      "file": "releases/MayaPanel-0.1.0.apk",
-      "fileName": "MayaPanel-0.1.0.apk",
-      "sha256": "2c67def97f72f7aefb3b208d4644b3805379c7731d98ea360864e1313e550a82",
+      "file": "releases/MayaPanel-0.2.0.apk",
+      "fileName": "MayaPanel-0.2.0.apk",
+      "sha256": "5ca7f37c464fa9259b0e44ff52e44e680fe47ed21c7a99037f0be5d68d81f913",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -1143,6 +1143,8 @@
       "featured": false,
       "features": {
         "ar": [
+          "اللوجو الجديد (Maia Instinct) كأيقونة للتطبيق وللسبلاش، مع أيقونة تكيفية بخلفية سوداء",
+          "edge-to-edge على أندرويد 15 و16 مع معالجة insets (شريط الحالة، شريط التنقل، القواطع)",
           "يفتح لوحة التحكم فورًا بملء الشاشة بدون تسجيل دخول",
           "سحب لأسفل للتحديث، وزر رجوع جوّه الصفحة",
           "صفحة خطأ واضحة بزر «حاول تاني» بدل شاشة بيضا",
@@ -1151,6 +1153,8 @@
           "صلاحية الإنترنت فقط، بدون أي تتبّع"
         ],
         "en": [
+          "The new Maia Instinct logo as the app icon and splash, with an adaptive icon on a black background",
+          "Edge-to-edge on Android 15 and 16 with proper inset handling (status bar, navigation bar, cutouts)",
           "Opens the dashboard instantly, full screen, with no sign-in",
           "Pull to refresh and an in-page back button",
           "A clear error page with Try again instead of a blank screen",
@@ -1161,10 +1165,18 @@
       },
       "whatsNew": {
         "ar": [
-          "أول إصدار: غلاف خفيف للوحة التحكم بحجم 141 كيلوبايت مع كاش أوفلاين وصفحة خطأ وسحب للتحديث"
+          "اللوجو الجديد (Maia Instinct) كأيقونة التطبيق وللسبلاش بكل الكثافات + أيقونة تكيفية بخلفية سوداء",
+          "أندرويد 15 و16: edge-to-edge حقيقي مع معالجة insets، فالمحتوى ما يدخلش تحت شريط الحالة أو التنقل أو القواطع",
+          "دعم الشاشات الكبيرة والطي والتدوير (resizeableActivity)",
+          "زر الرجوع بقى متوافق مع إيماءة الرجوع الجديدة (OnBackInvokedCallback)",
+          "targetSdk 35 مع صلاحية الإنترنت فقط ومنع الاتصال غير المشفّر"
         ],
         "en": [
-          "First release: a 141 KB shell for the dashboard with offline cache, an error page and pull to refresh"
+          "The new Maia Instinct logo as the app icon and splash at every density, plus an adaptive icon on a black background",
+          "Android 15 and 16: real edge-to-edge with proper inset handling, so the page never sits under the status bar, navigation bar or a cutout",
+          "Large screens, resizing and rotation supported (resizeableActivity)",
+          "Back now works with the new back gesture (OnBackInvokedCallback)",
+          "targetSdk 35, internet permission only, cleartext traffic blocked"
         ]
       },
       "requirements": {
@@ -1190,9 +1202,17 @@
         ]
       },
       "screenshots": [],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/maya-v0.1.0/MayaPanel-0.1.0.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/maya-v0.2.0/MayaPanel-0.2.0.apk",
       "releasePrefix": "MayaPanel-",
       "history": [
+        {
+          "version": "0.2.0",
+          "versionCode": 2,
+          "date": "2026-12-25",
+          "size": 170000,
+          "sha256": "5ca7f37c464fa9259b0e44ff52e44e680fe47ed21c7a99037f0be5d68d81f913",
+          "file": "releases/MayaPanel-0.2.0.apk"
+        },
         {
           "version": "0.1.0",
           "versionCode": 1,
