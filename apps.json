@@ -312,15 +312,15 @@
         "productivity"
       ],
       "logo": "assets/hos-ai-logo.jpg",
-      "version": "0.4",
-      "versionCode": 4,
+      "version": "0.5",
+      "versionCode": 5,
       "size": 185478,
       "released": "2026-12-25",
       "updated": "2026-12-25",
-      "file": "releases/HosAI-0.4.apk",
-      "fileName": "HosAI-0.4.apk",
-      "sha256": "9d9e1e8fd6662e3363445462c7c099e5bc9d7935d156bcf027901329eb49586d",
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v0.4/HosAI-0.4.apk",
+      "file": "releases/HosAI-0.5.apk",
+      "fileName": "HosAI-0.5.apk",
+      "sha256": "bcf08a2d879c21409f8433f72c2cb3302d961b6b9683bbac05a1c8ec145c4ac4",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v0.5/HosAI-0.5.apk",
       "releasePrefix": "HosAI-",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
@@ -349,13 +349,28 @@
       },
       "whatsNew": {
         "ar": [
-          "أول نسخة تجريبية منشورة على الموقع: نوافذ المواضيع، والمهام المحلية، والذكاء عبر Gemini بمفتاح المستخدم"
+          "رقم الإصدار صار يُقرأ من البناء نفسه: شاشة البداية وصفحة «عن التطبيق» وسجل الإصدارات بتعرض 0.5 بدل رقم قديم",
+          "سجل الإصدارات صار ظاهراً جوّا التطبيق"
         ],
         "en": [
-          "The first beta published on the site: topic windows, local tasks, and Gemini with the user's own key"
+          "The version number now reads from the build itself: the splash, the About page and the version history show 0.5 instead of an old number",
+          "A version history is now visible inside the app"
         ]
       },
-      "history": [],
+      "history": [
+        {
+          "version": "0.4",
+          "date": "2026-12-25",
+          "notes": {
+            "ar": [
+              "أول نسخة تجريبية منشورة على الموقع: نوافذ المواضيع، والمهام المحلية، والذكاء عبر Gemini بمفتاح المستخدم"
+            ],
+            "en": [
+              "The first beta published on the site: topic windows, local tasks, and Gemini with the user's own key"
+            ]
+          }
+        }
+      ],
       "requirements": {
         "ar": [
           "أندرويد 6.0 (API 23) وأحدث",
@@ -386,10 +401,10 @@
       },
       "screenshots": [
         {
-          "src": "assets/shots/hos-ai-04-splash.webp",
+          "src": "assets/shots/hos-ai-05-splash.webp",
           "cap": {
-            "ar": "شاشة البداية: شعار Hos AI واسم التطبيق وشعاره النصي",
-            "en": "Splash screen: the Hos AI mark, the app name and its tagline"
+            "ar": "شاشة البداية: شعار Hos AI والاسم والعبارة، وتحتها «الإصدار 0.5»",
+            "en": "Splash: the Hos AI mark with the app name and tagline, and \"الإصدار 0.5\" below it"
           }
         },
         {
@@ -425,6 +440,20 @@
           "cap": {
             "ar": "الإعدادات: مفتاح Gemini واختيار الموديل، والمظهر واللغة، ورمز الحماية",
             "en": "Settings: the Gemini key and model choice, appearance and language, and the app lock"
+          }
+        },
+        {
+          "src": "assets/shots/hos-ai-05-about.webp",
+          "cap": {
+            "ar": "ورقة «عن Hos AI»: الوصف، والإصدار 0.5، وأندرويد 5.0+، واسم المؤسس",
+            "en": "The About Hos AI sheet: the description, version 0.5, Android 5.0+, and the founder's name"
+          }
+        },
+        {
+          "src": "assets/shots/hos-ai-05-versions.webp",
+          "cap": {
+            "ar": "سجل الإصدارات: 0.5 — كل موضوع نافذة، ورقم الإصدار في الشاشة الرئيسية وصفحة «عن التطبيق» صار مقروءاً من البناء نفسه",
+            "en": "Version history: 0.5 — one window per topic, and the version number on the splash and the About page now read from the build itself"
           }
         }
       ]
