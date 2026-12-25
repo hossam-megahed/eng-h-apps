@@ -1,5 +1,5 @@
 /* Zaker PWA service worker — offline first */
-var CACHE = 'zaker-v3';
+var CACHE = 'zaker-v4';
 var FILES = [
   './', 'index.html', 'app.js', 'web.js', 'quran.js', 'adhkar.js',
   'logo.webp', 'fonts/amiri-quran.woff2',

@@ -24,10 +24,12 @@ html[data-theme="dark"]{
   --line:rgba(182,152,80,.18); --shadow:0 6px 18px rgba(0,0,0,.35); --green:#1d6a52;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+@keyframes pageIn{from{opacity:.25;transform:translateX(var(--slide,14px))}to{opacity:1;transform:none}}
 html,body{margin:0;padding:0;height:100%}
 body{
   background:var(--ivory); color:var(--ink);
-  font-family:"Noto Naskh Arabic","Segoe UI","Droid Arabic Naskh",system-ui,-apple-system,"Roboto",sans-serif;
+  font-family:system-ui,-apple-system,"Segoe UI","Roboto","Noto Sans Arabic","Noto Naskh Arabic","Droid Arabic Naskh",sans-serif;
+  overflow-x:hidden; max-width:100%;
   font-size:16px; line-height:1.6; overscroll-behavior-y:none;
   -webkit-user-select:none; user-select:none;
 }
@@ -101,6 +103,12 @@ html[data-theme="dark"] .verse .q{color:var(--gold-2)}
 .verse .src{margin-top:6px;font-size:12px;color:var(--muted)}
 
 /* ---------- bottom nav ---------- */
+#r-bar{position:fixed;left:14px;right:14px;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 12px);z-index:45;
+  display:flex;gap:8px;padding:8px;border-radius:16px;background:color-mix(in srgb,var(--card) 94%,transparent);
+  border:1px solid var(--line);box-shadow:0 8px 24px rgba(16,28,25,.18);backdrop-filter:blur(8px);
+  opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+#r-bar.show{opacity:1;transform:none;pointer-events:auto}
+#r-bar .btn{padding:11px}
 #nav{position:fixed;left:0;right:0;bottom:0;z-index:40;height:calc(var(--nav-h) + env(safe-area-inset-bottom));
   padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(4,1fr);
   background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
@@ -115,13 +123,15 @@ html[data-theme="dark"] #nav button.on{color:var(--gold-2)}
 .row:last-child{border-bottom:0}
 .row .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(24,91,70,.08);color:var(--green);flex:none}
 .row .tt{flex:1;min-width:0}
-.row .tt b{display:block;font-size:14.5px;font-weight:600}
+.row{align-items:center}
+.row .tt b{display:block;font-size:14.5px;font-weight:600;word-break:break-word;overflow-wrap:anywhere}
 .row .tt span{display:block;font-size:12px;color:var(--muted)}
 .row .chev{color:var(--muted);font-size:18px}
 .wrap{margin:14px 16px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--card)}
 .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;
   background:var(--green);color:#fff}
-.topbar h1{flex:1;margin:0;font-size:17px;font-weight:700;text-align:center}
+.topbar h1{flex:1;min-width:0;margin:0;font-size:17px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .icon-btn{flex:none}
 .topbar .icon-btn{background:rgba(255,255,255,.14)}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:12.5px;
   background:var(--card);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
@@ -205,10 +215,10 @@ html[data-theme="dark"] #nav button.on{color:var(--gold-2)}
   <section class="view" id="v-read">
     <div class="topbar"><button class="icon-btn" data-back>›</button><h1 id="r-title">—</h1>
       <button class="icon-btn" id="r-font">A</button></div>
-    <div id="r-body" class="pad" style="padding-top:14px"></div>
-    <div id="r-nav" style="position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));display:flex;gap:8px;padding:10px 16px;background:var(--card);border-top:1px solid var(--line);z-index:45">
+    <div id="r-body" class="pad" style="padding-top:10px;padding-bottom:120px"></div>
+    <div id="r-bar">
       <button class="btn ghost" id="r-prev">السابق</button>
-      <button class="btn" id="r-book">علامة</button>
+      <button class="btn" id="r-book" style="display:none"></button>
       <button class="btn ghost" id="r-next">التالي</button>
     </div>
   </section>
