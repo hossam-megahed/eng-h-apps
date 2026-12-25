@@ -142,26 +142,26 @@
         "en": "All Your Files. One Powerful App."
       },
       "shortDesc": {
-        "ar": "قارئ وكاتب ملفات شامل: يعرض المستند، تعدّل نصه، تكتب فوقه بالقلم، وتحفظه — مع كل تفاصيل الملف.",
-        "en": "A universal file reader and writer: view a document, edit its text, write on it with a pen, and save it — with every file detail in view."
+        "ar": "عارض وكاتب ملفات شامل + مشغّل فيديو وصوت: يعرض المستند، تعدّل نصه، تكتب فوقه بالقلم، وتحفظه — ودلوقتي بيشغّل mp4/mkv/webm/3gp وmp3/m4a/aac/wav/ogg/flac من جوّه التطبيق أو من «فتح باستخدام»، مع تشغيل في الخلفية وإشعار تحكّم.",
+        "en": "A complete file viewer, editor and now a video and audio player: view a document, edit its text, draw on it and save it — and play mp4/mkv/webm/3gp and mp3/m4a/aac/wav/ogg/flac from inside the app or from Open with, with background playback and a media notification."
       },
       "longDesc": {
-        "ar": "Stein Viewer عارض وكاتب ملفات شامل: يفتح PDF وWord وExcel وPowerPoint وODT وODS وCSV وRTF والنصوص والصور وملفات ZIP، كلها في مكان واحد على جهازك.\n\nتعرض المستند، وتعدّل نص Word وODT والنص العادي وتحفظه في مكانه، وتكتب بالقلم فوق أي ملف، وتصدّر الكتابة PDF أو صورة.\n\nأسّسه وطوّره المهندس حسام مجاهد بالذكاء الاصطناعي وهندسة الأوامر، من دون كتابة سطر كود واحد يدوياً.\n\nاللي مش مدعوم: الفيديو والصوت، التطبيق ما بيفتحهم ولا بيشغّلهم.\n\nالتطبيق يعمل بدون إنترنت. إذن التخزين لفتح ملفاتك وحفظها على جهازك، وإذن الإنترنت لفحص التحديثات فقط، وملفاتك تبقى على جهازك ولا تُرفع لأي جهة.",
-        "en": "Stein Viewer is a universal file viewer and writer: it opens PDF, Word, Excel, PowerPoint, ODT, ODS, CSV, RTF, text, images and ZIP files, all in one place on your device.\n\nView a document, edit the text of Word, ODT and plain-text files and save it in place, write on any file with a pen, and export your writing as a PDF or an image.\n\nIt was founded and developed by Eng. Hossam Megahed using artificial intelligence and Prompt Engineering, without manually writing a single line of code.\n\nNot supported: video and audio. The app does not open or play them.\n\nThe app works without internet. Storage permission is for opening your files and saving them back to your device; internet permission is used only to check for updates. Your files stay on your device and are not uploaded anywhere."
+        "ar": "Stein Viewer عارض وكاتب ملفات شامل: يفتح PDF وWord وExcel وPowerPoint وODT وODS وCSV وRTF والنصوص والصور وملفات ZIP، كلها في مكان واحد على جهازك.\n\nتعرض المستند، وتعدّل نص Word وODT والنص العادي وتحفظه في مكانه، وتكتب بالقلم فوق أي ملف، وتصدّر الكتابة PDF أو صورة.\n\nأسّسه وطوّره المهندس حسام مجاهد بالذكاء الاصطناعي وهندسة الأوامر، من دون كتابة سطر كود واحد يدوياً.\n\nاللي مش مدعوم: الفيديو والصوت، التطبيق ما بيفتحهم ولا بيشغّلهم.\n\nالتطبيق يعمل بدون إنترنت. إذن التخزين لفتح ملفاتك وحفظها على جهازك، وإذن الإنترنت لفحص التحديثات فقط، وملفاتك تبقى على جهازك ولا تُرفع لأي جهة.\n\nالجديد في 3.0.0: مشغّل فيديو وصوت حقيقي — MediaPlayer + SurfaceView، تشغيل/إيقاف، شريط تقدّم، تقديم/تأخير 10 ثوانٍ، سرعة 0.5×–2×، تكرار، ملء الشاشة ودوران، والصوت بيكمل والشاشة مقفولة مع إشعار تحكّم وMediaSession.",
+        "en": "Stein Viewer is a universal file viewer and writer: it opens PDF, Word, Excel, PowerPoint, ODT, ODS, CSV, RTF, text, images and ZIP files, all in one place on your device.\n\nView a document, edit the text of Word, ODT and plain-text files and save it in place, write on any file with a pen, and export your writing as a PDF or an image.\n\nIt was founded and developed by Eng. Hossam Megahed using artificial intelligence and Prompt Engineering, without manually writing a single line of code.\n\nNot supported: video and audio. The app does not open or play them.\n\nThe app works without internet. Storage permission is for opening your files and saving them back to your device; internet permission is used only to check for updates. Your files stay on your device and are not uploaded anywhere.\n\nNew in 3.0.0: a real video and audio player — MediaPlayer + SurfaceView, play/pause, a seek bar, ±10 second jumps, 0.5x–2x speed, repeat, fullscreen and rotation, with audio continuing while the screen is off through a media notification and MediaSession."
       },
       "categories": [
         "productivity",
         "documents"
       ],
       "logo": "assets/stein-viewer-logo.jpg",
-      "version": "2.9",
-      "versionCode": 29,
-      "size": 271666,
+      "version": "3.0.0",
+      "versionCode": 30,
+      "size": 279858,
       "released": "2026-12-25",
       "updated": "2026-12-25",
-      "file": "releases/SteinViewer-2.9.apk",
-      "fileName": "SteinViewer-2.9.apk",
-      "sha256": "f1815f6fa0798d973271ee90830f5cd71f5c68a6f8f150bf5a53e0b87a710f50",
+      "file": "releases/SteinViewer-3.0.0.apk",
+      "fileName": "SteinViewer-3.0.0.apk",
+      "sha256": "d0d3e48b03ea9b6718b71d52452dbb6500026e1ab403aacf832520110951624d",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -169,6 +169,7 @@
       "featured": true,
       "features": {
         "ar": [
+          "مشغّل فيديو وصوت: mp4/mkv/webm/3gp وmp3/m4a/aac/wav/ogg/flac مع تشغيل في الخلفية وإشعار تحكّم",
           "يفتح PDF وWord وExcel وPowerPoint وODT وODS وCSV وRTF والنصوص والصور وملفات ZIP",
           "تعديل نص Word وODT والنص العادي وحفظه في مكانه",
           "الكتابة بالقلم فوق أي ملف، وتصدير الكتابة PDF أو صورة",
@@ -178,6 +179,7 @@
           "واجهة عربية وإنجليزية"
         ],
         "en": [
+          "A video and audio player: mp4/mkv/webm/3gp and mp3/m4a/aac/wav/ogg/flac with background playback and a media notification",
           "Opens PDF, Word, Excel, PowerPoint, ODT, ODS, CSV, RTF, text, images and ZIP files",
           "Edit the text of Word, ODT and plain-text files and save it in place",
           "Write on any file with a pen, and export the writing as a PDF or an image",
@@ -189,17 +191,27 @@
       },
       "whatsNew": {
         "ar": [
-          "لوغو جديد وأيقونة أوضح بكل الكثافات",
-          "بنود موقع Stein Apps وصفحة Stein Viewer جوّه التطبيق",
-          "زر التحديث بيفتح صفحة التطبيق على الموقع"
+          "مشغّل فيديو وصوت جديد: تشغيل من التطبيق ومن «فتح باستخدام» ومن مدير الملفات",
+          "تشغيل/إيقاف، شريط تقدّم، تقديم وتأخير 10 ثوانٍ، سرعة 0.5×–2×، تكرار، ملء الشاشة ودوران",
+          "الصوت بيكمل والشاشة مقفولة: خدمة تشغيل أمامية + MediaSession + إشعار فيه اسم الملف والتحكّم",
+          "رسالة واضحة لو الصيغة مش مدعومة على الجهاز بدل شاشة سودة"
         ],
         "en": [
-          "A new logo and a clearer icon at every density",
-          "Stein Apps site links and the Stein Viewer page inside the app",
-          "The update button opens the app page on the site"
+          "A new video and audio player: open from the app, from Open with, and from a file manager",
+          "Play/pause, a seek bar, ±10 second jumps, 0.5x–2x speed, repeat, fullscreen and rotation",
+          "Audio keeps playing with the screen off: a foreground playback service, MediaSession and a notification with the file name and controls",
+          "A clear message when a format is not supported on the device instead of a black screen"
         ]
       },
       "history": [
+        {
+          "version": "3.0.0",
+          "versionCode": 30,
+          "date": "2026-12-25",
+          "size": 279858,
+          "sha256": "d0d3e48b03ea9b6718b71d52452dbb6500026e1ab403aacf832520110951624d",
+          "file": "releases/SteinViewer-3.0.0.apk"
+        },
         {
           "version": "2.8",
           "date": "2026-12-25",
@@ -378,7 +390,7 @@
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v2.9/SteinViewer-2.9.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v3.0.0/SteinViewer-3.0.0.apk",
       "releasePrefix": "SteinViewer-"
     },
     {
