@@ -106,22 +106,22 @@
         "en": "A universal file reader and writer: view a document, edit its text, write on it with a pen, and save it — with every file detail in view."
       },
       "longDesc": {
-        "ar": "Hos Viewer تطبيق عرض وقراءة ملفات شامل: يفتح PDF وWord وExcel وPowerPoint والصور والنصوص وغيرها من الصيغ المدعومة — كلها في مكان واحد على جهازك.\n\nأسّسه وطوّره المهندس حسام مجاهد بالذكاء الاصطناعي وهندسة الأوامر، من دون كتابة سطر كود واحد يدوياً.\n\nالتطبيق يعمل بدون إنترنت، ويطلب إذن التخزين فقط لفتح ملفاتك وحفظها على جهازك.",
-        "en": "Hos Viewer is an intelligent universal file viewer: it opens PDF, Word, Excel, PowerPoint, images, text and other compatible formats — all in one place on your device.\n\nIt was founded and developed by Eng. Hossam Megahed using artificial intelligence and Prompt Engineering, without manually writing a single line of code.\n\nThe app works without internet and asks only for storage permission, so it can open your files and save them back to your device."
+        "ar": "Hos Viewer تطبيق عرض وقراءة ملفات شامل: يفتح PDF وWord وExcel وPowerPoint والصور والنصوص وغيرها من الصيغ المدعومة — كلها في مكان واحد على جهازك.\n\nأسّسه وطوّره المهندس حسام مجاهد بالذكاء الاصطناعي وهندسة الأوامر، من دون كتابة سطر كود واحد يدوياً.\n\nالتطبيق يعمل بدون إنترنت. إذن التخزين لفتح ملفاتك وحفظها على جهازك، وإذن الإنترنت لفحص التحديثات فقط — ملفاتك تبقى على جهازك ولا تُرفع لأي جهة.",
+        "en": "Hos Viewer is an intelligent universal file viewer: it opens PDF, Word, Excel, PowerPoint, images, text and other compatible formats — all in one place on your device.\n\nIt was founded and developed by Eng. Hossam Megahed using artificial intelligence and Prompt Engineering, without manually writing a single line of code.\n\nThe app works without internet. Storage permission is for opening your files and saving them back to your device; internet permission is used only to check for updates. Your files stay on your device and are not uploaded anywhere."
       },
       "categories": [
         "productivity",
         "documents"
       ],
       "logo": "assets/hos-viewer-logo.jpg",
-      "version": "2.2",
-      "versionCode": 22,
-      "size": 189310,
+      "version": "2.3",
+      "versionCode": 23,
+      "size": 193406,
       "released": "2026-12-25",
       "updated": "2026-12-25",
-      "file": "releases/HosViewer-2.2.apk",
-      "fileName": "HosViewer-2.2.apk",
-      "sha256": "bb5d8cb410062dd407c218fd85390774e1b508c8a5f25a95a465470df6cdc8b1",
+      "file": "releases/HosViewer-2.3.apk",
+      "fileName": "HosViewer-2.3.apk",
+      "sha256": "4d057fe603ab7746a26fff9e94b3c0eff7c0dc4926c1baeef1bc1b5b627e05f9",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -134,7 +134,7 @@
           "الكتابة بالقلم فوق المستند مع خطوط قلم متعددة",
           "جدول تفاصيل الملف: النوع، الحجم بالبايت، الفقرات، الكلمات، الأسطر، الحروف، خطوط القلم، العلامات، آخر فتح، وآخر تعديل",
           "العلامات والملفات المفضّلة وقائمة الملفات الأخيرة",
-          "يعمل بدون إنترنت، وإذن التخزين فقط",
+          "يعمل بدون إنترنت، والإنترنت يُستخدم فقط لفحص التحديثات",
           "واجهة عربية وإنجليزية"
         ],
         "en": [
@@ -143,23 +143,39 @@
           "Write on the document with a pen, with multiple pen strokes",
           "File details sheet: type, exact size in bytes, paragraphs, words, lines, characters, pen strokes, bookmarks, last opened and last modified",
           "Bookmarks, starred files and a recent files list",
-          "Works offline, with storage permission only",
+          "Works offline; the internet is used only to check for updates",
           "Arabic and English interface"
         ]
       },
       "whatsNew": {
         "ar": [
-          "جدول تفاصيل الملف صار يعرض قيم حقيقية بدل الشرطات: الاسم، النوع، الحجم بالبايت، الصفحات، الفقرات، الكلمات، الأسطر، الحروف، خطوط القلم، العلامات، آخر فتح، مفضّل، وآخر تعديل",
-          "زر «تفاصيل الملف» في قائمة أدوات القارئ يفتح نفس الجدول فوق المستند",
-          "عند عدم وجود ملف مفتوح يظهر سطر واضح بدل الجدول الفارغ"
+          "التطبيق صار يفحص التحديثات بنفسه: لما ينزل إصدار جديد على الموقع، بيخبرك وبيعطيك زر تنزيل",
+          "رابط مباشر لموقع Eng.H Apps من داخل التطبيق",
+          "زر «فحص التحديثات» في الإعدادات، لو حبيت تتأكد بنفسك بأي وقت"
         ],
         "en": [
-          "The file details sheet now shows real values instead of dashes: name, type, exact size in bytes, pages, paragraphs, words, lines, characters, pen strokes, bookmarks, last opened, starred and last modified",
-          "A \"File details\" item in the reader's tools menu opens the same sheet over the document",
-          "With no document open, one clear line appears instead of an empty table"
+          "The app now checks for updates itself: when a new version is published on the site, it tells you and offers a download button",
+          "A direct link to the Eng.H Apps site from inside the app",
+          "A \"Check for updates\" button in Settings, so you can check any time yourself"
         ]
       },
       "history": [
+        {
+          "version": "2.2",
+          "date": "2026-12-25",
+          "notes": {
+            "ar": [
+              "جدول تفاصيل الملف صار يعرض قيم حقيقية بدل الشرطات: الاسم، النوع، الحجم بالبايت، الصفحات، الفقرات، الكلمات، الأسطر، الحروف، خطوط القلم، العلامات، آخر فتح، مفضّل، وآخر تعديل",
+              "زر «تفاصيل الملف» في قائمة أدوات القارئ يفتح نفس الجدول فوق المستند",
+              "عند عدم وجود ملف مفتوح يظهر سطر واضح بدل الجدول الفارغ"
+            ],
+            "en": [
+              "The file details sheet now shows real values instead of dashes: name, type, exact size in bytes, pages, paragraphs, words, lines, characters, pen strokes, bookmarks, last opened, starred and last modified",
+              "A \"File details\" item in the reader's tools menu opens the same sheet over the document",
+              "With no document open, one clear line appears instead of an empty table"
+            ]
+          }
+        },
         {
           "version": "2.1",
           "date": "2026-12-25",
@@ -188,13 +204,13 @@
       "requirements": {
         "ar": [
           "أندرويد 5.0 (API 21) وأحدث — مُختبَر حتى أندرويد 15",
-          "إذن التخزين فقط — بدون إذن إنترنت",
-          "مساحة فارغة حوالي 185 كيلوبايت"
+          "الأذونات: التخزين لفتح ملفاتك وحفظها، الإنترنت لفحص التحديثات، والإشعارات لتنبيهك عند وجود تحديث",
+          "مساحة فارغة حوالي 190 كيلوبايت"
         ],
         "en": [
           "Android 5.0 (API 21) and newer — tested up to Android 15",
-          "Storage permission only — no internet permission",
-          "About 185 KB of free space"
+          "Permissions: storage to open and save your files, internet to check for updates, and notifications to alert you when one is available",
+          "About 190 KB of free space"
         ]
       },
       "install": {
