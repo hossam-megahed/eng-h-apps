@@ -282,7 +282,9 @@
             "en": "About: the description, the file details table, and version 2.4"
           }
         }
-      ]
+      ],
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v2.4/HosViewer-2.4.apk",
+      "releasePrefix": "HosViewer-"
     }
   ]
 }

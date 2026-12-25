@@ -17,7 +17,7 @@
       loadError: "ما قدرنا نحمّل قائمة التطبيقات. حدّث الصفحة وحاول مرة تانية.",
       notFound: "ما لقينا هالتطبيق.", all: "الكل", whatsNew: "ما الجديد", features: "المزايا",
       history: "سجل الإصدارات", install: "طريقة التثبيت", about: "عن التطبيق", privacy: "سياسة الخصوصية",
-      screenshots: "صور من التطبيق", browse: "تصفّح كل التطبيقات", latest: "أحدث الإصدارات", featured: "تطبيق مميّز",
+      screenshots: "صور من التطبيق", downloads: "تنزيل", visits: "زيارة", browse: "تصفّح كل التطبيقات", latest: "أحدث الإصدارات", featured: "تطبيق مميّز",
       appCount: function (n) { return n === 1 ? "تطبيق واحد" : n + " تطبيقات"; },
       counts: { apps: ["تطبيق", "تطبيق واحد", "تطبيقان", "تطبيقات", "تطبيقاً"], releases: ["إصدار", "إصدار واحد", "إصداران", "إصدارات", "إصداراً"], categories: ["قسم", "قسم واحد", "قسمان", "أقسام", "قسماً"], languages: ["لغة", "لغة واحدة", "لغتان", "لغات", "لغة"] }
     },
@@ -30,7 +30,7 @@
       loadError: "Could not load the app list. Refresh and try again.",
       notFound: "App not found.", all: "All", whatsNew: "What's new", features: "Features",
       history: "Version history", install: "How to install", about: "About this app", privacy: "Privacy policy",
-      screenshots: "Screenshots", browse: "Browse all apps", latest: "Latest releases", featured: "Featured app",
+      screenshots: "Screenshots", downloads: "downloads", visits: "visits", browse: "Browse all apps", latest: "Latest releases", featured: "Featured app",
       appCount: function (n) { return n === 1 ? "1 app" : n + " apps"; },
       counts: { apps: ["App", "App", "Apps", "Apps", "Apps"], releases: ["Release", "Release", "Releases", "Releases", "Releases"], categories: ["Category", "Category", "Categories", "Categories", "Categories"], languages: ["Language", "Language", "Languages", "Languages", "Languages"] }
     }
@@ -183,11 +183,12 @@
 
     var foot = el("div", "foot");
     var dl = el("a", "btn btn-primary btn-sm");
-    dl.href = app.file;
+    dl.href = dlHref(app);
     if (app.fileName) dl.setAttribute("download", app.fileName);
     dl.appendChild(el("span", null, t("download")));
     dl.appendChild(svgIcon("download"));
     foot.appendChild(dl);
+    foot.appendChild(dlCount(app));
     var more = el("a", "btn btn-ghost btn-sm", t("details"));
     more.href = "app.html?id=" + encodeURIComponent(app.id);
     foot.appendChild(more);
@@ -251,6 +252,111 @@
       s.appendChild(el("span", null, pair[1]));
       box.appendChild(s);
     });
+    if (live.downloads != null) {
+      var d = el("div", "stat");
+      d.appendChild(el("b", null, fmtNum(live.downloads)));
+      d.appendChild(el("span", null, liveLabel("downloads", live.downloads)));
+      box.appendChild(d);
+    }
+    if (live.visits != null) {
+      var v = el("div", "stat");
+      v.appendChild(el("b", null, fmtNum(live.visits)));
+      v.appendChild(el("span", null, liveLabel("visits", live.visits)));
+      box.appendChild(v);
+    }
+  }
+
+  // ---- live numbers: real only, hidden when they cannot be read ----
+  var RELEASES_API = "https://api.github.com/repos/hossam-megahed/eng-h-apps/releases?per_page=100";
+  var VISITS_API = "https://abacus.jasoncameron.dev/";
+  var VISITS_KEY = "enghapps/site-visits";
+  var SS_DL = "eng-h-dlstats";
+  var SS_VISIT = "eng-h-visited";
+  var live = { downloads: null, perApp: {}, visits: null };
+
+  function dlHref(app) { return app.downloadUrl || app.file; }
+
+  function fmtNum(n) { try { return n.toLocaleString("en-US"); } catch (e) { return String(n); } }
+
+  function liveLabel(key, n) {
+    if (state.lang === "en" && n === 1) return key === "visits" ? "visit" : "download";
+    return t(key);
+  }
+
+  function perAppCount(app) {
+    var prefix = app.releasePrefix;
+    if (!prefix || !live.perApp) return null;
+    var total = 0, seen = false;
+    Object.keys(live.perApp).forEach(function (name) {
+      if (name.indexOf(prefix) === 0) { total += live.perApp[name]; seen = true; }
+    });
+    return seen ? total : null;
+  }
+
+  function dlCount(app) {
+    var span = el("span", "dl-count");
+    span.setAttribute("data-dl-app", app.id);
+    var n = perAppCount(app);
+    if (n == null) { span.hidden = true; }
+    else { span.textContent = fmtNum(n) + " " + liveLabel("downloads", n); }
+    return span;
+  }
+
+  function refreshCounts() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-dl-app]"), function (span) {
+      var app = apps().filter(function (a) { return a.id === span.getAttribute("data-dl-app"); })[0];
+      if (!app) return;
+      var n = perAppCount(app);
+      if (n == null) { span.hidden = true; span.textContent = ""; }
+      else { span.hidden = false; span.textContent = fmtNum(n) + " " + liveLabel("downloads", n); }
+    });
+  }
+
+  function loadDownloadCounts(done) {
+    var cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem(SS_DL) || "null"); } catch (e) { cached = null; }
+    if (cached && cached.at && (Date.now() - cached.at) < 600000 && cached.perApp) {
+      live.downloads = cached.total; live.perApp = cached.perApp; done(); return;
+    }
+    fetch(RELEASES_API, { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function (list) {
+        if (!Array.isArray(list)) throw new Error("shape");
+        var perApp = {}, total = 0;
+        list.forEach(function (rel) {
+          (rel.assets || []).forEach(function (a) {
+            perApp[a.name] = (perApp[a.name] || 0) + (a.download_count || 0);
+            total += (a.download_count || 0);
+          });
+        });
+        live.downloads = total; live.perApp = perApp;
+        try { sessionStorage.setItem(SS_DL, JSON.stringify({ at: Date.now(), total: total, perApp: perApp })); } catch (e) {}
+        done();
+      })
+      .catch(function () { /* stay hidden, never print a fake number */ });
+  }
+
+  function loadVisits(done) {
+    var seen = false;
+    try { seen = sessionStorage.getItem(SS_VISIT) === "1"; } catch (e) { seen = false; }
+    fetch(VISITS_API + (seen ? "get/" : "hit/") + VISITS_KEY)
+      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function (d) {
+        if (!d || typeof d.value !== "number") throw new Error("shape");
+        live.visits = d.value;
+        try { sessionStorage.setItem(SS_VISIT, "1"); } catch (e) {}
+        done();
+      })
+      .catch(function () { /* stay hidden */ });
+  }
+
+  function initLiveStats() {
+    var onChange = function () {
+      if (document.body.getAttribute("data-page") === "home") renderStats();
+      refreshCounts();
+    };
+    loadDownloadCounts(onChange);
+    loadVisits(onChange);
   }
 
   function renderChips(container, current, onPick) {
@@ -385,11 +491,12 @@
     var cta = el("div", "hero-cta");
     cta.style.marginTop = "16px";
     var dl = el("a", "btn btn-primary");
-    dl.href = app.file;
+    dl.href = dlHref(app);
     if (app.fileName) dl.setAttribute("download", app.fileName);
     dl.appendChild(el("span", null, t("download") + " · " + fmtSize(app.size)));
     dl.appendChild(svgIcon("download"));
     cta.appendChild(dl);
+    cta.appendChild(dlCount(app));
     var share = el("button", "btn btn-ghost", t("share"));
     share.type = "button";
     share.appendChild(svgIcon("share"));
@@ -590,6 +697,7 @@
 
     applyLang(state.lang, false);
     loadData().then(function () { render(); });
+    initLiveStats();
 
     initReveal();
 

@@ -83,10 +83,11 @@ p{margin:0 0 1em}
 .hero-cta{display:flex; flex-wrap:wrap; gap:12px}
 
 /* ---------- stats ---------- */
-.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:36px 0 8px}
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin:36px 0 8px}
 .stat{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px)}
 .stat b{display:block; font-size:1.9rem; line-height:1.1; letter-spacing:-.02em}
 .stat span{color:var(--muted); font-size:.86rem}
+.dl-count{color:var(--muted); font-size:.8rem; align-self:center; margin-inline-start:10px; white-space:nowrap}
 
 /* ---------- sections ---------- */
 .section{padding:40px 0}
