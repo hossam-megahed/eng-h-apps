@@ -1,4 +1,4 @@
-/* Eng.H Apps - site behaviour: language, theme, data rendering, PWA */
+/* Stein Apps - site behaviour: language, theme, data rendering, PWA */
 (function () {
   "use strict";
 
@@ -471,9 +471,9 @@
       root.appendChild(back);
       return;
     }
-    document.title = loc(app.name) + " · Eng.H Apps";
+    document.title = loc(app.name) + " · Stein Apps";
     attr('meta[name="description"]', "content", loc(app.shortDesc));
-    attr('meta[property="og:title"]', "content", loc(app.name) + " · Eng.H Apps");
+    attr('meta[property="og:title"]', "content", loc(app.name) + " · Stein Apps");
     attr('meta[property="og:description"]', "content", loc(app.shortDesc));
 
     root.textContent = "";
@@ -616,7 +616,7 @@
 
   function doShare(app) {
     var url = location.href;
-    var data = { title: loc(app.name) + " · Eng.H Apps", text: loc(app.shortDesc), url: url };
+    var data = { title: loc(app.name) + " · Stein Apps", text: loc(app.shortDesc), url: url };
     if (navigator.share) {
       navigator.share(data).catch(function () {});
       return;

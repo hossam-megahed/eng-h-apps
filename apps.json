@@ -1,6 +1,6 @@
 {
   "site": {
-    "name": "Eng.H Apps",
+    "name": "Stein Apps",
     "founder": {
       "ar": "المهندس حسام مجاهد",
       "en": "Eng. Hossam Megahed"
@@ -81,26 +81,31 @@
   "news": [
     {
       "date": "2026-12-25",
-      "ar": "انطلاق منصة Eng.H Apps، وأول تطبيق عليها: H.Stein 2.2.",
-      "en": "Eng.H Apps launches, with H.Stein 2.2 as the first app on the platform."
+      "ar": "انطلاق منصة Stein Apps، وأول تطبيق عليها: H.Stein Viewer 2.2.",
+      "en": "Stein Apps launches, with H.Stein Viewer 2.2 as the first app on the platform."
     },
     {
       "date": "2026-12-25",
-      "ar": "H.Stein 2.2: جدول تفاصيل الملف صار يعرض الحجم والفقرات والكلمات والأسطر وخطوط القلم.",
-      "en": "H.Stein 2.2: the file details sheet now shows size, paragraphs, words, lines and pen strokes."
+      "ar": "H.Stein Viewer 2.2: جدول تفاصيل الملف صار يعرض الحجم والفقرات والكلمات والأسطر وخطوط القلم.",
+      "en": "H.Stein Viewer 2.2: the file details sheet now shows size, paragraphs, words, lines and pen strokes."
     },
     {
       "date": "2026-12-25",
-      "ar": "H.Stein 2.6: الاسم واللوغو والأيقونة الجديدة، والنسخة 2.6 صارت متاحة للتحميل.",
-      "en": "H.Stein 2.6: the new name, logo and icon, and version 2.6 is now available to download."
+      "ar": "H.Stein Viewer 2.6: الاسم واللوغو والأيقونة الجديدة، والنسخة 2.6 صارت متاحة للتحميل.",
+      "en": "H.Stein Viewer 2.6: the new name, logo and icon, and version 2.6 is now available to download."
+    },
+    {
+      "date": "2026-12-25",
+      "ar": "H.Stein Viewer 2.7: اسم التطبيق صار H.Stein Viewer، والمنصة صارت Stein Apps.",
+      "en": "H.Stein Viewer 2.7: the app is now H.Stein Viewer, and the platform is now Stein Apps."
     }
   ],
   "apps": [
     {
       "id": "hos-viewer",
       "name": {
-        "ar": "H.Stein",
-        "en": "H.Stein"
+        "ar": "H.Stein Viewer",
+        "en": "H.Stein Viewer"
       },
       "tagline": {
         "ar": "كل ملفاتك. تطبيق واحد قوي.",
@@ -111,22 +116,22 @@
         "en": "A universal file reader and writer: view a document, edit its text, write on it with a pen, and save it — with every file detail in view."
       },
       "longDesc": {
-        "ar": "H.Stein عارض وكاتب ملفات شامل: يفتح PDF وWord وExcel وPowerPoint وODT وODS وCSV وRTF والنصوص والصور وملفات ZIP، كلها في مكان واحد على جهازك.\n\nتعرض المستند، وتعدّل نص Word وODT والنص العادي وتحفظه في مكانه، وتكتب بالقلم فوق أي ملف، وتصدّر الكتابة PDF أو صورة.\n\nأسّسه وطوّره المهندس حسام مجاهد بالذكاء الاصطناعي وهندسة الأوامر، من دون كتابة سطر كود واحد يدوياً.\n\nاللي مش مدعوم: الفيديو والصوت، التطبيق ما بيفتحهم ولا بيشغّلهم.\n\nالتطبيق يعمل بدون إنترنت. إذن التخزين لفتح ملفاتك وحفظها على جهازك، وإذن الإنترنت لفحص التحديثات فقط، وملفاتك تبقى على جهازك ولا تُرفع لأي جهة.",
-        "en": "H.Stein is a universal file viewer and writer: it opens PDF, Word, Excel, PowerPoint, ODT, ODS, CSV, RTF, text, images and ZIP files, all in one place on your device.\n\nView a document, edit the text of Word, ODT and plain-text files and save it in place, write on any file with a pen, and export your writing as a PDF or an image.\n\nIt was founded and developed by Eng. Hossam Megahed using artificial intelligence and Prompt Engineering, without manually writing a single line of code.\n\nNot supported: video and audio. The app does not open or play them.\n\nThe app works without internet. Storage permission is for opening your files and saving them back to your device; internet permission is used only to check for updates. Your files stay on your device and are not uploaded anywhere."
+        "ar": "H.Stein Viewer عارض وكاتب ملفات شامل: يفتح PDF وWord وExcel وPowerPoint وODT وODS وCSV وRTF والنصوص والصور وملفات ZIP، كلها في مكان واحد على جهازك.\n\nتعرض المستند، وتعدّل نص Word وODT والنص العادي وتحفظه في مكانه، وتكتب بالقلم فوق أي ملف، وتصدّر الكتابة PDF أو صورة.\n\nأسّسه وطوّره المهندس حسام مجاهد بالذكاء الاصطناعي وهندسة الأوامر، من دون كتابة سطر كود واحد يدوياً.\n\nاللي مش مدعوم: الفيديو والصوت، التطبيق ما بيفتحهم ولا بيشغّلهم.\n\nالتطبيق يعمل بدون إنترنت. إذن التخزين لفتح ملفاتك وحفظها على جهازك، وإذن الإنترنت لفحص التحديثات فقط، وملفاتك تبقى على جهازك ولا تُرفع لأي جهة.",
+        "en": "H.Stein Viewer is a universal file viewer and writer: it opens PDF, Word, Excel, PowerPoint, ODT, ODS, CSV, RTF, text, images and ZIP files, all in one place on your device.\n\nView a document, edit the text of Word, ODT and plain-text files and save it in place, write on any file with a pen, and export your writing as a PDF or an image.\n\nIt was founded and developed by Eng. Hossam Megahed using artificial intelligence and Prompt Engineering, without manually writing a single line of code.\n\nNot supported: video and audio. The app does not open or play them.\n\nThe app works without internet. Storage permission is for opening your files and saving them back to your device; internet permission is used only to check for updates. Your files stay on your device and are not uploaded anywhere."
       },
       "categories": [
         "productivity",
         "documents"
       ],
       "logo": "assets/hstein-logo.jpg",
-      "version": "2.6",
-      "versionCode": 26,
+      "version": "2.7",
+      "versionCode": 27,
       "size": 292146,
       "released": "2026-12-25",
       "updated": "2026-12-25",
-      "file": "releases/H-Stein-2.6.apk",
-      "fileName": "H-Stein-2.6.apk",
-      "sha256": "8f4ffdc13fd45bb4742b7f1e9eed636dcc1d8802ba4685dc2433da25490d6951",
+      "file": "releases/H-Stein-Viewer-2.7.apk",
+      "fileName": "H-Stein-Viewer-2.7.apk",
+      "sha256": "00439052dd7a71bed4c6c5304157db937576f3fc4a49153bd79109d39098f9be",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -154,17 +159,31 @@
       },
       "whatsNew": {
         "ar": [
-          "الاسم الجديد H.Stein، مع لوغو وهوية بصرية جديدة للتطبيق",
-          "أيقونة جديدة عند 48 و72dp",
-          "شاشة البداية و«عن التطبيق» بالاسم واللوغو الجديد"
+          "اسم التطبيق صار H.Stein Viewer في كل شاشاته",
+          "الاسم الجديد على شاشة البداية و«عن التطبيق»"
         ],
         "en": [
-          "The new name H.Stein, with a new logo and visual identity",
-          "A new app icon at 48 and 72dp",
-          "Splash and About now carry the new name and logo"
+          "The app is now H.Stein Viewer on every screen",
+          "The new name on the splash and in About"
         ]
       },
       "history": [
+        {
+          "version": "2.6",
+          "date": "2026-12-25",
+          "notes": {
+            "ar": [
+              "الاسم الجديد H.Stein Viewer، مع لوغو وهوية بصرية جديدة للتطبيق",
+              "أيقونة جديدة عند 48 و72dp",
+              "شاشة البداية و«عن التطبيق» بالاسم واللوغو الجديد"
+            ],
+            "en": [
+              "The new name H.Stein Viewer, with a new logo and visual identity",
+              "A new app icon at 48 and 72dp",
+              "Splash and About now carry the new name and logo"
+            ]
+          }
+        },
         {
           "version": "2.5",
           "date": "2026-12-25",
@@ -199,12 +218,12 @@
           "notes": {
             "ar": [
               "التطبيق صار يفحص التحديثات بنفسه: لما ينزل إصدار جديد على الموقع، بيخبرك وبيعطيك زر تنزيل",
-              "رابط مباشر لموقع Eng.H Apps من داخل التطبيق",
+              "رابط مباشر لموقع Stein Apps من داخل التطبيق",
               "زر «فحص التحديثات» في الإعدادات، لو حبيت تتأكد بنفسك بأي وقت"
             ],
             "en": [
               "The app now checks for updates itself: when a new version is published on the site, it tells you and offers a download button",
-              "A direct link to the Eng.H Apps site from inside the app",
+              "A direct link to the Stein Apps site from inside the app",
               "A \"Check for updates\" button in Settings, so you can check any time yourself"
             ]
           }
@@ -278,36 +297,36 @@
       },
       "screenshots": [
         {
-          "src": "assets/shots/hstein-26-splash.webp",
+          "src": "assets/shots/hstein-27-splash.webp",
           "cap": {
-            "ar": "شاشة البداية بالهوية الجديدة: شعار H.Stein، وتحته «All File Viewer» و«Created by Eng. Hossam Megahed, Proudly Egyptian»",
-            "en": "The new-identity splash: the H.Stein mark, then \"All File Viewer\" and \"Created by Eng. Hossam Megahed, Proudly Egyptian\""
+            "ar": "شاشة البداية بالاسم الجديد: شعار H.Stein Viewer، وتحته H.Stein Viewer و«All File Viewer»",
+            "en": "The splash with the new name: the H.Stein Viewer mark, then H.Stein Viewer and \"All File Viewer\""
           }
         },
         {
-          "src": "assets/shots/hstein-26-home.webp",
+          "src": "assets/shots/hstein-27-home.webp",
           "cap": {
-            "ar": "الشاشة الرئيسية: زر فتح ملف، بحث، مرشّحات النوع، ثم المفضلة وآخر الملفات",
-            "en": "Home: open a file, search, type filters, then starred and recent files"
+            "ar": "الشاشة الرئيسية باسم H.Stein Viewer، مع زر فتح ملف والبحث ومرشّحات النوع والمفضلة وآخر الملفات",
+            "en": "Home under the H.Stein Viewer name, with open a file, search, type filters, starred and recent files"
           }
         },
         {
-          "src": "assets/shots/hstein-26-about.webp",
+          "src": "assets/shots/hstein-27-about.webp",
           "cap": {
-            "ar": "ورقة «عن التطبيق»: الوصف الشامل بصيغ الملفات المدعومة، وجدول تفاصيل الملف، والإصدار 2.6",
-            "en": "The About sheet: the universal description with the supported formats, the file details table, and version 2.6"
+            "ar": "ورقة «عن التطبيق»: الاسم الجديد والوصف الشامل بصيغ الملفات المدعومة، والإصدار 2.7",
+            "en": "The About sheet: the new name, the universal description with the supported formats, and version 2.7"
           }
         },
         {
-          "src": "assets/shots/hstein-26-icon.webp",
+          "src": "assets/shots/hstein-icon.webp",
           "cap": {
-            "ar": "الأيقونة الجديدة للتطبيق عند 48 و72dp",
-            "en": "The new app icon at 48 and 72dp"
+            "ar": "أيقونة التطبيق عند 48 و72dp",
+            "en": "The app icon at 48 and 72dp"
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v2.6/H-Stein-2.6.apk",
-      "releasePrefix": "H-Stein-"
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v2.7/H-Stein-Viewer-2.7.apk",
+      "releasePrefix": "H-Stein-Viewer-"
     },
     {
       "id": "hos-ai",
