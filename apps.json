@@ -114,14 +114,14 @@
         "documents"
       ],
       "logo": "assets/hos-viewer-logo.jpg",
-      "version": "2.3",
-      "versionCode": 23,
+      "version": "2.4",
+      "versionCode": 24,
       "size": 193406,
       "released": "2026-12-25",
       "updated": "2026-12-25",
-      "file": "releases/HosViewer-2.3.apk",
-      "fileName": "HosViewer-2.3.apk",
-      "sha256": "4d057fe603ab7746a26fff9e94b3c0eff7c0dc4926c1baeef1bc1b5b627e05f9",
+      "file": "releases/HosViewer-2.4.apk",
+      "fileName": "HosViewer-2.4.apk",
+      "sha256": "9c70c357afc6b40fa419604b7a8aacda0cdbe9d3229283bcb1ce7cfba317fff0",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -149,17 +149,29 @@
       },
       "whatsNew": {
         "ar": [
-          "التطبيق صار يفحص التحديثات بنفسه: لما ينزل إصدار جديد على الموقع، بيخبرك وبيعطيك زر تنزيل",
-          "رابط مباشر لموقع Eng.H Apps من داخل التطبيق",
-          "زر «فحص التحديثات» في الإعدادات، لو حبيت تتأكد بنفسك بأي وقت"
+          "عدّاد كلمات «تفاصيل الملف» صار يعطي نفس الرقم من أي مكان تفتحه منه — كان يعطي 55 من القارئ و36 من «عن التطبيق»"
         ],
         "en": [
-          "The app now checks for updates itself: when a new version is published on the site, it tells you and offers a download button",
-          "A direct link to the Eng.H Apps site from inside the app",
-          "A \"Check for updates\" button in Settings, so you can check any time yourself"
+          "The file-details word count is now the same wherever you open it from — it used to report 55 from the reader and 36 from About"
         ]
       },
       "history": [
+        {
+          "version": "2.3",
+          "date": "2026-12-25",
+          "notes": {
+            "ar": [
+              "التطبيق صار يفحص التحديثات بنفسه: لما ينزل إصدار جديد على الموقع، بيخبرك وبيعطيك زر تنزيل",
+              "رابط مباشر لموقع Eng.H Apps من داخل التطبيق",
+              "زر «فحص التحديثات» في الإعدادات، لو حبيت تتأكد بنفسك بأي وقت"
+            ],
+            "en": [
+              "The app now checks for updates itself: when a new version is published on the site, it tells you and offers a download button",
+              "A direct link to the Eng.H Apps site from inside the app",
+              "A \"Check for updates\" button in Settings, so you can check any time yourself"
+            ]
+          }
+        },
         {
           "version": "2.2",
           "date": "2026-12-25",
@@ -229,38 +241,45 @@
       },
       "screenshots": [
         {
-          "src": "assets/shots/hos-viewer-home.webp",
+          "src": "assets/shots/hos-viewer-24-home.webp",
           "cap": {
-            "ar": "الشاشة الرئيسية",
-            "en": "Home"
+            "ar": "الشاشة الرئيسية: فتح ملف، بحث، مرشّحات النوع، المفضلة وآخر الملفات",
+            "en": "Home: open a file, search, type filters, starred and recent files"
           }
         },
         {
-          "src": "assets/shots/hos-viewer-tools.webp",
+          "src": "assets/shots/hos-viewer-24-reader.webp",
           "cap": {
-            "ar": "أدوات القارئ",
-            "en": "Reader tools"
+            "ar": "مستند ODT مفتوح في القارئ مع شريط أدواته",
+            "en": "An ODT document open in the reader, with its toolbar"
           }
         },
         {
-          "src": "assets/shots/hos-viewer-file-details.webp",
+          "src": "assets/shots/hos-viewer-24-tools.webp",
           "cap": {
-            "ar": "تفاصيل الملف",
-            "en": "File details"
+            "ar": "أدوات الملف: التفاصيل، الطباعة أو الحفظ PDF، التحويل إلى PDF، الدمج، والصفحات كصور",
+            "en": "File tools: details, print or save as PDF, convert to PDF, merge, and pages as images"
           }
         },
         {
-          "src": "assets/shots/hos-viewer-about.webp",
+          "src": "assets/shots/hos-viewer-24-details.webp",
           "cap": {
-            "ar": "عن التطبيق مع ملف مفتوح",
-            "en": "About, with a document open"
+            "ar": "تفاصيل الملف: النوع والحجم بالبايت والصفحات والفقرات والكلمات والأسطر والحروف وخطوط القلم والعلامات",
+            "en": "File details: type, size in bytes, pages, paragraphs, words, lines, characters, pen strokes and bookmarks"
           }
         },
         {
-          "src": "assets/shots/hos-viewer-founder.webp",
+          "src": "assets/shots/hos-viewer-24-online.webp",
           "cap": {
-            "ar": "صفحة المؤسس",
-            "en": "Founder page"
+            "ar": "الإعدادات، قسم أونلاين: فحص التحديثات ورابط موقع Eng.H Apps",
+            "en": "Settings, the Online section: update check and the Eng.H Apps site link"
+          }
+        },
+        {
+          "src": "assets/shots/hos-viewer-24-about.webp",
+          "cap": {
+            "ar": "عن التطبيق: الوصف وجدول تفاصيل الملف، والإصدار 2.4",
+            "en": "About: the description, the file details table, and version 2.4"
           }
         }
       ]
