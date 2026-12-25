@@ -527,6 +527,35 @@
   }
 
   /* ---------------- boot ---------------- */
+  /* ---------------- light scroll reveal (once, transform + opacity only) ---------------- */
+  function initReveal() {
+    try {
+      if (!("IntersectionObserver" in window)) return;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var els = Array.prototype.slice.call(document.querySelectorAll(
+        ".section, .stats, .slogan-band, .founder-band, .app-hero, .detail-grid, .two-col > .panel, .foot-grid > div"));
+      if (!els.length) return;
+      var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) { entries[i].target.classList.add("in"); io.unobserve(entries[i].target); }
+        }
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+      els.forEach(function (el, i) {
+        el.classList.add("rv");
+        el.style.transitionDelay = (Math.min(i, 3) * 60) + "ms";
+        io.observe(el);
+      });
+      // Failsafe: if the observer misses elements that are already on screen, show them anyway.
+      setTimeout(function () {
+        els.forEach(function (el) {
+          if (el.classList.contains("in")) return;
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.94 && r.bottom > 0) el.classList.add("in");
+        });
+      }, 1200);
+    } catch (e) {}
+  }
+
   function boot() {
     state.lang = detectLang();
     state.theme = detectTheme();
@@ -561,6 +590,8 @@
 
     applyLang(state.lang, false);
     loadData().then(function () { render(); });
+
+    initReveal();
 
     var year = document.getElementById("year");
     if (year) year.textContent = String(new Date().getFullYear());
