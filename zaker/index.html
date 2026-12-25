@@ -113,6 +113,21 @@ html[data-theme="dark"] .verse .q{color:var(--gold-2)}
   opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
 #r-bar.show{opacity:1;transform:none;pointer-events:auto}
 #r-bar .btn{padding:11px}
+#a-bar{position:fixed;left:14px;right:14px;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 72px);z-index:46;
+  display:none;gap:6px;align-items:center;padding:7px;border-radius:16px;
+  background:color-mix(in srgb,var(--card) 96%,transparent);border:1px solid var(--line);
+  box-shadow:0 8px 24px rgba(16,28,25,.2);backdrop-filter:blur(8px)}
+#a-bar.show{display:flex}
+#a-bar .ab{width:38px;height:38px;flex:0 0 38px;border-radius:11px;display:grid;place-items:center;background:rgba(24,91,70,.10);color:var(--ink)}
+#a-bar .ab.main{background:var(--green);color:#fff}
+html[data-theme="dark"] #a-bar .ab{background:rgba(143,199,177,.12);color:#eef2ee}
+html[data-theme="dark"] #a-bar .ab.main{background:var(--green);color:#fff}
+#a-bar .meta{flex:1;min-width:0;font-size:11.5px;line-height:1.4;overflow:hidden}
+#a-bar .meta b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#a-bar .meta span{color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#a-bar .sp{flex:0 0 auto;font-size:12px;font-weight:700;padding:7px 9px;border-radius:10px;background:rgba(182,152,80,.18);color:var(--gold)}
+.ay.on{background:#FFF3C4;border-radius:8px;box-shadow:0 0 0 4px #FFF3C4;transition:background .2s}
+html[data-theme="dark"] .ay.on{background:#3A3320;box-shadow:0 0 0 4px #3A3320;color:#f8f0d8}
 #nav{position:fixed;left:0;right:0;bottom:0;z-index:40;height:calc(var(--nav-h) + env(safe-area-inset-bottom));
   padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(4,1fr);
   background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
@@ -150,7 +165,8 @@ html[data-theme="dark"] #nav button.on{color:var(--gold-2)}
 .muted{color:var(--muted);font-size:12.5px}
 .center{text-align:center}
 .btn{display:block;width:100%;padding:14px;border-radius:14px;background:var(--green);color:#fff;font-weight:700;text-align:center}
-.btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+.btn.ghost{background:rgba(24,91,70,.07);color:var(--ink);border:1.5px solid rgba(24,91,70,.34)}
+html[data-theme="dark"] .btn.ghost{background:rgba(143,199,177,.10);color:#eef2ee;border-color:rgba(143,199,177,.5)}
 .btn.gold{background:var(--gold);color:#1a1a1a}
 .seg{display:flex;background:rgba(24,91,70,.08);border-radius:12px;padding:3px;gap:3px}
 .seg button{flex:1;padding:8px;border-radius:9px;font-size:13px;color:var(--ink-2)}
@@ -223,8 +239,17 @@ html[data-theme="dark"] .seg{background:rgba(255,255,255,.06)}
   <!-- reader -->
   <section class="view" id="v-read">
     <div class="topbar"><button class="icon-btn" data-back style="transform:scaleX(-1)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.4 7.2-4.8 4.8 4.8 4.8"/></svg></button><h1 id="r-title">—</h1>
+      <button class="icon-btn" id="r-play" aria-label="play"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 5.6 18.4 12 8.6 18.4V5.6Z"/></svg></button>
+      <button class="icon-btn" id="r-dl" aria-label="audio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.4v10.8m0 0 4-4m-4 4-4-4"/><path d="M5.4 18.4h13.2"/></svg></button>
       <button class="icon-btn" id="r-font">A</button></div>
     <div id="r-body" class="pad" style="padding-top:10px;padding-bottom:120px"></div>
+    <div id="a-bar">
+      <button class="ab" id="a-prev" aria-label="prev ayah"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.4 7.2-4.8 4.8 4.8 4.8"/></svg></button>
+      <button class="ab main" id="a-toggle" aria-label="play"></button>
+      <button class="ab" id="a-next" aria-label="next ayah"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.6 7.2 4.8 4.8-4.8 4.8"/></svg></button>
+      <div class="meta"><b id="a-rec">—</b><span id="a-sub">—</span></div>
+      <button class="sp" id="a-speed">1×</button>
+    </div>
     <div id="r-bar">
       <button class="btn ghost" id="r-prev">السابق</button>
       <button class="btn" id="r-book" style="display:none"></button>
@@ -345,7 +370,7 @@ html[data-theme="dark"] .seg{background:rgba(255,255,255,.06)}
 
 <script src="quran.js"></script>
 <script src="adhkar.js"></script>
-<script src="web.js?v=0.3.2"></script>
-<script src="app.js?v=0.3.2"></script>
+<script src="web.js?v=0.4.0"></script>
+<script src="app.js?v=0.4.0"></script>
 </body>
 </html>
