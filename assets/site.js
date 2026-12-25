@@ -464,11 +464,7 @@
     var root = document.getElementById("appRoot");
     if (!root) return;
     if (!app) {
-      root.textContent = "";
-      root.appendChild(el("h1", null, t("notFound")));
-      var back = el("a", "btn btn-ghost", t("browse"));
-      back.href = "apps.html";
-      root.appendChild(back);
+      location.replace("apps.html");
       return;
     }
     document.title = loc(app.name) + " · Stein Apps";
