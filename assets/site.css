@@ -251,3 +251,12 @@ html[data-lang="ar"] .blk[data-lang-block="en"], html[data-lang="en"] .blk[data-
   .stats{grid-template-columns:repeat(2,1fr)}
   .hero{padding-top:36px}
 }
+
+/* ---------- hero media ---------- */
+.hero{display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:46px; align-items:center}
+.hero-media img{width:100%; height:auto; border-radius:26px; display:block; box-shadow:0 26px 70px rgba(0,140,255,.26)}
+html[data-theme="light"] .hero-media img{box-shadow:0 24px 56px rgba(6,21,37,.16)}
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr); gap:26px}
+  .hero-media{max-width:520px; margin-inline:auto}
+}

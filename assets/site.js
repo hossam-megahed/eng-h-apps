@@ -107,6 +107,10 @@
       var v = node.getAttribute("data-" + lang + "-label");
       if (v != null) node.setAttribute("aria-label", v);
     });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ar-alt][data-en-alt]"), function (node) {
+      var a = node.getAttribute("data-" + lang + "-alt");
+      if (a != null) node.setAttribute("alt", a);
+    });
     Array.prototype.forEach.call(document.querySelectorAll("[data-ar-placeholder][data-en-placeholder]"), function (node) {
       var v = node.getAttribute("data-" + lang + "-placeholder");
       if (v != null) node.setAttribute("placeholder", v);
