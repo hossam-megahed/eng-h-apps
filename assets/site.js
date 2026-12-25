@@ -17,7 +17,7 @@
       loadError: "ما قدرنا نحمّل قائمة التطبيقات. حدّث الصفحة وحاول مرة تانية.",
       notFound: "ما لقينا هالتطبيق.", all: "الكل", whatsNew: "ما الجديد", features: "المزايا",
       history: "سجل الإصدارات", install: "طريقة التثبيت", about: "عن التطبيق", privacy: "سياسة الخصوصية",
-      screenshots: "صور من التطبيق", downloads: "تنزيل", visits: "زيارة", browse: "تصفّح كل التطبيقات", latest: "أحدث الإصدارات", featured: "تطبيق مميّز",
+      screenshots: "صور من التطبيق", downloads: "تنزيل", visits: "زيارة", beta: "نسخة تجريبية", browse: "تصفّح كل التطبيقات", latest: "أحدث الإصدارات", featured: "تطبيق مميّز",
       appCount: function (n) { return n === 1 ? "تطبيق واحد" : n + " تطبيقات"; },
       counts: { apps: ["تطبيق", "تطبيق واحد", "تطبيقان", "تطبيقات", "تطبيقاً"], releases: ["إصدار", "إصدار واحد", "إصداران", "إصدارات", "إصداراً"], categories: ["قسم", "قسم واحد", "قسمان", "أقسام", "قسماً"], languages: ["لغة", "لغة واحدة", "لغتان", "لغات", "لغة"] }
     },
@@ -30,7 +30,7 @@
       loadError: "Could not load the app list. Refresh and try again.",
       notFound: "App not found.", all: "All", whatsNew: "What's new", features: "Features",
       history: "Version history", install: "How to install", about: "About this app", privacy: "Privacy policy",
-      screenshots: "Screenshots", downloads: "downloads", visits: "visits", browse: "Browse all apps", latest: "Latest releases", featured: "Featured app",
+      screenshots: "Screenshots", downloads: "downloads", visits: "visits", beta: "Beta", browse: "Browse all apps", latest: "Latest releases", featured: "Featured app",
       appCount: function (n) { return n === 1 ? "1 app" : n + " apps"; },
       counts: { apps: ["App", "App", "Apps", "Apps", "Apps"], releases: ["Release", "Release", "Releases", "Releases", "Releases"], categories: ["Category", "Category", "Categories", "Categories", "Categories"], languages: ["Language", "Language", "Languages", "Languages", "Languages"] }
     }
@@ -175,6 +175,7 @@
     card.appendChild(desc);
 
     var meta = el("p", "meta");
+    if (app.beta) meta.appendChild(el("span", "pill pill-beta", t("beta")));
     if (app.version) meta.appendChild(el("span", "pill", t("version") + " " + app.version));
     if (app.size) meta.appendChild(el("span", "pill", fmtSize(app.size)));
     if (app.updated) meta.appendChild(el("span", "pill", t("updated") + " " + fmtDate(app.updated)));
@@ -483,6 +484,7 @@
     head.appendChild(el("h1", null, loc(app.name)));
     if (app.tagline) head.appendChild(el("p", "tagline", loc(app.tagline)));
     var facts = el("div", "facts");
+    if (app.beta) facts.appendChild(el("span", "pill pill-beta", t("beta")));
     if (app.version) facts.appendChild(el("span", "pill", t("version") + " " + app.version));
     if (app.size) facts.appendChild(el("span", "pill", fmtSize(app.size)));
     if (app.updated) facts.appendChild(el("span", "pill", t("updated") + " " + fmtDate(app.updated)));

@@ -285,6 +285,147 @@
       ],
       "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v2.4/HosViewer-2.4.apk",
       "releasePrefix": "HosViewer-"
+    },
+    {
+      "id": "hos-ai",
+      "name": {
+        "ar": "Hos AI",
+        "en": "Hos AI"
+      },
+      "beta": true,
+      "tagline": {
+        "ar": "مساعد واحد. ذكاء بلا حدود.",
+        "en": "One assistant. Intelligence without limits."
+      },
+      "shortDesc": {
+        "ar": "مساعد ذكاء اصطناعي بمحادثات على شكل نوافذ: كل موضوع نافذة مستقلة، والمهام محفوظة على جهازك، والذكاء عبر Gemini بمفتاحك أنت.",
+        "en": "An AI assistant built around windows: one window per topic, tasks stored on your device, and the intelligence comes from Gemini with your own key."
+      },
+      "longDesc": {
+        "ar": "Hos AI مساعد ذكاء اصطناعي بفكرة مختلفة: كل موضوع بتحكي فيه بيفتح نافذة لحاله، والنوافذ بتفضل محفوظة على جهازك، فبتقراها وتتنقل بينها حتى بدون إنترنت.\n\nالذكاء بيجي من Gemini، وبمفتاحك إنت: بتحط المفتاح مرة واحدة في الإعدادات، والتطبيق بيستخدمه هو بس لما تبعت رسالة. ما في حساب، ولا تسجيل دخول، ولا مزامنة، ولا سيرفر خاص فينا يخزّن محادثاتك.\n\nالمهام كذلك محلية: بتتخزن على الجهاز، وبتشتغل بلا إنترنت، وبتتربط بالنافذة اللي إنت منها.\n\nأسّسه وطوّره المهندس حسام مجاهد بالذكاء الاصطناعي وهندسة الأوامر.\n\nملاحظة صريحة: النسخة دي تجريبية، ولسا ما اتثبتت على جهاز مستخدم حقيقي غير جهاز المطوّر، فاعتبرها تحت التجربة.",
+        "en": "Hos AI is an AI assistant built on a different idea: every topic you talk about opens its own window, and the windows stay saved on your device, so you can read them and move between them even without internet.\n\nThe intelligence comes from Gemini, with your own key: you enter the key once in Settings, and the app uses it only when you send a message. There is no account, no sign-in, no sync, and no server of ours storing your conversations.\n\nTasks are local too: stored on the device, working offline, and linked to the window they came from.\n\nIt was founded and developed by Eng. Hossam Megahed using artificial intelligence and prompt engineering.\n\nAn honest note: this is a beta. It has not yet been installed on a real user's device beyond the developer's own, so treat it as under test."
+      },
+      "categories": [
+        "ai",
+        "productivity"
+      ],
+      "logo": "assets/hos-ai-logo.jpg",
+      "version": "0.4",
+      "versionCode": 4,
+      "size": 185478,
+      "released": "2026-12-25",
+      "updated": "2026-12-25",
+      "file": "releases/HosAI-0.4.apk",
+      "fileName": "HosAI-0.4.apk",
+      "sha256": "9d9e1e8fd6662e3363445462c7c099e5bc9d7935d156bcf027901329eb49586d",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v0.4/HosAI-0.4.apk",
+      "releasePrefix": "HosAI-",
+      "os": {
+        "ar": "أندرويد 6.0 وأحدث",
+        "en": "Android 6.0 and newer"
+      },
+      "featured": false,
+      "features": {
+        "ar": [
+          "كل موضوع نافذة مستقلة، والنوافذ محفوظة على جهازك وتتقرا بدون إنترنت",
+          "الذكاء عبر Gemini بمفتاحك أنت، يُحفظ مشفّراً على الجهاز",
+          "المهام محلية: تُخزّن على الجهاز وتعمل بلا إنترنت وتتربط بالنافذة",
+          "اختيار موديل Gemini من الإعدادات",
+          "واجهة عربية وإنجليزية، ووضع ليلي ونهاري",
+          "رمز حماية اختياري لفتح التطبيق",
+          "لا حساب، ولا تسجيل دخول، ولا مزامنة"
+        ],
+        "en": [
+          "One window per topic; the windows are saved on your device and readable offline",
+          "The intelligence comes from Gemini with your own key, stored encrypted on the device",
+          "Tasks are local: stored on the device, working offline, linked to their window",
+          "Choose the Gemini model in Settings",
+          "Arabic and English interface, light and dark",
+          "Optional app lock",
+          "No account, no sign-in, no sync"
+        ]
+      },
+      "whatsNew": {
+        "ar": [
+          "أول نسخة تجريبية منشورة على الموقع: نوافذ المواضيع، والمهام المحلية، والذكاء عبر Gemini بمفتاح المستخدم"
+        ],
+        "en": [
+          "The first beta published on the site: topic windows, local tasks, and Gemini with the user's own key"
+        ]
+      },
+      "history": [],
+      "requirements": {
+        "ar": [
+          "أندرويد 6.0 (API 23) وأحدث",
+          "مفتاح Gemini خاص فيك، يُدخل من إعدادات التطبيق",
+          "اتصال إنترنت وقت إرسال الرسائل إلى Gemini؛ قراءة النوافذ والمهام تعمل بدونه",
+          "مساحة فارغة حوالي 181 كيلوبايت"
+        ],
+        "en": [
+          "Android 6.0 (API 23) and newer",
+          "Your own Gemini key, entered in the app's settings",
+          "Internet while sending messages to Gemini; reading windows and tasks works without it",
+          "About 181 KB of free space"
+        ]
+      },
+      "install": {
+        "ar": [
+          "نزّل ملف APK من الزر أعلاه.",
+          "افتح الملف من إشعار التنزيل أو من مجلد التنزيلات.",
+          "إذا طلب الجهاز السماح بالتركيب من مصدر غير معروف، فعّل الإذن للتطبيق الذي تفتح منه الملف، ثم أكمل.",
+          "افتح التطبيق، وحط مفتاح Gemini من الإعدادات، وبعدها جرّب «اختبار»."
+        ],
+        "en": [
+          "Download the APK from the button above.",
+          "Open the file from the download notification or your Downloads folder.",
+          "If Android asks about installing from an unknown source, allow it for the app you opened the file from, then continue.",
+          "Open the app, enter your Gemini key in Settings, then use the test button."
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "assets/shots/hos-ai-04-splash.webp",
+          "cap": {
+            "ar": "شاشة البداية: شعار Hos AI واسم التطبيق وشعاره النصي",
+            "en": "Splash screen: the Hos AI mark, the app name and its tagline"
+          }
+        },
+        {
+          "src": "assets/shots/hos-ai-04-topics.webp",
+          "cap": {
+            "ar": "قائمة المواضيع: كل موضوع نافذة، مع حالة الاتصال وشرائح Gemini والمهام",
+            "en": "Topics list: one window per topic, with connection state and the Gemini and tasks chips"
+          }
+        },
+        {
+          "src": "assets/shots/hos-ai-04-window.webp",
+          "cap": {
+            "ar": "نافذة موضوع «خطة الأسبوع»: الرسائل، وشريط الكتابة، وتنبيه أن Gemini محتاج مفتاح",
+            "en": "A topic window (\"خطة الأسبوع\"): the messages, the composer, and the note that Gemini needs a key"
+          }
+        },
+        {
+          "src": "assets/shots/hos-ai-04-tasks.webp",
+          "cap": {
+            "ar": "المهام: محفوظة على الجهاز وتعمل بلا إنترنت، مع النوافذ المفتوحة",
+            "en": "Tasks: stored on the device and working offline, with the open windows listed"
+          }
+        },
+        {
+          "src": "assets/shots/hos-ai-04-taskwin.webp",
+          "cap": {
+            "ar": "نافذة مهمة: التفاصيل والتكرار والنافذة المرتبطة، وأزرار فتح النافذة وتعديل المهمة",
+            "en": "A task window: details, repeat, the linked window, and the open-window and edit-task buttons"
+          }
+        },
+        {
+          "src": "assets/shots/hos-ai-04-settings.webp",
+          "cap": {
+            "ar": "الإعدادات: مفتاح Gemini واختيار الموديل، والمظهر واللغة، ورمز الحماية",
+            "en": "Settings: the Gemini key and model choice, appearance and language, and the app lock"
+          }
+        }
+      ]
     }
   ]
 }

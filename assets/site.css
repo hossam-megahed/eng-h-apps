@@ -87,6 +87,7 @@ p{margin:0 0 1em}
 .stat{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px)}
 .stat b{display:block; font-size:1.9rem; line-height:1.1; letter-spacing:-.02em}
 .stat span{color:var(--muted); font-size:.86rem}
+.pill-beta{background:rgba(255,176,32,.14); border-color:rgba(255,176,32,.45); color:#FFB020}
 .dl-count{color:var(--muted); font-size:.8rem; flex-basis:100%; margin-top:6px; white-space:nowrap}
 
 /* ---------- sections ---------- */
