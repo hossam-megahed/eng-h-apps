@@ -1,8 +1,8 @@
-/* Zaker PWA service worker — offline first */
-var CACHE = 'zaker-v1';
+/* Zaker PWA service worker — network-first for pages, cache-first for assets */
+var CACHE = 'zaker-v040';
 var FILES = [
   './', 'index.html', 'app.js', 'web.js', 'quran.js', 'adhkar.js',
-  'assets/logo.webp', 'assets/fonts/amiri-quran.woff2',
+  'assets/logo.webp', 'assets/fonts/amiri-quran.woff2', 'stein.webp',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];
 self.addEventListener('install', function (e) {
@@ -18,6 +18,16 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('index.html')) {
+    e.respondWith(
+      fetch(req).then(function (res) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        return res;
+      }).catch(function () { return caches.match(req).then(function (h) { return h || caches.match('index.html'); }); })
+    );
+    return;
+  }
   e.respondWith(
     caches.match(req).then(function (hit) {
       if (hit) return hit;
