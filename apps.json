@@ -847,16 +847,16 @@
     {
       "id": "stein-browser",
       "name": {
-        "ar": "Stein Browser",
-        "en": "Stein Browser"
+        "ar": "Stein Browser Lite",
+        "en": "Stein Browser Lite"
       },
       "tagline": {
         "ar": "سريع. ذكي. آمن.",
         "en": "Fast. Smart. Secure."
       },
       "shortDesc": {
-        "ar": "متصفح أندرويد بواجهة أصلية: تبويبات وتصفح خفي، Stein Shield لحجب الإعلانات والمتتبعات، كارت طقس للمدينة في الشاشة الرئيسية، وضع قراءة وسطح مكتب وLite، بحث داخل الصفحة، حفظ PDF ولقطة صفحة، مدير تحميلات بإشعارات، و6 محركات بحث — عربي وإنجليزي.\n\nتم تطوير هذا التطبيق بهندسة الأوامر (Prompt Engineering) — دون كتابة سطر كود واحد.",
-        "en": "An Android browser with a native UI: tabs and incognito, Stein Shield ad and tracker blocking, a weather card for your city on the home screen, reading mode, desktop and Lite modes, find in page, PDF export and page screenshots, a download manager with notifications, and 6 search engines — Arabic and English.\n\nBuilt with prompt engineering — not a single line of code written by hand."
+        "ar": "متصفح أندرويد بواجهة أصلية: تبويبات وتصفح خفي، Stein Shield لحجب الإعلانات والمتتبعات، كارت طقس للمدينة في الشاشة الرئيسية، وضع قراءة وسطح مكتب وLite، بحث داخل الصفحة، حفظ PDF ولقطة صفحة، مدير تحميلات بإشعارات، و6 محركات بحث — عربي وإنجليزي.\n\nتم تطوير هذا التطبيق بهندسة الأوامر (Prompt Engineering) — دون كتابة سطر كود واحد.\n\nالنسخة الخفيفة: 259 كيلوبايت فقط، واجهة أندرويد أصلية فوق WebView.",
+        "en": "An Android browser with a native UI: tabs and incognito, Stein Shield ad and tracker blocking, a weather card for your city on the home screen, reading mode, desktop and Lite modes, find in page, PDF export and page screenshots, a download manager with notifications, and 6 search engines — Arabic and English.\n\nBuilt with prompt engineering — not a single line of code written by hand.\n\nThe lightweight build: only 259 KB, a native Android UI over WebView."
       },
       "longDesc": {
         "ar": "Stein Browser متصفح أندرويد بواجهة أصلية مبنية بـJava فوق محرك Android System WebView (Chromium المدمج في النظام) — مش تغليف لصفحة ويب.\n\nالتبويبات: تبويبات متعددة بعدّاد وقائمة وإغلاق، تبويب خفي مش بيسجّل في السجل، وضع سطح المكتب، واستعادة التبويبات المغلقة.\n\nStein Shield: قائمة حجب محلية مدمجة (أكثر من 3500 دومين إعلانات ومتتبعات)، منع النوافذ المنبثقة، وHTTPS-Only، وحذف الكوكيز والسجل.\n\nالقراءة والتصفح: وضع قراءة يستخرج نص المقال، Lite Mode بيمنع تحميل الصور، بحث داخل الصفحة، مشاركة الصفحة، حفظ PDF، ولقطة صفحة كاملة.\n\nالطقس: كارت في الشاشة الرئيسية فيه المدينة ودرجة الحرارة والحالة وتوقّع اليوم، بيتحدّث تلقائيًا (كاش 30 دقيقة) من Open-Meteo، والمدينة إما من GPS بإذنك أو تختارها يدويًا من الإعدادات.\n\nالإشعارات: قناة إشعارات حقيقية لانتهاء التحميل، وطلب إذن الإشعارات على أندرويد 13+.\n\nالإعدادات: مظهر فاتح/غامق/تلقائي، لغة عربية وإنجليزية كاملة مع اتجاه RTL، 6 محركات بحث، إدارة التحميلات، شاشة المطوّر والتواصل، سياسة الخصوصية، وتراخيص المصادر المفتوحة.\n\nملاحظة صريحة: التطبيق واجهة أندرويد أصلية فوق محرك WebView المدمج في النظام — مش بناء مستقل لمحرك Chromium. ومش في 0.1.0: Stein AI، المزامنة، مدير كلمات المرور، الترجمة، PiP، وقسم الأخبار.",
@@ -989,6 +989,108 @@
           "size": 237587,
           "sha256": "715417c0f7a013cf9912317cbacdab13bd31b6c9517bfc96ca83e4b596b3b015",
           "file": "releases/SteinBrowser-0.1.0.apk"
+        }
+      ]
+    },
+    {
+      "id": "stein-browser-chromium",
+      "name": {
+        "ar": "Stein Browser",
+        "en": "Stein Browser"
+      },
+      "tagline": {
+        "ar": "متصفح كامل بمحرك Chromium — سريع. ذكي. آمن.",
+        "en": "A full Chromium browser — Fast. Smart. Secure."
+      },
+      "shortDesc": {
+        "ar": "متصفح بمحرك Chromium كامل مبني على Cromite مفتوح المصدر (GPLv3)، مُعاد تلبيسه بهوية Stein Apps: حجب إعلانات ومتتبعات مدمج، وضع ليلي، تبويبات، ترجمة، وحماية تتبع — بنفس قوة كروم. الحجم 309 ميجابايت لأن المحرك مضمّن جوّه التطبيق.\n\nتم تطوير هذا التطبيق بهندسة الأوامر (Prompt Engineering) — دون كتابة سطر كود واحد.",
+        "en": "A browser with a full Chromium engine built on the open-source Cromite project (GPLv3), rebranded for Stein Apps: built-in ad and tracker blocking, dark mode, tabs, translation and tracking protection — the full power of Chromium. 309 MB because the engine ships inside the app.\n\nBuilt with prompt engineering — not a single line of code written by hand."
+      },
+      "longDesc": {
+        "ar": "Stein Browser (Chromium) مبني على Cromite — نسخة Chromium مفتوحة المصدر بترخيص GPLv3 — ومُعاد تلبيسه بالكامل بهوية Stein Apps: الاسم والأيقونة والنصوص. الكود نفسه لم يُعدّل.\n\nإيه اللي جوّاه: محرك Chromium كامل (نفس عائلة كروم) بميزاته الأصلية — حجب إعلانات ومتتبعات مدمج، حماية من البصمة الرقمية، وضع ليلي، إدارة تبويبات ومجموعات، ترجمة صفحات، تصفح خفي، مدير تحميلات، وقراءة أوفلاين.\n\nالحجم: 309 ميجابايت لأن محرك Chromium مضمّن داخل التطبيق (مش معتمد على WebView النظام).\n\nمهم: التحديثات يدوية — كل إصدار جديد من Cromite يُعاد تلبيسه وننشره من جديد. التطبيق موقّع بمفتاح Stein Apps، فمحدّث Cromite الذاتي مش شغال، وممكن Play Protect ينبّه إن التطبيق معدّل.\n\nالسورس المطابق: https://github.com/uazo/cromite عند الإصدار v153.0.8010.37، والتغييرات موثّقة في ملف السورس المرفق بالـrelease (BUILD.md وCHANGES.md) بترخيص GPLv3.\n\nتم تطوير التلبيس بهندسة الأوامر (Prompt Engineering) — دون كتابة سطر كود واحد.",
+        "en": "Stein Browser (Chromium) is built on Cromite — an open-source Chromium fork under GPLv3 — and fully rebranded for Stein Apps: name, icon and text. The code itself is unmodified.\n\nWhat you get: a full Chromium engine (the same family as Chrome) with its features — built-in ad and tracker blocking, fingerprinting protection, dark mode, tabs and tab groups, page translation, incognito, a download manager and offline reading.\n\nSize: 309 MB because the Chromium engine ships inside the app instead of relying on the system WebView.\n\nImportant: updates are manual — each new Cromite release is rebranded and published again. The app is signed with the Stein Apps key, so Cromite's own updater does not work, and Play Protect may warn that the app has been modified.\n\nCorresponding source: https://github.com/uazo/cromite at v153.0.8010.37; the modifications are documented in the source archive attached to this release (BUILD.md and CHANGES.md) under GPLv3.\n\nThe rebranding was built with prompt engineering — not a single line of code written by hand."
+      },
+      "categories": [
+        "utilities",
+        "productivity"
+      ],
+      "logo": "assets/stein-browser-logo.webp",
+      "version": "153.0.8010.37",
+      "versionCode": 801003702,
+      "size": 324256739,
+      "released": "2026-12-25",
+      "updated": "2026-12-25",
+      "file": "releases/SteinBrowser-chromium-153.0.8010.37.apk",
+      "fileName": "SteinBrowser-chromium-153.0.8010.37.apk",
+      "sha256": "734c6a5171e14711ba4d67354d581b9302fbb6ae73cbec50bfdcaa5bc8dba4eb",
+      "os": {
+        "ar": "أندرويد 10 وأحدث (arm64)",
+        "en": "Android 10 and newer (arm64)"
+      },
+      "featured": true,
+      "features": {
+        "ar": [
+          "محرك Chromium كامل مضمّن (مبني على Cromite مفتوح المصدر، GPLv3)",
+          "حجب إعلانات ومتتبعات مدمج + حماية من البصمة الرقمية",
+          "وضع ليلي، تبويبات ومجموعات، تصفح خفي، ترجمة صفحات، قراءة أوفلاين",
+          "مدير تحميلات وإدارة صلاحيات المواقع",
+          "هوية Stein Apps: الاسم والأيقونة والنصوص",
+          "التحديثات يدوية — السورس المطابق منشور مع الـrelease"
+        ],
+        "en": [
+          "A full embedded Chromium engine (built on open-source Cromite, GPLv3)",
+          "Built-in ad and tracker blocking plus fingerprinting protection",
+          "Dark mode, tabs and tab groups, incognito, page translation, offline reading",
+          "A download manager and per-site permission control",
+          "Stein Apps identity: name, icon and text",
+          "Manual updates — the corresponding source ships with the release"
+        ]
+      },
+      "whatsNew": {
+        "ar": [
+          "أول إصدار: Cromite 153.0.8010.37 مُعاد تلبيسه باسم Stein Browser وأيقونته ونصوصه، بدون أي تغيير في الكود"
+        ],
+        "en": [
+          "First release: Cromite 153.0.8010.37 rebranded as Stein Browser with its icon and text, with no code changes"
+        ]
+      },
+      "requirements": {
+        "ar": [
+          "أندرويد 10 (API 29) أو أحدث",
+          "معمارية arm64-v8a",
+          "مساحة فاضية ~350 ميجابايت للتثبيت"
+        ],
+        "en": [
+          "Android 10 (API 29) or newer",
+          "arm64-v8a architecture",
+          "About 350 MB of free space to install"
+        ]
+      },
+      "install": {
+        "ar": [
+          "نزّل ملف APK (309 ميجا) واضغط عليه",
+          "اسمح بتثبيت التطبيقات من هذا المصدر لو طلب منك",
+          "لو ظهر تنبيه Play Protect عن تطبيق معدّل، اختر «تثبيت على أي حال»"
+        ],
+        "en": [
+          "Download the APK (309 MB) and tap it",
+          "Allow installing from this source if your phone asks",
+          "If Play Protect warns about a modified app, choose 'Install anyway'"
+        ]
+      },
+      "screenshots": [],
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/sb-chromium-v153.0.8010.37/SteinBrowser-chromium-153.0.8010.37.apk",
+      "sourceUrl": "https://github.com/uazo/cromite/tree/v153.0.8010.37-11507ac1061b5ea227806f5e84db5a57df6ccf6a",
+      "license": "GPLv3",
+      "releasePrefix": "SteinBrowser-chromium-",
+      "history": [
+        {
+          "version": "153.0.8010.37",
+          "versionCode": 801003702,
+          "date": "2026-12-25",
+          "size": 324256739,
+          "sha256": "734c6a5171e14711ba4d67354d581b9302fbb6ae73cbec50bfdcaa5bc8dba4eb",
+          "file": "releases/SteinBrowser-chromium-153.0.8010.37.apk"
         }
       ]
     }
