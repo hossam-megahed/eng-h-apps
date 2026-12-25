@@ -87,7 +87,7 @@ p{margin:0 0 1em}
 .stat{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px)}
 .stat b{display:block; font-size:1.9rem; line-height:1.1; letter-spacing:-.02em}
 .stat span{color:var(--muted); font-size:.86rem}
-.dl-count{color:var(--muted); font-size:.8rem; align-self:center; margin-inline-start:10px; white-space:nowrap}
+.dl-count{color:var(--muted); font-size:.8rem; flex-basis:100%; margin-top:6px; white-space:nowrap}
 
 /* ---------- sections ---------- */
 .section{padding:40px 0}
