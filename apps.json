@@ -673,14 +673,14 @@
         "education"
       ],
       "logo": "assets/zaker-logo.webp",
-      "version": "0.1.0",
-      "versionCode": 1,
-      "size": 509773,
+      "version": "0.2.0",
+      "versionCode": 3,
+      "size": 513869,
       "released": "2026-12-25",
       "updated": "2026-12-25",
-      "file": "releases/Zaker-0.1.0.apk",
-      "fileName": "Zaker-0.1.0.apk",
-      "sha256": "889b3bcaa4b5039b050551990527bc306385da73b1c278de8d3b23a127b10f44",
+      "file": "releases/Zaker-0.2.0.apk",
+      "fileName": "Zaker-0.2.0.apk",
+      "sha256": "4bbc4e081b8198f130a44615640a6dc875a2390cc56c5fefd4cf16c510e424d1",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -708,10 +708,16 @@
       },
       "whatsNew": {
         "ar": [
-          "الإصدار الأول 0.1: المصحف، المواقيت، القبلة، الأذكار، السبحة، التقويم الهجري، الإعدادات وقسم Stein Apps"
+          "تنبيه اهتزاز/صوت قبل كل صلاة — لكل صلاة على حدة: تفعيل، الدقائق قبل (0–60)، والنوع (اهتزاز / صوت / اهتزاز+صوت / صامت) مع زر «جرّب التنبيه»",
+          "الاهتزاز بيشتغل حتى لو رنين الهاتف صامت (يتوقف فقط مع «عدم الإزعاج») وبصلاحية إشعارات أندرويد 13+",
+          "أسماء السور بقت بالإملاء العادي وبخط النظام — مفيش حروف ناقصة في الفهرس أو الهيدر أو البحث",
+          "المصحف: تقليب الصفحات بالسحب يمين/شمال، وشريط التقليب مخفي افتراضيًا ويظهر بلمسة، وعلامة آخر صفحة بزر «كمّل من صفحة X»"
         ],
         "en": [
-          "First release 0.1: Quran, prayer times, qibla, adhkar, tasbih, Hijri calendar, settings and the Stein Apps section"
+          "A vibrate/sound alert before every prayer — per prayer: on/off, minutes before (0–60) and type (vibrate / sound / vibrate+sound / silent), with a Try button",
+          "Vibration keeps working when the phone is on silent (stopped only by Do Not Disturb), plus the Android 13+ notification permission",
+          "Surah names now use plain spelling and the system font — no missing letters in the index, header or search",
+          "Quran reader: swipe right/left to turn pages, the pager bar is hidden by default and shows on a tap, and a bookmark button plus a continue-from-page-X strip"
         ]
       },
       "requirements": {
@@ -773,6 +779,13 @@
           }
         },
         {
+          "src": "assets/shots/zaker-08-prealert.webp",
+          "cap": {
+            "ar": "إعدادات التنبيه قبل الصلاة: لكل صلاة تفعيل/إيقاف، الدقائق قبل الأذان، ونوع التنبيه (اهتزاز / صوت / اهتزاز+صوت / صامت) وزر تجربة",
+            "en": "Pre-prayer alert settings: per prayer, on/off, minutes before the adhan, the alert type (vibrate / sound / both / silent) and a Try button"
+          }
+        },
+        {
           "src": "assets/shots/zaker-06-tasbih.webp",
           "cap": {
             "ar": "السبحة: عدّاد كبير بلمسة، هدف 33 قابل للتعديل، اهتزاز عند الوصول، وإحصاء اليوم والإجمالي",
@@ -787,9 +800,19 @@
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v0.1.0/Zaker-0.1.0.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v0.2.0/Zaker-0.2.0.apk",
       "releasePrefix": "Zaker-",
-      "webUrl": "https://hossam-megahed.github.io/eng-h-apps/zaker/"
+      "webUrl": "https://hossam-megahed.github.io/eng-h-apps/zaker/",
+      "history": [
+        {
+          "version": "0.2.0",
+          "versionCode": 3,
+          "date": "2026-12-25",
+          "size": 513869,
+          "sha256": "4bbc4e081b8198f130a44615640a6dc875a2390cc56c5fefd4cf16c510e424d1",
+          "file": "releases/Zaker-0.2.0.apk"
+        }
+      ]
     }
   ]
 }
