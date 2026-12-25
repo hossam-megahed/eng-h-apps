@@ -1,0 +1,56 @@
+{
+  "title": "لوحة المتابعة",
+  "updated": "2026-12-25",
+  "note": "أسماء مهام وحالات ونسخ بس — مفيش أي بيانات شخصية أو أسرار.",
+  "tasks": [
+    {
+      "id": "maya-panel-030",
+      "title": "Maya Panel 0.3.0 — لوحة ثابتة من غير تسجيل دخول",
+      "status": "active",
+      "note": "التطبيق بيفتح اللوحة الثابتة على موقع Stein Apps بدل ملفات Instinct، مع حفظ الكوكيز ورسالة واضحة لو الصفحة طلبت دخول.",
+      "updated": "2026-12-25"
+    },
+    {
+      "id": "maya-panel-022",
+      "title": "Maya Panel 0.2.2 — إصلاح كراش الفتح",
+      "status": "done",
+      "note": "اتشال كود edge-to-edge وزر الرجوع الجديد، والتشغيل بقى محمي بكراش سكرين وملف crash.txt.",
+      "updated": "2026-12-25"
+    },
+    {
+      "id": "maya-panel-021",
+      "title": "Maya Panel 0.2.1 — أيقونة بخلفية شفافة",
+      "status": "done",
+      "note": "لوجو Maia Instinct كأيقونة وسبلاش، والأركان شفافة 100%.",
+      "updated": "2026-12-25"
+    },
+    {
+      "id": "viewer-300",
+      "title": "Stein Viewer 3.0.0 — مشغّل فيديو وصوت",
+      "status": "done",
+      "note": "MediaPlayer + SurfaceView، تشغيل في الخلفية بإشعار تحكّم، نفس الحزمة والـkeystore فالتحديث بيركب فوق 2.9.",
+      "updated": "2026-12-25"
+    },
+    {
+      "id": "browser-lite-030",
+      "title": "Stein Browser Lite 0.3.0",
+      "status": "done",
+      "note": "بحث وتصفح: تحسينات البحث والتنقل.",
+      "updated": "2026-12-25"
+    },
+    {
+      "id": "browser-chromium",
+      "title": "Stein Browser (Chromium) 153.0.8010.37",
+      "status": "done",
+      "note": "إعادة تلبيس Cromite بالاسم والهوية الجديدة.",
+      "updated": "2026-12-25"
+    },
+    {
+      "id": "zaker-040",
+      "title": "Zaker 0.4.0 — تلاوات وصوت",
+      "status": "done",
+      "note": "21 قارئ، تشغيل في الخلفية، وتحميل أوفلاين.",
+      "updated": "2026-12-25"
+    }
+  ]
+}

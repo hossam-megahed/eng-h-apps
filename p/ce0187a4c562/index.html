@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#07080C">
+<title>لوحة المتابعة — Maya Panel</title>
+<style>
+  :root{
+    --bg:#07080C; --card:#11131A; --card2:#0D0F15; --line:#1F2430;
+    --fg:#E8ECF4; --fg2:#8A94A6; --accent:#8B5CF6; --accent2:#3B82F6;
+    --ok:#34D399; --warn:#FBBF24; --info:#60A5FA; --bad:#F87171;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--fg);
+    font-family:"Segoe UI","Noto Kufi Arabic",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    -webkit-text-size-adjust:100%}
+  body{padding:0 0 env(safe-area-inset-bottom)}
+  .wrap{max-width:900px;margin:0 auto;padding:22px 16px 40px}
+  header{display:flex;gap:14px;align-items:center;padding:6px 0 18px}
+  .logo{width:58px;height:58px;border-radius:50%;flex:0 0 auto;
+    background:#000 url("../../assets/maya-panel-logo.webp") center/cover no-repeat;
+    box-shadow:0 0 0 1px #262B38,0 8px 24px rgba(139,92,246,.25)}
+  h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.2px}
+  .sub{font-size:12px;color:var(--fg2);margin-top:4px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 22px}
+  @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);
+    border-radius:16px;padding:14px 12px}
+  .stat b{display:block;font-size:22px;line-height:1.1}
+  .stat span{font-size:11px;color:var(--fg2);display:block;margin-top:6px}
+  h2{font-size:14px;margin:26px 0 12px;color:var(--fg2);font-weight:600;letter-spacing:.3px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);
+    border-radius:18px;padding:15px;display:flex;flex-direction:column;gap:10px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .name{font-size:15px;font-weight:700}
+  .ver{font-size:11px;color:#C4B5FD;background:rgba(139,92,246,.14);
+    border:1px solid rgba(139,92,246,.35);padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .meta{font-size:11px;color:var(--fg2);display:flex;gap:10px;flex-wrap:wrap}
+  .btns{display:flex;gap:8px;margin-top:2px}
+  a.btn{flex:1;text-align:center;text-decoration:none;font-size:12.5px;padding:10px 8px;border-radius:12px;
+    color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));font-weight:600}
+  a.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--fg);font-weight:500}
+  .task{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:13px 14px;margin-bottom:9px}
+  .dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:0 0 auto}
+  .t-body{flex:1;min-width:0}
+  .t-title{font-size:13.5px;font-weight:600;line-height:1.45}
+  .t-note{font-size:11.5px;color:var(--fg2);margin-top:4px;line-height:1.6}
+  .chip{font-size:10.5px;padding:3px 9px;border-radius:999px;white-space:nowrap;flex:0 0 auto}
+  .done{color:#0B1512;background:var(--ok)}
+  .active{color:#04121F;background:var(--info)}
+  .waiting{color:#1B1300;background:var(--warn)}
+  .dot.done{background:var(--ok)} .dot.active{background:var(--info)} .dot.waiting{background:var(--warn)}
+  footer{margin-top:30px;font-size:11px;color:#5B6474;line-height:1.8;text-align:center}
+  .msg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;
+    font-size:12.5px;color:var(--fg2);text-align:center}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  button.refresh{background:transparent;border:1px solid var(--line);color:var(--fg2);border-radius:10px;
+    padding:7px 12px;font-size:11.5px;cursor:pointer;font-family:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" role="img" aria-label="Maya Panel"></div>
+    <div style="flex:1">
+      <h1 id="title">لوحة المتابعة</h1>
+      <div class="sub" id="sub">نسخة ثابتة — بتقرأ نسخ التطبيقات لايف من الموقع</div>
+    </div>
+    <button class="refresh" id="refresh" type="button">تحديث</button>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b id="s-apps">—</b><span>تطبيق منشور</span></div>
+    <div class="stat"><b id="s-done">—</b><span>مهمة مكتملة</span></div>
+    <div class="stat"><b id="s-open">—</b><span>مهمة مفتوحة</span></div>
+    <div class="stat"><b id="s-upd" style="font-size:14px">—</b><span>آخر تحديث</span></div>
+  </div>
+
+  <div class="top"><h2>التطبيقات</h2></div>
+  <div class="grid" id="apps"><div class="msg">بيتم التحميل…</div></div>
+
+  <h2>المهام</h2>
+  <div id="tasks"><div class="msg">بيتم التحميل…</div></div>
+
+  <footer>
+    صفحة خاصة — بتتفتح باللينك بس، ومش مفهرسة في محركات البحث.<br>
+    مفيش أي بيانات شخصية هنا: أسماء مهام وحالات ونسخ وروابط تحميل بس.
+  </footer>
+</div>
+
+<script>
+(function () {
+  var AR = {
+    "hos-viewer": "Stein Viewer",
+    "stein-weather": "Stein Weather",
+    "stein-apps": "Stein Apps",
+    "zaker": "Zaker",
+    "stein-browser": "Stein Browser Lite",
+    "stein-browser-chromium": "Stein Browser",
+    "maya-panel": "Maya Panel"
+  };
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function kb(n) {
+    if (!n) return "";
+    return (n / 1024).toFixed(0) + " كيلو";
+  }
+  function date(s) { return s || ""; }
+
+  function loadApps() {
+    return fetch("../../apps.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) { return (d && d.apps) || []; });
+  }
+  function loadPanel() {
+    return fetch("panel.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .catch(function () { return null; });
+  }
+
+  function renderApps(list) {
+    var box = document.getElementById("apps");
+    box.innerHTML = "";
+    if (!list.length) { box.appendChild(el("div", "msg", "مفيش بيانات تطبيقات دلوقتي.")); return; }
+    list.sort(function (a, b) { return (b.versionCode || 0) - (a.versionCode || 0); });
+    list.forEach(function (a) {
+      var c = el("div", "card");
+      var r1 = el("div", "row");
+      var nm = (a.name && (a.name.ar || a.name.en)) || AR[a.id] || a.id;
+      r1.appendChild(el("div", "name", nm));
+      r1.appendChild(el("div", "ver", "v" + (a.version || "—")));
+      c.appendChild(r1);
+
+      var m = el("div", "meta");
+      if (a.size) m.appendChild(el("span", null, kb(a.size)));
+      if (a.updated) m.appendChild(el("span", null, "آخر تحديث " + date(a.updated)));
+      c.appendChild(m);
+
+      var b = el("div", "btns");
+      if (a.downloadUrl) {
+        var d = el("a", "btn", "تحميل APK");
+        d.href = a.downloadUrl;
+        d.rel = "noopener";
+        b.appendChild(d);
+      }
+      var p = el("a", "btn ghost", "الصفحة");
+      p.href = "../../app.html?id=" + encodeURIComponent(a.id);
+      b.appendChild(p);
+      c.appendChild(b);
+      box.appendChild(c);
+    });
+    document.getElementById("s-apps").textContent = list.length;
+  }
+
+  function renderTasks(data) {
+    var box = document.getElementById("tasks");
+    box.innerHTML = "";
+    var tasks = (data && data.tasks) || [];
+    if (!tasks.length) {
+      box.appendChild(el("div", "msg", "مفيش مهام مسجّلة."));
+      return;
+    }
+    var done = 0;
+    tasks.forEach(function (t) {
+      var st = t.status === "done" ? "done" : (t.status === "waiting" ? "waiting" : "active");
+      if (st === "done") done++;
+      var row = el("div", "task");
+      row.appendChild(el("div", "dot " + st));
+      var body = el("div", "t-body");
+      body.appendChild(el("div", "t-title", t.title || ""));
+      if (t.note) body.appendChild(el("div", "t-note", t.note));
+      row.appendChild(body);
+      var label = st === "done" ? "منشور" : (st === "waiting" ? "منتظر" : "شغّال");
+      row.appendChild(el("div", "chip " + st, label));
+      box.appendChild(row);
+    });
+    document.getElementById("s-done").textContent = done;
+    document.getElementById("s-open").textContent = tasks.length - done;
+    document.getElementById("s-upd").textContent = (data && data.updated) || "—";
+  }
+
+  function boot() {
+    loadPanel().then(function (p) {
+      if (p && p.title) document.getElementById("title").textContent = p.title;
+      renderTasks(p);
+      if (p && p.updated) document.getElementById("s-upd").textContent = p.updated;
+    });
+    loadApps().then(renderApps).catch(function () {
+      var box = document.getElementById("apps");
+      box.innerHTML = "";
+      box.appendChild(el("div", "msg", "تعذّر تحميل نسخ التطبيقات — جرّب زر تحديث."));
+    });
+  }
+  document.getElementById("refresh").addEventListener("click", boot);
+  boot();
+})();
+</script>
+</body>
+</html>

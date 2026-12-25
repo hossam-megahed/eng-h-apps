@@ -1117,25 +1117,25 @@
         "en": "Your dashboard, in your pocket."
       },
       "shortDesc": {
-        "ar": "تطبيق صغير (170 كيلوبايت) بيفتح لوحة تحكم مايا على طول من غير تسجيل دخول — باللوجو الجديد، وبملء الشاشة على أندرويد 15 و16 (edge-to-edge)، سحب للتحديث، زر رجوع، وصفحة خطأ بزر «حاول تاني»، وبيحتفظ بآخر نسخة محفوظة تشتغل أوفلاين.\n\nتم تطوير هذا التطبيق بهندسة الأوامر (Prompt Engineering) — دون كتابة سطر كود واحد.",
-        "en": "A tiny app (170 KB) that opens the Maya dashboard instantly with no sign-in — with the new logo, edge-to-edge on Android 15 and 16, pull to refresh, a back button, an error page with Try again, and the last saved copy kept for offline use.\n\nBuilt with prompt engineering — not a single line of code written by hand."
+        "ar": "تطبيق صغير (174 كيلوبايت) بيفتح لوحة متابعة مايا على طول — من غير أي تسجيل دخول. اللوحة نسخة ثابتة على موقع Stein Apps بتقرأ نسخ التطبيقات لايف، وفيها عدّاد وحالات المهام وروابط تحميل كل تطبيق.\n\nتم تطوير هذا التطبيق بهندسة الأوامر (Prompt Engineering) — دون كتابة سطر كود واحد.",
+        "en": "A tiny app (174 KB) that opens the Maya dashboard instantly — with no sign-in at all. The dashboard is a static copy on the Stein Apps site that reads app versions live, with counters, task statuses and a download link for every app.\n\nBuilt with prompt engineering — not a single line of code written by hand."
       },
       "longDesc": {
-        "ar": "لوحة مايا غلاف خفيف جدًا للوحة التحكم: بيفتح على طول، بملء الشاشة، وبيسحب آخر نسخة ناجحة من الصفحة ويحتفظ بها على الجهاز — فلو النت قطع بتفتح آخر نسخة محفوظة مع تنبيه.\n\nالجديد في 0.2.0: اللوجو الجديد (Maia Instinct) كأيقونة للتطبيق وللسبلاش بكل الكثافات مع أيقونة تكيفية بخلفية سوداء، ودعم كامل لأحدث نسخ أندرويد — edge-to-edge على أندرويد 15 و16 مع معالجة insets عشان المحتوى ما يدخلش تحت شريط الحالة أو التنقل أو القواطع، ودعم الشاشات الكبيرة والطي والتدوير، وزر رجوع متوافق مع إيماءة الرجوع الجديدة.\n\nالمميزات: سحب لأسفل للتحديث، زر رجوع جوّه الصفحة، صفحة خطأ واضحة بزر «حاول تاني»، وضع ليلي/نهاري حسب النظام، وواجهة عربية RTL.\n\nالصلاحيات: الإنترنت فقط، ومنع الاتصال غير المشفّر. التطبيق ما بيقرأش ولا بيبعت أي بيانات، ومفيش أي SDK تتبّع.\n\nتم تطوير التطبيق بهندسة الأوامر (Prompt Engineering) — دون كتابة سطر كود واحد.",
-        "en": "Maya Panel is a very thin shell around the dashboard: it opens instantly, runs full screen, and keeps the last successfully loaded copy on the device, so when the network drops it opens that copy with a notice.\n\nNew in 0.2.0: the new Maia Instinct logo as the app icon and splash at every density with an adaptive icon on a black background, and full support for the newest Android releases — edge-to-edge on Android 15 and 16 with proper inset handling so the page never sits under the status bar, navigation bar or a display cutout, plus large screens, resizing and rotation, and back that works with the new back gesture.\n\nFeatures: pull to refresh, an in-page back button, a clear error page with Try again, dark/light following the system, and an Arabic RTL interface.\n\nPermissions: internet only, with cleartext traffic blocked. The app does not read or send any data, and there is no tracking SDK.\n\nBuilt with prompt engineering — not a single line of code written by hand."
+        "ar": "لوحة مايا غلاف خفيف جدًا للوحة المتابعة: بيفتح على طول من غير تسجيل دخول، وبيسحب آخر نسخة ناجحة من الصفحة ويحتفظ بها على الجهاز — فلو النت قطع بتفتح آخر نسخة محفوظة مع تنبيه.\n\nالجديد في 0.3.0: اللوحة بقت نسخة ثابتة على موقع Stein Apps (مسار خاص مش مفهرس) بدل الصفحة اللي كانت بتطلب رقم وتسجيل دخول. اللوحة بتقرأ نسخ التطبيقات لايف من apps.json، وبيانات المهام من panel.json، وفيها عدّاد للمكتمل والمفتوح وحالات لكل مهمة وروابط تحميل. التطبيق بيفعّل الكوكيز ويحفظها بين الجلسات، ولو الصفحة ردّت بطلب تسجيل دخول أو 401/403 بيعرض رسالة واضحة بدل شاشة بيضا.\n\nالمميزات: سحب لأسفل للتحديث، زر رجوع جوّه الصفحة، صفحة خطأ واضحة بزر «حاول تاني»، وواجهة عربية RTL، وكراش سكرين بيعرض أي استثناء بدل ما التطبيق يقفل.\n\nالصلاحيات: الإنترنت فقط، ومنع الاتصال غير المشفّر. مفيش أي SDK تتبّع.\n\nتم تطوير التطبيق بهندسة الأوامر (Prompt Engineering) — دون كتابة سطر كود واحد.",
+        "en": "Maya Panel is a very thin shell around the dashboard: it opens instantly with no sign-in, and keeps the last successfully loaded copy on the device, so when the network drops it opens that copy with a notice.\n\nNew in 0.3.0: the dashboard is now a static copy on the Stein Apps site at a private, unindexed path, instead of the page that asked for a phone number and a sign-in. It reads app versions live from apps.json and the task list from panel.json, with counters for open and finished tasks, a status for every task, and download links. The app enables cookies and keeps them between sessions, and if the page answers with a sign-in form or 401/403 it shows a clear message instead of a blank screen.\n\nFeatures: pull to refresh, an in-page back button, a clear error page with Try again, an Arabic RTL interface, and a crash screen that shows any exception instead of closing.\n\nPermissions: internet only, cleartext traffic blocked. No tracking SDK.\n\nBuilt with prompt engineering — not a single line of code written by hand."
       },
       "categories": [
         "productivity"
       ],
       "logo": "assets/maya-panel-logo.webp",
-      "version": "0.2.2",
-      "versionCode": 4,
-      "size": 174096,
+      "version": "0.3.0",
+      "versionCode": 5,
+      "size": 178192,
       "released": "2026-12-25",
       "updated": "2026-12-25",
-      "file": "releases/MayaPanel-0.2.2.apk",
-      "fileName": "MayaPanel-0.2.2.apk",
-      "sha256": "ec30444ac1972929163e85ca14c2e267f42cb49c3d14ef12aa1aacabde903595",
+      "file": "releases/MayaPanel-0.3.0.apk",
+      "fileName": "MayaPanel-0.3.0.apk",
+      "sha256": "fd9577c92989664ca03b197f87891b62c7bb6c312360e12f1e87a3801c42f465",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -1143,38 +1143,38 @@
       "featured": false,
       "features": {
         "ar": [
-          "اللوجو الجديد (Maia Instinct) كأيقونة للتطبيق وللسبلاش، مع أيقونة تكيفية بخلفية سوداء",
-          "edge-to-edge على أندرويد 15 و16 مع معالجة insets (شريط الحالة، شريط التنقل، القواطع)",
-          "يفتح لوحة التحكم فورًا بملء الشاشة بدون تسجيل دخول",
-          "سحب لأسفل للتحديث، وزر رجوع جوّه الصفحة",
-          "صفحة خطأ واضحة بزر «حاول تاني» بدل شاشة بيضا",
-          "آخر نسخة ناجحة محفوظة على الجهاز وتشتغل أوفلاين",
-          "وضع ليلي/نهاري حسب النظام وواجهة عربية RTL",
+          "بيفتح اللوحة على طول من غير تسجيل دخول ولا رقم",
+          "اللوحة نسخة ثابتة على موقع Stein Apps على مسار خاص مش مفهرس",
+          "نسخ التطبيقات بتتقرأ لايف من apps.json مع روابط تحميل",
+          "عدّاد للمهام المكتملة والمفتوحة وحالة لكل مهمة",
+          "الكوكيز مفعّلة ومحفوظة بين الجلسات",
+          "رسالة واضحة لو الصفحة طلبت تسجيل دخول أو ردّت 401/403",
+          "سحب لأسفل للتحديث، زر رجوع، وآخر نسخة محفوظة أوفلاين",
           "صلاحية الإنترنت فقط، بدون أي تتبّع"
         ],
         "en": [
-          "The new Maia Instinct logo as the app icon and splash, with an adaptive icon on a black background",
-          "Edge-to-edge on Android 15 and 16 with proper inset handling (status bar, navigation bar, cutouts)",
-          "Opens the dashboard instantly, full screen, with no sign-in",
-          "Pull to refresh and an in-page back button",
-          "A clear error page with Try again instead of a blank screen",
-          "The last successful copy is saved on the device and works offline",
-          "Dark/light following the system, with an Arabic RTL interface",
+          "Opens the dashboard instantly with no sign-in and no phone number",
+          "The dashboard is a static copy on the Stein Apps site at a private, unindexed path",
+          "App versions are read live from apps.json, with download links",
+          "Counters for finished and open tasks, with a status for every task",
+          "Cookies enabled and kept between sessions",
+          "A clear message if the page asks for a sign-in or answers 401/403",
+          "Pull to refresh, a back button, and the last saved copy offline",
           "Internet permission only, with no tracking"
         ]
       },
       "whatsNew": {
         "ar": [
-          "إصلاح الكراش: التطبيق كان بيقفل عند الفتح — اتشال منه كود edge-to-edge والـinsets وزر الرجوع الجديد اللي كان مشكوك فيهم",
-          "كل حاجة في التشغيل بقت محمية، ولو حصل خطأ التطبيق بيعرض نصه على الشاشة بدل ما يقفل",
-          "ملف كراش بيتحفظ على الجهاز (crash.txt) وزر صغير بيفتحه",
-          "اسم البرنامج بقى Maya Panel بالإنجليزي"
+          "مفيش تسجيل دخول تاني: التطبيق بيفتح لوحة ثابتة على موقع Stein Apps على مسار خاص",
+          "اللوحة بتقرأ نسخ التطبيقات لايف من apps.json، وبيانات المهام من panel.json",
+          "عدّاد للمكتمل والمفتوح، وحالة لكل مهمة، وروابط تحميل كل تطبيق",
+          "الكوكيز مفعّلة ومحفوظة، ورسالة واضحة لو الصفحة طلبت دخول أو ردّت 401/403"
         ],
         "en": [
-          "Crash fix: the app closed on launch — the edge-to-edge, inset and new back-gesture code is gone",
-          "Startup is fully guarded now: if anything throws, the app shows the exception on screen instead of closing",
-          "A crash report is saved on the device (crash.txt) with a small button to open it",
-          "The app name is now Maya Panel"
+          "No more sign-in: the app opens a static dashboard on the Stein Apps site at a private path",
+          "The dashboard reads app versions live from apps.json and the task list from panel.json",
+          "Counters for finished and open tasks, a status per task, and a download link per app",
+          "Cookies enabled and kept, and a clear message if the page asks for a sign-in or answers 401/403"
         ]
       },
       "requirements": {
@@ -1200,9 +1200,17 @@
         ]
       },
       "screenshots": [],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/maya-v0.2.2/MayaPanel-0.2.2.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/maya-v0.3.0/MayaPanel-0.3.0.apk",
       "releasePrefix": "MayaPanel-",
       "history": [
+        {
+          "version": "0.3.0",
+          "versionCode": 5,
+          "date": "2026-12-25",
+          "size": 178192,
+          "sha256": "fd9577c92989664ca03b197f87891b62c7bb6c312360e12f1e87a3801c42f465",
+          "file": "releases/MayaPanel-0.3.0.apk"
+        },
         {
           "version": "0.2.2",
           "versionCode": 4,
