@@ -40,6 +40,9 @@ var ICO = {
   book: '<path d="M5.2 5.2h9a2.6 2.6 0 0 1 2.6 2.6v11H7.8a2.6 2.6 0 0 1-2.6-2.6V5.2Z"/><path d="M7.8 15.6h9"/>',
   sun: '<circle cx="12" cy="12" r="3.6"/><path d="M12 4v1.8M12 18.2V20M4 12h1.8M18.2 12H20M6.6 6.6 7.9 7.9M16.1 16.1l1.3 1.3M6.6 17.4l1.3-1.3M16.1 7.9l1.3-1.3"/>',
   hands: '<path d="M8.4 12.6V6.4a1.4 1.4 0 0 1 2.8 0v5.2"/><path d="M11.2 11.4V5.4a1.4 1.4 0 0 1 2.8 0v6"/><path d="M14 11.6V7.4a1.4 1.4 0 0 1 2.8 0v7.2c0 3.2-2.2 5.4-5.4 5.4s-5.4-2.2-5.4-5.4v-2.4a1.4 1.4 0 0 1 2.8 0"/>',
+  facebook: '<path d="M14.6 8.4h2.2V5.4h-2.2c-2.2 0-3.6 1.4-3.6 3.6v1.6H9v3h2v7h3v-7h2.2l.4-3h-2.6V9.2c0-.5.2-.8.6-.8Z"/>',
+  instagram: '<rect x="4.4" y="4.4" width="15.2" height="15.2" rx="4.4"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4h.02"/>',
+  linkedin: '<path d="M6.6 9.6v8.8M6.6 6.4v.02"/><path d="M11 18.4v-4.6a2.6 2.6 0 0 1 5.2 0v4.6"/><path d="M11 9.6v8.8"/>',
   tasbihBeads: '<circle cx="12" cy="12" r="2.2"/><path d="M12 4.4v2.6M12 17v2.6M4.4 12h2.6M17 12h2.6M6.6 6.6l1.8 1.8M15.6 15.6l1.8 1.8M6.6 17.4l1.8-1.8M15.6 8.4l1.8-1.8"/>'
 };
 function svgIcon(name, size) {
@@ -1188,13 +1191,22 @@ function loadSocial() {
     var so = site.social || {};
     var order = ['facebook', 'instagram', 'linkedin'];
     var out = [];
+    var LBL = { facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn' };
     order.forEach(function (k) {
-      if (so[k]) out.push({ k: k, label: k.charAt(0).toUpperCase() + k.slice(1), ic: k === 'instagram' ? '◉' : (k === 'linkedin' ? 'in' : 'f'), url: so[k] });
+      if (so[k]) out.push({ k: k, label: LBL[k] || k, ic: k, url: so[k] });
     });
     if (out.length) CONTACT.social = out;
     if (site.email) CONTACT.email = site.email;
     try { localStorage.setItem('zaker.social', JSON.stringify({ social: CONTACT.social, email: CONTACT.email })); } catch (e) {}
   }).catch(function () {});
+}
+function cleanUrl(u) {
+  try {
+    var x = u.replace(/^https?:\/\//, '').split('?')[0].replace(/\/$/, '');
+    if (x.indexOf('facebook.com/share/') === 0) return 'صفحة Facebook';
+    if (x.indexOf('wa.me/') === 0) return x;
+    return x.length > 34 ? x.slice(0, 34) + '…' : x;
+  } catch (e) { return u; }
 }
 function appInfo() { try { return JSON.parse((N && N.info) ? N.info() : '{}'); } catch (e) { return {}; } }
 function mailWith(subject, intro) {
@@ -1246,7 +1258,7 @@ function subContact() {
   cRow('globe', 'موقع Stein Apps', 'hossam-megahed.github.io/eng-h-apps', function () { if (N) N.openUrl(CONTACT.site); else location.href = CONTACT.site; });
   (CONTACT.social || []).forEach(function (c) {
     if (!c.url) return;
-    cRow(c.k === 'instagram' ? 'globe' : (c.k === 'facebook' ? 'share' : 'globe'), c.label, c.url.replace('https://', ''), function () { if (N) N.openUrl(c.url); else location.href = c.url; });
+    cRow(c.k, c.label, cleanUrl(c.url), function () { if (N) N.openUrl(c.url); else location.href = c.url; });
   });
   b.appendChild(rows);
   var act = el('div', 'wrap');
