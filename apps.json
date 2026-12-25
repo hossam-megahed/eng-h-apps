@@ -1093,6 +1093,103 @@
           "file": "releases/SteinBrowser-chromium-153.0.8010.37.apk"
         }
       ]
+    },
+    {
+      "id": "maya-panel",
+      "name": {
+        "ar": "لوحة مايا",
+        "en": "Maya Panel"
+      },
+      "tagline": {
+        "ar": "لوحة التحكم في جيبك.",
+        "en": "Your dashboard, in your pocket."
+      },
+      "shortDesc": {
+        "ar": "تطبيق صغير (141 كيلوبايت) بيفتح لوحة تحكم مايا على طول من غير تسجيل دخول — بملء الشاشة، سحب للتحديث، زر رجوع، وصفحة خطأ بزر «حاول تاني»، وبيحتفظ بآخر نسخة محفوظة تشتغل أوفلاين.\n\nتم تطوير هذا التطبيق بهندسة الأوامر (Prompt Engineering) — دون كتابة سطر كود واحد.",
+        "en": "A tiny app (141 KB) that opens the Maya dashboard instantly with no sign-in — full screen, pull to refresh, a back button, an error page with Try again, and the last saved copy kept for offline use.\n\nBuilt with prompt engineering — not a single line of code written by hand."
+      },
+      "longDesc": {
+        "ar": "لوحة مايا غلاف خفيف جدًا للوحة التحكم: بيفتح على طول، بملء الشاشة، وبيسحب آخر نسخة ناجحة من الصفحة ويحتفظ بها على الجهاز — فلو النت قطع بتفتح آخر نسخة محفوظة مع تنبيه.\n\nالمميزات: سحب لأسفل للتحديث، زر رجوع جوّه الصفحة بيظهر لما يكون فيه صفحة سابقة، صفحة خطأ واضحة بزر «حاول تاني»، وضع ليلي/نهاري حسب النظام، وواجهة عربية باتجاه RTL.\n\nالصلاحيات: الإنترنت فقط. التطبيق ما بيقرأش ولا بيبعت أي بيانات، ومفيش أي SDK تتبّع.\n\nتم تطوير التطبيق بهندسة الأوامر (Prompt Engineering) — دون كتابة سطر كود واحد.",
+        "en": "Maya Panel is a very thin shell around the dashboard: it opens instantly, runs full screen, and keeps the last successfully loaded copy on the device, so when the network drops it opens that copy with a notice.\n\nFeatures: pull to refresh, an in-page back button that appears when there is somewhere to go back to, a clear error page with Try again, dark/light following the system, and an Arabic RTL interface.\n\nPermissions: internet only. The app does not read or send any data, and there is no tracking SDK.\n\nBuilt with prompt engineering — not a single line of code written by hand."
+      },
+      "categories": [
+        "productivity"
+      ],
+      "logo": "assets/maya-panel-logo.webp",
+      "version": "0.1.0",
+      "versionCode": 1,
+      "size": 144777,
+      "released": "2026-12-25",
+      "updated": "2026-12-25",
+      "file": "releases/MayaPanel-0.1.0.apk",
+      "fileName": "MayaPanel-0.1.0.apk",
+      "sha256": "2c67def97f72f7aefb3b208d4644b3805379c7731d98ea360864e1313e550a82",
+      "os": {
+        "ar": "أندرويد 6.0 وأحدث",
+        "en": "Android 6.0 and newer"
+      },
+      "featured": false,
+      "features": {
+        "ar": [
+          "يفتح لوحة التحكم فورًا بملء الشاشة بدون تسجيل دخول",
+          "سحب لأسفل للتحديث، وزر رجوع جوّه الصفحة",
+          "صفحة خطأ واضحة بزر «حاول تاني» بدل شاشة بيضا",
+          "آخر نسخة ناجحة محفوظة على الجهاز وتشتغل أوفلاين",
+          "وضع ليلي/نهاري حسب النظام وواجهة عربية RTL",
+          "صلاحية الإنترنت فقط، بدون أي تتبّع"
+        ],
+        "en": [
+          "Opens the dashboard instantly, full screen, with no sign-in",
+          "Pull to refresh and an in-page back button",
+          "A clear error page with Try again instead of a blank screen",
+          "The last successful copy is saved on the device and works offline",
+          "Dark/light following the system, with an Arabic RTL interface",
+          "Internet permission only, with no tracking"
+        ]
+      },
+      "whatsNew": {
+        "ar": [
+          "أول إصدار: غلاف خفيف للوحة التحكم بحجم 141 كيلوبايت مع كاش أوفلاين وصفحة خطأ وسحب للتحديث"
+        ],
+        "en": [
+          "First release: a 141 KB shell for the dashboard with offline cache, an error page and pull to refresh"
+        ]
+      },
+      "requirements": {
+        "ar": [
+          "أندرويد 6.0 (API 23) أو أحدث",
+          "اتصال بالإنترنت (وإلا بتفتح آخر نسخة محفوظة)"
+        ],
+        "en": [
+          "Android 6.0 (API 23) or newer",
+          "An internet connection (otherwise the last saved copy opens)"
+        ]
+      },
+      "install": {
+        "ar": [
+          "نزّل ملف APK واضغط عليه",
+          "اسمح بتثبيت التطبيقات من هذا المصدر لو طلب منك",
+          "افتح التطبيق"
+        ],
+        "en": [
+          "Download the APK and tap it",
+          "Allow installing from this source if your phone asks",
+          "Open the app"
+        ]
+      },
+      "screenshots": [],
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/maya-v0.1.0/MayaPanel-0.1.0.apk",
+      "releasePrefix": "MayaPanel-",
+      "history": [
+        {
+          "version": "0.1.0",
+          "versionCode": 1,
+          "date": "2026-12-25",
+          "size": 144777,
+          "sha256": "2c67def97f72f7aefb3b208d4644b3805379c7731d98ea360864e1313e550a82",
+          "file": "releases/MayaPanel-0.1.0.apk"
+        }
+      ]
     }
   ]
 }
