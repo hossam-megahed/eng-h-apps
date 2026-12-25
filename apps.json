@@ -1109,7 +1109,7 @@
     {
       "id": "maya-panel",
       "name": {
-        "ar": "لوحة مايا",
+        "ar": "Maya Panel",
         "en": "Maya Panel"
       },
       "tagline": {
@@ -1128,14 +1128,14 @@
         "productivity"
       ],
       "logo": "assets/maya-panel-logo.webp",
-      "version": "0.2.1",
-      "versionCode": 3,
+      "version": "0.2.2",
+      "versionCode": 4,
       "size": 174096,
       "released": "2026-12-25",
       "updated": "2026-12-25",
-      "file": "releases/MayaPanel-0.2.1.apk",
-      "fileName": "MayaPanel-0.2.1.apk",
-      "sha256": "3a4f28b90e4f12ff79d50961fa57d108b2f74027c16c63be81665ba21c445879",
+      "file": "releases/MayaPanel-0.2.2.apk",
+      "fileName": "MayaPanel-0.2.2.apk",
+      "sha256": "ec30444ac1972929163e85ca14c2e267f42cb49c3d14ef12aa1aacabde903595",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -1165,16 +1165,16 @@
       },
       "whatsNew": {
         "ar": [
-          "أيقونة التطبيق والسبلاش بقوا بخلفية شفافة 100% — الدايرة كاملة من غير أي مربّع أبيض أو أسود حوالينها",
-          "اللوجو الجديد (Maia Instinct) بكل الكثافات + أيقونة تكيفية بخلفية سوداء",
-          "أندرويد 15 و16: edge-to-edge مع معالجة insets، ودعم الشاشات الكبيرة والطي والتدوير",
-          "زر الرجوع متوافق مع إيماءة الرجوع الجديدة، وtargetSdk 35"
+          "إصلاح الكراش: التطبيق كان بيقفل عند الفتح — اتشال منه كود edge-to-edge والـinsets وزر الرجوع الجديد اللي كان مشكوك فيهم",
+          "كل حاجة في التشغيل بقت محمية، ولو حصل خطأ التطبيق بيعرض نصه على الشاشة بدل ما يقفل",
+          "ملف كراش بيتحفظ على الجهاز (crash.txt) وزر صغير بيفتحه",
+          "اسم البرنامج بقى Maya Panel بالإنجليزي"
         ],
         "en": [
-          "The app icon and splash now have a fully transparent background — the badge is complete with no white or black square around it",
-          "The new Maia Instinct logo at every density, plus an adaptive icon on a black background",
-          "Android 15 and 16: edge-to-edge with proper inset handling, plus large screens, resizing and rotation",
-          "Back works with the new back gesture, targetSdk 35"
+          "Crash fix: the app closed on launch — the edge-to-edge, inset and new back-gesture code is gone",
+          "Startup is fully guarded now: if anything throws, the app shows the exception on screen instead of closing",
+          "A crash report is saved on the device (crash.txt) with a small button to open it",
+          "The app name is now Maya Panel"
         ]
       },
       "requirements": {
@@ -1200,9 +1200,17 @@
         ]
       },
       "screenshots": [],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/maya-v0.2.1/MayaPanel-0.2.1.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/maya-v0.2.2/MayaPanel-0.2.2.apk",
       "releasePrefix": "MayaPanel-",
       "history": [
+        {
+          "version": "0.2.2",
+          "versionCode": 4,
+          "date": "2026-12-25",
+          "size": 174096,
+          "sha256": "ec30444ac1972929163e85ca14c2e267f42cb49c3d14ef12aa1aacabde903595",
+          "file": "releases/MayaPanel-0.2.2.apk"
+        },
         {
           "version": "0.2.1",
           "versionCode": 3,
