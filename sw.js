@@ -1,5 +1,5 @@
 /* Eng.H Apps service worker: offline shell, fresh HTML when online */
-const CACHE = "eng-h-apps-v2";
+const CACHE = "eng-h-apps-v3";
 const SHELL = [
   "./", "./index.html", "./apps.html", "./app.html", "./story.html", "./founder.html",
   "./ai.html", "./support.html", "./contact.html", "./privacy.html", "./terms.html",
@@ -12,7 +12,7 @@ self.addEventListener("install", function (event) {
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
       return Promise.all(SHELL.map(function (url) {
-        return cache.add(url).catch(function () { return null; });
+        return cache.add(new Request(url, { cache: "reload" })).catch(function () { return null; });
       }));
     }).then(function () { return self.skipWaiting(); })
   );
