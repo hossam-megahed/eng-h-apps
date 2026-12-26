@@ -685,14 +685,14 @@
         "education"
       ],
       "logo": "assets/zaker-logo.webp",
-      "version": "0.4.10",
-      "versionCode": 18,
+      "version": "0.4.11",
+      "versionCode": 19,
       "size": 821916,
       "released": "2026-12-25",
       "updated": "2026-12-26",
-      "file": "releases/Zaker-0.4.10.apk",
-      "fileName": "Zaker-0.4.10.apk",
-      "sha256": "b68c291f4286e3be6398c43a9b65a5d33ebb1196f9dc2501eac935fa2911d27f",
+      "file": "releases/Zaker-0.4.11.apk",
+      "fileName": "Zaker-0.4.11.apk",
+      "sha256": "44d70b34f7d5c311794a257d36aae6ad0ee14dde3e9327d26b8794024e79d0bb",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -720,18 +720,10 @@
       },
       "whatsNew": {
         "ar": [
-          "دايرة الورد اليومي: قلب في وسط الدايرة — رمادي مفرّغ وهو ناقص، وأحمر كامل بنبضة لما الورد يكتمل، ويرجع رمادي لوحده مع يوم جديد",
-          "إشعارات الصلاة: تفعيل/إيقاف الأذان لكل صلاة لوحدها، وتنبيه قبل الأذان ٥ دقايق (٠–٦٠) لكل صلاة بنوع تنبيهها",
-          "تنبيهات الأذكار على فترات: تختار الذكر وكل قد إيه ومن ساعة لساعة (ساعات هدوء) في قناة إشعار بارزة",
-          "«حول التطبيق»: اللوجو مش بيتكسر تاني والإصدار بيتقرأ من التطبيق نفسه",
-          "إصلاح الواجهة القديمة: الويب بيتحمّل من جوه التطبيق بدون كاش، وكل ملف بالنسخة الجديدة"
+          "قلب الورد بقى مستقيم في نص الدايرة (مفيش دوران) وبيمتلي أحمر من تحت لفوق بنسبة تقدمك — ٢٥٪ ربع القلب، ٥٠٪ نصه، ١٠٠٪ كامل مع نبضة وتوست"
         ],
         "en": [
-          "The wird ring now holds a heart: hollow and grey while you are short of the goal, filled red with a single pulse when you finish, and grey again when a new day starts",
-          "Prayer notifications: the adhan can be switched off per prayer, with the pre-adhan alert (five minutes, or 0 to 60) set per prayer and its own alert type",
-          "Adhkar interval reminders: pick the dhikr, the interval and the hours it may run, on its own heads-up channel",
-          "About screen: the logo can no longer break, and the version is read from the installed app",
-          "Stale interface fix: the bundled web build loads with no WebView cache, and every file is requested with the build version"
+          "The wird heart is now perfectly upright in the ring and fills red from the bottom up as you progress: a quarter at 25%, half at 50%, full at 100% with a pulse and a toast"
         ]
       },
       "requirements": {
@@ -814,10 +806,18 @@
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.4.10/Zaker-0.4.10.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.4.11/Zaker-0.4.11.apk",
       "releasePrefix": "Zaker-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/zaker/",
       "history": [
+        {
+          "version": "0.4.11",
+          "versionCode": 19,
+          "date": "2026-12-26",
+          "size": 821916,
+          "sha256": "44d70b34f7d5c311794a257d36aae6ad0ee14dde3e9327d26b8794024e79d0bb",
+          "file": "releases/Zaker-0.4.11.apk"
+        },
         {
           "version": "0.4.10",
           "versionCode": 18,

@@ -1,6 +1,6 @@
 /* ================= ذَكِر | Zaker — app logic ================= */
 'use strict';
-var APP_VERSION = '0.4.10';
+var APP_VERSION = '0.4.11';
 var N = (window.ZakerNative || null);
 var $ = function (s, r) { return (r || document).querySelector(s); };
 var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -2296,19 +2296,29 @@ function ringSvg(pct, size) {
     '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="var(--line)" stroke-width="6"/>' +
     '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="' + (pct >= 100 ? '#e2445c' : 'var(--gold)') + '" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + on.toFixed(1) + ' ' + c.toFixed(1) + '"/></svg>';
 }
+var HEART_PATH = 'M12 20.6S4.4 16.1 4.4 10.5A3.9 3.9 0 0 1 12 8.5a3.9 3.9 0 0 1 7.6 2c0 5.6-7.6 10.1-7.6 10.1Z';
 function heartSvg(size, done) {
   return '<svg class="w-heart' + (done ? ' done' : '') + '" viewBox="0 0 24 24" width="' + size + '" height="' + size + '" ' +
     'fill="' + (done ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    '<path d="M12 20.6S4.4 16.1 4.4 10.5A3.9 3.9 0 0 1 12 8.5a3.9 3.9 0 0 1 7.6 2c0 5.6-7.6 10.1-7.6 10.1Z"/></svg>';
+    '<path d="' + HEART_PATH + '"/></svg>';
+}
+/* heart that fills from the bottom up with the progress, and never rotates */
+function heartFill(size, pct) {
+  var p = Math.max(0, Math.min(100, pct));
+  var open = '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true">';
+  return '<span class="hw' + (p >= 100 ? ' done' : '') + '" style="width:' + size + 'px;height:' + size + 'px">' +
+    open + '<path d="' + HEART_PATH + '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+    '<span class="hfill" style="clip-path:inset(' + (100 - p) + '% 0 0 0);-webkit-clip-path:inset(' + (100 - p) + '% 0 0 0)">' +
+    open + '<path d="' + HEART_PATH + '" fill="#e2445c" stroke="#e2445c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+    '</span>';
 }
 function wirdRing(pct, size) {
   var done = pct >= 100;
   if (size <= 60) {
-    // small ring: the heart alone, the count lives under the card
-    return ringSvg(pct, size) + '<div class="mid">' + heartSvg(Math.round(size * 0.44), done) + '</div>';
+    return ringSvg(pct, size) + '<div class="mid">' + heartFill(Math.round(size * 0.44), pct) + '</div>';
   }
   return ringSvg(pct, size) +
-    '<div class="mid">' + heartSvg(Math.round(size * 0.34), done) +
+    '<div class="mid">' + heartFill(Math.round(size * 0.34), pct) +
     '<b class="pct' + (done ? ' done' : '') + '" style="font-size:' + Math.max(9, Math.round(size * 0.13)) + 'px">' + pct + '%</b></div>';
 }
 function refreshWirdTile() {
