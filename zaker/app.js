@@ -1703,7 +1703,12 @@ function boot() {
     S.theme = S.theme === 'auto' ? 'light' : S.theme === 'light' ? 'dark' : 'auto';
     save(); applyTheme(); if (N) N.toast(S.theme === 'auto' ? 'المظهر: تلقائي' : S.theme === 'dark' ? 'المظهر: ليلي' : 'المظهر: نهاري');
   };
-  setTimeout(function () { $('#splash').classList.add('hide'); }, 650);
-  setTimeout(function () { var s = $('#splash'); if (s && s.parentNode) s.parentNode.removeChild(s); }, 1100);
+  var nativeSplash = !!(window.N && N.audioPlay);
+  if (nativeSplash) {
+    var sp0 = $('#splash'); if (sp0 && sp0.parentNode) sp0.parentNode.removeChild(sp0);
+  } else {
+    setTimeout(function () { var sp = $('#splash'); if (sp) sp.classList.add('hide'); }, 650);
+    setTimeout(function () { var sp = $('#splash'); if (sp && sp.parentNode) sp.parentNode.removeChild(sp); }, 1100);
+  }
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

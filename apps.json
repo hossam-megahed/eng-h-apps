@@ -685,14 +685,14 @@
         "education"
       ],
       "logo": "assets/zaker-logo.webp",
-      "version": "0.4.2",
-      "versionCode": 9,
-      "size": 879122,
+      "version": "0.4.3",
+      "versionCode": 10,
+      "size": 936540,
       "released": "2026-12-25",
       "updated": "2026-12-26",
-      "file": "releases/Zaker-0.4.2.apk",
-      "fileName": "Zaker-0.4.2.apk",
-      "sha256": "53e93f2b50671f25190a5faa593dfe45d765aa12f94a28a88c35263e518ba215",
+      "file": "releases/Zaker-0.4.3.apk",
+      "fileName": "Zaker-0.4.3.apk",
+      "sha256": "2b84bc4b572db8c06b87a4e838bba20a4c7018d5794ab17313f875f41d027b67",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -720,16 +720,16 @@
       },
       "whatsNew": {
         "ar": [
-          "شاشة افتتاحية جديدة بلوجو ذَكِر على خلفية خضرا غامقة (نفس لون اللوجو) — SplashScreen API على أندرويد 12+ وdrawable للأقدم",
-          "أيقونة التطبيق بقت اللوجو الجديد: كل الكثافات + أيقونة تكيفية بخلفية خضرا، والأركان شفافة بدون أي إطار أبيض",
-          "مدة الشاشة الافتتاحية قصيرة (أقل من ثانية) وبعدها الشاشة الرئيسية",
-          "التشغيل المتواصل بدون فواصل من 0.4.1 زي ما هو"
+          "شاشة افتتاحية جديدة: اللوجو وتحته ﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾ وسورة الرعد ٢٨ بخط أميري قرآن",
+          "المدة ٣ ثواني بالظبط وبعدها الشاشة الرئيسية",
+          "الآية بتظهر بتلاشي ناعم، وخلفية #013423 من غير أي فلاش أبيض",
+          "سبلاش الـWebView الداخلي اتشال جوه التطبيق عشان مايبقاش فيه سبلاشين ورا بعض"
         ],
         "en": [
-          "A new launch screen with the Zaker logo on the logo's own dark green - the SplashScreen API on Android 12+ and a drawable fallback for older versions",
-          "The app icon is now the new logo at every density plus an adaptive icon on a green background, with transparent corners and no white frame",
-          "The launch screen is short (under a second) and the main screen follows",
-          "The gapless playback from 0.4.1 is unchanged"
+          "A new launch screen: the logo, then the ayah with its surah reference, in the Amiri Quran face",
+          "Exactly three seconds, then the main screen",
+          "The ayah fades in gently, on the same #013423 background with no white flash",
+          "The inner WebView splash is skipped inside the app, so there are not two splash screens in a row"
         ]
       },
       "requirements": {
@@ -812,10 +812,18 @@
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.4.2/Zaker-0.4.2.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.4.3/Zaker-0.4.3.apk",
       "releasePrefix": "Zaker-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/zaker/",
       "history": [
+        {
+          "version": "0.4.3",
+          "versionCode": 10,
+          "date": "2026-12-26",
+          "size": 936540,
+          "sha256": "2b84bc4b572db8c06b87a4e838bba20a4c7018d5794ab17313f875f41d027b67",
+          "file": "releases/Zaker-0.4.3.apk"
+        },
         {
           "version": "0.4.2",
           "versionCode": 9,
