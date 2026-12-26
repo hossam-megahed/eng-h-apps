@@ -2303,9 +2303,11 @@ function heartSvg(size, done) {
 }
 function wirdRing(pct, size) {
   var done = pct >= 100;
+  var hs = Math.round(size * (size <= 60 ? 0.30 : 0.34));
+  var fs = Math.max(8, Math.round(size * (size <= 60 ? 0.115 : 0.13)));
   return ringSvg(pct, size) +
-    '<div class="mid">' + heartSvg(Math.round(size * 0.38), done) +
-    '<b class="pct' + (done ? ' done' : '') + '" style="font-size:' + Math.max(9, Math.round(size * 0.13)) + 'px">' + pct + '%</b></div>';
+    '<div class="mid">' + heartSvg(hs, done) +
+    '<b class="pct' + (done ? ' done' : '') + '" style="font-size:' + fs + 'px">' + pct + '%</b></div>';
 }
 function refreshWirdTile() {
   var w = $('#tiles .tile.wide');
