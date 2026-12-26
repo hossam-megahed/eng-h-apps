@@ -63,6 +63,7 @@ var DEF = {
   lat: 30.0131, lon: 31.2089, locName: 'الجيزة، مصر', autoLoc: true,
   adj: { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 },
   hijriOffset: 0, fontScale: 1, tasbihTarget: 33, tasbihDhikr: 0,
+  wird: { on: true, mode: 'pages', target: 4, hour: 20 },
   notif: { prayer: true, pre: true, preMin: 15, adhkar: true, istighfar: false, friday: true, fasting: true, white: true, quran: true, quranHour: 20 },
   pre: { fajr: { on: true, min: 15, type: 'both' }, dhuhr: { on: true, min: 10, type: 'vib' }, asr: { on: true, min: 10, type: 'vib' }, maghrib: { on: true, min: 10, type: 'both' }, isha: { on: true, min: 10, type: 'vib' } },
   reciter: 'Alafasy_128kbps', audMode: 'online', audSpeed: 1,
@@ -273,6 +274,8 @@ function show(id, opts) {
   opts = opts || {};
   var cur = $('.view.active');
   if (cur && cur.id === id && !opts.force) return;
+  if (cur && cur.id === 'v-qibla' && id !== 'v-qibla' && N && N.stopCompass) { try { N.stopCompass(); } catch (e) {} }
+  if (cur && cur.id === 'v-read' && id !== 'v-read') wirdReaderClose();
   $$('.view').forEach(function (v) { v.classList.remove('active'); });
   var v = $('#' + id); if (v) v.classList.add('active');
   if (!opts.replace && cur && cur.id !== 'v-home') stack.push(cur.id);
@@ -323,6 +326,16 @@ function renderTiles() {
     d.onclick = function () { routeGo(x.go); };
     g.appendChild(d);
   });
+  var wg = wirdGoal(), wv = wirdValue(), pct = Math.min(100, Math.round(wv * 100 / Math.max(1, wg.target)));
+  var st = wirdStreak();
+  var w = el('button', 'tile wide');
+  w.innerHTML = '<div class="ring">' + ringSvg(pct, 58) + '<b>' + pct + '%</b></div>' +
+    '<div class="tt" style="flex:1;min-width:0"><b style="font-size:14px;display:block">الورد اليومي</b>' +
+    '<span class="muted" style="font-size:12px;display:block;margin-top:3px">' + wirdProgressText() + '</span>' +
+    '<span class="muted" style="font-size:11.5px;display:block;margin-top:2px">' + (st > 0 ? '🔥 سلسلة ' + st + ' يوم' : 'ابدأ سلسلتك النهاردة') + '</span></div>' +
+    '<div class="chev">‹</div>';
+  w.onclick = function () { routeGo('wird'); };
+  g.appendChild(w);
 }
 function routeGo(k) {
   if (k === 'quran') { navTo('v-quran'); renderQuran(); }
@@ -331,6 +344,7 @@ function routeGo(k) {
   else if (k === 'adhkar') { renderAdhkar(); show('v-adhkar'); }
   else if (k === 'tasbih') { renderTasbih(); show('v-tasbih'); }
   else if (k === 'cal') { renderCal(); show('v-cal'); }
+  else if (k === 'wird') { renderWird(); show('v-wird'); }
   else if (k === 'remind') { navTo('v-remind'); renderReminders(); }
   else if (k === 'settings') { navTo('v-settings'); renderSettings(); }
   else if (k === 'about') subAbout();
@@ -565,6 +579,7 @@ function openPage(p, hlS, hlA) {
   reader.page = clamp(p || 1, 1, 604);
   renderPage(hlS, hlA);
   show('v-read');
+  wirdReaderOpen();
 }
 function renderPage(hlS, hlA) {
   buildPages();
@@ -611,6 +626,7 @@ function renderPage(hlS, hlA) {
   };
   S.lastRead = { p: reader.page, s: ay.length ? ay[0].s : 1, a: ay.length ? ay[0].a : 1, at: Date.now() };
   save();
+  wirdAddPage(reader.page);
   if (AUD.on) { markAyah(AUD.surah, AUD.ayah, false); renderABar(); }
 }
 var lastSurah = 0;
@@ -1148,12 +1164,24 @@ function renderPrayer() {
 }
 
 /* ---------- qibla ---------- */
-var qibla = { heading: 0, offset: 0, listening: false, raf: null };
+var qibla = { heading: 0, offset: 0, listening: false, native: false, acc: 0, noSensor: false, seen: false };
+function qbState(msg, color) {
+  var e = $('#qb-state'); if (!e) return;
+  e.textContent = msg || '';
+  e.style.color = color || '';
+}
 function startQibla() {
   var b = qiblaBearing(S.lat, S.lon);
   $('#qb-deg').textContent = Math.round(b) + '°';
   $('#qb-dist').textContent = 'المسافة إلى الكعبة: ' + distToKaaba(S.lat, S.lon).toLocaleString('en-US') + ' كم';
-  drawQibla(b, 0);
+  drawQibla(b, qibla.heading);
+  qibla.seen = false;
+  if (N && N.startCompass) {
+    qibla.native = true;
+    try { N.startCompass(S.lat, S.lon); } catch (e) {}
+    qbState('جارٍ قراءة حساسات الهاتف…');
+    return;
+  }
   if (window.ZAKER_WEB && typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) {
     try { DeviceOrientationEvent.requestPermission().catch(function () {}); } catch (e) {}
   }
@@ -1162,7 +1190,31 @@ function startQibla() {
     window.addEventListener('deviceorientationabsolute', onOrient, true);
     window.addEventListener('deviceorientation', onOrient, true);
   }
+  qbState('نسخة الويب: البوصلة تعمل على الهاتف فقط');
 }
+/* native compass stream from the Android sensors (true north, declination applied) */
+window.__onHeading = function (o) {
+  if (!o) return;
+  if (o.h == null || o.h < 0) {
+    qibla.noSensor = true;
+    qbState('الهاتف مافيهوش حساس بوصلة — استخدم الزاوية المكتوبة فوق واتجه ناحية الشمال');
+    return;
+  }
+  qibla.noSensor = false;
+  qibla.seen = true;
+  var target = fixA(o.h + qibla.offset);
+  var diff = ((target - qibla.heading + 540) % 360) - 180;
+  qibla.heading = fixA(qibla.heading + diff * 0.3);
+  var bearing = qiblaBearing(S.lat, S.lon);
+  drawQibla(bearing, qibla.heading);
+  var off = Math.abs(((bearing - qibla.heading + 540) % 360) - 180);
+  var hint = $('#qb-hint');
+  if (hint) {
+    if (off < 6) { hint.textContent = 'أنت في اتجاه القبلة ✓'; hint.style.color = 'var(--green)'; }
+    else { hint.textContent = (off < 180 ? 'لف يمين ' : 'لف شمال ') + Math.round(off) + '°'; hint.style.color = ''; }
+  }
+  qbState('اتجاه الهاتف: ' + Math.round(qibla.heading) + '° · ' + (o.acc >= 3 ? 'حساسات مدموجة' : 'حساسات منفصلة') + (qibla.offset ? ' · معايرة ' + qibla.offset + '°' : ''));
+};
 function onOrient(e) {
   var h = null;
   if (e.webkitCompassHeading != null) h = e.webkitCompassHeading;
@@ -1354,7 +1406,6 @@ var REM = [
   { k: 'friday', ar: 'سورة الكهف يوم الجمعة', en: 'Friday Kahf', d: 'صباح الجمعة' },
   { k: 'fasting', ar: 'صيام الاثنين والخميس', en: 'Mon/Thu fasting', d: 'ليلة كل يوم صيام' },
   { k: 'white', ar: 'الأيام البيض', en: 'White days', d: '13–15 هجري' },
-  { k: 'quran', ar: 'الورد القرآني', en: 'Daily Quran wird', d: 'يوميًا الساعة ' + S.notif.quranHour + ':00' },
   { k: 'istighfar', ar: 'الاستغفار والتسبيح', en: 'Istighfar', d: 'منتصف النهار' }
 ];
 function renderReminders() {
@@ -1423,7 +1474,8 @@ function buildPlan() {
     }
     if (S.notif.friday && day.getDay() === 5) items.push({ id: id++, at: new Date(day.getFullYear(), day.getMonth(), day.getDate(), 9, 0).getTime(), title: 'سورة الكهف', body: 'من قرأ سورة الكهف يوم الجمعة أضاء له من النور', ch: 'quran' });
     if (S.notif.fasting && (day.getDay() === 0 || day.getDay() === 3)) items.push({ id: id++, at: new Date(day.getFullYear(), day.getMonth(), day.getDate(), 21, 0).getTime(), title: 'صيام الغد', body: day.getDay() === 0 ? 'غدًا الاثنين — لا تنسَ الصيام' : 'غدًا الخميس — لا تنسَ الصيام', ch: 'adhkar' });
-    if (S.notif.quran) items.push({ id: id++, at: new Date(day.getFullYear(), day.getMonth(), day.getDate(), S.notif.quranHour, 0).getTime(), title: 'وردك القرآني', body: 'اقرأ صفحتين على الأقل اليوم', ch: 'quran' });
+    var wg = wirdGoal();
+    if (wg.on) items.push({ id: id++, at: new Date(day.getFullYear(), day.getMonth(), day.getDate(), wg.hour, 0).getTime(), title: 'وردك اليومي', body: 'هدفك النهاردة ' + wg.target + ' ' + wirdModeLabel(wg.mode) + ' — كمّل وردك 🤍', ch: 'wird' });
     if (S.notif.istighfar) items.push({ id: id++, at: new Date(day.getFullYear(), day.getMonth(), day.getDate(), 13, 0).getTime(), title: 'استغفر الله', body: 'أكثر من الاستغفار في يومك', ch: 'adhkar' });
     if (S.notif.white) {
       var hh = hijriOf(day);
@@ -1868,6 +1920,195 @@ function askLocation(cb) {
   locCbs.push(cb);
   N.getLocation();
 }
+
+
+/* ---------- daily wird (الورد اليومي) ---------- */
+var WIRD_MODES = [
+  { k: 'pages', ar: 'صفحات', en: 'Pages', step: 1, min: 1, max: 60 },
+  { k: 'ayahs', ar: 'آيات', en: 'Verses', step: 5, min: 5, max: 300 },
+  { k: 'minutes', ar: 'دقائق', en: 'Minutes', step: 5, min: 5, max: 180 }
+];
+function wirdGoal() {
+  var w = S.wird || {};
+  var m = 'pages', i;
+  for (i = 0; i < WIRD_MODES.length; i++) if (WIRD_MODES[i].k === w.mode) m = w.mode;
+  var t = parseInt(w.target, 10);
+  if (!t || t < 1) t = m === 'pages' ? 4 : m === 'ayahs' ? 20 : 15;
+  return { on: w.on !== false, mode: m, target: t, hour: (w.hour == null ? 20 : parseInt(w.hour, 10)) };
+}
+function wirdModeLabel(k) { for (var i = 0; i < WIRD_MODES.length; i++) if (WIRD_MODES[i].k === k) return WIRD_MODES[i].ar; return 'صفحات'; }
+function wirdModeDef(k) { for (var i = 0; i < WIRD_MODES.length; i++) if (WIRD_MODES[i].k === k) return WIRD_MODES[i]; return WIRD_MODES[0]; }
+function wirdLog() { try { return JSON.parse(localStorage.getItem('zaker.wird') || '{}'); } catch (e) { return {}; } }
+function wirdPut(o) {
+  try {
+    var keys = Object.keys(o).sort();
+    while (keys.length > 120) { delete o[keys.shift()]; }
+    localStorage.setItem('zaker.wird', JSON.stringify(o));
+  } catch (e) {}
+}
+function dayKey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function wirdToday() {
+  var l = wirdLog(), k = todayKey();
+  if (!l[k]) { l[k] = { p: [], m: 0, done: false }; wirdPut(l); }
+  return l[k];
+}
+function pageAyahCount(p) { var a = (window.PAGES || {})[p]; return a ? a.length : 0; }
+function wirdValue(day) {
+  var g = wirdGoal(), d = day || wirdToday();
+  if (g.mode === 'minutes') return Math.round(d.m || 0);
+  if (g.mode === 'ayahs') return (d.p || []).reduce(function (s, p) { return s + pageAyahCount(p); }, 0);
+  return (d.p || []).length;
+}
+function wirdProgressText() {
+  var g = wirdGoal(), v = wirdValue(), left = Math.max(0, g.target - v);
+  if (v >= g.target) return 'تم ورد النهاردة ✓ (' + v + ' ' + wirdModeLabel(g.mode) + ')';
+  return v + ' من ' + g.target + ' ' + wirdModeLabel(g.mode) + ' · فاضل ' + left;
+}
+function wirdMarkDone() {
+  var g = wirdGoal(), l = wirdLog(), k = todayKey(), d = l[k] || { p: [], m: 0, done: false };
+  if (!d.done && wirdValue(d) >= g.target) {
+    d.done = true; d.at = Date.now(); l[k] = d; wirdPut(l);
+    if (N && N.toast) N.toast('خلصت ورد النهاردة 🤍');
+  }
+}
+function wirdAddPage(p) {
+  var l = wirdLog(), k = todayKey(), d = l[k] || { p: [], m: 0, done: false };
+  d.p = d.p || [];
+  if (d.p.indexOf(p) < 0 && d.p.length < 80) d.p.push(p);
+  l[k] = d; wirdPut(l); wirdMarkDone();
+  refreshWirdTile();
+}
+var wirdSince = 0;
+function wirdReaderOpen() { if (!wirdSince) wirdSince = Date.now(); }
+function wirdFlush() {
+  if (!wirdSince) return;
+  var add = (Date.now() - wirdSince) / 60000;
+  wirdSince = Date.now();
+  if (add <= 0 || add > 45) return;
+  var l = wirdLog(), k = todayKey(), d = l[k] || { p: [], m: 0, done: false };
+  d.m = (d.m || 0) + add; l[k] = d; wirdPut(l); wirdMarkDone();
+}
+function wirdReaderClose() { wirdFlush(); wirdSince = 0; }
+function wirdStreak() {
+  var l = wirdLog(), n = 0, t = new Date();
+  if (!(l[dayKey(t)] && l[dayKey(t)].done)) t = new Date(t.getTime() - 86400000);
+  while (n < 4000) {
+    var k = dayKey(t);
+    if (l[k] && l[k].done) { n++; t = new Date(t.getTime() - 86400000); } else break;
+  }
+  return n;
+}
+function wirdBest() {
+  var l = wirdLog(), keys = Object.keys(l).filter(function (k) { return l[k] && l[k].done; }).sort();
+  var best = 0, run = 0, prev = null;
+  keys.forEach(function (k) {
+    var d = new Date(k + 'T00:00:00');
+    if (prev && Math.round((d - prev) / 86400000) === 1) run++; else run = 1;
+    prev = d; if (run > best) best = run;
+  });
+  return best;
+}
+function ringSvg(pct, size) {
+  var r = (size - 8) / 2, c = 2 * Math.PI * r, on = Math.max(0, Math.min(100, pct)) / 100 * c;
+  return '<svg viewBox="0 0 ' + size + ' ' + size + '" width="' + size + '" height="' + size + '">' +
+    '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="var(--line)" stroke-width="6"/>' +
+    '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="var(--gold)" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + on.toFixed(1) + ' ' + c.toFixed(1) + '"/></svg>';
+}
+function refreshWirdTile() {
+  var w = $('#tiles .tile.wide');
+  if (!w) return;
+  var g = wirdGoal(), v = wirdValue(), pct = Math.min(100, Math.round(v * 100 / Math.max(1, g.target))), st = wirdStreak();
+  var ring = w.querySelector('.ring');
+  if (ring) ring.innerHTML = ringSvg(pct, 58) + '<b>' + pct + '%</b>';
+  var sub = w.querySelectorAll('.muted');
+  if (sub[0]) sub[0].textContent = wirdProgressText();
+  if (sub[1]) sub[1].textContent = st > 0 ? '🔥 سلسلة ' + st + ' يوم' : 'ابدأ سلسلتك النهاردة';
+}
+function setWird(patch) {
+  S.wird = Object.assign(wirdGoal(), patch);
+  save();
+  renderWird(); refreshWirdTile(); applyPlan();
+}
+function renderWird() {
+  var box = $('#w-body'); if (!box) return;
+  var g = wirdGoal(), v = wirdValue(), pct = Math.min(100, Math.round(v * 100 / Math.max(1, g.target)));
+  var left = Math.max(0, g.target - v), st = wirdStreak(), best = wirdBest();
+  box.innerHTML = '';
+  var hero = el('div', 'card');
+  hero.style.cssText = 'padding:18px 16px;display:flex;gap:16px;align-items:center';
+  hero.innerHTML = '<div class="ring" style="width:96px;height:96px"><div style="width:96px;height:96px">' + ringSvg(pct, 96) + '</div><b style="font-size:19px">' + pct + '%</b></div>' +
+    '<div style="flex:1;min-width:0">' +
+      '<div style="font-size:16px;font-weight:700">' + (v >= g.target ? 'خلصت ورد النهاردة ✓' : 'وردك النهاردة') + '</div>' +
+      '<div class="muted" style="margin-top:4px">' + v + ' من ' + g.target + ' ' + wirdModeLabel(g.mode) + (left ? ' · فاضل ' + left : '') + '</div>' +
+      '<div class="muted" style="margin-top:6px;font-size:12.5px">🔥 سلسلة ' + st + ' يوم · أطول سلسلة ' + best + ' يوم</div>' +
+    '</div>';
+  box.appendChild(hero);
+
+  var go = el('div', 'pad');
+  go.style.padding = '12px 0 0';
+  go.innerHTML = '<button class="btn" id="w-go">' + (S.lastRead ? 'كمّل من صفحة ' + S.lastRead.p : 'افتح المصحف وابدأ') + '</button>';
+  box.appendChild(go);
+  go.querySelector('#w-go').onclick = function () {
+    if (S.lastRead) openPage(S.lastRead.p); else { navTo('v-quran'); renderQuran(); }
+  };
+
+  var modes = el('div', 'wrap');
+  modes.style.marginTop = '14px';
+  modes.innerHTML = '<div style="padding:14px"><div class="muted">هدف الورد</div><div class="chips" id="w-modes" style="margin-top:8px">' +
+    WIRD_MODES.map(function (m) { return '<button class="chip' + (m.k === g.mode ? ' on' : '') + '" data-wm="' + m.k + '">' + m.ar + '</button>'; }).join('') +
+    '</div></div>';
+  box.appendChild(modes);
+  $$('[data-wm]', modes).forEach(function (b) {
+    b.onclick = function () {
+      var d = wirdModeDef(b.dataset.wm);
+      setWird({ mode: d.k, target: d.k === 'pages' ? 4 : d.k === 'ayahs' ? 20 : 15 });
+    };
+  });
+
+  var tgt = el('div', 'wrap');
+  var md = wirdModeDef(g.mode);
+  tgt.innerHTML = '<div class="row"><div class="tt"><b>الهدف اليومي</b><span>' + g.target + ' ' + md.ar + '</span></div>' +
+    '<div style="display:flex;gap:6px;align-items:center"><button class="chip" data-wt="' + (-md.step) + '">−</button>' +
+    '<button class="chip" data-wt="' + md.step + '">+</button></div></div>';
+  box.appendChild(tgt);
+  $$('[data-wt]', tgt).forEach(function (b) {
+    b.onclick = function () { setWird({ target: clamp(g.target + parseInt(b.dataset.wt, 10), md.min, md.max) }); };
+  });
+
+  var rem = el('div', 'wrap');
+  rem.innerHTML = '<div class="row"><div class="tt"><b>تذكير الورد</b><span>' + (g.on ? 'كل يوم الساعة ' + pad2(g.hour) + ':00' : 'متوقف') + '</span></div>' +
+    '<div class="seg" style="width:96px"><button data-wo="1" class="' + (g.on ? 'on' : '') + '">مفعّل</button><button data-wo="0" class="' + (!g.on ? 'on' : '') + '">إيقاف</button></div></div>' +
+    '<div class="row"><div class="tt"><b>وقت التذكير</b><span>مرة واحدة في اليوم</span></div>' +
+    '<div style="display:flex;gap:6px;align-items:center"><button class="chip" data-wh="-1">−</button><b style="min-width:44px;text-align:center;direction:ltr">' + pad2(g.hour) + ':00</b><button class="chip" data-wh="1">+</button></div></div>';
+  box.appendChild(rem);
+  $$('[data-wo]', rem).forEach(function (b) { b.onclick = function () { setWird({ on: b.dataset.wo === '1' }); }; });
+  $$('[data-wh]', rem).forEach(function (b) { b.onclick = function () { setWird({ hour: (g.hour + parseInt(b.dataset.wh, 10) + 24) % 24 }); }; });
+
+  var hist = el('div', 'wrap');
+  var l = wirdLog(), cells = '';
+  for (var i = 6; i >= 0; i--) {
+    var d = new Date(Date.now() - i * 86400000), k = dayKey(d), rec = l[k];
+    var done = !!(rec && rec.done), part = !!(rec && !rec.done && ((rec.p && rec.p.length) || rec.m));
+    cells += '<div style="text-align:center;flex:1">' +
+      '<div style="width:30px;height:30px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:13px;border:1px solid var(--line);background:' +
+      (done ? 'var(--gold);color:#14211c;font-weight:700' : part ? 'rgba(182,152,80,.18)' : 'transparent') + '">' + (done ? '✓' : part ? '·' : '') + '</div>' +
+      '<div class="muted" style="font-size:10.5px;margin-top:4px">' + ['أحد', 'إثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت'][d.getDay()] + '</div></div>';
+  }
+  hist.innerHTML = '<div style="padding:14px"><div class="muted" style="margin-bottom:10px">آخر ٧ أيام</div><div style="display:flex;gap:4px">' + cells + '</div></div>';
+  box.appendChild(hist);
+
+  var note = el('div', 'pad');
+  note.innerHTML = '<div class="muted center" style="font-size:12px;line-height:1.8;padding:6px 4px 20px">الورد محسوب على جهازك: الصفحات اللي عدّيتها في المصحف، أو آيات الصفحات دي، أو الدقايق اللي قريت فيها. مفيش حساب ولا سيرفر.</div>';
+  box.appendChild(note);
+}
+
+setInterval(function () {
+  if (wirdSince) {
+    wirdFlush();
+    if ($('#v-wird') && $('#v-wird').classList.contains('active')) renderWird();
+    else refreshWirdTile();
+  }
+}, 20000);
 
 /* ---------- boot ---------- */
 function boot() {

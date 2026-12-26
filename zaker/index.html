@@ -100,6 +100,10 @@ html[data-theme="dark"] .resume .ic{background:#172823;color:#8fc7b1}
 .tile:active .ic{background:rgba(182,152,80,.18);color:var(--gold)}
 html[data-theme="dark"] .tile .ic{background:#172823;color:#8fc7b1}
 .tile .nm{font-size:12.5px;font-weight:600;line-height:1.35}
+.tile.wide{grid-column:span 3;display:flex;align-items:center;gap:14px;text-align:right;padding:14px 16px}
+.ring{width:58px;height:58px;flex:none;position:relative;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring b{position:relative;font-size:12px;direction:ltr}
 .verse{margin:16px;padding:18px 16px;border-radius:var(--radius);text-align:center;
   background:linear-gradient(180deg,rgba(182,152,80,.10),rgba(182,152,80,.04));border:1px solid rgba(182,152,80,.35)}
 .verse .q{font-size:21px;line-height:2;color:var(--green)}
@@ -309,6 +313,7 @@ html[data-theme="dark"] .tf-text{color:#c3cec9}
         <button class="btn ghost" id="qb-cal">معايرة البوصلة</button>
         <button class="btn" id="qb-refresh">تحديث الموقع</button>
       </div>
+      <div class="muted" id="qb-state" style="margin-top:8px;font-size:12.5px;line-height:1.7"></div>
       <div class="muted" id="qb-dist"></div>
     </div>
   </section>
@@ -358,6 +363,12 @@ html[data-theme="dark"] .tf-text{color:#c3cec9}
   </section>
 
   <!-- ============ REMINDERS ============ -->
+  <!-- ============ DAILY WIRD ============ -->
+  <section class="view" id="v-wird">
+    <div class="topbar"><button class="icon-btn" data-back style="transform:scaleX(-1)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.4 7.2-4.8 4.8 4.8 4.8"/></svg></button><h1>الورد اليومي</h1><span style="width:38px"></span></div>
+    <div id="w-body" class="pad" style="padding-top:12px;padding-bottom:24px"></div>
+  </section>
+
   <section class="view" id="v-remind">
     <div class="topbar"><button class="icon-btn" data-back style="transform:scaleX(-1)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.4 7.2-4.8 4.8 4.8 4.8"/></svg></button><h1>التذكيرات</h1><span style="width:38px"></span></div>
     <div class="wrap" id="rem-list" style="margin-top:14px"></div>
@@ -393,7 +404,7 @@ html[data-theme="dark"] .tf-text{color:#c3cec9}
 
 <script src="quran.js"></script>
 <script src="adhkar.js"></script>
-<script src="web.js?v=0.4.5"></script>
-<script src="app.js?v=0.4.5"></script>
+<script src="web.js?v=0.4.6"></script>
+<script src="app.js?v=0.4.6"></script>
 </body>
 </html>

@@ -685,14 +685,14 @@
         "education"
       ],
       "logo": "assets/zaker-logo.webp",
-      "version": "0.4.5",
-      "versionCode": 12,
-      "size": 723549,
+      "version": "0.4.6",
+      "versionCode": 13,
+      "size": 727645,
       "released": "2026-12-25",
       "updated": "2026-12-26",
-      "file": "releases/Zaker-0.4.5.apk",
-      "fileName": "Zaker-0.4.5.apk",
-      "sha256": "9c05e25f49f24419ce2ccecf7c4349e731c14f4733e949490b4a5e69a3385f87",
+      "file": "releases/Zaker-0.4.6.apk",
+      "fileName": "Zaker-0.4.6.apk",
+      "sha256": "eb13c4c30942d14a1d9b06c68e3fdc27ee06343c41c5e7e14451e45b8d5b336c",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -720,16 +720,18 @@
       },
       "whatsNew": {
         "ar": [
-          "إصلاح خطأ صياغة في app.js كان بيوقف التطبيق كله (شاشة فاضية) في 0.4.4",
-          "تفسير الآية: اضغط مطوّل على أي آية → تفسير / نسخ / مشاركة / تشغيل من هنا، مع ٤ تفاسير (الميسّر، الجلالين، ابن عباس، القرطبي) وكاش محلي",
-          "الاستماع أونلاين افتراضي بدون تحميل، وزرار تحميل جنب كل سورة مع نسبة تقدم وعلامة ✓ للسور المحفوظة ومسح فردي أو للكل وحجم التحميلات",
-          "مؤشر أونلاين/أوفلاين، ورسالة واضحة لو السورة مش محمّلة والنت مقطوع"
+          "بوصلة قبلة حقيقية: قراءة مباشرة من حساسات الهاتف (rotation vector) مع تصحيح الشمال الحقيقي بالميل المغناطيسي لموقعك، ورسالة واضحة لو الجهاز مافيهوش حساس",
+          "الورد اليومي: هدف بالصفحات أو الآيات أو الدقايق، شريط تقدم على الرئيسية، سلسلة الأيام وأطول سلسلة، سجل آخر ٧ أيام، وتذكير يومي بوقت تختاره — كله محلي على جهازك",
+          "قناة إشعارات بارزة (heads-up) لتذكيرات الأذكار وقناة مستقلة للورد، وأزرار تفتح إعدادات الإشعارات وإعدادات التنبيهات الدقيقة",
+          "الموقع: قائمة مدن أوسع + إحداثيات يدوية + اسم المكان، مع تحديث تلقائي عبر GPS",
+          "إصلاح رقم النسخة في معلومات التطبيق"
         ],
         "en": [
-          "Fixed a JavaScript syntax error that broke the whole app (blank screen) in 0.4.4",
-          "Ayah tafsir: long-press any ayah for tafsir / copy / share / play from here, with four sources (Muyassar, Jalalayn, Ibn Abbas, Qurtubi) and a local cache",
-          "Streaming is the default with no download; a download button next to every surah with progress, a check mark when saved, per-surah or delete-all, and the total size",
-          "An online/offline indicator, and a clear message when a surah is not downloaded and there is no network"
+          "A real qibla compass: heading read straight from the phone sensors (rotation vector) with true-north correction from the magnetic declination at your position, and a clear message when the device has no compass sensor",
+          "Daily wird: a goal in pages, verses or minutes, a progress ring on the home screen, the current and best streak, the last seven days, and one daily reminder at an hour you pick — all local on your device",
+          "A heads-up notification channel for the adhkar reminders and a separate channel for the daily wird, plus shortcuts to the app notification settings and the exact-alarm settings",
+          "Location: a wider city list, manual coordinates and a place name, with automatic GPS refresh",
+          "Fixed the version string reported by the app"
         ]
       },
       "requirements": {
@@ -812,10 +814,18 @@
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.4.5/Zaker-0.4.5.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.4.6/Zaker-0.4.6.apk",
       "releasePrefix": "Zaker-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/zaker/",
       "history": [
+        {
+          "version": "0.4.6",
+          "versionCode": 13,
+          "date": "2026-12-26",
+          "size": 727645,
+          "sha256": "eb13c4c30942d14a1d9b06c68e3fdc27ee06343c41c5e7e14451e45b8d5b336c",
+          "file": "releases/Zaker-0.4.6.apk"
+        },
         {
           "version": "0.4.5",
           "versionCode": 12,
