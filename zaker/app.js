@@ -1,6 +1,6 @@
 /* ================= ذَكِر | Zaker — app logic ================= */
 'use strict';
-var APP_VERSION = '0.4.9';
+var APP_VERSION = '0.4.10';
 var N = (window.ZakerNative || null);
 var $ = function (s, r) { return (r || document).querySelector(s); };
 var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -337,7 +337,7 @@ function renderTiles() {
   var w = el('button', 'tile wide');
   w.innerHTML = '<div class="ring">' + wirdRing(pct, 58) + '</div>' +
     '<div class="tt" style="flex:1;min-width:0"><b style="font-size:14px;display:block">الورد اليومي</b>' +
-    '<span class="muted" style="font-size:12px;display:block;margin-top:3px">' + wirdProgressText() + '</span>' +
+    '<span class="muted" style="font-size:12px;display:block;margin-top:3px">' + (pct >= 100 ? 'تم ✓ ' + v + ' من ' + g.target + ' ' + wirdModeLabel(g.mode) : wirdProgressText()) + '</span>' +
     '<span class="muted" style="font-size:11.5px;display:block;margin-top:2px">' + (st > 0 ? '🔥 سلسلة ' + st + ' يوم' : 'ابدأ سلسلتك النهاردة') + '</span></div>' +
     '<div class="chev">‹</div>';
   w.onclick = function () { routeGo('wird'); };
@@ -2303,11 +2303,13 @@ function heartSvg(size, done) {
 }
 function wirdRing(pct, size) {
   var done = pct >= 100;
-  var hs = Math.round(size * (size <= 60 ? 0.30 : 0.34));
-  var fs = Math.max(8, Math.round(size * (size <= 60 ? 0.115 : 0.13)));
+  if (size <= 60) {
+    // small ring: the heart alone, the count lives under the card
+    return ringSvg(pct, size) + '<div class="mid">' + heartSvg(Math.round(size * 0.44), done) + '</div>';
+  }
   return ringSvg(pct, size) +
-    '<div class="mid">' + heartSvg(hs, done) +
-    '<b class="pct' + (done ? ' done' : '') + '" style="font-size:' + fs + 'px">' + pct + '%</b></div>';
+    '<div class="mid">' + heartSvg(Math.round(size * 0.34), done) +
+    '<b class="pct' + (done ? ' done' : '') + '" style="font-size:' + Math.max(9, Math.round(size * 0.13)) + 'px">' + pct + '%</b></div>';
 }
 function refreshWirdTile() {
   var w = $('#tiles .tile.wide');
@@ -2316,7 +2318,7 @@ function refreshWirdTile() {
   var ring = w.querySelector('.ring');
   if (ring) ring.innerHTML = wirdRing(pct, 58);
   var sub = w.querySelectorAll('.muted');
-  if (sub[0]) sub[0].textContent = wirdProgressText();
+  if (sub[0]) sub[0].textContent = (pct >= 100 ? 'تم ✓ ' + v + ' من ' + g.target + ' ' + wirdModeLabel(g.mode) : wirdProgressText());
   if (sub[1]) sub[1].textContent = st > 0 ? '🔥 سلسلة ' + st + ' يوم' : 'ابدأ سلسلتك النهاردة';
 }
 function setWird(patch) {
