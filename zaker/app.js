@@ -7,7 +7,14 @@ var $$ = function (s, r) { return Array.prototype.slice.call((r || document).que
 function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
 function pad2(n) { return (n < 10 ? '0' : '') + n; }
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-function fmt(h, m) { return pad2(h) + ':' + pad2(m); }
+function fmt(h, m) {
+  h = ((h % 24) + 24) % 24;
+  m = m || 0;
+  if (S && S.timeFmt === '24') return pad2(h) + ':' + pad2(m);
+  var h12 = h % 12; if (h12 === 0) h12 = 12;
+  return h12 + ':' + pad2(m) + ' ' + (h < 12 ? 'ص' : 'م');
+}
+function fmtHour(h) { return fmt(h, 0); }
 function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
 
@@ -66,7 +73,7 @@ var DEF = {
   adj: { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 },
   hijriOffset: 0, fontScale: 1, tasbihTarget: 33, tasbihDhikr: 0,
   wird: { on: true, mode: 'pages', target: 4, hour: 20 },
-  tfMode: 'all', tfOne: 'muyassar',
+  tfMode: 'all', tfOne: 'muyassar', timeFmt: '12',
   prayerOn: { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true },
   adhkarRem: { on: false, every: 120, from: 8, to: 22, dhikr: 0 },
   notif: { prayer: true, pre: true, preMin: 5, adhkar: true, istighfar: false, friday: true, fasting: true, white: true, quran: true, quranHour: 20 },
@@ -359,6 +366,7 @@ function routeGo(k) {
   else if (k === 'location') subLocation();
   else if (k === 'calc') subCalc();
   else if (k === 'notif') subNotif();
+  else if (k === 'clock') subClock();
   else if (k === 'appearance') subAppearance();
   else if (k === 'quran-set') subQuranSet();
   else if (k === 'audio-set') subAudio();
@@ -1682,6 +1690,7 @@ function renderSettings() {
   g1.appendChild(row('location', 'الموقع الجغرافي', S.locName, 'location'));
   g1.appendChild(row('clock', 'مواقيت الصلاة والحساب', (METHODS[S.method] || {}).ar || '', 'calc'));
   g1.appendChild(row('bell', 'الإشعارات والتذكيرات', '', 'notif'));
+  g1.appendChild(row('clock', 'نظام الوقت', S.timeFmt === '24' ? '٢٤ ساعة' : '١٢ ساعة', 'clock'));
   g1.appendChild(row('quran', 'المصحف والقراءة', 'حجم الخط ' + Math.round((S.fontScale || 1) * 100) + '%', 'quran-set'));
   g1.appendChild(row('play', 'التلاوة والصوت', recName(curReciter()) + ' · ' + ((S.audMode || 'online') === 'online' ? 'أونلاين' : 'أوفلاين'), 'audio-set'));
   b.appendChild(g1);
@@ -1707,6 +1716,26 @@ function subShell(title) {
   var b = $('#sub-body'); b.innerHTML = '';
   show('v-sub');
   return b;
+}
+function subClock() {
+  var b = subShell('نظام الوقت');
+  var cur = S.timeFmt === '24' ? '24' : '12';
+  var g = el('div', 'wrap');
+  var r = el('div', 'row');
+  r.innerHTML = '<div class="tt"><b>نظام الوقت</b><span>' + (cur === '24' ? '٢٤ ساعة — 17:17' : '١٢ ساعة — 5:17 م') + '</span></div>' +
+    '<div class="seg" style="width:130px"><button data-tf="12" class="' + (cur === '12' ? 'on' : '') + '">١٢ ساعة</button><button data-tf="24" class="' + (cur === '24' ? 'on' : '') + '">٢٤ ساعة</button></div>';
+  g.appendChild(r);
+  b.appendChild(g);
+  $$('[data-tf]', r).forEach(function (x) {
+    x.onclick = function () {
+      S.timeFmt = x.dataset.tf; save();
+      renderHome(); renderPrayer(); subClock(); applyPlan();
+      if (N && N.toast) N.toast(S.timeFmt === '24' ? 'نظام الوقت: ٢٤ ساعة' : 'نظام الوقت: ١٢ ساعة');
+    };
+  });
+  var note = el('div', 'pad');
+  note.innerHTML = '<div class="muted" style="font-size:12.5px;line-height:1.9;padding:8px 4px">ده بيطبّق على مواقيت الصلاة والعدّاد التنازلي ووقت تذكير الورد وتنبيهات الأذكار وإشعارات الأذان — ومش بيتغيّر مع لغة الجهاز.</div>';
+  b.appendChild(note);
 }
 function subAppearance() {
   var b = subShell('المظهر واللغة');
@@ -1978,7 +2007,7 @@ function subAdhkarRem() {
   b.appendChild(pv);
 
   var info = el('div', 'pad');
-  info.innerHTML = '<div class="muted center" style="font-size:12.5px;line-height:1.9">' + (c.on ? ('هيبعتلك ' + adhkarRemCount() + ' تنبيه في اليوم بين ' + pad2(c.from) + ':00 و' + pad2(c.to) + ':00') : 'التنبيهات متوقفة') + '</div>';
+  info.innerHTML = '<div class="muted center" style="font-size:12.5px;line-height:1.9">' + (c.on ? ('هيبعتلك ' + adhkarRemCount() + ' تنبيه في اليوم بين ' + pad2(c.from) + ':00 و' + fmtHour(c.to)) : 'التنبيهات متوقفة') + '</div>';
   b.appendChild(info);
 
   var act = el('div', 'pad');
@@ -2383,7 +2412,7 @@ function renderWird() {
   });
 
   var rem = el('div', 'wrap');
-  rem.innerHTML = '<div class="row"><div class="tt"><b>تذكير الورد</b><span>' + (g.on ? 'كل يوم الساعة ' + pad2(g.hour) + ':00' : 'متوقف') + '</span></div>' +
+  rem.innerHTML = '<div class="row"><div class="tt"><b>تذكير الورد</b><span>' + (g.on ? 'كل يوم الساعة ' + fmtHour(g.hour) : 'متوقف') + '</span></div>' +
     '<div class="seg" style="width:96px"><button data-wo="1" class="' + (g.on ? 'on' : '') + '">مفعّل</button><button data-wo="0" class="' + (!g.on ? 'on' : '') + '">إيقاف</button></div></div>' +
     '<div class="row"><div class="tt"><b>وقت التذكير</b><span>مرة واحدة في اليوم</span></div>' +
     '<div style="display:flex;gap:6px;align-items:center"><button class="chip" data-wh="-1">−</button><b style="min-width:44px;text-align:center;direction:ltr">' + pad2(g.hour) + ':00</b><button class="chip" data-wh="1">+</button></div></div>';
