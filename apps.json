@@ -391,7 +391,15 @@
         }
       ],
       "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v3.0.0/SteinViewer-3.0.0.apk",
-      "releasePrefix": "SteinViewer-"
+      "releasePrefix": "SteinViewer-",
+      "notes": {
+        "ar": [
+          "كل ملفاتك. تطبيق واحد قوي."
+        ],
+        "en": [
+          "All Your Files. One Powerful App."
+        ]
+      }
     },
     {
       "id": "stein-weather",
@@ -517,7 +525,15 @@
             "en": "The About sheet: the logo, version 1.2.0 (3), the founder line, and links to the Stein Apps site, the Stein Weather page, privacy, terms and data sources"
           }
         }
-      ]
+      ],
+      "notes": {
+        "ar": [
+          "طقس ذكي — في أي وقت، في أي مكان."
+        ],
+        "en": [
+          "Smart weather, any time, anywhere."
+        ]
+      }
     },
     {
       "id": "stein-apps",
@@ -660,7 +676,15 @@
             "en": "Offline: a bar showing when the catalogue was last updated from the site, and browsing keeps working from the last saved copy"
           }
         }
-      ]
+      ],
+      "notes": {
+        "ar": [
+          "كل تطبيقات Stein في مكان واحد."
+        ],
+        "en": [
+          "Every Stein app in one place."
+        ]
+      }
     },
     {
       "id": "zaker",
@@ -692,7 +716,7 @@
       "updated": "2026-12-26",
       "file": "releases/Zaker-0.4.11.apk",
       "fileName": "Zaker-0.4.11.apk",
-      "sha256": "e260bd55bbd2f6ac18fbe15c94a9e31f899a7760fd8b833258d3ee75c6525fa4",
+      "sha256": "2b1f835cffc20fcf28a5c10eba770fa3c6c409b81bed27ad545fa04c432f25f5",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -720,18 +744,12 @@
       },
       "whatsNew": {
         "ar": [
-          "دايرة الورد اليومي: قلب في وسط الدايرة — رمادي مفرّغ وهو ناقص، وأحمر كامل بنبضة لما الورد يكتمل، ويرجع رمادي لوحده مع يوم جديد",
-          "إشعارات الصلاة: تفعيل/إيقاف الأذان لكل صلاة لوحدها، وتنبيه قبل الأذان ٥ دقايق (٠–٦٠) لكل صلاة بنوع تنبيهها",
-          "تنبيهات الأذكار على فترات: تختار الذكر وكل قد إيه ومن ساعة لساعة (ساعات هدوء) في قناة إشعار بارزة",
-          "«حول التطبيق»: اللوجو مش بيتكسر تاني والإصدار بيتقرأ من التطبيق نفسه",
-          "إصلاح الواجهة القديمة: الويب بيتحمّل من جوه التطبيق بدون كاش، وكل ملف بالنسخة الجديدة"
+          "قلب الورد بقى مستقيم في نص الدايرة وبيمتلي أحمر من تحت لفوق بنسبة تقدمك (٢٥٪ ربع، ٥٠٪ نص، ١٠٠٪ كامل مع نبضة)",
+          "نظام الوقت ١٢/٢٤ ساعة: الافتراضي ١٢ ساعة بصيغة «5:17 م»، وخيار في الإعدادات بيطبّق على المواقيت والعدّاد وتذكير الورد وتنبيهات الأذكار وإشعارات الأذان"
         ],
         "en": [
-          "The wird ring now holds a heart: hollow and grey while you are short of the goal, filled red with a single pulse when you finish, and grey again when a new day starts",
-          "Prayer notifications: the adhan can be switched off per prayer, with the pre-adhan alert (five minutes, or 0 to 60) set per prayer and its own alert type",
-          "Adhkar interval reminders: pick the dhikr, the interval and the hours it may run, on its own heads-up channel",
-          "About screen: the logo can no longer break, and the version is read from the installed app",
-          "Stale interface fix: the bundled web build loads with no WebView cache, and every file is requested with the build version"
+          "The wird heart is upright in the ring and fills red from the bottom up with your progress (a quarter at 25%, half at 50%, full at 100% with a pulse)",
+          "A 12/24 hour clock setting: 12-hour is the default (\"5:17 PM\"), and the setting applies to prayer times, the countdown, the wird reminder and the adhkar and adhan notifications"
         ]
       },
       "requirements": {
@@ -823,8 +841,18 @@
           "versionCode": 19,
           "date": "2026-12-26",
           "size": 821916,
-          "sha256": "44d70b34f7d5c311794a257d36aae6ad0ee14dde3e9327d26b8794024e79d0bb",
-          "file": "releases/Zaker-0.4.11.apk"
+          "sha256": "2b1f835cffc20fcf28a5c10eba770fa3c6c409b81bed27ad545fa04c432f25f5",
+          "file": "releases/Zaker-0.4.11.apk",
+          "notes": {
+            "ar": [
+              "قلب الورد بقى مستقيم في نص الدايرة وبيمتلي أحمر من تحت لفوق بنسبة تقدمك (٢٥٪ ربع، ٥٠٪ نص، ١٠٠٪ كامل مع نبضة)",
+              "نظام الوقت ١٢/٢٤ ساعة: الافتراضي ١٢ ساعة بصيغة «5:17 م»، وخيار في الإعدادات بيطبّق على المواقيت والعدّاد وتذكير الورد وتنبيهات الأذكار وإشعارات الأذان"
+            ],
+            "en": [
+              "The wird heart is upright in the ring and fills red from the bottom up with your progress (a quarter at 25%, half at 50%, full at 100% with a pulse)",
+              "A 12/24 hour clock setting: 12-hour is the default (\"5:17 PM\"), and the setting applies to prayer times, the countdown, the wird reminder and the adhkar and adhan notifications"
+            ]
+          }
         },
         {
           "version": "0.4.10",
@@ -832,7 +860,15 @@
           "date": "2026-12-26",
           "size": 821916,
           "sha256": "2f6c59342b8aaca954ab99e5b2e1dda79b1b951c1f464e98e9921723fb14d78a",
-          "file": "releases/Zaker-0.4.10.apk"
+          "file": "releases/Zaker-0.4.10.apk",
+          "notes": {
+            "ar": [
+              "إصدار 0.4.10"
+            ],
+            "en": [
+              "Version 0.4.10"
+            ]
+          }
         },
         {
           "version": "0.4.9",
@@ -840,7 +876,15 @@
           "date": "2026-12-26",
           "size": 821916,
           "sha256": "12bb5e6e79345f5aaba54babd7aa487edcc92baa14ad5bb395887957e91d8ac7",
-          "file": "releases/Zaker-0.4.9.apk"
+          "file": "releases/Zaker-0.4.9.apk",
+          "notes": {
+            "ar": [
+              "إصدار 0.4.9"
+            ],
+            "en": [
+              "Version 0.4.9"
+            ]
+          }
         },
         {
           "version": "0.4.8",
@@ -848,7 +892,15 @@
           "date": "2026-12-26",
           "size": 821916,
           "sha256": "3c1a2ac7c026dfb99021c6068d341487e482a6bf6fb3292a2e06ad7af4f06f16",
-          "file": "releases/Zaker-0.4.8.apk"
+          "file": "releases/Zaker-0.4.8.apk",
+          "notes": {
+            "ar": [
+              "إصدار 0.4.8"
+            ],
+            "en": [
+              "Version 0.4.8"
+            ]
+          }
         },
         {
           "version": "0.4.7",
@@ -856,7 +908,15 @@
           "date": "2026-12-26",
           "size": 817820,
           "sha256": "f954a9e5024439a0fa9992db7b5315edb686b82c9f6dd87b605e2cc3807bcd21",
-          "file": "releases/Zaker-0.4.7.apk"
+          "file": "releases/Zaker-0.4.7.apk",
+          "notes": {
+            "ar": [
+              "إصدار 0.4.7"
+            ],
+            "en": [
+              "Version 0.4.7"
+            ]
+          }
         },
         {
           "version": "0.4.6",
@@ -864,7 +924,15 @@
           "date": "2026-12-26",
           "size": 727645,
           "sha256": "eb13c4c30942d14a1d9b06c68e3fdc27ee06343c41c5e7e14451e45b8d5b336c",
-          "file": "releases/Zaker-0.4.6.apk"
+          "file": "releases/Zaker-0.4.6.apk",
+          "notes": {
+            "ar": [
+              "إصدار 0.4.6"
+            ],
+            "en": [
+              "Version 0.4.6"
+            ]
+          }
         },
         {
           "version": "0.4.5",
@@ -872,7 +940,15 @@
           "date": "2026-12-26",
           "size": 723549,
           "sha256": "9c05e25f49f24419ce2ccecf7c4349e731c14f4733e949490b4a5e69a3385f87",
-          "file": "releases/Zaker-0.4.5.apk"
+          "file": "releases/Zaker-0.4.5.apk",
+          "notes": {
+            "ar": [
+              "إصدار 0.4.5"
+            ],
+            "en": [
+              "Version 0.4.5"
+            ]
+          }
         },
         {
           "version": "0.4.4",
@@ -880,7 +956,15 @@
           "date": "2026-12-26",
           "size": 727645,
           "sha256": "869a167039179f82a0822da4e8cbd60e011afe22eb7f897bd3b69d8d1a498263",
-          "file": "releases/Zaker-0.4.4.apk"
+          "file": "releases/Zaker-0.4.4.apk",
+          "notes": {
+            "ar": [
+              "إصدار 0.4.4"
+            ],
+            "en": [
+              "Version 0.4.4"
+            ]
+          }
         },
         {
           "version": "0.4.3",
@@ -888,7 +972,15 @@
           "date": "2026-12-26",
           "size": 936540,
           "sha256": "2b84bc4b572db8c06b87a4e838bba20a4c7018d5794ab17313f875f41d027b67",
-          "file": "releases/Zaker-0.4.3.apk"
+          "file": "releases/Zaker-0.4.3.apk",
+          "notes": {
+            "ar": [
+              "إصدار 0.4.3"
+            ],
+            "en": [
+              "Version 0.4.3"
+            ]
+          }
         },
         {
           "version": "0.4.2",
@@ -896,7 +988,15 @@
           "date": "2026-12-26",
           "size": 879122,
           "sha256": "53e93f2b50671f25190a5faa593dfe45d765aa12f94a28a88c35263e518ba215",
-          "file": "releases/Zaker-0.4.2.apk"
+          "file": "releases/Zaker-0.4.2.apk",
+          "notes": {
+            "ar": [
+              "إصدار 0.4.2"
+            ],
+            "en": [
+              "Version 0.4.2"
+            ]
+          }
         },
         {
           "version": "0.4.1",
@@ -904,7 +1004,15 @@
           "date": "2026-12-26",
           "size": 1185664,
           "sha256": "61d536870b592447e084b899989b6376bc45b278253af0039aedf895091783c3",
-          "file": "releases/Zaker-0.4.1.apk"
+          "file": "releases/Zaker-0.4.1.apk",
+          "notes": {
+            "ar": [
+              "إصدار 0.4.1"
+            ],
+            "en": [
+              "Version 0.4.1"
+            ]
+          }
         },
         {
           "version": "0.4.0",
@@ -912,7 +1020,15 @@
           "date": "2026-12-25",
           "size": 542604,
           "sha256": "5d13759082c2a4d58d5cdf7845c6ca823ddf4de97b0ab290040cb62f45f4b5de",
-          "file": "releases/Zaker-0.4.0.apk"
+          "file": "releases/Zaker-0.4.0.apk",
+          "notes": {
+            "ar": [
+              "إصدار 0.4.0"
+            ],
+            "en": [
+              "Version 0.4.0"
+            ]
+          }
         },
         {
           "version": "0.3.1",
@@ -920,7 +1036,15 @@
           "date": "2026-12-25",
           "size": 517965,
           "sha256": "08f8fbecfd4f6fc5d70960189d84946946b98363fd8ac74e6fa21d053f58bf85",
-          "file": "releases/Zaker-0.3.1.apk"
+          "file": "releases/Zaker-0.3.1.apk",
+          "notes": {
+            "ar": [
+              "إصدار 0.3.1"
+            ],
+            "en": [
+              "Version 0.3.1"
+            ]
+          }
         },
         {
           "version": "0.2.1",
@@ -928,7 +1052,15 @@
           "date": "2026-12-25",
           "size": 513869,
           "sha256": "10a1494a2fa1bb178e16e18c5b02cd4141ab6a1376952c39889cb9128dc542bf",
-          "file": "releases/Zaker-0.2.1.apk"
+          "file": "releases/Zaker-0.2.1.apk",
+          "notes": {
+            "ar": [
+              "إصدار 0.2.1"
+            ],
+            "en": [
+              "Version 0.2.1"
+            ]
+          }
         },
         {
           "version": "0.2.0",
@@ -936,9 +1068,25 @@
           "date": "2026-12-25",
           "size": 513869,
           "sha256": "4bbc4e081b8198f130a44615640a6dc875a2390cc56c5fefd4cf16c510e424d1",
-          "file": "releases/Zaker-0.2.0.apk"
+          "file": "releases/Zaker-0.2.0.apk",
+          "notes": {
+            "ar": [
+              "إصدار 0.2.0"
+            ],
+            "en": [
+              "Version 0.2.0"
+            ]
+          }
         }
-      ]
+      ],
+      "notes": {
+        "ar": [
+          "رفيق المسلم في حياته اليومية — صدقة جارية."
+        ],
+        "en": [
+          "Your daily companion in worship — a lasting charity."
+        ]
+      }
     },
     {
       "id": "stein-browser",
@@ -1086,7 +1234,15 @@
           "sha256": "715417c0f7a013cf9912317cbacdab13bd31b6c9517bfc96ca83e4b596b3b015",
           "file": "releases/SteinBrowser-0.1.0.apk"
         }
-      ]
+      ],
+      "notes": {
+        "ar": [
+          "سريع. ذكي. آمن."
+        ],
+        "en": [
+          "Fast. Smart. Secure."
+        ]
+      }
     },
     {
       "id": "stein-browser-chromium",
@@ -1211,7 +1367,15 @@
           "file": "releases/SteinBrowser-chromium-153.0.8010.37.apk"
         }
       ],
-      "default": true
+      "default": true,
+      "notes": {
+        "ar": [
+          "متصفح كامل بمحرك Chromium — سريع. ذكي. آمن."
+        ],
+        "en": [
+          "A full Chromium browser — Fast. Smart. Secure."
+        ]
+      }
     },
     {
       "id": "stein-browser-chromium-orig",
@@ -1316,7 +1480,15 @@
           "file": "releases/SteinBrowser-universal-153.0.8010.37.apk"
         }
       ],
-      "default": false
+      "default": false,
+      "notes": {
+        "ar": [
+          "متصفح كامل بمحرك Chromium — سريع. ذكي. آمن."
+        ],
+        "en": [
+          "A full Chromium browser — Fast. Smart. Secure."
+        ]
+      }
     },
     {
       "id": "maya-panel",
@@ -1455,7 +1627,15 @@
           "sha256": "2c67def97f72f7aefb3b208d4644b3805379c7731d98ea360864e1313e550a82",
           "file": "releases/MayaPanel-0.1.0.apk"
         }
-      ]
+      ],
+      "notes": {
+        "ar": [
+          "لوحة التحكم في جيبك."
+        ],
+        "en": [
+          "Your dashboard, in your pocket."
+        ]
+      }
     }
   ]
 }
