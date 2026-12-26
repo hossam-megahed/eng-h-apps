@@ -686,13 +686,13 @@
       ],
       "logo": "assets/zaker-logo.webp",
       "version": "0.4.8",
-      "versionCode": 15,
+      "versionCode": 16,
       "size": 821916,
       "released": "2026-12-25",
       "updated": "2026-12-26",
       "file": "releases/Zaker-0.4.8.apk",
       "fileName": "Zaker-0.4.8.apk",
-      "sha256": "b96ee44a2c814c41bd1b299d7e4a4a2381d76ecebccc103397867645c1ed24c3",
+      "sha256": "3c1a2ac7c026dfb99021c6068d341487e482a6bf6fb3292a2e06ad7af4f06f16",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -818,10 +818,10 @@
       "history": [
         {
           "version": "0.4.8",
-          "versionCode": 15,
+          "versionCode": 16,
           "date": "2026-12-26",
           "size": 821916,
-          "sha256": "b96ee44a2c814c41bd1b299d7e4a4a2381d76ecebccc103397867645c1ed24c3",
+          "sha256": "3c1a2ac7c026dfb99021c6068d341487e482a6bf6fb3292a2e06ad7af4f06f16",
           "file": "releases/Zaker-0.4.8.apk"
         },
         {
