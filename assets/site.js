@@ -131,9 +131,22 @@
   }
 
   /* ---------------- data ---------------- */
+  /* Base URL of the site root, so pages served from a sub-directory
+     (for example /rio-ai/) resolve apps.json and image paths correctly. */
+  var DATA_BASE = (function () {
+    var s = document.currentScript, list = document.getElementsByTagName("script"), i;
+    if (!s || !s.src) {
+      for (i = list.length - 1; i >= 0; i--) { if (/site\.js/.test(list[i].src)) { s = list[i]; break; } }
+    }
+    try { return s && s.src ? new URL("../", s.src).href : new URL("./", location.href).href; }
+    catch (e) { return new URL("./", location.href).href; }
+  })();
+  function asset(p) {
+    try { return new URL(p, DATA_BASE).href; } catch (e) { return p; }
+  }
   function loadData() {
     if (state.data) return Promise.resolve(state.data);
-    return fetch("apps.json", { cache: "no-cache" })
+    return fetch(asset("apps.json"), { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (json) { state.data = json; return json; })
       .catch(function (err) { state.error = err; return null; });
@@ -161,7 +174,7 @@
     var card = el("article", "app-card" + (featured ? " featured" : ""));
     var top = el("div", "top");
     var logo = el("img", "logo");
-    logo.src = app.logo || "assets/stein-viewer-logo.jpg";
+    logo.src = asset(app.logo || "assets/stein-viewer-logo.jpg");
     logo.alt = loc(app.name) + " logo";
     logo.loading = "lazy";
     logo.width = featured ? 96 : 58; logo.height = featured ? 96 : 58;
@@ -499,7 +512,7 @@
     root.textContent = "";
     var hero = el("div", "app-hero");
     var logo = el("img", "logo");
-    logo.src = app.logo; logo.alt = loc(app.name) + " logo"; logo.width = 112; logo.height = 112;
+    logo.src = asset(app.logo); logo.alt = loc(app.name) + " logo"; logo.width = 112; logo.height = 112;
     var head = el("div");
     head.appendChild(el("h1", null, loc(app.name)));
     if (app.tagline) head.appendChild(el("p", "tagline", loc(app.tagline)));
@@ -652,7 +665,7 @@
       app.screenshots.forEach(function (s) {
         var fig = el("figure");
         var im = el("img");
-        im.src = s.src || s;
+        im.src = asset(s.src || s);
         var cap = s.cap ? loc(s.cap) : "";
         im.alt = loc(app.name) + (cap ? " — " + cap : " screenshot");
         im.loading = "lazy";
@@ -779,7 +792,7 @@
 
     if ("serviceWorker" in navigator && location.protocol === "https:") {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () {});
+        navigator.serviceWorker.register(asset("sw.js"), { scope: DATA_BASE }).catch(function () {});
       });
     }
   }
