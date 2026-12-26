@@ -28,8 +28,9 @@ to, and a category only shows up on the site once an app uses it.
 
 ## Files
 
-- `index.html`, `apps.html`, `app.html`, `story.html`, `founder.html`, `ai.html`, `support.html`,
-  `contact.html`, `privacy.html`, `terms.html`, `404.html` - the pages
+- `index.html`, `apps.html`, `app.html`, `story.html`, `founder.html`, `developer.html`,
+  `developer-en.html`, `ai.html`, `support.html`, `contact.html`, `privacy.html`, `terms.html`,
+  `404.html` - the pages
 - `apps.json` - site settings, categories, news and every app
 - `assets/` - styles, script, logos, icons, social preview image
 - `releases/` - APK files
@@ -43,3 +44,27 @@ If the layout itself has to change, regenerate them with the generator instead o
 
 When you change `assets/site.css` or `assets/site.js`, bump `CACHE` in `sw.js`
 (`eng-h-apps-v2` -> `eng-h-apps-v3`) so returning visitors get the new files.
+
+## The developer page (SEO)
+
+`developer.html` (Arabic) and `developer-en.html` (English) are the pages Google should rank for
+"Eng. Hossam Megahed" and "Stein Viewer". They carry `Person`, `Organization`, `WebSite`, `ItemList`,
+`BreadcrumbList` and `FAQPage` JSON-LD, `hreflang` alternates, OpenGraph and Twitter cards, and real
+text (not an image).
+
+When the site changes, keep these in step:
+
+- New app or renamed app: add it to the static `<ul class="dev-app-links">` fallback in **both**
+  developer pages and to `itemListElement` in their JSON-LD (the cards themselves come from
+  `apps.json` at runtime). Add its `app.html?id=...` URL to `sitemap.xml`.
+- New photo: replace `assets/developer.jpg` (the original frame, uncropped). The page image,
+  `og:image`, `twitter:image` and `Person.image` in the JSON-LD all point at that one file; the page
+  shows it in a rounded portrait frame (`.dev-band img.dev-photo`) with `object-fit: cover`.
+- The FAQ text is written twice in each page: in the visible `<details>` blocks and in the
+  `FAQPage` JSON-LD. Change both together; Google ignores FAQ markup that is not on the page.
+- `robots.txt` blocks `/p/` (the panel) and points at `sitemap.xml`.
+
+Search Console: verify the property once with the HTML file method (upload
+`google<hash>.html` to the repo root) or the meta tag method (add the
+`<meta name="google-site-verification" ...>` line to the head of every page), then submit
+`sitemap.xml`.

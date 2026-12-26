@@ -316,3 +316,12 @@ html[data-lang="ar"] .blk[data-lang-block="en"], html[data-lang="en"] .blk[data-
   .brand .mark{width:36px; height:36px; border-radius:50%}
 }
 @media (max-width:360px){ .brand>span{display:none} }
+
+/* ---------- developer page ---------- */
+.founder-band h2{margin:0 0 4px; font-size:1.15rem}
+.dev-band{grid-template-columns:160px 1fr}
+.dev-band img.dev-photo{width:160px; height:188px; border-radius:22px; object-fit:cover; object-position:50% 50%}
+@media (max-width:640px){ .dev-band{grid-template-columns:120px 1fr} .dev-band img.dev-photo{width:120px; height:141px; border-radius:16px} }
+.dev-app-links{list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:10px}
+.dev-app-links a{display:inline-block; border:1px solid var(--line); background:var(--panel); color:var(--ink); text-decoration:none; font-size:.9rem; padding:9px 16px; border-radius:999px; transition:all .18s}
+.dev-app-links a:hover{border-color:var(--line-strong); color:var(--blue)}

@@ -228,6 +228,7 @@
     }
     if (page === "home") renderHome();
     if (page === "apps") renderAppsPage();
+    if (page === "developer") renderDeveloper();
     if (page === "app") renderAppPage();
   }
 
@@ -449,6 +450,13 @@
     if (count) count.textContent = t("appCount")(filteredApps().length);
   }
 
+  function renderDeveloper() {
+    var grid = document.getElementById("devApps");
+    if (!grid) return;
+    grid.textContent = "";
+    sortedApps().forEach(function (a) { grid.appendChild(appCard(a)); });
+  }
+
   function specRow(list, label, value, extra) {
     var li = el("li");
     li.appendChild(el("b", null, label));
@@ -587,6 +595,23 @@
     grid.appendChild(side);
     root.appendChild(grid);
 
+    var devHref = state.lang === "ar" ? "developer.html" : "developer-en.html";
+    var dev = el("section", "panel");
+    dev.style.marginTop = "20px";
+    var dh3 = el("h3");
+    dh3.style.margin = "0 0 6px";
+    var dname = el("a", null, state.lang === "ar" ? "طوّره المهندس حسام مجاهد" : "Developed by Eng. Hossam Megahed");
+    dname.href = devHref; dname.style.color = "inherit";
+    dh3.appendChild(dname);
+    dev.appendChild(dh3);
+    var drole = el("p", "role", state.lang === "ar" ? "مؤسس Stein Apps ومطوّر تطبيقاتها" : "Founder of Stein Apps and developer of its apps");
+    drole.style.color = "var(--muted)"; drole.style.margin = "0 0 12px"; drole.style.fontSize = ".9rem";
+    dev.appendChild(drole);
+    var dlink = el("a", "btn btn-ghost btn-sm", state.lang === "ar" ? "الملف الكامل للمطوّر" : "Full developer profile");
+    dlink.href = devHref;
+    dev.appendChild(dlink);
+    root.appendChild(dev);
+
     if (app.screenshots && app.screenshots.length) {
       var shots = el("section", "section");
       var h = el("div", "section-head");
@@ -662,14 +687,20 @@
   }
 
   function boot() {
-    state.lang = detectLang();
+    var lockLang = document.body.getAttribute("data-lock-lang");
+    state.lang = (lockLang === "ar" || lockLang === "en") ? lockLang : detectLang();
     state.theme = detectTheme();
     document.documentElement.setAttribute("data-theme", state.theme);
 
     var toggle = document.getElementById("themeToggle");
     if (toggle) toggle.addEventListener("click", toggleTheme);
     Array.prototype.forEach.call(document.querySelectorAll("[data-set-lang]"), function (b) {
-      b.addEventListener("click", function () { applyLang(b.getAttribute("data-set-lang"), true); });
+      b.addEventListener("click", function () {
+        var want = b.getAttribute("data-set-lang");
+        var alt = document.body.getAttribute("data-alt-href");
+        if (alt && want !== state.lang) { try { localStorage.setItem(LS_LANG, want); } catch (e) {} location.href = alt; return; }
+        applyLang(want, true);
+      });
     });
     var menu = document.getElementById("menuBtn");
     var nav = document.getElementById("primaryNav");
