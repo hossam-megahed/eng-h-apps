@@ -66,7 +66,9 @@ var DEF = {
   hijriOffset: 0, fontScale: 1, tasbihTarget: 33, tasbihDhikr: 0,
   wird: { on: true, mode: 'pages', target: 4, hour: 20 },
   tfMode: 'all', tfOne: 'muyassar',
-  notif: { prayer: true, pre: true, preMin: 15, adhkar: true, istighfar: false, friday: true, fasting: true, white: true, quran: true, quranHour: 20 },
+  prayerOn: { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true },
+  adhkarRem: { on: false, every: 120, from: 8, to: 22, dhikr: 0 },
+  notif: { prayer: true, pre: true, preMin: 5, adhkar: true, istighfar: false, friday: true, fasting: true, white: true, quran: true, quranHour: 20 },
   pre: { fajr: { on: true, min: 15, type: 'both' }, dhuhr: { on: true, min: 10, type: 'vib' }, asr: { on: true, min: 10, type: 'vib' }, maghrib: { on: true, min: 10, type: 'both' }, isha: { on: true, min: 10, type: 'vib' } },
   reciter: 'Alafasy_128kbps', audMode: 'online', audSpeed: 1,
   wirdPos: { s: 2, a: 1 },
@@ -1523,6 +1525,40 @@ function renderCal() {
   wk.appendChild(wh);
 }
 
+/* ---------- adhkar interval reminders ---------- */
+var ADH_DHIKR = [
+  { t: 'سُبْحَانَ اللهِ وَبِحَمْدِهِ، سُبْحَانَ اللهِ العَظِيم', short: 'سبحان الله وبحمده', r: 'البخاري ومسلم' },
+  { t: 'لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ المُلْكُ وَلَهُ الحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِير', short: 'لا إله إلا الله وحده', r: 'البخاري ومسلم' },
+  { t: 'أَسْتَغْفِرُ اللهَ وَأَتُوبُ إِلَيْه', short: 'أستغفر الله وأتوب إليه', r: 'البخاري' },
+  { t: 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّد', short: 'اللهم صلِّ على محمد', r: 'المسند' },
+  { t: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِالله', short: 'لا حول ولا قوة إلا بالله', r: 'البخاري ومسلم' },
+  { t: 'سُبْحَانَ اللهِ وَالحَمْدُ لِلَّهِ وَلَا إِلَهَ إِلَّا اللهُ وَاللهُ أَكْبَر', short: 'سبحان الله والحمد لله…', r: 'مسلم' },
+  { t: 'حَسْبِيَ اللهُ وَنِعْمَ الوَكِيل', short: 'حسبي الله ونعم الوكيل', r: 'البخاري' },
+  { t: 'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيث', short: 'يا حي يا قيوم برحمتك أستغيث', r: 'الترمذي' }
+];
+function adhkarRemCfg() {
+  var d = DEF.adhkarRem, c = S.adhkarRem || {};
+  return {
+    on: c.on === true,
+    every: [30, 60, 120, 180, 240].indexOf(parseInt(c.every, 10)) >= 0 ? parseInt(c.every, 10) : d.every,
+    from: (c.from == null ? d.from : clamp(parseInt(c.from, 10), 0, 23)),
+    to: (c.to == null ? d.to : clamp(parseInt(c.to, 10), 1, 24)),
+    dhikr: clamp(parseInt(c.dhikr, 10) || 0, 0, ADH_DHIKR.length - 1)
+  };
+}
+function adhkarRemDhikr() { return ADH_DHIKR[adhkarRemCfg().dhikr] || ADH_DHIKR[0]; }
+function setAdhkarRem(patch) {
+  S.adhkarRem = Object.assign(adhkarRemCfg(), patch);
+  save();
+  applyPlan();
+  subAdhkarRem();
+}
+function adhkarRemCount() {
+  var c = adhkarRemCfg();
+  var span = (c.to - c.from) * 60;
+  return span > 0 ? Math.floor(span / c.every) : 0;
+}
+
 /* ---------- reminders + notifications ---------- */
 var REM = [
   { k: 'prayer', ar: 'مواقيت الصلاة', en: 'Prayer times', d: 'إشعار عند دخول الوقت' },
@@ -1576,7 +1612,8 @@ function buildPlan() {
     var day = new Date(base.getTime() + d * 86400000);
     var tt = (function (off) { var b = new Date(base.getTime() + off * 86400000); var raw = prayerTimes(b, S.lat, S.lon, S.method, S.madhab, S.adj); var o = {}; Object.keys(raw).forEach(function (k) { o[k] = toDate(b, raw[k]); }); return o; })(d);
     if (S.notif.prayer) {
-      ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'].forEach(function (k) {
+      PRAY5.forEach(function (k) {
+        if (S.prayerOn && S.prayerOn[k] === false) return;
         items.push({ id: id++, at: tt[k].getTime(), title: t(k) + ' — ' + fmt(tt[k].getHours(), tt[k].getMinutes()), body: 'حان وقت صلاة ' + t(k) + ' · ذَكِر', ch: 'prayer' });
       });
     }
@@ -1599,6 +1636,14 @@ function buildPlan() {
     }
     if (S.notif.friday && day.getDay() === 5) items.push({ id: id++, at: new Date(day.getFullYear(), day.getMonth(), day.getDate(), 9, 0).getTime(), title: 'سورة الكهف', body: 'من قرأ سورة الكهف يوم الجمعة أضاء له من النور', ch: 'quran' });
     if (S.notif.fasting && (day.getDay() === 0 || day.getDay() === 3)) items.push({ id: id++, at: new Date(day.getFullYear(), day.getMonth(), day.getDate(), 21, 0).getTime(), title: 'صيام الغد', body: day.getDay() === 0 ? 'غدًا الاثنين — لا تنسَ الصيام' : 'غدًا الخميس — لا تنسَ الصيام', ch: 'adhkar' });
+    var ar = adhkarRemCfg();
+    if (ar.on) {
+      var d0 = new Date(day.getFullYear(), day.getMonth(), day.getDate(), 0, 0, 0, 0);
+      for (var mm = ar.from * 60; mm < ar.to * 60; mm += ar.every) {
+        var at = d0.getTime() + mm * 60000;
+        items.push({ id: id++, at: at, title: 'ذكر — ' + adhkarRemDhikr().short, body: adhkarRemDhikr().t, ch: 'adhkar_hi' });
+      }
+    }
     var wg = wirdGoal();
     if (wg.on) items.push({ id: id++, at: new Date(day.getFullYear(), day.getMonth(), day.getDate(), wg.hour, 0).getTime(), title: 'وردك اليومي', body: 'هدفك النهاردة ' + wg.target + ' ' + wirdModeLabel(wg.mode) + ' — كمّل وردك 🤍', ch: 'wird' });
     if (S.notif.istighfar) items.push({ id: id++, at: new Date(day.getFullYear(), day.getMonth(), day.getDate(), 13, 0).getTime(), title: 'استغفر الله', body: 'أكثر من الاستغفار في يومك', ch: 'adhkar' });
@@ -1819,6 +1864,38 @@ function subNotif() {
   pr.onclick = function () { subPreAlert(); };
   pre.appendChild(pr);
   b.appendChild(pre);
+  /* إشعار الأذان لكل صلاة */
+  var adhCard = el('div', 'wrap');
+  var head = el('div', 'row');
+  head.innerHTML = '<div class="tt"><b>إشعار الأذان لكل صلاة</b><span>شيل علامة أي صلاة مش عايز إشعار عند دخول وقتها</span></div>';
+  adhCard.appendChild(head);
+  PRAY5.forEach(function (k) {
+    var on = !(S.prayerOn && S.prayerOn[k] === false);
+    var r = el('div', 'row');
+    r.innerHTML = '<div class="tt"><b>' + t(k) + '</b><span>' + (on ? 'إشعار عند الأذان' : 'متوقف') + '</span></div>' +
+      '<div class="seg" style="width:96px"><button data-pk="1" class="' + (on ? 'on' : '') + '">مفعّل</button><button data-pk="0" class="' + (!on ? 'on' : '') + '">إيقاف</button></div>';
+    adhCard.appendChild(r);
+    $$('[data-pk]', r).forEach(function (x) {
+      x.onclick = function () {
+        S.prayerOn = Object.assign({ fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true }, S.prayerOn || {});
+        S.prayerOn[k] = x.dataset.pk === '1';
+        save(); applyPlan(); subNotif();
+      };
+    });
+  });
+  b.appendChild(adhCard);
+
+  /* تنبيهات الأذكار على فترات */
+  var ar = adhkarRemCfg();
+  var arRow = el('div', 'wrap');
+  var ar1 = el('div', 'row');
+  ar1.innerHTML = '<div class="ic">' + svgIcon('adhkar', 20) + '</div><div class="tt"><b>تنبيهات الأذكار على فترات</b><span>' +
+    (ar.on ? ('كل ' + ar.every + ' دقيقة من ' + pad2(ar.from) + ':00 لـ' + pad2(ar.to) + ':00 · ' + adhkarRemDhikr().short) : 'متوقف') +
+    '</span></div><div class="chev">‹</div>';
+  ar1.onclick = function () { subAdhkarRem(); };
+  arRow.appendChild(ar1);
+  b.appendChild(arRow);
+
   var g = el('div', 'wrap');
   REM.forEach(function (r) {
     var row2 = el('div', 'row');
@@ -1829,10 +1906,18 @@ function subNotif() {
   });
   b.appendChild(g);
   var pre = el('div', 'wrap');
-  pre.innerHTML = '<div style="padding:14px"><div class="muted">التذكير قبل الصلاة (دقائق)</div><div style="display:flex;gap:8px;margin-top:8px">' +
+  pre.innerHTML = '<div style="padding:14px"><div class="muted">التذكير قبل الصلاة (دقائق) — يتطبق على كل الصلوات</div><div style="display:flex;gap:8px;margin-top:8px">' +
     [5, 10, 15, 20, 30].map(function (v) { return '<button class="chip' + (S.notif.preMin === v ? ' on' : '') + '" data-pm="' + v + '">' + v + '</button>'; }).join('') + '</div></div>';
   b.appendChild(pre);
-  $$('[data-pm]', pre).forEach(function (x) { x.onclick = function () { S.notif.preMin = parseInt(x.dataset.pm, 10); save(); subNotif(); }; });
+  $$('[data-pm]', pre).forEach(function (x) {
+    x.onclick = function () {
+      var v = parseInt(x.dataset.pm, 10);
+      S.notif.preMin = v;
+      PRAY5.forEach(function (k) { setPre(k, { min: v }); });
+      save(); applyPlan(); subNotif();
+      if (N && N.toast) N.toast('التنبيه قبل الصلاة بقى ' + v + ' دقيقة لكل الصلوات');
+    };
+  });
   var act = el('div', 'pad');
   act.innerHTML = '<button class="btn" id="n-apply" style="margin-top:12px">جدولة التذكيرات الآن</button><div class="muted center" style="margin-top:8px">' +
     ((N && N.info) ? (JSON.parse(N.info() || '{}').exact ? 'الإشعارات الدقيقة مدعومة' : 'الإشعارات غير الدقيقة — قد تتأخر دقائق') : '') + '</div>';
@@ -1843,6 +1928,67 @@ function subNotif() {
     var p = buildPlan(); N.schedule(JSON.stringify(p)); N.toast('تم جدولة ' + p.length + ' تذكيرًا');
   };
 }
+function subAdhkarRem() {
+  var b = subShell('تنبيهات الأذكار');
+  var c = adhkarRemCfg();
+  var intro = el('div', 'card');
+  intro.style.cssText = 'padding:12px 14px;margin-bottom:12px';
+  intro.innerHTML = '<div class="muted" style="line-height:1.8">التطبيق ينبّهك بالذكر اللي تختاره كل فترة جوه الوقت اللي تحبه، ويسكت بره الوقت ده (ساعات الهدوء). التنبيه بيطلع بارز (heads-up) في قناة مستقلة، وبيتجدول من جديد بعد ريستارت الجهاز.</div>';
+  b.appendChild(intro);
+
+  var on = el('div', 'wrap');
+  on.innerHTML = '<div class="row"><div class="tt"><b>مفعّل</b><span>' + (c.on ? 'شغّال' : 'متوقف') + '</span></div>' +
+    '<div class="seg" style="width:96px"><button data-on="1" class="' + (c.on ? 'on' : '') + '">مفعّل</button><button data-on="0" class="' + (!c.on ? 'on' : '') + '">إيقاف</button></div></div>';
+  b.appendChild(on);
+  $$('[data-on]', on).forEach(function (x) { x.onclick = function () { setAdhkarRem({ on: x.dataset.on === '1' }); }; });
+
+  var ev = el('div', 'wrap');
+  ev.innerHTML = '<div style="padding:14px"><div class="muted">كل قد إيه؟</div><div class="chips" style="margin-top:8px">' +
+    [30, 60, 120, 180, 240].map(function (v) { return '<button class="chip' + (c.every === v ? ' on' : '') + '" data-ev="' + v + '">' + (v < 60 ? v + ' د' : (v / 60) + ' س') + '</button>'; }).join('') +
+    '</div></div>';
+  b.appendChild(ev);
+  $$('[data-ev]', ev).forEach(function (x) { x.onclick = function () { setAdhkarRem({ every: parseInt(x.dataset.ev, 10) }); }; });
+
+  var win = el('div', 'wrap');
+  win.innerHTML = '<div class="row"><div class="tt"><b>من الساعة</b><span>بداية وقت التنبيه</span></div>' +
+      '<div style="display:flex;gap:6px;align-items:center"><button class="chip" data-fh="-1">−</button><b style="min-width:44px;text-align:center;direction:ltr">' + pad2(c.from) + ':00</b><button class="chip" data-fh="1">+</button></div></div>' +
+    '<div class="row"><div class="tt"><b>لحد الساعة</b><span>بعدها ساعات هدوء — مفيش تنبيهات</span></div>' +
+      '<div style="display:flex;gap:6px;align-items:center"><button class="chip" data-th="-1">−</button><b style="min-width:44px;text-align:center;direction:ltr">' + pad2(c.to) + ':00</b><button class="chip" data-th="1">+</button></div></div>';
+  b.appendChild(win);
+  $$('[data-fh]', win).forEach(function (x) {
+    x.onclick = function () { var v = clamp(c.from + parseInt(x.dataset.fh, 10), 0, c.to - 1); setAdhkarRem({ from: v }); };
+  });
+  $$('[data-th]', win).forEach(function (x) {
+    x.onclick = function () { var v = clamp(c.to + parseInt(x.dataset.th, 10), c.from + 1, 24); setAdhkarRem({ to: v }); };
+  });
+
+  var dh = el('div', 'wrap');
+  dh.innerHTML = '<div style="padding:14px"><div class="muted">الذكر</div><div class="chips" style="margin-top:8px;flex-wrap:wrap">' +
+    ADH_DHIKR.map(function (d, i) { return '<button class="chip' + (c.dhikr === i ? ' on' : '') + '" data-dh="' + i + '">' + d.short + '</button>'; }).join('') +
+    '</div></div>';
+  b.appendChild(dh);
+  $$('[data-dh]', dh).forEach(function (x) { x.onclick = function () { setAdhkarRem({ dhikr: parseInt(x.dataset.dh, 10) }); }; });
+
+  var pv = el('div', 'card');
+  pv.style.cssText = 'padding:14px;margin-top:12px';
+  pv.innerHTML = '<div class="muted" style="font-size:12px;margin-bottom:6px">هيظهر كده:</div>' +
+    '<div style="font-family:\'Amiri Quran\',serif;font-size:17px;line-height:2;direction:rtl">' + adhkarRemDhikr().t + '</div>' +
+    '<div class="muted" style="font-size:11.5px;margin-top:6px">المصدر: ' + adhkarRemDhikr().r + '</div>';
+  b.appendChild(pv);
+
+  var info = el('div', 'pad');
+  info.innerHTML = '<div class="muted center" style="font-size:12.5px;line-height:1.9">' + (c.on ? ('هيبعتلك ' + adhkarRemCount() + ' تنبيه في اليوم بين ' + pad2(c.from) + ':00 و' + pad2(c.to) + ':00') : 'التنبيهات متوقفة') + '</div>';
+  b.appendChild(info);
+
+  var act = el('div', 'pad');
+  act.innerHTML = '<button class="btn ghost" id="ar-test" style="margin-top:6px">جرّب التنبيه دلوقتي</button>';
+  b.appendChild(act);
+  act.querySelector('#ar-test').onclick = function () {
+    if (window.ZAKER_WEB || !N) { if (N && N.toast) N.toast('التنبيه المجدول بيشتغل في تطبيق أندرويد'); return; }
+    if (N.testNotify) N.testNotify('ذكر', adhkarRemDhikr().t);
+  };
+}
+
 function subQuranSet() {
   var b = subShell('المصحف والقراءة');
   var g = el('div', 'wrap');

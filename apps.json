@@ -685,14 +685,14 @@
         "education"
       ],
       "logo": "assets/zaker-logo.webp",
-      "version": "0.4.7",
-      "versionCode": 14,
-      "size": 817820,
+      "version": "0.4.8",
+      "versionCode": 15,
+      "size": 821916,
       "released": "2026-12-25",
       "updated": "2026-12-26",
-      "file": "releases/Zaker-0.4.7.apk",
-      "fileName": "Zaker-0.4.7.apk",
-      "sha256": "f954a9e5024439a0fa9992db7b5315edb686b82c9f6dd87b605e2cc3807bcd21",
+      "file": "releases/Zaker-0.4.8.apk",
+      "fileName": "Zaker-0.4.8.apk",
+      "sha256": "8e71fd953cffaffb4ed21c6acf412db34eaaca8edc0b69e3de0bda5898641d73",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -720,16 +720,16 @@
       },
       "whatsNew": {
         "ar": [
-          "شاشة التفسير بقت تعرض كل المصادر مع بعض: الميسّر، المختصر، الجلالين، ابن كثير، الطبري، القرطبي، وابن عباس — كل مصدر بيوصل لوحده وبيظهر أول ما يتحمّل، والطويل بيتطوى وراه «اقرأ المزيد»، وكل مصدر بيتحفظ على الجهاز",
-          "تبويب «حديث»: أحاديث صحيح البخاري اللي فيها نص الآية برقم الحديث على ترقيم sunnah.com، ولو مفيش حديث للآية بيقول كده صراحة بدل ما يحط حديث مش مناسب",
-          "الورد اليومي: تحت الهدف بقى فيه «آيات ورد النهاردة» — الآيات اللي عليك النهاردة وتحت كل آية تفسيرها المختصر (الميسّر) وزرار «التفسير كامل»، وزرار ينقلك للي بعدها ويحسبها في وردك",
-          "اختيار المصدر الافتراضي: «كل المصادر» (الافتراضي) أو مصدر واحد بس من شريط المصادر"
+          "إشعارات الصلاة: تفعيل/إيقاف الأذان لكل صلاة لوحدها، وتنبيه قبل الأذان ٥ دقايق (أو أي مدة من ٠ لـ٦٠) لكل صلاة بنوع تنبيهها (اهتزاز/صوت/الاتنين/صامت)",
+          "تنبيهات الأذكار على فترات: تختار الذكر، وكل قد إيه (نص ساعة لحد ٤ ساعات)، ومن ساعة لساعة (ساعات هدوء)، وقناة إشعار بارزة مستقلة",
+          "التذكيرات بتتجدول ١٤ يوم وتترجع تتظبط لوحدها بعد ريستارت الجهاز أو تغيير الوقت/المنطقة الزمنية",
+          "زرار تجربة للتنبيه وزرار فتح إعدادات إشعارات التطبيق وإعدادات التنبيهات الدقيقة"
         ],
         "en": [
-          "The tafsir screen now stacks every source at once: Muyassar, Mukhtasar, Jalalayn, Ibn Kathir, Tabari, Qurtubi and Ibn Abbas. Each one arrives on its own and appears the moment it loads, long ones collapse behind \"read more\", and every source is cached on the device",
-          "A Hadith tab: the Sahih al-Bukhari hadiths whose text carries the verse, with the sunnah.com number, and a plain \"no hadith for this verse\" instead of a mismatched one",
-          "Daily wird: today's verses sit under the goal, each with its short Muyassar tafsir and a button to the full tafsir screen, plus a button that advances to the next set and counts it in your wird",
-          "Pick the default source: all sources (the default) or a single one from the source strip"
+          "Prayer notifications: the adhan can be switched on or off per prayer, and the pre-adhan alert (five minutes, or anything from 0 to 60) is set per prayer with its own alert type (vibrate, sound, both, silent)",
+          "Adhkar interval reminders: pick the dhikr, how often (30 minutes to 4 hours) and the hours it may run, so the rest of the day stays quiet, in its own heads-up channel",
+          "Reminders are scheduled 14 days ahead and re-armed after a reboot or a time zone change",
+          "A try button for the alert, plus shortcuts to the app's notification settings and the exact-alarm settings"
         ]
       },
       "requirements": {
@@ -812,10 +812,18 @@
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.4.7/Zaker-0.4.7.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.4.8/Zaker-0.4.8.apk",
       "releasePrefix": "Zaker-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/zaker/",
       "history": [
+        {
+          "version": "0.4.8",
+          "versionCode": 15,
+          "date": "2026-12-26",
+          "size": 821916,
+          "sha256": "8e71fd953cffaffb4ed21c6acf412db34eaaca8edc0b69e3de0bda5898641d73",
+          "file": "releases/Zaker-0.4.8.apk"
+        },
         {
           "version": "0.4.7",
           "versionCode": 14,
