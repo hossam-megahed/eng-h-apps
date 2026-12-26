@@ -692,7 +692,7 @@
       "updated": "2026-12-26",
       "file": "releases/Zaker-0.4.8.apk",
       "fileName": "Zaker-0.4.8.apk",
-      "sha256": "8e71fd953cffaffb4ed21c6acf412db34eaaca8edc0b69e3de0bda5898641d73",
+      "sha256": "b96ee44a2c814c41bd1b299d7e4a4a2381d76ecebccc103397867645c1ed24c3",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -821,7 +821,7 @@
           "versionCode": 15,
           "date": "2026-12-26",
           "size": 821916,
-          "sha256": "8e71fd953cffaffb4ed21c6acf412db34eaaca8edc0b69e3de0bda5898641d73",
+          "sha256": "b96ee44a2c814c41bd1b299d7e4a4a2381d76ecebccc103397867645c1ed24c3",
           "file": "releases/Zaker-0.4.8.apk"
         },
         {

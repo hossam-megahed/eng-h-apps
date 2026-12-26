@@ -1,5 +1,6 @@
 /* ================= ذَكِر | Zaker — app logic ================= */
 'use strict';
+var APP_VERSION = '0.4.8';
 var N = (window.ZakerNative || null);
 var $ = function (s, r) { return (r || document).querySelector(s); };
 var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -2115,12 +2116,22 @@ function subContact() {
   b.appendChild(act);
   b.appendChild(el('div', 'muted center', 'الرسالة بتتفتح جاهزة على بريدك وفيها إصدار التطبيق ورقم البناء ونوع جهازك تلقائيًا — مش بنجمع أي بيانات.'));
 }
+function appVersion() {
+  try {
+    if (N && N.info) {
+      var st = JSON.parse(N.info() || '{}');
+      if (st.version) return st.version;
+    }
+  } catch (e) {}
+  return window.APP_VERSION || '';
+}
 function subAbout() {
   var b = subShell('حول التطبيق');
+  var logo = (typeof LOGO_FALLBACK === 'string' && LOGO_FALLBACK) ? LOGO_FALLBACK : 'logo.webp';
   b.innerHTML = '<div class="card" style="padding:20px;text-align:center">' +
-    '<img src="logo.webp" style="width:96px;height:96px;border-radius:22px" onerror="this.onerror=null;this.src=window.LOGO_FALLBACK">' +
+    '<img src="' + logo + '" alt="ذَكِر" style="width:96px;height:96px;border-radius:22px;display:block;margin:0 auto;background:transparent">' +
     '<div style="font-size:22px;font-weight:700;margin-top:10px">ذَكِر | Zaker</div>' +
-    '<div class="muted">Islamic Companion App · إصدار 0.1.0</div>' +
+    '<div class="muted">Islamic Companion App · إصدار ' + esc(appVersion()) + '</div>' +
     '<div style="margin-top:16px;font-size:15px;font-weight:700">Eng. Hossam Megahed</div>' +
     '<div class="muted">مهندس الاتصالات والإلكترونيات<br>Founder &amp; Developer — Stein Apps</div></div>' +
     '<div class="card" style="padding:16px;margin-top:12px;line-height:1.9">' +
