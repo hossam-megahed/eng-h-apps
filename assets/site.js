@@ -520,22 +520,23 @@
     String(longDesc).split("\n\n").forEach(function (p) { about.appendChild(el("p", null, p)); });
     main.appendChild(about);
 
-    var features = loc(app.features) || (app.features && app.features[state.lang]);
-    if (app.features) {
+    var featList = app.features ? (app.features[state.lang] || app.features.en || app.features.ar || []) : [];
+    if (featList.length) {
       var featBox = el("section", "panel");
       featBox.style.marginTop = "16px";
       featBox.appendChild(el("h2", null, t("features")));
       var ul = el("ul");
-      (app.features[state.lang] || app.features.en || []).forEach(function (f) { ul.appendChild(el("li", null, f)); });
+      featList.forEach(function (f) { ul.appendChild(el("li", null, f)); });
       featBox.appendChild(ul);
       main.appendChild(featBox);
     }
-    if (app.whatsNew) {
+    var wnList = app.whatsNew ? (app.whatsNew[state.lang] || app.whatsNew.en || app.whatsNew.ar || []) : [];
+    if (wnList.length) {
       var wn = el("section", "panel");
       wn.style.marginTop = "16px";
       wn.appendChild(el("h2", null, t("whatsNew") + " · " + app.version));
       var ul2 = el("ul");
-      (app.whatsNew[state.lang] || app.whatsNew.en || []).forEach(function (f) { ul2.appendChild(el("li", null, f)); });
+      wnList.forEach(function (f) { ul2.appendChild(el("li", null, f)); });
       wn.appendChild(ul2);
       main.appendChild(wn);
     }
@@ -549,9 +550,17 @@
         row.style.borderTop = "1px solid var(--line)";
         var title = el("strong", null, h.version + " · " + fmtDate(h.date));
         row.appendChild(title);
-        var ul3 = el("ul");
-        (h.notes[state.lang] || h.notes.en || []).forEach(function (n) { ul3.appendChild(el("li", null, n)); });
-        row.appendChild(ul3);
+        var hNotes = h.notes ? (h.notes[state.lang] || h.notes.en || h.notes.ar || null) : null;
+        if (hNotes && hNotes.length) {
+          var ul3 = el("ul");
+          hNotes.forEach(function (n) { ul3.appendChild(el("li", null, n)); });
+          row.appendChild(ul3);
+        } else if (h.size || h.sha256) {
+          var hMeta = el("p", null, [h.size ? fmtSize(h.size) : "", h.file ? String(h.file).split("/").pop() : ""].filter(Boolean).join(" · "));
+          hMeta.style.margin = "4px 0 0"; hMeta.style.color = "var(--muted)"; hMeta.style.fontSize = ".85rem";
+          if (h.sha256) hMeta.title = h.sha256;
+          row.appendChild(hMeta);
+        }
         hist.appendChild(row);
       });
       main.appendChild(hist);
@@ -573,25 +582,31 @@
     specs.appendChild(list);
     side.appendChild(specs);
 
-    var req = el("section", "panel");
-    req.style.marginTop = "16px";
-    req.appendChild(el("h2", null, t("requirements")));
-    var ul4 = el("ul");
-    (app.requirements[state.lang] || app.requirements.en || []).forEach(function (r) { ul4.appendChild(el("li", null, r)); });
-    req.appendChild(ul4);
-    side.appendChild(req);
+    var reqList = app.requirements ? (app.requirements[state.lang] || app.requirements.en || app.requirements.ar || []) : [];
+    if (reqList.length) {
+      var req = el("section", "panel");
+      req.style.marginTop = "16px";
+      req.appendChild(el("h2", null, t("requirements")));
+      var ul4 = el("ul");
+      reqList.forEach(function (r) { ul4.appendChild(el("li", null, r)); });
+      req.appendChild(ul4);
+      side.appendChild(req);
+    }
 
-    var inst = el("section", "panel");
-    inst.style.marginTop = "16px";
-    inst.appendChild(el("h2", null, t("install")));
-    var steps = el("ol", "steps");
-    (app.install[state.lang] || app.install.en || []).forEach(function (s) { steps.appendChild(el("li", null, s)); });
-    inst.appendChild(steps);
-    var priv = el("a", "btn btn-ghost btn-sm", t("privacy"));
-    priv.href = "privacy.html";
-    priv.style.marginTop = "14px";
-    inst.appendChild(priv);
-    side.appendChild(inst);
+    var instList = app.install ? (app.install[state.lang] || app.install.en || app.install.ar || []) : [];
+    if (instList.length) {
+      var inst = el("section", "panel");
+      inst.style.marginTop = "16px";
+      inst.appendChild(el("h2", null, t("install")));
+      var steps = el("ol", "steps");
+      instList.forEach(function (st) { steps.appendChild(el("li", null, st)); });
+      inst.appendChild(steps);
+      var priv = el("a", "btn btn-ghost btn-sm", t("privacy"));
+      priv.href = "privacy.html";
+      priv.style.marginTop = "14px";
+      inst.appendChild(priv);
+      side.appendChild(inst);
+    }
     grid.appendChild(side);
     root.appendChild(grid);
 
@@ -612,7 +627,7 @@
     dev.appendChild(dlink);
     root.appendChild(dev);
 
-    if (app.screenshots && app.screenshots.length) {
+    if (Array.isArray(app.screenshots) && app.screenshots.length) {
       var shots = el("section", "section");
       var h = el("div", "section-head");
       h.appendChild(el("h2", null, t("screenshots")));
