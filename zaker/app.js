@@ -2334,11 +2334,13 @@ function heartSvg(size, done) {
 /* heart that fills from the bottom up with the progress, and never rotates */
 function heartFill(size, pct) {
   var p = Math.max(0, Math.min(100, pct));
-  var open = '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true">';
-  return '<span class="hw' + (p >= 100 ? ' done' : '') + '" style="width:' + size + 'px;height:' + size + 'px">' +
+  var svg = 'position:absolute;left:0;top:0;transform:none';
+  var open = '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" style="' + svg + '" aria-hidden="true">';
+  return '<span class="hw' + (p >= 100 ? ' done' : '') + '" style="position:relative;display:block;width:' + size + 'px;height:' + size + 'px;line-height:0;color:var(--muted)">' +
     open + '<path d="' + HEART_PATH + '" fill="rgba(120,132,127,.16)" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-    '<span class="hfill" style="clip-path:inset(' + (100 - p) + '% 0 0 0);-webkit-clip-path:inset(' + (100 - p) + '% 0 0 0)">' +
-    open + '<path d="' + HEART_PATH + '" fill="#e2445c" stroke="#e2445c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+    '<span class="hfill" style="position:absolute;left:0;top:0;display:block;width:' + size + 'px;height:' + size + 'px;overflow:hidden;' +
+    'clip-path:inset(' + (100 - p) + '% 0 0 0);-webkit-clip-path:inset(' + (100 - p) + '% 0 0 0)">' +
+    open + '<path d="' + HEART_PATH + '" fill="#e2445c" stroke="#e2445c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
     '</span>';
 }
 function wirdRing(pct, size) {
