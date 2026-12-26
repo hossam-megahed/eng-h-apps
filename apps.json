@@ -685,14 +685,14 @@
         "education"
       ],
       "logo": "assets/zaker-logo.webp",
-      "version": "0.4.3",
-      "versionCode": 10,
-      "size": 936540,
+      "version": "0.4.4",
+      "versionCode": 11,
+      "size": 727645,
       "released": "2026-12-25",
       "updated": "2026-12-26",
-      "file": "releases/Zaker-0.4.3.apk",
-      "fileName": "Zaker-0.4.3.apk",
-      "sha256": "2b84bc4b572db8c06b87a4e838bba20a4c7018d5794ab17313f875f41d027b67",
+      "file": "releases/Zaker-0.4.4.apk",
+      "fileName": "Zaker-0.4.4.apk",
+      "sha256": "869a167039179f82a0822da4e8cbd60e011afe22eb7f897bd3b69d8d1a498263",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -720,16 +720,14 @@
       },
       "whatsNew": {
         "ar": [
-          "شاشة افتتاحية جديدة: اللوجو وتحته ﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾ وسورة الرعد ٢٨ بخط أميري قرآن",
-          "المدة ٣ ثواني بالظبط وبعدها الشاشة الرئيسية",
-          "الآية بتظهر بتلاشي ناعم، وخلفية #013423 من غير أي فلاش أبيض",
-          "سبلاش الـWebView الداخلي اتشال جوه التطبيق عشان مايبقاش فيه سبلاشين ورا بعض"
+          "إصلاح أيقونة الهيدر المكسورة: ملف اللوجو بقى موجود جوّه التطبيق، ولو حصل أي خطأ بيظهر اللوجو نفسه مضمّن في الصفحة بدل مربع مكسور",
+          "اللوجو الجديد بقى هو اللي في الهيدر وشاشة «عن التطبيق»",
+          "تنظيف: اتشال ملف logo.png القديم (244 كيلو) اللي مكانش مستخدم — الـAPK بقى 710 كيلو"
         ],
         "en": [
-          "A new launch screen: the logo, then the ayah with its surah reference, in the Amiri Quran face",
-          "Exactly three seconds, then the main screen",
-          "The ayah fades in gently, on the same #013423 background with no white flash",
-          "The inner WebView splash is skipped inside the app, so there are not two splash screens in a row"
+          "Fixed the broken header icon: the logo file ships inside the app now, and if it ever fails the logo itself is embedded in the page instead of a broken box",
+          "The new logo is what shows in the header and on the About screen",
+          "Cleanup: the old unused logo.png (244 KB) is gone - the APK is now 710 KB"
         ]
       },
       "requirements": {
@@ -812,10 +810,18 @@
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.4.3/Zaker-0.4.3.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.4.4/Zaker-0.4.4.apk",
       "releasePrefix": "Zaker-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/zaker/",
       "history": [
+        {
+          "version": "0.4.4",
+          "versionCode": 11,
+          "date": "2026-12-26",
+          "size": 727645,
+          "sha256": "869a167039179f82a0822da4e8cbd60e011afe22eb7f897bd3b69d8d1a498263",
+          "file": "releases/Zaker-0.4.4.apk"
+        },
         {
           "version": "0.4.3",
           "versionCode": 10,
