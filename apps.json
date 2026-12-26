@@ -685,14 +685,14 @@
         "education"
       ],
       "logo": "assets/zaker-logo.webp",
-      "version": "0.4.4",
-      "versionCode": 11,
-      "size": 727645,
+      "version": "0.4.5",
+      "versionCode": 12,
+      "size": 723549,
       "released": "2026-12-25",
       "updated": "2026-12-26",
-      "file": "releases/Zaker-0.4.4.apk",
-      "fileName": "Zaker-0.4.4.apk",
-      "sha256": "869a167039179f82a0822da4e8cbd60e011afe22eb7f897bd3b69d8d1a498263",
+      "file": "releases/Zaker-0.4.5.apk",
+      "fileName": "Zaker-0.4.5.apk",
+      "sha256": "9c05e25f49f24419ce2ccecf7c4349e731c14f4733e949490b4a5e69a3385f87",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -720,14 +720,16 @@
       },
       "whatsNew": {
         "ar": [
-          "إصلاح أيقونة الهيدر المكسورة: ملف اللوجو بقى موجود جوّه التطبيق، ولو حصل أي خطأ بيظهر اللوجو نفسه مضمّن في الصفحة بدل مربع مكسور",
-          "اللوجو الجديد بقى هو اللي في الهيدر وشاشة «عن التطبيق»",
-          "تنظيف: اتشال ملف logo.png القديم (244 كيلو) اللي مكانش مستخدم — الـAPK بقى 710 كيلو"
+          "إصلاح خطأ صياغة في app.js كان بيوقف التطبيق كله (شاشة فاضية) في 0.4.4",
+          "تفسير الآية: اضغط مطوّل على أي آية → تفسير / نسخ / مشاركة / تشغيل من هنا، مع ٤ تفاسير (الميسّر، الجلالين، ابن عباس، القرطبي) وكاش محلي",
+          "الاستماع أونلاين افتراضي بدون تحميل، وزرار تحميل جنب كل سورة مع نسبة تقدم وعلامة ✓ للسور المحفوظة ومسح فردي أو للكل وحجم التحميلات",
+          "مؤشر أونلاين/أوفلاين، ورسالة واضحة لو السورة مش محمّلة والنت مقطوع"
         ],
         "en": [
-          "Fixed the broken header icon: the logo file ships inside the app now, and if it ever fails the logo itself is embedded in the page instead of a broken box",
-          "The new logo is what shows in the header and on the About screen",
-          "Cleanup: the old unused logo.png (244 KB) is gone - the APK is now 710 KB"
+          "Fixed a JavaScript syntax error that broke the whole app (blank screen) in 0.4.4",
+          "Ayah tafsir: long-press any ayah for tafsir / copy / share / play from here, with four sources (Muyassar, Jalalayn, Ibn Abbas, Qurtubi) and a local cache",
+          "Streaming is the default with no download; a download button next to every surah with progress, a check mark when saved, per-surah or delete-all, and the total size",
+          "An online/offline indicator, and a clear message when a surah is not downloaded and there is no network"
         ]
       },
       "requirements": {
@@ -810,10 +812,18 @@
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.4.4/Zaker-0.4.4.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.4.5/Zaker-0.4.5.apk",
       "releasePrefix": "Zaker-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/zaker/",
       "history": [
+        {
+          "version": "0.4.5",
+          "versionCode": 12,
+          "date": "2026-12-26",
+          "size": 723549,
+          "sha256": "9c05e25f49f24419ce2ccecf7c4349e731c14f4733e949490b4a5e69a3385f87",
+          "file": "releases/Zaker-0.4.5.apk"
+        },
         {
           "version": "0.4.4",
           "versionCode": 11,
