@@ -132,6 +132,140 @@
   ],
   "apps": [
     {
+      "id": "rio-ai",
+      "name": {
+        "ar": "Rio AI",
+        "en": "Rio AI"
+      },
+      "tagline": {
+        "ar": "مساعد ذكاء اصطناعي لمحادثات العملاء والطلبات.",
+        "en": "An AI assistant for customer conversations and orders."
+      },
+      "shortDesc": {
+        "ar": "Rio AI بيجمع محادثات العملاء في مكان واحد، وبيرد عليهم بوكيل ذكي بيعرف من منتجاتك وأسعارك وسياساتك. النسخة 0.1.0 نسخة تجريبية: كل المحادثات والأرقام اللي جواه بيانات تجريبية، وربط أي منصة محتاج موافقة المنصة ومفاتيح API — مفيش قناة متصلة في النسخة دي.",
+        "en": "Rio AI brings customer conversations into one place and answers them with an AI agent that works from your products, prices and policies. Version 0.1.0 is a preview: every conversation and number inside it is demo data, and connecting any platform needs that platform's approval and API keys. No channel is connected in this version."
+      },
+      "longDesc": {
+        "ar": "Rio AI تطبيق لإدارة محادثات العملاء بالذكاء الاصطناعي، موجّه لأصحاب البيزنس اللي بيردّوا على نفس الأسئلة كل يوم: الأسعار، التوصيل، الطلبات، المواعيد.\n\nالتطبيق بيعرض المحادثات في صندوق واحد مع فلترة بالقناة، وبيعرض جنب كل محادثة ملخص وتصنيف وتحليل مشاعر، ومعاه رد تلقائي ووكيل ذكي بيرد بالعامية المصرية من قاعدة معرفة بتكتبها بنفسك (منتجات، أسعار، سياسات، أسئلة شائعة). فيه كمان شاشة منتجات وأسعار، ومتابعة طلبات، وتقارير، وإعدادات للموديل والتخزين، ومساحات عمل وفريق.\n\nاللي لازم تعرفه قبل ما تنزّله: النسخة 0.1.0 تجريبية بالكامل. المحادثات والأرقام والتقارير كلها بيانات تجريبية، والتطبيق بيقول ده بنفسه جواه. ربط أي قناة أو منصة محتاج موافقة المنصة ومفاتيح API، وتشغيل الردود الحقيقية محتاج مفتاح موديل ذكاء اصطناعي تحطه بنفسك. من غير كده مفيش رسالة بتتبعت ولا بتتستقبل.\n\nالخصوصية: المفاتيح بتتخزن مشفّرة بمفتاح الجهاز جوه مساحة التطبيق، ومفيش سيرفر بيستقبل بياناتك في النسخة دي. الصلاحية المطلوبة الإنترنت فقط، وفيه زرار لإعادة ضبط البيانات التجريبية في أي وقت.\n\nتم تطوير التطبيق بهندسة الأوامر (Prompt Engineering) — دون كتابة سطر كود واحد.",
+        "en": "Rio AI is an app for handling customer conversations with AI, aimed at business owners who answer the same questions every day: prices, delivery, orders, opening hours.\n\nThe app shows conversations in one inbox with a per-channel filter, and next to each thread it shows a summary, a category and sentiment, with an auto-reply and an AI agent that answers in Egyptian Arabic from a knowledge base you write yourself (products, prices, policies, FAQs). It also has a products and prices screen, order tracking, reports, model and storage settings, and workspaces and team.\n\nWhat you should know before downloading: version 0.1.0 is a full preview. The conversations, numbers and reports are all demo data, and the app says so itself. Connecting any channel or platform needs that platform's approval and API keys, and real replies need an AI model key that you enter yourself. Without that, no message is sent or received.\n\nPrivacy: keys are stored encrypted with the device key inside the app's own storage, and no server receives your data in this version. The only permission is internet, and there is a button to reset the demo data at any time.\n\nBuilt with prompt engineering — not a single line of code written by hand."
+      },
+      "categories": [
+        "ai",
+        "business",
+        "communication"
+      ],
+      "logo": "assets/rio-ai-logo.webp",
+      "version": "0.1.0",
+      "versionCode": 1,
+      "size": 525643,
+      "released": "2026-12-26",
+      "updated": "2026-12-26",
+      "file": "releases/RioAI-0.1.0.apk",
+      "fileName": "RioAI-0.1.0.apk",
+      "sha256": "8ee75814f7a5421c8d57c6d8da14f8e1419a960394b40235e59d0dd42b81e782",
+      "os": {
+        "ar": "أندرويد 6.0 وأحدث",
+        "en": "Android 6.0 and newer"
+      },
+      "beta": true,
+      "featured": false,
+      "features": {
+        "ar": [
+          "صندوق واحد لكل محادثات العملاء، مع فلترة بالقناة",
+          "وكيل ذكي بيرد بالعامية المصرية من قاعدة معرفة بتكتبها بنفسك",
+          "ملخص وتصنيف وتحليل مشاعر لكل محادثة",
+          "منتجات وأسعار وسياسات وأسئلة شائعة جوه التطبيق",
+          "متابعة طلبات وتقارير (بتتحسب فعلياً بعد ربط القنوات)",
+          "المفاتيح بتتخزن مشفّرة بمفتاح الجهاز، ومفيش سيرفر بيستقبل بياناتك",
+          "زرار لإعادة ضبط البيانات التجريبية في أي وقت",
+          "صلاحية الإنترنت فقط، بدون أي تتبّع"
+        ],
+        "en": [
+          "One inbox for every customer conversation, filterable by channel",
+          "An AI agent that answers in Egyptian Arabic from a knowledge base you write",
+          "A summary, a category and sentiment for every conversation",
+          "Products, prices, policies and FAQs inside the app",
+          "Order tracking and reports (calculated for real once channels are connected)",
+          "Keys are stored encrypted with the device key, and no server receives your data",
+          "A button to reset the demo data at any time",
+          "Internet permission only, with no tracking"
+        ]
+      },
+      "whatsNew": {
+        "ar": [
+          "أول نسخة من Rio AI (0.1.0) — نسخة تجريبية",
+          "صندوق محادثات موحّد مع ملخص وتصنيف وتحليل مشاعر",
+          "وكيل ذكي وقاعدة معرفة ورد تلقائي",
+          "منتجات وأسعار وطلبات وتقارير على بيانات تجريبية",
+          "ربط القنوات والتشغيل الفعلي محتاج موافقة المنصة ومفاتيح API"
+        ],
+        "en": [
+          "The first release of Rio AI (0.1.0) — a preview build",
+          "A unified conversation inbox with summaries, categories and sentiment",
+          "An AI agent, a knowledge base and auto-reply",
+          "Products, prices, orders and reports on demo data",
+          "Connecting channels and going live needs platform approval and API keys"
+        ]
+      },
+      "requirements": {
+        "ar": [
+          "أندرويد 6.0 (API 23) أو أحدث",
+          "اتصال بالإنترنت",
+          "مفتاح موديل ذكاء اصطناعي للردود الحقيقية (اختياري في النسخة التجريبية)"
+        ],
+        "en": [
+          "Android 6.0 (API 23) or newer",
+          "An internet connection",
+          "An AI model key for real replies (optional in the preview)"
+        ]
+      },
+      "install": {
+        "ar": [
+          "نزّل ملف APK واضغط عليه",
+          "اسمح بتثبيت التطبيقات من هذا المصدر لو طلب منك",
+          "افتح التطبيق"
+        ],
+        "en": [
+          "Download the APK and tap it",
+          "Allow installing from this source if your phone asks",
+          "Open the app"
+        ]
+      },
+      "screenshots": [],
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/rio-ai-v0.1.0/RioAI-0.1.0.apk",
+      "releasePrefix": "RioAI-",
+      "history": [
+        {
+          "version": "0.1.0",
+          "versionCode": 1,
+          "date": "2026-12-26",
+          "size": 525643,
+          "sha256": "8ee75814f7a5421c8d57c6d8da14f8e1419a960394b40235e59d0dd42b81e782",
+          "file": "releases/RioAI-0.1.0.apk",
+          "notes": {
+            "ar": [
+              "أول نسخة تجريبية: صندوق محادثات، وكيل ذكي، قاعدة معرفة، منتجات وطلبات وتقارير على بيانات تجريبية."
+            ],
+            "en": [
+              "First preview: conversation inbox, AI agent, knowledge base, products, orders and reports on demo data."
+            ]
+          }
+        }
+      ],
+      "notes": {
+        "ar": [
+          "نسخة تجريبية (0.1.0): كل البيانات جوه التطبيق تجريبية.",
+          "ربط أي قناة محتاج موافقة المنصة ومفاتيح API — مفيش قناة متصلة.",
+          "الردود الحقيقية محتاجة مفتاح موديل تحطه بنفسك."
+        ],
+        "en": [
+          "Preview build (0.1.0): all data inside the app is demo data.",
+          "Connecting any channel needs platform approval and API keys — no channel is connected.",
+          "Real replies need a model key you enter yourself."
+        ]
+      }
+    },
+    {
       "id": "hos-viewer",
       "name": {
         "ar": "Stein Viewer",

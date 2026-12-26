@@ -483,7 +483,7 @@
   }
 
   function renderAppPage() {
-    var id = new URLSearchParams(location.search).get("id");
+    var id = new URLSearchParams(location.search).get("id") || document.body.getAttribute("data-app-id");
     var app = apps().filter(function (a) { return a.id === id; })[0];
     var root = document.getElementById("appRoot");
     if (!root) return;
