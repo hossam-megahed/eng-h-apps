@@ -337,7 +337,7 @@ function renderTiles() {
   var w = el('button', 'tile wide');
   w.innerHTML = '<div class="ring">' + wirdRing(pct, 58) + '</div>' +
     '<div class="tt" style="flex:1;min-width:0"><b style="font-size:14px;display:block">الورد اليومي</b>' +
-    '<span class="muted" style="font-size:12px;display:block;margin-top:3px">' + (pct >= 100 ? 'تم ✓ ' + v + ' من ' + g.target + ' ' + wirdModeLabel(g.mode) : wirdProgressText()) + '</span>' +
+    '<span class="muted" style="font-size:12px;display:block;margin-top:3px">' + (pct >= 100 ? 'تم ✓ ' + wv + ' من ' + wg.target + ' ' + wirdModeLabel(wg.mode) : wirdProgressText()) + '</span>' +
     '<span class="muted" style="font-size:11.5px;display:block;margin-top:2px">' + (st > 0 ? '🔥 سلسلة ' + st + ' يوم' : 'ابدأ سلسلتك النهاردة') + '</span></div>' +
     '<div class="chev">‹</div>';
   w.onclick = function () { routeGo('wird'); };
