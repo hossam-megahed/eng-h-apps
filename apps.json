@@ -685,14 +685,14 @@
         "education"
       ],
       "logo": "assets/zaker-logo.webp",
-      "version": "0.4.8",
-      "versionCode": 16,
+      "version": "0.4.9",
+      "versionCode": 17,
       "size": 821916,
       "released": "2026-12-25",
       "updated": "2026-12-26",
-      "file": "releases/Zaker-0.4.8.apk",
-      "fileName": "Zaker-0.4.8.apk",
-      "sha256": "3c1a2ac7c026dfb99021c6068d341487e482a6bf6fb3292a2e06ad7af4f06f16",
+      "file": "releases/Zaker-0.4.9.apk",
+      "fileName": "Zaker-0.4.9.apk",
+      "sha256": "12bb5e6e79345f5aaba54babd7aa487edcc92baa14ad5bb395887957e91d8ac7",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -720,16 +720,18 @@
       },
       "whatsNew": {
         "ar": [
-          "إشعارات الصلاة: تفعيل/إيقاف الأذان لكل صلاة لوحدها، وتنبيه قبل الأذان ٥ دقايق (أو أي مدة من ٠ لـ٦٠) لكل صلاة بنوع تنبيهها (اهتزاز/صوت/الاتنين/صامت)",
-          "تنبيهات الأذكار على فترات: تختار الذكر، وكل قد إيه (نص ساعة لحد ٤ ساعات)، ومن ساعة لساعة (ساعات هدوء)، وقناة إشعار بارزة مستقلة",
-          "التذكيرات بتتجدول ١٤ يوم وتترجع تتظبط لوحدها بعد ريستارت الجهاز أو تغيير الوقت/المنطقة الزمنية",
-          "زرار تجربة للتنبيه وزرار فتح إعدادات إشعارات التطبيق وإعدادات التنبيهات الدقيقة"
+          "دايرة الورد اليومي: قلب في وسط الدايرة — رمادي مفرّغ وهو ناقص، وأحمر كامل بنبضة لما الورد يكتمل، ويرجع رمادي لوحده مع يوم جديد",
+          "إشعارات الصلاة: تفعيل/إيقاف الأذان لكل صلاة لوحدها، وتنبيه قبل الأذان ٥ دقايق (٠–٦٠) لكل صلاة بنوع تنبيهها",
+          "تنبيهات الأذكار على فترات: تختار الذكر وكل قد إيه ومن ساعة لساعة (ساعات هدوء) في قناة إشعار بارزة",
+          "«حول التطبيق»: اللوجو مش بيتكسر تاني والإصدار بيتقرأ من التطبيق نفسه",
+          "إصلاح الواجهة القديمة: الويب بيتحمّل من جوه التطبيق بدون كاش، وكل ملف بالنسخة الجديدة"
         ],
         "en": [
-          "Prayer notifications: the adhan can be switched on or off per prayer, and the pre-adhan alert (five minutes, or anything from 0 to 60) is set per prayer with its own alert type (vibrate, sound, both, silent)",
-          "Adhkar interval reminders: pick the dhikr, how often (30 minutes to 4 hours) and the hours it may run, so the rest of the day stays quiet, in its own heads-up channel",
-          "Reminders are scheduled 14 days ahead and re-armed after a reboot or a time zone change",
-          "A try button for the alert, plus shortcuts to the app's notification settings and the exact-alarm settings"
+          "The wird ring now holds a heart: hollow and grey while you are short of the goal, filled red with a single pulse when you finish, and grey again when a new day starts",
+          "Prayer notifications: the adhan can be switched off per prayer, with the pre-adhan alert (five minutes, or 0 to 60) set per prayer and its own alert type",
+          "Adhkar interval reminders: pick the dhikr, the interval and the hours it may run, on its own heads-up channel",
+          "About screen: the logo can no longer break, and the version is read from the installed app",
+          "Stale interface fix: the bundled web build loads with no WebView cache, and every file is requested with the build version"
         ]
       },
       "requirements": {
@@ -812,10 +814,18 @@
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.4.8/Zaker-0.4.8.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.4.9/Zaker-0.4.9.apk",
       "releasePrefix": "Zaker-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/zaker/",
       "history": [
+        {
+          "version": "0.4.9",
+          "versionCode": 17,
+          "date": "2026-12-26",
+          "size": 821916,
+          "sha256": "12bb5e6e79345f5aaba54babd7aa487edcc92baa14ad5bb395887957e91d8ac7",
+          "file": "releases/Zaker-0.4.9.apk"
+        },
         {
           "version": "0.4.8",
           "versionCode": 16,

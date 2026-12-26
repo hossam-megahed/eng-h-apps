@@ -1,6 +1,6 @@
 /* ================= ذَكِر | Zaker — app logic ================= */
 'use strict';
-var APP_VERSION = '0.4.8';
+var APP_VERSION = '0.4.9';
 var N = (window.ZakerNative || null);
 var $ = function (s, r) { return (r || document).querySelector(s); };
 var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -335,7 +335,7 @@ function renderTiles() {
   var wg = wirdGoal(), wv = wirdValue(), pct = Math.min(100, Math.round(wv * 100 / Math.max(1, wg.target)));
   var st = wirdStreak();
   var w = el('button', 'tile wide');
-  w.innerHTML = '<div class="ring">' + ringSvg(pct, 58) + '<b>' + pct + '%</b></div>' +
+  w.innerHTML = '<div class="ring">' + wirdRing(pct, 58) + '</div>' +
     '<div class="tt" style="flex:1;min-width:0"><b style="font-size:14px;display:block">الورد اليومي</b>' +
     '<span class="muted" style="font-size:12px;display:block;margin-top:3px">' + wirdProgressText() + '</span>' +
     '<span class="muted" style="font-size:11.5px;display:block;margin-top:2px">' + (st > 0 ? '🔥 سلسلة ' + st + ' يوم' : 'ابدأ سلسلتك النهاردة') + '</span></div>' +
@@ -2294,14 +2294,25 @@ function ringSvg(pct, size) {
   var r = (size - 8) / 2, c = 2 * Math.PI * r, on = Math.max(0, Math.min(100, pct)) / 100 * c;
   return '<svg viewBox="0 0 ' + size + ' ' + size + '" width="' + size + '" height="' + size + '">' +
     '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="var(--line)" stroke-width="6"/>' +
-    '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="var(--gold)" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + on.toFixed(1) + ' ' + c.toFixed(1) + '"/></svg>';
+    '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="' + (pct >= 100 ? '#e2445c' : 'var(--gold)') + '" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + on.toFixed(1) + ' ' + c.toFixed(1) + '"/></svg>';
+}
+function heartSvg(size, done) {
+  return '<svg class="w-heart' + (done ? ' done' : '') + '" viewBox="0 0 24 24" width="' + size + '" height="' + size + '" ' +
+    'fill="' + (done ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M12 20.6S4.4 16.1 4.4 10.5A3.9 3.9 0 0 1 12 8.5a3.9 3.9 0 0 1 7.6 2c0 5.6-7.6 10.1-7.6 10.1Z"/></svg>';
+}
+function wirdRing(pct, size) {
+  var done = pct >= 100;
+  return ringSvg(pct, size) +
+    '<div class="mid">' + heartSvg(Math.round(size * 0.38), done) +
+    '<b class="pct' + (done ? ' done' : '') + '" style="font-size:' + Math.max(9, Math.round(size * 0.13)) + 'px">' + pct + '%</b></div>';
 }
 function refreshWirdTile() {
   var w = $('#tiles .tile.wide');
   if (!w) return;
   var g = wirdGoal(), v = wirdValue(), pct = Math.min(100, Math.round(v * 100 / Math.max(1, g.target))), st = wirdStreak();
   var ring = w.querySelector('.ring');
-  if (ring) ring.innerHTML = ringSvg(pct, 58) + '<b>' + pct + '%</b>';
+  if (ring) ring.innerHTML = wirdRing(pct, 58);
   var sub = w.querySelectorAll('.muted');
   if (sub[0]) sub[0].textContent = wirdProgressText();
   if (sub[1]) sub[1].textContent = st > 0 ? '🔥 سلسلة ' + st + ' يوم' : 'ابدأ سلسلتك النهاردة';
@@ -2318,7 +2329,7 @@ function renderWird() {
   box.innerHTML = '';
   var hero = el('div', 'card');
   hero.style.cssText = 'padding:18px 16px;display:flex;gap:16px;align-items:center';
-  hero.innerHTML = '<div class="ring" style="width:96px;height:96px"><div style="width:96px;height:96px">' + ringSvg(pct, 96) + '</div><b style="font-size:19px">' + pct + '%</b></div>' +
+  hero.innerHTML = '<div class="ring" style="width:96px;height:96px">' + wirdRing(pct, 96) + '</div>' +
     '<div style="flex:1;min-width:0">' +
       '<div style="font-size:16px;font-weight:700">' + (v >= g.target ? 'خلصت ورد النهاردة ✓' : 'وردك النهاردة') + '</div>' +
       '<div class="muted" style="margin-top:4px">' + v + ' من ' + g.target + ' ' + wirdModeLabel(g.mode) + (left ? ' · فاضل ' + left : '') + '</div>' +

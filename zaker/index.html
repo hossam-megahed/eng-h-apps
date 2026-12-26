@@ -104,6 +104,12 @@ html[data-theme="dark"] .tile .ic{background:#172823;color:#8fc7b1}
 .ring{width:58px;height:58px;flex:none;position:relative;display:grid;place-items:center}
 .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
 .ring b{position:relative;font-size:12px;direction:ltr}
+.ring .mid{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1}
+.ring .w-heart{color:var(--muted);opacity:.55;transition:color .25s ease,opacity .25s ease}
+.ring .w-heart.done{color:#e2445c;opacity:1;animation:wPulse .75s ease-out 1}
+.ring b.pct{font-weight:700;color:var(--muted)}
+.ring b.pct.done{color:#e2445c}
+@keyframes wPulse{0%{transform:scale(.75)}45%{transform:scale(1.22)}75%{transform:scale(.96)}100%{transform:scale(1)}}
 .verse{margin:16px;padding:18px 16px;border-radius:var(--radius);text-align:center;
   background:linear-gradient(180deg,rgba(182,152,80,.10),rgba(182,152,80,.04));border:1px solid rgba(182,152,80,.35)}
 .verse .q{font-size:21px;line-height:2;color:var(--green)}
@@ -415,7 +421,7 @@ html[data-theme="dark"] .tf-text{color:#c3cec9}
 <script src="quran.js"></script>
 <script src="adhkar.js"></script>
 <script src="bukhari.js"></script>
-<script src="web.js?v=0.4.8"></script>
-<script src="app.js?v=0.4.8"></script>
+<script src="web.js?v=0.4.9"></script>
+<script src="app.js?v=0.4.9"></script>
 </body>
 </html>
