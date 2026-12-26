@@ -1,5 +1,5 @@
 /* Zaker PWA service worker — network-first for pages, cache-first for assets */
-var CACHE = 'zaker-v041';
+var CACHE = 'zaker-v042';
 var FILES = [
   './', 'index.html', 'app.js', 'web.js', 'quran.js', 'adhkar.js',
   'assets/logo.webp', 'assets/fonts/amiri-quran.woff2', 'stein.webp',
