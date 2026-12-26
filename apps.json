@@ -685,14 +685,14 @@
         "education"
       ],
       "logo": "assets/zaker-logo.webp",
-      "version": "0.4.6",
-      "versionCode": 13,
-      "size": 727645,
+      "version": "0.4.7",
+      "versionCode": 14,
+      "size": 817820,
       "released": "2026-12-25",
       "updated": "2026-12-26",
-      "file": "releases/Zaker-0.4.6.apk",
-      "fileName": "Zaker-0.4.6.apk",
-      "sha256": "eb13c4c30942d14a1d9b06c68e3fdc27ee06343c41c5e7e14451e45b8d5b336c",
+      "file": "releases/Zaker-0.4.7.apk",
+      "fileName": "Zaker-0.4.7.apk",
+      "sha256": "f954a9e5024439a0fa9992db7b5315edb686b82c9f6dd87b605e2cc3807bcd21",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -720,18 +720,16 @@
       },
       "whatsNew": {
         "ar": [
-          "بوصلة قبلة حقيقية: قراءة مباشرة من حساسات الهاتف (rotation vector) مع تصحيح الشمال الحقيقي بالميل المغناطيسي لموقعك، ورسالة واضحة لو الجهاز مافيهوش حساس",
-          "الورد اليومي: هدف بالصفحات أو الآيات أو الدقايق، شريط تقدم على الرئيسية، سلسلة الأيام وأطول سلسلة، سجل آخر ٧ أيام، وتذكير يومي بوقت تختاره — كله محلي على جهازك",
-          "قناة إشعارات بارزة (heads-up) لتذكيرات الأذكار وقناة مستقلة للورد، وأزرار تفتح إعدادات الإشعارات وإعدادات التنبيهات الدقيقة",
-          "الموقع: قائمة مدن أوسع + إحداثيات يدوية + اسم المكان، مع تحديث تلقائي عبر GPS",
-          "إصلاح رقم النسخة في معلومات التطبيق"
+          "شاشة التفسير بقت تعرض كل المصادر مع بعض: الميسّر، المختصر، الجلالين، ابن كثير، الطبري، القرطبي، وابن عباس — كل مصدر بيوصل لوحده وبيظهر أول ما يتحمّل، والطويل بيتطوى وراه «اقرأ المزيد»، وكل مصدر بيتحفظ على الجهاز",
+          "تبويب «حديث»: أحاديث صحيح البخاري اللي فيها نص الآية برقم الحديث على ترقيم sunnah.com، ولو مفيش حديث للآية بيقول كده صراحة بدل ما يحط حديث مش مناسب",
+          "الورد اليومي: تحت الهدف بقى فيه «آيات ورد النهاردة» — الآيات اللي عليك النهاردة وتحت كل آية تفسيرها المختصر (الميسّر) وزرار «التفسير كامل»، وزرار ينقلك للي بعدها ويحسبها في وردك",
+          "اختيار المصدر الافتراضي: «كل المصادر» (الافتراضي) أو مصدر واحد بس من شريط المصادر"
         ],
         "en": [
-          "A real qibla compass: heading read straight from the phone sensors (rotation vector) with true-north correction from the magnetic declination at your position, and a clear message when the device has no compass sensor",
-          "Daily wird: a goal in pages, verses or minutes, a progress ring on the home screen, the current and best streak, the last seven days, and one daily reminder at an hour you pick — all local on your device",
-          "A heads-up notification channel for the adhkar reminders and a separate channel for the daily wird, plus shortcuts to the app notification settings and the exact-alarm settings",
-          "Location: a wider city list, manual coordinates and a place name, with automatic GPS refresh",
-          "Fixed the version string reported by the app"
+          "The tafsir screen now stacks every source at once: Muyassar, Mukhtasar, Jalalayn, Ibn Kathir, Tabari, Qurtubi and Ibn Abbas. Each one arrives on its own and appears the moment it loads, long ones collapse behind \"read more\", and every source is cached on the device",
+          "A Hadith tab: the Sahih al-Bukhari hadiths whose text carries the verse, with the sunnah.com number, and a plain \"no hadith for this verse\" instead of a mismatched one",
+          "Daily wird: today's verses sit under the goal, each with its short Muyassar tafsir and a button to the full tafsir screen, plus a button that advances to the next set and counts it in your wird",
+          "Pick the default source: all sources (the default) or a single one from the source strip"
         ]
       },
       "requirements": {
@@ -814,10 +812,18 @@
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.4.6/Zaker-0.4.6.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.4.7/Zaker-0.4.7.apk",
       "releasePrefix": "Zaker-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/zaker/",
       "history": [
+        {
+          "version": "0.4.7",
+          "versionCode": 14,
+          "date": "2026-12-26",
+          "size": 817820,
+          "sha256": "f954a9e5024439a0fa9992db7b5315edb686b82c9f6dd87b605e2cc3807bcd21",
+          "file": "releases/Zaker-0.4.7.apk"
+        },
         {
           "version": "0.4.6",
           "versionCode": 13,

@@ -1129,7 +1129,7 @@ function renderHadith(b) {
     card.style.cssText = 'padding:14px;margin-top:10px';
     var short = txt.length > 520;
     card.innerHTML = '<div class="tf-h">صحيح البخاري — حديث ' + n + '</div>' +
-      '<div class="tf-src">' + esc(bookName ? ('كتاب: ' + bookName) : '') + ' · sunnah.com/bukhari:' + n + '</div>' +
+      '<div class="tf-src">صحيح البخاري · رقم ' + n + ' على sunnah.com</div>' +
       '<div class="tf-text" id="bh-' + n + '">' + esc(short ? txt.slice(0, 520).replace(/\s+\S*$/, '') + '…' : txt) + '</div>' +
       (short ? '<button class="btn ghost" data-bh="' + n + '" style="padding:8px;margin-top:8px">اقرأ الحديث كامل</button>' : '') +
       '<button class="btn ghost" data-bho="' + n + '" style="padding:8px;margin-top:8px">افتح على sunnah.com</button>';
