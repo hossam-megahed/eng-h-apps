@@ -202,6 +202,16 @@ html[data-theme="dark"] .dlbtn.have{color:#8fc7b1;border-color:#2b4a3d}
 .tf-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
 .tf-src{font-size:11.5px;color:var(--muted);margin:0 2px 8px}
 .tf-text{font-size:15.5px;line-height:2;color:var(--ink-2);direction:rtl;white-space:pre-wrap}
+.tf-h{font-size:14px;font-weight:700;color:var(--green);margin-bottom:4px}
+html[data-theme="dark"] .tf-h{color:#8fc7b1}
+.tf-skel{display:block;height:12px;border-radius:6px;background:var(--line);margin:8px 0;opacity:.6;animation:tfPulse 1.2s ease-in-out infinite}
+.tf-skel:last-child{width:60%}
+@keyframes tfPulse{0%,100%{opacity:.35}50%{opacity:.75}}
+.w-ayah{background:rgba(182,152,80,.07);border:1px solid rgba(182,152,80,.22);border-radius:14px;padding:12px 14px;margin-top:10px}
+.w-ayah .t{font-family:"Amiri Quran","Noto Naskh Arabic",serif;font-size:19px;line-height:2.1;direction:rtl}
+.w-ayah .tf{font-size:13px;line-height:1.95;color:var(--ink-2);direction:rtl;margin-top:8px;white-space:pre-wrap}
+html[data-theme="dark"] .w-ayah .tf{color:#c3cec9}
+.w-ayah .num{color:var(--gold);font-size:12px;direction:ltr}
 html[data-theme="dark"] .tf-text{color:#c3cec9}
 </style>
 </head>
@@ -404,7 +414,8 @@ html[data-theme="dark"] .tf-text{color:#c3cec9}
 
 <script src="quran.js"></script>
 <script src="adhkar.js"></script>
-<script src="web.js?v=0.4.6"></script>
-<script src="app.js?v=0.4.6"></script>
+<script src="bukhari.js"></script>
+<script src="web.js?v=0.4.7"></script>
+<script src="app.js?v=0.4.7"></script>
 </body>
 </html>

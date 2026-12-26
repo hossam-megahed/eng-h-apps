@@ -5,6 +5,7 @@ var $ = function (s, r) { return (r || document).querySelector(s); };
 var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
 function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 function fmt(h, m) { return pad2(h) + ':' + pad2(m); }
 function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
@@ -64,9 +65,11 @@ var DEF = {
   adj: { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 },
   hijriOffset: 0, fontScale: 1, tasbihTarget: 33, tasbihDhikr: 0,
   wird: { on: true, mode: 'pages', target: 4, hour: 20 },
+  tfMode: 'all', tfOne: 'muyassar',
   notif: { prayer: true, pre: true, preMin: 15, adhkar: true, istighfar: false, friday: true, fasting: true, white: true, quran: true, quranHour: 20 },
   pre: { fajr: { on: true, min: 15, type: 'both' }, dhuhr: { on: true, min: 10, type: 'vib' }, asr: { on: true, min: 10, type: 'vib' }, maghrib: { on: true, min: 10, type: 'both' }, isha: { on: true, min: 10, type: 'vib' } },
   reciter: 'Alafasy_128kbps', audMode: 'online', audSpeed: 1,
+  wirdPos: { s: 2, a: 1 },
   lastRead: null, bookmark: null, favs: [], wirdTarget: 4, wirdDate: null, wirdDone: 0
 };
 function loadS() {
@@ -928,14 +931,24 @@ function dlHave(s, r) {
 }
 function dlTotal() { var a = dlItems(), t = 0; for (var i = 0; i < a.length; i++) t += (a[i].bytes || 0); return t; }
 
-/* ---------- التفسير ---------- */
+/* ---------- التفسير والحديث ---------- */
 var TAFSIR = [
-  { id: 'ar.muyassar', name: 'الميسّر' },
-  { id: 'ar.jalalayn', name: 'الجلالين' },
-  { id: 'ar.miqbas', name: 'ابن عباس — تنوير المقباس' },
-  { id: 'ar.qurtubi', name: 'القرطبي' }
+  { k: 'muyassar', name: 'الميسّر', kind: 'alquran', id: 'ar.muyassar', short: true },
+  { k: 'mukhtasar', name: 'المختصر', kind: 'spa5k', id: 'ar-tafsir-al-mukhtasar', short: true },
+  { k: 'jalalayn', name: 'الجلالين', kind: 'alquran', id: 'ar.jalalayn' },
+  { k: 'ibnkathir', name: 'ابن كثير', kind: 'spa5k', id: 'ar-tafsir-ibn-kathir' },
+  { k: 'tabari', name: 'الطبري', kind: 'spa5k', id: 'ar-tafsir-al-tabari' },
+  { k: 'qurtubi', name: 'القرطبي', kind: 'alquran', id: 'ar.qurtubi' },
+  { k: 'ibnabbas', name: 'ابن عباس — تنوير المقباس', kind: 'alquran', id: 'ar.miqbas' }
 ];
-var tfState = { s: 1, a: 1, ed: null };
+var SRC_LINE = {
+  alquran: 'المصدر: api.alquran.cloud',
+  spa5k: 'المصدر: quran.com · qul.tarteel.ai (spa5k/tafsir_api)'
+};
+var tfState = { s: 1, a: 1, tab: 'tafsir', mode: 'all', one: 'muyassar' };
+var tfTexts = {};      // key -> text (loaded this session)
+var tfOpen = {};       // key -> expanded (long text)
+var tfToken = 0;
 function ayahText(s, a) {
   try {
     var it = QURAN.surahs[s - 1].ayahs[a - 1];
@@ -943,9 +956,30 @@ function ayahText(s, a) {
     return typeof it === 'string' ? it : (it.t || '');
   } catch (e) { return ''; }
 }
-function tfKey(ed, s, a) { return 'tf:' + ed + ':' + s + ':' + a; }
-function tfCached(ed, s, a) { try { return localStorage.getItem(tfKey(ed, s, a)); } catch (e) { return null; } }
-function tfStore(ed, s, a, txt) { try { localStorage.setItem(tfKey(ed, s, a), txt); } catch (e) {} }
+function tfKey(k, s, a) { return 'tf:' + k + ':' + s + ':' + a; }
+function tfCached(k, s, a) { try { return localStorage.getItem(tfKey(k, s, a)); } catch (e) { return null; } }
+function tfStore(k, s, a, txt) { try { localStorage.setItem(tfKey(k, s, a), txt); } catch (e) {} }
+function tfSrc(k) { for (var i = 0; i < TAFSIR.length; i++) if (TAFSIR[i].k === k) return TAFSIR[i]; return TAFSIR[0]; }
+function tfUrl(src, s, a) {
+  if (src.kind === 'spa5k') return 'https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/' + src.id + '/' + s + '/' + a + '.json';
+  return 'https://api.alquran.cloud/v1/ayah/' + s + ':' + a + '/' + src.id;
+}
+function tfFetch(src, s, a) {
+  return fetch(tfUrl(src, s, a), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (d) {
+      var t = src.kind === 'spa5k' ? (d && d.text) : (d && d.data && d.data.text);
+      if (!t) throw 0;
+      return String(t).trim();
+    });
+}
+function tfClean(t) {
+  return String(t || '')
+    .replace(/\[\s*\[[^\]]*\]\s*\]/g, ' ')
+    .replace(/\[\[[^\]]*\]\]/g, ' ')
+    .replace(/[ \t]+/g, ' ')
+    .trim();
+}
 
 function ayahSheet(s, a) {
   closeSheet();
@@ -987,44 +1021,135 @@ function shareAyah(s, a) {
 
 function openTafsir(s, a) {
   tfState.s = s; tfState.a = a;
+  tfState.tab = 'tafsir';
+  tfState.mode = S.tfMode === 'one' ? 'one' : 'all';
+  tfState.one = S.tfOne || 'muyassar';
+  tfTexts = {}; tfOpen = {}; tfToken++;
   var b = subShell('تفسير الآية');
   b.id = 'tf-body';
   renderTafsir();
 }
+
 function renderTafsir() {
   var b = $('#tf-body'); if (!b) return;
-  var ed = tfState.ed || S.tafsir || 'ar.muyassar';
-  tfState.ed = ed;
-  var name = (TAFSIR.filter(function (x) { return x.id === ed; })[0] || TAFSIR[0]).name;
+  var s = tfState.s, a = tfState.a;
   var h = '<div class="wrap">';
-  h += '<div class="tf-ayah">' + ayahText(tfState.s, tfState.a) + ' <span class="tf-num">﴿' + tfState.a + '﴾</span></div>';
-  h += '<div class="tf-chips">';
-  TAFSIR.forEach(function (t) { h += '<button class="chip' + (t.id === ed ? ' on' : '') + '" data-tf="' + t.id + '">' + t.name + '</button>'; });
-  h += '</div>';
-  h += '<div class="tf-src">المصدر: ' + name + ' · api.alquran.cloud</div>';
-  h += '<div id="tf-text" class="tf-text">جارٍ تحميل التفسير…</div>';
+  h += '<div class="tf-ayah">' + ayahText(s, a) + ' <span class="tf-num">﴿' + a + '﴾</span></div>';
+  h += '<div class="tf-chips" id="tf-tabs">' +
+    '<button class="chip' + (tfState.tab === 'tafsir' ? ' on' : '') + '" data-tab="tafsir">تفسير</button>' +
+    '<button class="chip' + (tfState.tab === 'hadith' ? ' on' : '') + '" data-tab="hadith">حديث</button></div>';
   h += '</div>';
   b.innerHTML = h;
-  $$('[data-tf]', b).forEach(function (x) {
-    x.onclick = function () { tfState.ed = x.dataset.tf; S.tafsir = tfState.ed; save(); renderTafsir(); };
+  $$('[data-tab]', b).forEach(function (x) {
+    x.onclick = function () { tfState.tab = x.dataset.tab; renderTafsir(); };
   });
-  var out = $('#tf-text', b);
-  var cached = tfCached(ed, tfState.s, tfState.a);
-  if (cached) { out.textContent = cached; return; }
-  if (!NET.online) { out.innerHTML = '<span class="muted">مفيش إنترنت والتفسير مش محفوظ على الجهاز. اتصل مرة واحدة عشان يتحفظ ويشتغل أوفلاين.</span>'; return; }
-  fetch('https://api.alquran.cloud/v1/ayah/' + tfState.s + ':' + tfState.a + '/' + ed, { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-    .then(function (d) {
-      var t = d && d.data && d.data.text;
+  if (tfState.tab === 'hadith') { renderHadith(b); return; }
+
+  var secs = tfState.mode === 'one' ? [tfSrc(tfState.one)] : TAFSIR;
+  var chips = '<div class="wrap"><div class="tf-chips" style="flex-wrap:wrap">' +
+    '<button class="chip' + (tfState.mode === 'all' ? ' on' : '') + '" data-mode="all">كل المصادر</button>' +
+    TAFSIR.map(function (t) { return '<button class="chip' + (tfState.mode === 'one' && tfState.one === t.k ? ' on' : '') + '" data-one="' + t.k + '">' + t.name + '</button>'; }).join('') +
+    '</div></div>';
+  b.insertAdjacentHTML('beforeend', chips);
+  $$('[data-mode]', b).forEach(function (x) { x.onclick = function () { tfState.mode = 'all'; S.tfMode = 'all'; save(); renderTafsir(); }; });
+  $$('[data-one]', b).forEach(function (x) {
+    x.onclick = function () { tfState.mode = 'one'; tfState.one = x.dataset.one; S.tfMode = 'one'; S.tfOne = x.dataset.one; save(); renderTafsir(); };
+  });
+  var host = el('div', 'wrap');
+  host.id = 'tf-list';
+  b.appendChild(host);
+  var token = tfToken;
+  secs.forEach(function (src) {
+    var card = el('div', 'card');
+    card.style.cssText = 'padding:14px;margin-top:12px';
+    card.id = 'tfs-' + src.k;
+    card.innerHTML = '<div class="tf-h">' + src.name + '</div><div class="tf-src">' + SRC_LINE[src.kind] + '</div>' +
+      '<div class="tf-body-t" id="tft-' + src.k + '"><span class="tf-skel"></span><span class="tf-skel"></span></div>';
+    host.appendChild(card);
+    var cached = tfCached(src.k, s, a);
+    if (cached) { tfShow(src, cached, false); return; }
+    if (!NET.online) {
+      var o = $('#tft-' + src.k);
+      if (o) o.innerHTML = '<span class="muted">مش محفوظ على الجهاز ومفيش إنترنت.</span>';
+      return;
+    }
+    tfFetch(src, s, a).then(function (txt) {
+      if (token !== tfToken) return;
+      var t = tfClean(txt);
       if (!t) throw 0;
-      tfStore(ed, tfState.s, tfState.a, t);
-      var o = $('#tf-text');
-      if (o && tfState.ed === ed) o.textContent = t;
-    })
-    .catch(function () {
-      var o = $('#tf-text');
-      if (o) o.innerHTML = '<span class="muted">تعذّر تحميل التفسير — اتأكد من الاتصال وجرّب تاني.</span>';
+      tfStore(src.k, s, a, t);
+      tfShow(src, t, false);
+    }).catch(function () {
+      if (token !== tfToken) return;
+      var c = $('#tfs-' + src.k);
+      if (c) c.remove();
     });
+  });
+  var foot = el('div', 'muted center');
+  foot.style.cssText = 'font-size:11.5px;line-height:1.8;padding:14px 6px 22px';
+  foot.textContent = 'كل تفسير بيتحمّل لوحده وبيتحفظ على جهازك أول ما يفتح، فبيرجع يشتغل أوفلاين. المصادر: api.alquran.cloud و quran.com (qul.tarteel.ai).';
+  b.appendChild(foot);
+}
+
+function tfShow(src, text, expanded) {
+  var o = $('#tft-' + src.k); if (!o) return;
+  var long = text.length > 700;
+  var shown = (long && !expanded) ? text.slice(0, 700).replace(/\s+\S*$/, '') + '…' : text;
+  var html = '<div class="tf-text">' + esc(shown) + '</div>';
+  if (long) html += '<button class="btn ghost tf-more" style="padding:8px;margin-top:8px">' + (expanded ? 'اقرأ أقل' : 'اقرأ المزيد (' + Math.round(text.length / 1000 * 10) / 10 + ' ألف حرف)') + '</button>';
+  o.innerHTML = html;
+  var btn = o.querySelector('.tf-more');
+  if (btn) btn.onclick = function () { tfOpen[src.k] = !tfOpen[src.k]; tfShow(src, text, !!tfOpen[src.k]); };
+}
+
+function renderHadith(b) {
+  var s = tfState.s, a = tfState.a;
+  var host = el('div', 'wrap');
+  host.style.marginTop = '12px';
+  b.appendChild(host);
+  var DB = window.BUKHARI;
+  var nums = (DB && DB.map && DB.map[s + ':' + a]) || [];
+  var head = el('div', 'muted');
+  head.style.cssText = 'font-size:12px;line-height:1.9;padding:2px 4px 8px';
+  head.textContent = 'صحيح البخاري — الأحاديث اللي فيها نص الآية. الرقم على ترقيم sunnah.com.';
+  host.appendChild(head);
+  if (!nums.length) {
+    var none = el('div', 'card');
+    none.style.cssText = 'padding:16px';
+    none.innerHTML = '<div class="tf-h">لا يوجد حديث في صحيح البخاري فيه نص هذه الآية</div>' +
+      '<div class="muted" style="margin-top:6px;line-height:1.8">مفيش حديث في الكتاب بيروي نص الآية دي، فمش بنحط حديث مش مناسب. جرّب تبويب «تفسير» — ابن كثير والطبري بينقلوا الأحاديث والآثار جوه التفسير.</div>';
+    host.appendChild(none);
+    return;
+  }
+  nums.slice(0, 8).forEach(function (n) {
+    var rec = (DB.h && DB.h[n]) || null;
+    var txt = rec ? rec[2] : '';
+    var bookName = rec ? rec[1] : '';
+    var card = el('div', 'card');
+    card.style.cssText = 'padding:14px;margin-top:10px';
+    var short = txt.length > 520;
+    card.innerHTML = '<div class="tf-h">صحيح البخاري — حديث ' + n + '</div>' +
+      '<div class="tf-src">' + esc(bookName ? ('كتاب: ' + bookName) : '') + ' · sunnah.com/bukhari:' + n + '</div>' +
+      '<div class="tf-text" id="bh-' + n + '">' + esc(short ? txt.slice(0, 520).replace(/\s+\S*$/, '') + '…' : txt) + '</div>' +
+      (short ? '<button class="btn ghost" data-bh="' + n + '" style="padding:8px;margin-top:8px">اقرأ الحديث كامل</button>' : '') +
+      '<button class="btn ghost" data-bho="' + n + '" style="padding:8px;margin-top:8px">افتح على sunnah.com</button>';
+    host.appendChild(card);
+    var more = card.querySelector('[data-bh]');
+    if (more) more.onclick = function () {
+      var o = $('#bh-' + n); if (o) o.textContent = txt;
+      more.remove();
+    };
+    card.querySelector('[data-bho]').onclick = function () {
+      var u = 'https://sunnah.com/bukhari:' + n;
+      if (N && N.openUrl) N.openUrl(u); else window.open(u, '_blank');
+    };
+  });
+  if (nums.length > 8) {
+    var rest = el('div', 'muted center');
+    rest.style.padding = '10px';
+    rest.textContent = 'فيه ' + (nums.length - 8) + ' أحاديث كمان لهذه الآية على sunnah.com';
+    host.appendChild(rest);
+  }
 }
 
 /* ---------- التحميل ---------- */
@@ -2083,6 +2208,68 @@ function renderWird() {
   box.appendChild(rem);
   $$('[data-wo]', rem).forEach(function (b) { b.onclick = function () { setWird({ on: b.dataset.wo === '1' }); }; });
   $$('[data-wh]', rem).forEach(function (b) { b.onclick = function () { setWird({ hour: (g.hour + parseInt(b.dataset.wh, 10) + 24) % 24 }); }; });
+
+  /* آيات ورد النهاردة + تفسيرها المختصر */
+  var wp = S.wirdPos || { s: 2, a: 1 };
+  var modeK = g.mode, need = modeK === 'ayahs' ? g.target : modeK === 'pages' ? g.target * 8 : 8;
+  need = clamp(need, 3, 12);
+  var ayHost = el('div', 'wrap');
+  ayHost.style.marginTop = '14px';
+  ayHost.innerHTML = '<div style="padding:14px 4px 6px"><b style="font-size:14px">آيات ورد النهاردة</b>' +
+    '<div class="muted" style="font-size:12px;margin-top:4px">من ' + sName(wp.s) + ' آية ' + wp.a + ' — ' + need + ' آية مع تفسيرها المختصر</div></div>';
+  box.appendChild(ayHost);
+  var list = el('div', 'pad');
+  list.style.padding = '0';
+  ayHost.appendChild(list);
+  var picks = [];
+  (function () {
+    var si = wp.s, ai = wp.a;
+    while (picks.length < need && si <= 114) {
+      var su = QURAN.surahs[si - 1];
+      if (ai > su.ayahs.length) { si++; ai = 1; continue; }
+      picks.push({ s: si, a: ai });
+      ai++;
+    }
+  })();
+  picks.forEach(function (p) {
+    var card = el('div', 'w-ayah');
+    card.innerHTML = '<div class="t">' + ayahText(p.s, p.a) + ' <span class="num">﴿' + p.a + '﴾</span></div>' +
+      '<div class="tf" id="wtf-' + p.s + '-' + p.a + '">…</div>' +
+      '<div style="display:flex;gap:8px;margin-top:8px"><button class="chip" data-full="' + p.s + ':' + p.a + '">التفسير كامل</button></div>';
+    list.appendChild(card);
+    var o = $('#wtf-' + p.s + '-' + p.a);
+    var ck = tfCached('muyassar', p.s, p.a);
+    if (ck) { o.textContent = ck; }
+    else if (NET.online) {
+      tfFetch(tfSrc('muyassar'), p.s, p.a).then(function (t) {
+        var c = tfClean(t);
+        if (c) { tfStore('muyassar', p.s, p.a, c); if (o) o.textContent = c; }
+      }).catch(function () { if (o) o.textContent = 'تعذّر تحميل التفسير — اتأكد من الاتصال.'; });
+    } else { o.textContent = 'مفيش إنترنت والتفسير مش محفوظ.'; }
+    card.querySelector('[data-full]').onclick = function () {
+      var q = this.dataset.full.split(':');
+      openTafsir(parseInt(q[0], 10), parseInt(q[1], 10));
+    };
+  });
+  var fin = el('div', 'pad');
+  fin.style.padding = '10px 0 0';
+  fin.innerHTML = '<button class="btn" id="w-finish">خلصت الآيات دي — انتقل للي بعدها</button>';
+  ayHost.appendChild(fin);
+  fin.querySelector('#w-finish').onclick = function () {
+    var last = picks[picks.length - 1];
+    if (last) {
+      var ni = last.a + 1, ns = last.s;
+      var su = QURAN.surahs[last.s - 1];
+      if (ni > su.ayahs.length && last.s < 114) { ns = last.s + 1; ni = 1; }
+      S.wirdPos = { s: ns, a: ni };
+    }
+    picks.forEach(function (p) {
+      try { var pg = QURAN.surahs[p.s - 1].ayahs[p.a - 1].p; if (pg) wirdAddPage(pg); } catch (e) {}
+    });
+    save();
+    if (N && N.toast) N.toast('اتحسب في ورد النهاردة 🤍');
+    renderWird(); refreshWirdTile();
+  };
 
   var hist = el('div', 'wrap');
   var l = wirdLog(), cells = '';
