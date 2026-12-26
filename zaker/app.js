@@ -2307,7 +2307,7 @@ function heartFill(size, pct) {
   var p = Math.max(0, Math.min(100, pct));
   var open = '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true">';
   return '<span class="hw' + (p >= 100 ? ' done' : '') + '" style="width:' + size + 'px;height:' + size + 'px">' +
-    open + '<path d="' + HEART_PATH + '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+    open + '<path d="' + HEART_PATH + '" fill="rgba(120,132,127,.16)" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
     '<span class="hfill" style="clip-path:inset(' + (100 - p) + '% 0 0 0);-webkit-clip-path:inset(' + (100 - p) + '% 0 0 0)">' +
     open + '<path d="' + HEART_PATH + '" fill="#e2445c" stroke="#e2445c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
     '</span>';
@@ -2315,7 +2315,7 @@ function heartFill(size, pct) {
 function wirdRing(pct, size) {
   var done = pct >= 100;
   if (size <= 60) {
-    return ringSvg(pct, size) + '<div class="mid">' + heartFill(Math.round(size * 0.44), pct) + '</div>';
+    return ringSvg(pct, size) + '<div class="mid">' + heartFill(Math.round(size * 0.58), pct) + '</div>';
   }
   return ringSvg(pct, size) +
     '<div class="mid">' + heartFill(Math.round(size * 0.34), pct) +
