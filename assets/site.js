@@ -226,6 +226,7 @@
       }
       return;
     }
+    syncHeaderDownload();
     if (page === "home") renderHome();
     if (page === "apps") renderAppsPage();
     if (page === "developer") renderDeveloper();
@@ -448,6 +449,21 @@
     if (input && input.value !== state.filter.q) input.value = state.filter.q;
     var count = document.getElementById("appsCount");
     if (count) count.textContent = t("appCount")(filteredApps().length);
+  }
+
+  function syncHeaderDownload() {
+    var link = document.querySelector(".header-dl");
+    if (!link) return;
+    var app = apps().filter(function (a) { return a.featured; })[0] || apps()[0];
+    if (!app) return;
+    link.href = dlHref(app);
+    if (app.fileName) link.setAttribute("download", app.fileName);
+    var label = (state.lang === "ar" ? "تحميل " : "Download ") + loc(app.name) + (app.version ? " " + app.version : "");
+    link.setAttribute("aria-label", label);
+    link.setAttribute("data-ar-label", label);
+    link.setAttribute("data-en-label", label);
+    var span = link.querySelector(".dl-text span");
+    if (span) span.textContent = state.lang === "ar" ? "تحميل" : "Download";
   }
 
   function renderDeveloper() {
