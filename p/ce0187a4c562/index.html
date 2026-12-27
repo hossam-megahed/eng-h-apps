@@ -3,141 +3,168 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#07080C">
-<title>لوحة المتابعة — Maya Panel</title>
+<title>لوحة مايا</title>
 <style>
-  :root{
-    --bg:#07080C; --card:#11131A; --card2:#0D0F15; --line:#1F2430;
-    --fg:#E8ECF4; --fg2:#8A94A6; --accent:#8B5CF6; --accent2:#3B82F6;
-    --ok:#34D399; --warn:#FBBF24; --info:#60A5FA;
-  }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;background:var(--bg);color:var(--fg);
-    font-family:"Segoe UI","Noto Kufi Arabic",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
-    -webkit-text-size-adjust:100%}
-  .wrap{max-width:900px;margin:0 auto;padding:22px 16px 46px}
-  header{display:flex;gap:14px;align-items:center;padding:6px 0 18px}
-  .logo{width:58px;height:58px;border-radius:50%;flex:0 0 auto;
-    background:#000 url("../../assets/maya-panel-logo.webp") center/cover no-repeat;
-    box-shadow:0 0 0 1px #262B38,0 8px 24px rgba(139,92,246,.25)}
-  h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.2px}
-  .sub{font-size:12px;color:var(--fg2);margin-top:4px}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 22px}
-  @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
-  .stat{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:16px;padding:14px 12px}
-  .stat b{display:block;font-size:22px;line-height:1.1}
-  .stat span{font-size:11px;color:var(--fg2);display:block;margin-top:6px}
-  h2{font-size:14px;margin:26px 0 12px;color:var(--fg2);font-weight:600;letter-spacing:.3px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-  .card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:18px;padding:15px;display:flex;flex-direction:column;gap:10px}
-  .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .name{font-size:15px;font-weight:700}
-  .star{color:#A78BFA;font-size:12px;margin-inline-end:5px;vertical-align:middle}
-  .ver{font-size:11px;color:#C4B5FD;background:rgba(139,92,246,.14);border:1px solid rgba(139,92,246,.35);padding:3px 9px;border-radius:999px;white-space:nowrap}
-  .meta{font-size:11px;color:var(--fg2);display:flex;gap:10px;flex-wrap:wrap}
-  .btns{display:flex;gap:8px;margin-top:2px}
-  a.btn{flex:1;text-align:center;text-decoration:none;font-size:12.5px;padding:10px 8px;border-radius:12px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));font-weight:600}
-  a.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--fg);font-weight:500}
-  .task{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:9px}
-  .task.has-note{border-color:rgba(139,92,246,.5)}
-  .t-top{display:flex;gap:12px;align-items:flex-start}
-  .dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:0 0 auto}
-  .t-body{flex:1;min-width:0}
-  .t-title{font-size:13.5px;font-weight:600;line-height:1.45}
-  .t-note{font-size:11.5px;color:var(--fg2);margin-top:4px;line-height:1.6}
-  .t-date{font-size:10.5px;color:#5F6A7C;margin-top:6px}
-  .t-saved{font-size:11.5px;color:#C4B5FD;margin-top:8px;background:rgba(139,92,246,.08);
-    border:1px dashed rgba(139,92,246,.35);border-radius:10px;padding:7px 9px;line-height:1.6;
-    white-space:pre-wrap;overflow:hidden;max-height:88px}
-  .chip{font-size:10.5px;padding:3px 9px;border-radius:999px;white-space:nowrap;flex:0 0 auto}
-  .done{color:#0B1512;background:var(--ok)} .active{color:#04121F;background:var(--info)}
-  .waiting{color:#1B1300;background:var(--warn)} .local{color:#0B1512;background:#A78BFA}
-  .dot.done{background:var(--ok)} .dot.active{background:var(--info)}
-  .dot.waiting{background:var(--warn)} .dot.local{background:#A78BFA}
-  .t-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-  button.mini{font-family:inherit;font-size:11.5px;padding:7px 11px;border-radius:10px;cursor:pointer;
-    background:transparent;border:1px solid var(--line);color:var(--fg)}
-  button.mini:hover{border-color:#39405a}
-  button.mini.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:0;color:#fff;font-weight:600}
-  .newtask{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);
-    border-radius:16px;padding:14px;margin-top:14px}
-  .newtask h3{margin:0 0 10px;font-size:13px;color:var(--fg2);font-weight:600}
-  input,textarea{width:100%;font-family:inherit;font-size:13px;color:var(--fg);background:#0A0C11;
-    border:1px solid var(--line);border-radius:11px;padding:10px 12px;outline:none}
-  input:focus,textarea:focus{border-color:var(--accent)}
-  textarea{resize:vertical;line-height:1.6}
-  .newtask input{margin-bottom:8px}
-  .form-btns{display:flex;gap:8px;margin-top:10px}
-  .modal{position:fixed;inset:0;background:rgba(3,4,8,.78);display:flex;align-items:center;
-    justify-content:center;padding:18px;z-index:50}
-  .modal[hidden]{display:none}
-  .modal-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;
-    width:100%;max-width:440px;max-height:80vh;overflow:auto}
-  .modal-title{font-size:14px;font-weight:700;margin-bottom:10px}
-  .modal-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-  .modal-btns button{flex:1;min-width:96px;font-family:inherit;font-size:12.5px;padding:11px 10px;
-    border-radius:11px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--fg)}
-  .modal-btns button.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:0;color:#fff;font-weight:600}
-  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#1B2030;
-    border:1px solid #2C3448;color:var(--fg);font-size:12.5px;padding:11px 16px;border-radius:12px;
-    z-index:60;max-width:88vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-  .toast[hidden]{display:none}
-  footer{margin-top:30px;font-size:11px;color:#5B6474;line-height:1.8;text-align:center}
-  .msg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:12.5px;color:var(--fg2);text-align:center}
-  .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-  button.refresh{background:transparent;border:1px solid var(--line);color:var(--fg2);border-radius:10px;padding:7px 12px;font-size:11.5px;cursor:pointer;font-family:inherit}
+:root{
+  --bg:#07080C; --card:#11131A; --card2:#0D0F15; --line:#1F2430;
+  --fg:#E8ECF4; --fg2:#8A94A6; --accent:#8B5CF6; --accent2:#3B82F6;
+  --ok:#34D399; --warn:#FBBF24; --info:#60A5FA; --muted:#5F6A7C;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"Segoe UI","Noto Kufi Arabic",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%}
+body{padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 40px}
+header{display:flex;gap:12px;align-items:center;padding:4px 0 14px}
+.logo{width:46px;height:46px;border-radius:50%;flex:0 0 auto;background:#000 url("../../assets/maya-panel-logo.webp") center/cover no-repeat;
+  box-shadow:0 0 0 1px #262B38,0 6px 18px rgba(139,92,246,.22)}
+.hd{flex:1;min-width:0}
+h1{font-size:17px;margin:0;font-weight:700}
+.sub{font-size:11.5px;color:var(--fg2);margin-top:3px;display:flex;align-items:center;gap:6px}
+.sdot{width:7px;height:7px;border-radius:50%;background:var(--muted);flex:0 0 auto}
+.sdot.live{background:var(--ok);box-shadow:0 0 8px rgba(52,211,153,.7)}
+.sdot.warn{background:var(--warn)}
+.sdot.dead{background:#EF4444}
+button{font-family:inherit;cursor:pointer}
+.refresh{background:transparent;border:1px solid var(--line);color:var(--fg2);border-radius:10px;padding:7px 12px;font-size:11.5px}
+
+.hero{background:linear-gradient(180deg,#151827,#0E1017);border:1px solid var(--line);border-radius:20px;padding:16px 15px 15px;margin-bottom:14px}
+.hero h2{margin:0;font-size:18px;font-weight:700;line-height:1.4}
+.hero .lead{margin:5px 0 12px;font-size:13px;color:var(--fg2)}
+textarea,input{width:100%;font-family:inherit;font-size:13.5px;color:var(--fg);background:#0A0C11;
+  border:1px solid var(--line);border-radius:12px;padding:11px 12px;outline:none;line-height:1.6}
+textarea{resize:vertical}
+textarea:focus,input:focus{border-color:var(--accent)}
+.send{width:100%;margin-top:9px;border:0;border-radius:12px;padding:12px;font-size:13.5px;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.send[disabled]{opacity:.6}
+body.soon .send{opacity:.45;cursor:not-allowed}
+body.soon textarea{opacity:.55}
+.soonbadge{display:none;font-size:10.5px;color:#1B1300;background:var(--warn);border-radius:999px;padding:3px 9px;margin-inline-start:8px;vertical-align:middle;font-weight:700}
+body.soon .soonbadge{display:inline-block}
+body.soon .t-actions{display:none}
+body.soon .newbtn{display:none}
+.send.small{width:auto;padding:9px 16px;font-size:12.5px;margin-top:0}
+
+.tabs{display:flex;gap:7px;margin:4px 0 12px;background:#0C0E14;border:1px solid var(--line);border-radius:14px;padding:4px}
+.tabs button{flex:1;background:transparent;border:0;color:var(--fg2);font-size:12.5px;padding:9px 6px;border-radius:10px;font-weight:600}
+.tabs button.on{background:linear-gradient(135deg,rgba(139,92,246,.9),rgba(59,130,246,.9));color:#fff}
+.tabs b{font-weight:700;opacity:.85;font-size:11.5px}
+
+.list{min-height:40px}
+.task{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:10px}
+.task.pend{border-color:rgba(251,191,36,.45)}
+.t-top{display:flex;gap:10px;align-items:flex-start}
+.t-title{flex:1;font-size:13.5px;font-weight:600;line-height:1.5;min-width:0}
+.chip{font-size:10.5px;padding:3px 9px;border-radius:999px;white-space:nowrap;flex:0 0 auto;font-weight:700}
+.chip.open{color:#04121F;background:var(--info)}
+.chip.done{color:#0B1512;background:var(--ok)}
+.chip.cancelled{color:#B9C0CE;background:#2A3040}
+.chip.wait{color:#1B1300;background:var(--warn)}
+.where{margin-top:9px;background:#0A0C11;border:1px solid #1A1F2A;border-radius:12px;padding:9px 11px}
+.where .lab{font-size:10.5px;color:var(--muted);margin-bottom:3px;letter-spacing:.2px}
+.where .val{font-size:12.5px;line-height:1.65;color:#D5DBE7}
+.where .next{margin-top:6px;font-size:12px;line-height:1.6;color:#C4B5FD}
+.notes{margin-top:9px;display:flex;flex-direction:column;gap:6px}
+.note{font-size:12px;line-height:1.6;color:var(--fg2);background:rgba(139,92,246,.07);border-inline-start:2px solid rgba(139,92,246,.5);
+  border-radius:8px;padding:6px 9px;white-space:pre-wrap;word-break:break-word}
+.note .nt{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+.note.pend{border-inline-start-color:var(--warn);background:rgba(251,191,36,.07)}
+.t-actions{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.t-actions button{background:transparent;border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:7px 11px;font-size:11.5px}
+.t-actions button:hover{border-color:#39405a}
+.t-actions button.danger{color:#FCA5A5;border-color:#3A2226}
+.meta{font-size:10.5px;color:var(--muted);margin-top:8px}
+
+.newbtn{width:100%;background:transparent;border:1px dashed #2B3242;color:var(--fg2);border-radius:14px;padding:12px;font-size:12.5px;margin-top:4px}
+.newtask{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+.newtask h3{margin:0 0 9px;font-size:12.5px;color:var(--fg2);font-weight:600}
+.newtask input{margin-bottom:8px}
+.form-btns{display:flex;gap:8px;margin-top:9px}
+.form-btns .send{flex:1;margin-top:0}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--fg);border-radius:12px;padding:11px 16px;font-size:12.5px}
+
+h2.sec{font-size:12.5px;margin:22px 0 9px;color:var(--fg2);font-weight:600}
+.reqs{display:flex;flex-direction:column;gap:7px}
+.req{background:#0C0E14;border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:12px;line-height:1.6}
+.req .rt{font-size:10px;color:var(--muted);margin-top:3px}
+.req .kind{font-size:10px;padding:2px 7px;border-radius:999px;background:#232A3A;color:#AEB6C6;margin-inline-end:6px}
+
+.msg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:12.5px;color:var(--fg2);text-align:center;line-height:1.7}
+footer{margin-top:26px;font-size:10.5px;color:var(--muted);line-height:1.8;text-align:center}
+
+.modal{position:fixed;inset:0;background:rgba(3,4,8,.8);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal[hidden]{display:none}
+.modal-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;width:100%;max-width:440px}
+.modal-title{font-size:13.5px;font-weight:700;margin-bottom:9px}
+.modal-btns{display:flex;gap:8px;margin-top:11px}
+.modal-btns button{flex:1;border-radius:11px;padding:11px 10px;font-size:12.5px;border:1px solid var(--line);background:transparent;color:var(--fg)}
+.modal-btns button.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:0;color:#fff;font-weight:700}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1B2030;border:1px solid #2C3448;color:var(--fg);
+  font-size:12.5px;padding:11px 16px;border-radius:12px;z-index:60;max-width:90vw;text-align:center;line-height:1.6;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast[hidden]{display:none}
+.toast.err{background:#2A1418;border-color:#5A2430;color:#FCA5A5}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="logo" role="img" aria-label="Maya Panel"></div>
-    <div style="flex:1">
-      <h1 id="title">لوحة المتابعة</h1>
-      <div class="sub" id="sub">اكتب ملاحظاتك على أي مهمة وابعتها لمايا من هنا</div>
+    <div class="logo" aria-hidden="true"></div>
+    <div class="hd">
+      <h1>لوحة مايا</h1>
+      <div class="sub"><span id="syncDot" class="sdot"></span><span id="syncTxt">بتحدّث…</span></div>
     </div>
     <button class="refresh" id="refresh" type="button">تحديث</button>
   </header>
 
-  <div class="stats">
-    <div class="stat"><b id="s-apps">—</b><span>تطبيق منشور</span></div>
-    <div class="stat"><b id="s-done">—</b><span>مهمة مكتملة</span></div>
-    <div class="stat"><b id="s-open">—</b><span>مهمة مفتوحة</span></div>
-    <div class="stat"><b id="s-upd" style="font-size:14px">—</b><span>آخر تحديث</span></div>
-  </div>
+  <section class="hero">
+    <h2 id="greet">أهلاً يا باشمهندس</h2>
+    <p class="lead">أقدر أساعدك إزاي؟<span class="soonbadge">قريب</span></p>
+    <form id="askForm">
+      <textarea id="askBox" rows="2" placeholder="اكتب طلبك هنا… مثلاً: عايز أعرف وصلنا لفين في Stein Viewer"></textarea>
+      <button class="send" id="askBtn" type="submit">ابعتها لمايا</button>
+    </form>
+  </section>
 
-  <div class="top"><h2>التطبيقات</h2></div>
-  <div class="grid" id="apps"><div class="msg">بيتم التحميل…</div></div>
+  <nav class="tabs" id="tabs">
+    <button type="button" data-tab="open" class="on">المعلقة <b id="cOpen">0</b></button>
+    <button type="button" data-tab="done">المكتملة <b id="cDone">0</b></button>
+    <button type="button" data-tab="all">الكل <b id="cAll">0</b></button>
+  </nav>
 
-  <h2>المهام</h2>
-  <div id="tasks"><div class="msg">بيتم التحميل…</div></div>
+  <div class="list" id="list"><div class="msg">بيتم التحميل…</div></div>
 
-  <div class="newtask">
-    <h3>+ مهمة جديدة</h3>
-    <input id="nt-title" type="text" placeholder="عنوان المهمة" autocomplete="off">
-    <textarea id="nt-body" rows="3" placeholder="التفاصيل اللي عايزها فيها…"></textarea>
+  <button class="newbtn" id="newBtn" type="button">+ مهمة جديدة</button>
+  <form class="newtask" id="newForm" hidden>
+    <h3>مهمة جديدة</h3>
+    <input id="newTitle" placeholder="عنوان المهمة" autocomplete="off">
+    <textarea id="newDetails" rows="2" placeholder="تفاصيل أو موعد (اختياري)"></textarea>
     <div class="form-btns">
-      <button class="mini primary" id="nt-send" type="button" aria-label="ابعت مهمة جديدة لمايا">✉️ ابعت لمايا</button>
-      <button class="mini" id="nt-save" type="button">حفظ عندي</button>
+      <button class="send" type="submit" id="newSend">ابعتها لمايا</button>
+      <button class="ghost" type="button" id="newCancel">إلغاء</button>
     </div>
-  </div>
+  </form>
+
+  <h2 class="sec">طلباتك لمايا</h2>
+  <div class="reqs" id="reqs"><div class="msg">مفيش طلبات لسه</div></div>
 
   <footer>
-    صفحة خاصة — بتتفتح باللينك بس، ومش مفهرسة في محركات البحث.<br>
-    الملاحظات والمهام بتتخزن على جهازك بس (localStorage) — مفيش سيرفر ومفيش بيانات مرفوعة.
+    <span id="footLine">اللي بتكتبه هنا بيوصل لمايا فعلاً وبتشوفه. المهام بتتحدّث من عندها.</span><br>
+    <span id="stamp">—</span>
   </footer>
 </div>
 
 <div class="modal" id="modal" hidden>
   <div class="modal-box">
-    <div class="modal-title" id="m-title">ملاحظات</div>
-    <textarea id="m-text" rows="6" placeholder="اكتب ملاحظاتك أو التفاصيل اللي عايزها…"></textarea>
+    <div class="modal-title" id="modalTitle">ملاحظة على المهمة</div>
+    <textarea id="modalText" rows="3" placeholder="اكتب الملاحظة أو التعديل…"></textarea>
     <div class="modal-btns">
-      <button class="primary" id="m-save" type="button">حفظ</button>
-      <button id="m-del" type="button">مسح</button>
-      <button id="m-cancel" type="button">إلغاء</button>
+      <button class="primary" type="button" id="modalSend">ابعتها لمايا</button>
+      <button type="button" id="modalCancel">إغلاق</button>
     </div>
   </div>
 </div>
@@ -145,314 +172,376 @@
 <div class="toast" id="toast" hidden></div>
 
 <script>
-(function () {
-  var AR = {
-    "hos-viewer":"Stein Viewer","stein-weather":"Stein Weather","stein-apps":"Stein Apps",
-    "zaker":"Zaker","stein-browser":"Stein Browser Lite","stein-browser-chromium":"Stein Browser",
-    "maya-panel":"Maya Panel"
-  };
-  var state = { apps: [], tasks: [] };
+(function(){
+"use strict";
 
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
-  }
-  function size(n) {
-    if (!n) return "";
-    if (n < 1024 * 1024) return Math.round(n / 1024) + " كيلو";
-    return (n / (1024 * 1024)).toFixed(1) + " ميجا";
-  }
-  function statusLabel(st) { return st === "done" ? "منشور" : (st === "waiting" ? "منتظر" : (st === "local" ? "مقترح" : "شغّال")); }
-  function versionOf(t) {
-    var m = String(t.title || "").match(/\b\d+\.\d+\.\d+\b/);
-    return m ? m[0] : "";
-  }
-  function toast(text) {
-    var t = document.getElementById("toast");
-    t.textContent = text;
-    t.hidden = false;
-    clearTimeout(toast._t);
-    toast._t = setTimeout(function () { t.hidden = true; }, 3200);
-  }
+/* ==== الإعداد ==== */
+var API = "__API__";               /* Apps Script web app /exec */
+var REPO = "https://raw.githubusercontent.com/hossam-megahed/eng-h-apps/main/p/ce0187a4c562/panel.json";
 
-  /* ---------- local storage ---------- */
-  function nkey(id) { return "note:" + id; }
-  function getNote(id) { try { return localStorage.getItem(nkey(id)) || ""; } catch (e) { return ""; } }
-  function setNote(id, v) {
-    try {
-      if (v && v.trim()) localStorage.setItem(nkey(id), v.trim());
-      else localStorage.removeItem(nkey(id));
-    } catch (e) {}
-  }
-  function getLocalTasks() { try { return JSON.parse(localStorage.getItem("localTasks") || "[]"); } catch (e) { return []; } }
-  function setLocalTasks(a) { try { localStorage.setItem("localTasks", JSON.stringify(a)); } catch (e) {} }
+var S = { tasks:[], requests:[], applied:[], updated:null, source:"none", tab:"open", loaded:false };
+var $ = function(id){ return document.getElementById(id); };
 
-  /* ---------- clipboard / share ---------- */
-  function legacyCopy(text) {
-    try {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.top = "-1000px";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      ta.setSelectionRange(0, ta.value.length);
-      var ok = document.execCommand("copy");
-      document.body.removeChild(ta);
-      return ok;
-    } catch (e) { return false; }
-  }
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).then(function () { return true; })
-        .catch(function () { return legacyCopy(text); });
-    }
-    return Promise.resolve(legacyCopy(text));
-  }
-  function showTextModal(title, text) {
-    var m = document.getElementById("modal");
-    document.getElementById("m-title").textContent = title;
-    var ta = document.getElementById("m-text");
-    ta.value = text;
-    ta.readOnly = true;
-    document.getElementById("m-save").textContent = "انسخ";
-    document.getElementById("m-del").hidden = true;
-    m.hidden = false;
-    m.dataset.mode = "copy";
-  }
+/* ==== تحية حسب وقت اليوم ==== */
+function greet(){
+  var h = new Date().getHours();
+  var hi = (h >= 4 && h < 12) ? "صباح الخير يا باشمهندس" : "مساء الخير يا باشمهندس";
+  $("greet").textContent = hi;
+}
 
-  function sendToMaya(text) {
-    if (navigator.share) {
-      navigator.share({ title: "Maya Panel", text: text }).then(function () {
-        toast("اتبعتت — اختار شات مايا");
-      }).catch(function (err) {
-        if (err && err.name === "AbortError") return;
-        copyThenToast(text);
+/* ==== أدوات ==== */
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];
+  });
+}
+function rid(){
+  return "req-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,6);
+}
+var toastT = null;
+function toast(msg, isErr){
+  var t = $("toast");
+  t.textContent = msg;
+  t.className = "toast" + (isErr ? " err" : "");
+  t.hidden = false;
+  clearTimeout(toastT);
+  toastT = setTimeout(function(){ t.hidden = true; }, isErr ? 6000 : 3200);
+}
+function stamp(iso){
+  if(!iso) return "—";
+  try{
+    var d = new Date(iso);
+    if(isNaN(d)) return String(iso);
+    return d.toLocaleString("ar-EG", {day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"});
+  }catch(e){ return String(iso); }
+}
+function shortStamp(s){
+  if(!s) return "";
+  try{
+    var d = new Date(s);
+    if(isNaN(d)) return String(s);
+    return d.toLocaleString("ar-EG", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"});
+  }catch(e){ return String(s); }
+}
+
+/* ==== القراءة ==== */
+function apiUrl(action, extra){
+  var q = "action=" + encodeURIComponent(action) + "&t=" + Date.now();
+  if(extra) for(var k in extra){ if(extra[k] != null) q += "&" + k + "=" + encodeURIComponent(extra[k]); }
+  return API + (API.indexOf("?") < 0 ? "?" : "&") + q;
+}
+function withTimeout(p, ms){
+  return Promise.race([p, new Promise(function(_, rej){ setTimeout(function(){ rej(new Error("timeout")); }, ms); })]);
+}
+
+function load(){
+  setSync("loading");
+  var p;
+  if(API && API.indexOf("http") === 0){
+    p = withTimeout(fetch(apiUrl("state"), {cache:"no-store"}).then(function(r){ return r.json(); }), 12000)
+      .then(function(j){
+        if(!j || !j.ok) throw new Error("bad state");
+        S.tasks = j.tasks || [];
+        S.requests = j.requests || [];
+        S.applied = j.applied || [];
+        S.updated = j.updated || null;
+        S.source = "live";
       });
-      return;
+  } else {
+    p = Promise.reject(new Error("no api"));
+  }
+  return p.catch(function(){
+    /* احتياطي: الملف اللي مايا بتنشره، من غير الطلبات */
+    return withTimeout(fetch(REPO + "?t=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }), 12000)
+      .then(function(j){
+        S.tasks = (j && j.tasks) || [];
+        S.requests = [];
+        S.applied = (j && j.applied) || [];
+        S.updated = (j && j.updated) || null;
+        S.source = "fallback";
+      })
+      .catch(function(){ S.source = "dead"; });
+  }).then(function(){
+    S.loaded = true;
+    render();
+  });
+}
+
+function setSync(mode){
+  var d = $("syncDot"), t = $("syncTxt");
+  d.className = "sdot";
+  if(mode === "loading"){ t.textContent = "بتحدّث…"; }
+  else if(mode === "live"){ d.className = "sdot live"; t.textContent = "متوصلة بمايا"; }
+  else if(mode === "fallback"){ d.className = "sdot warn"; t.textContent = "المهام محدّثة — التزامن واقف دلوقتي"; }
+  else { d.className = "sdot dead"; t.textContent = "مش قادرة توصل"; }
+}
+
+/* ==== الكتابة ==== */
+function send(payload){
+  var p = payload;
+  p.id = p.id || rid();
+  p.ts = p.ts || new Date().toISOString();
+  if(!API || API.indexOf("http") !== 0){ return Promise.reject(new Error("endpoint")); }
+
+  function verify(){
+    return withTimeout(fetch(apiUrl("get", {id:p.id}), {cache:"no-store"}).then(function(r){ return r.json(); }), 10000)
+      .then(function(j){ return !!(j && j.ok && j.found); });
+  }
+
+  var post = withTimeout(fetch(API, {
+    method:"POST",
+    headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body: JSON.stringify(p)
+  }).then(function(r){ return r.json(); }), 15000)
+    .then(function(j){ return !!(j && j.ok && j.id === p.id); })
+    .catch(function(){ return false; });
+
+  return post.then(function(ok){
+    if(ok) return true;
+    /* بديل: GET (بيتجاوز مشاكل الـredirect) */
+    return withTimeout(fetch(apiUrl("add", {
+      id:p.id, ts:p.ts, type:p.type, task_id:p.task_id || "", task_title:p.task_title || "",
+      text:p.text || "", page:p.page || "panel"
+    }), {cache:"no-store"}).then(function(r){ return r.json(); }), 15000)
+      .then(function(j){ return !!(j && j.ok && j.id === p.id); })
+      .catch(function(){ return false; });
+  }).then(function(ok){
+    if(!ok) throw new Error("not-sent");
+    return verify();
+  }).then(function(found){
+    if(!found) throw new Error("not-confirmed");
+    return p.id;
+  });
+}
+
+/* ==== الرسم ==== */
+function statusOf(t){
+  var s = (t.status || "open").toLowerCase();
+  if(s === "done" || s === "completed") return "done";
+  if(s === "cancelled" || s === "canceled") return "cancelled";
+  return "open";
+}
+function isCancelling(t){
+  return S.requests.some(function(r){ return r.type === "cancel" && r.task_id === t.id && S.applied.indexOf(r.id) < 0; });
+}
+function noteRows(t){
+  var arr = [];
+  (S.requests || []).forEach(function(r){
+    if(r.type === "note" && r.task_id === t.id && S.applied.indexOf(r.id) < 0){
+      arr.push({text:r.text, t:r.ts, pending: S.applied.indexOf(r.id) < 0});
     }
-    copyThenToast(text);
-  }
-  function copyThenToast(text) {
-    copyText(text).then(function (ok) {
-      if (ok) toast("اتنسخت — الصقها في شات مايا");
-      else { toast("تعذّر النسخ — انسخ النص من الرسالة"); showTextModal("انسخ الرسالة", text); }
-    });
-  }
-
-  function buildMessage(title, note, status) {
-    var lines = [];
-    lines.push("📌 مهمة: " + (title || "").trim());
-    var v = String(title || "").match(/\b\d+\.\d+\.\d+\b/);
-    if (v) lines.push("النسخة: " + v[0]);
-    if (status) lines.push("الحالة: " + statusLabel(status));
-    if (note && note.trim()) lines.push("📝 ملاحظاتي: " + note.trim());
-    return lines.join("\n");
-  }
-
-  /* ---------- notes modal ---------- */
-  var editId = null;
-  function openNotes(id, title, status) {
-    editId = id;
-    var m = document.getElementById("modal");
-    m.dataset.mode = "note";
-    document.getElementById("m-title").textContent = "📝 ملاحظات: " + title;
-    var ta = document.getElementById("m-text");
-    ta.readOnly = false;
-    ta.value = getNote(id);
-    document.getElementById("m-save").textContent = "حفظ";
-    document.getElementById("m-del").hidden = false;
-    m.hidden = false;
-    setTimeout(function () { ta.focus(); }, 50);
-  }
-  function closeModal() {
-    document.getElementById("modal").hidden = true;
-    editId = null;
-  }
-  document.getElementById("m-cancel").addEventListener("click", closeModal);
-  document.getElementById("m-save").addEventListener("click", function () {
-    var m = document.getElementById("modal");
-    var ta = document.getElementById("m-text");
-    if (m.dataset.mode === "copy") {
-      copyText(ta.value).then(function (ok) { toast(ok ? "اتنسخ" : "تعذّر النسخ"); closeModal(); });
-      return;
-    }
-    if (editId) setNote(editId, ta.value);
-    closeModal();
-    renderTasks();
-    toast("اتحفظت على جهازك");
   });
-  document.getElementById("m-del").addEventListener("click", function () {
-    if (editId) setNote(editId, "");
-    closeModal();
-    renderTasks();
-    toast("اتمسحت");
+  (t.notes || []).forEach(function(n){
+    arr.push({text:n.text, t:n.t || n.ts, pending:false});
   });
-  document.getElementById("modal").addEventListener("click", function (e) {
-    if (e.target === this) closeModal();
+  arr.sort(function(a,b){ return String(a.t||"").localeCompare(String(b.t||"")); });
+  return arr;
+}
+function chipFor(t){
+  var st = statusOf(t);
+  if(st === "cancelled") return '<span class="chip cancelled">ملغية</span>';
+  if(st === "done") return '<span class="chip done">مكتملة</span>';
+  if(isCancelling(t)) return '<span class="chip wait">طلب إلغاء</span>';
+  return '<span class="chip open">مفتوحة</span>';
+}
+function ownerLabel(o){
+  if(o === "agent") return "على مايا";
+  if(o === "user") return "عليك";
+  if(o === "world") return "مستنية الدنيا";
+  return "";
+}
+
+function render(){
+  var tasks = S.tasks.slice();
+  var open = tasks.filter(function(t){ return statusOf(t) === "open"; }).length;
+  var done = tasks.filter(function(t){ return statusOf(t) === "done"; }).length;
+  $("cOpen").textContent = open;
+  $("cDone").textContent = done;
+  $("cAll").textContent = tasks.length;
+
+  if(S.source === "live") setSync("live");
+  else if(S.source === "fallback") setSync("fallback");
+  else setSync("dead");
+
+  var list = tasks.filter(function(t){
+    var st = statusOf(t);
+    if(S.tab === "open") return st === "open";
+    if(S.tab === "done") return st === "done";
+    return true;
   });
-
-  /* ---------- render ---------- */
-  function renderApps(list) {
-    var box = document.getElementById("apps");
-    box.innerHTML = "";
-    if (!list.length) { box.appendChild(el("div", "msg", "مفيش بيانات تطبيقات دلوقتي.")); return; }
-    list.sort(function (a, b) {
-      var da = a["default"] ? 1 : 0, db = b["default"] ? 1 : 0;
-      if (da !== db) return db - da;
-      return (b.versionCode || 0) - (a.versionCode || 0);
-    });
-    list.forEach(function (a) {
-      var c = el("div", "card");
-      var r1 = el("div", "row");
-      var nmEl = el("div", "name", (a.name && (a.name.ar || a.name.en)) || AR[a.id] || a.id);
-      if (a["default"]) {
-        var star = el("span", "star", "★");
-        star.title = "النسخة الافتراضية";
-        nmEl.insertBefore(star, nmEl.firstChild);
-      }
-      r1.appendChild(nmEl);
-      var vr = el("div", "ver", "v" + (a.version || "—"));
-      r1.appendChild(vr);
-      c.appendChild(r1);
-      var m = el("div", "meta");
-      if (a.size) m.appendChild(el("span", null, size(a.size)));
-      if (a.updated) m.appendChild(el("span", null, "آخر تحديث " + a.updated));
-      c.appendChild(m);
-      var b = el("div", "btns");
-      if (a.downloadUrl) { var d = el("a", "btn", "تحميل APK"); d.href = a.downloadUrl; d.rel = "noopener"; b.appendChild(d); }
-      var p = el("a", "btn ghost", "الصفحة"); p.href = "../../app.html?id=" + encodeURIComponent(a.id); b.appendChild(p);
-      c.appendChild(b);
-      box.appendChild(c);
-    });
-    document.getElementById("s-apps").textContent = list.length;
+  if(S.tab === "all"){
+    list.sort(function(a,b){ return (statusOf(a)==="open"?0:1) - (statusOf(b)==="open"?0:1); });
   }
 
-  function taskRow(t, isLocal) {
-    var st = t.status === "done" ? "done" : (t.status === "waiting" ? "waiting" : (t.status === "local" ? "local" : "active"));
-    var note = getNote(t.id);
-    var row = el("div", "task" + (note ? " has-note" : ""));
-    var top = el("div", "t-top");
-    top.appendChild(el("div", "dot " + st));
-    var body = el("div", "t-body");
-    body.appendChild(el("div", "t-title", t.title || ""));
-    if (t.note) body.appendChild(el("div", "t-note", t.note));
-    if (note) body.appendChild(el("div", "t-saved", "📝 " + note));
-    if (t.updated) body.appendChild(el("div", "t-date", "آخر تحديث " + t.updated));
-    top.appendChild(body);
-    top.appendChild(el("div", "chip " + st, isLocal ? "مقترح" : statusLabel(t.status)));
-    row.appendChild(top);
+  var el = $("list");
+  if(!S.loaded){
+    el.innerHTML = '<div class="msg">بيتم التحميل…</div>';
+  } else if(S.source === "dead"){
+    el.innerHTML = '<div class="msg">مش قادرة أوصل للبيانات دلوقتي.<br>جرّب زر «تحديث» بعد شوية.</div>';
+  } else if(!list.length){
+    el.innerHTML = '<div class="msg">مفيش مهام في القسم ده.</div>';
+  } else {
+    el.innerHTML = list.map(card).join("");
+  }
+  renderReqs();
+  $("stamp").textContent = "آخر تحديث للمهام: " + (S.updated ? stamp(S.updated) : "—") +
+    (S.source === "live" ? " · التزامن شغال" : S.source === "fallback" ? " · التزامن واقف" : "");
+}
 
-    var acts = el("div", "t-actions");
-    var bNote = el("button", "mini", note ? "📝 عدّل الملاحظة" : "📝 ملاحظات");
-    bNote.type = "button";
-    bNote.setAttribute("aria-label", "ملاحظات مهمة " + (t.title || ""));
-    bNote.addEventListener("click", function () { openNotes(t.id, t.title || "", t.status); });
-    acts.appendChild(bNote);
+function card(t){
+  var st = statusOf(t);
+  var notes = noteRows(t);
+  var last = notes.slice(-3);
+  var html = '<article class="task' + (isCancelling(t) ? " pend" : "") + '">';
+  html += '<div class="t-top"><div class="t-title">' + esc(t.title) + '</div>' + chipFor(t) + '</div>';
 
-    var bSend = el("button", "mini primary", "✉️ ابعت لمايا");
-    bSend.type = "button";
-    bSend.setAttribute("aria-label", "ابعت مهمة " + (t.title || "") + " لمايا");
-    bSend.addEventListener("click", function () {
-      sendToMaya(buildMessage(t.title, getNote(t.id), isLocal ? "local" : t.status));
+  var where = t.progress || t.where || "";
+  if(where || t.next){
+    html += '<div class="where">';
+    if(where){ html += '<div class="lab">وصلت لفين</div><div class="val">' + esc(where) + '</div>'; }
+    if(t.next){ html += '<div class="next">الخطوة الجاية: ' + esc(t.next) + '</div>'; }
+    html += '</div>';
+  }
+  if(last.length){
+    html += '<div class="notes">';
+    last.forEach(function(n){
+      html += '<div class="note' + (n.pending ? " pend" : "") + '">' + esc(n.text) +
+        '<span class="nt">' + esc(shortStamp(n.t)) + (n.pending ? " · بانتظار مايا" : "") + '</span></div>';
     });
-    acts.appendChild(bSend);
-
-    if (isLocal) {
-      var bDel = el("button", "mini", "🗑 احذف");
-      bDel.type = "button";
-      bDel.addEventListener("click", function () {
-        var all = getLocalTasks().filter(function (x) { return x.id !== t.id; });
-        setLocalTasks(all);
-        setNote(t.id, "");
-        renderTasks();
-      });
-      acts.appendChild(bDel);
-    }
-    row.appendChild(acts);
-    return row;
+    html += '</div>';
   }
+  var meta = [];
+  if(t.owner) meta.push(ownerLabel(t.owner));
+  if(t.since || t.owner_since) meta.push("من " + shortStamp(t.since || t.owner_since));
+  if(meta.length) html += '<div class="meta">' + esc(meta.join(" · ")) + '</div>';
 
-  function renderTasks() {
-    var box = document.getElementById("tasks");
-    box.innerHTML = "";
-    var locals = getLocalTasks();
-    var tasks = state.tasks.slice();
-    var done = 0;
-    tasks.forEach(function (t) { if (t.status === "done") done++; });
-    if (!tasks.length && !locals.length) {
-      box.appendChild(el("div", "msg", "مفيش مهام مسجّلة."));
-      return;
-    }
-    locals.forEach(function (t) { box.appendChild(taskRow(t, true)); });
+  html += '<div class="t-actions">';
+  html += '<button type="button" data-act="note" data-id="' + esc(t.id) + '" data-title="' + esc(t.title) + '">ضيف ملاحظة</button>';
+  if(st !== "cancelled") html += '<button type="button" class="danger" data-act="cancel" data-id="' + esc(t.id) + '" data-title="' + esc(t.title) + '">إلغاء المهمة</button>';
+  html += '</div></article>';
+  return html;
+}
 
-    var order = { active: 0, waiting: 1, done: 2 };
-    tasks.sort(function (a, b) {
-      var oa = order[a.status] != null ? order[a.status] : 0;
-      var ob = order[b.status] != null ? order[b.status] : 0;
-      if (oa !== ob) return oa - ob;
-      return String(b.updated || "").localeCompare(String(a.updated || ""));
-    });
-    tasks.forEach(function (t) { box.appendChild(taskRow(t, false)); });
+function renderReqs(){
+  var box = $("reqs");
+  var rs = (S.requests || []).slice(0, 8);
+  if(!rs.length){ box.innerHTML = '<div class="msg">مفيش طلبات لسه — أي حاجة بتكتبها فوق بتظهر هنا.</div>'; return; }
+  var kind = {ask:"طلب", note:"ملاحظة", add:"مهمة جديدة", cancel:"إلغاء"};
+  box.innerHTML = rs.map(function(r){
+    var applied = S.applied.indexOf(r.id) >= 0;
+    var body = r.text || r.task_title || "";
+    return '<div class="req"><span class="kind">' + esc(kind[r.type] || r.type) + '</span>' + esc(body) +
+      '<div class="rt">' + esc(shortStamp(r.ts)) + " · " + (applied ? "مايا نفّذتها" : "وصلت لمايا") + '</div></div>';
+  }).join("");
+}
 
-    document.getElementById("s-done").textContent = done;
-    document.getElementById("s-open").textContent = tasks.length - done;
-    document.getElementById("s-upd").textContent = state.updated || "—";
+/* ==== الأفعال ==== */
+var pendingModal = null;
+
+function openModal(taskId, title){
+  pendingModal = {id:taskId, title:title};
+  $("modalTitle").textContent = "ملاحظة على: " + title;
+  $("modalText").value = "";
+  $("modal").hidden = false;
+  $("modalText").focus();
+}
+function closeModal(){ $("modal").hidden = true; pendingModal = null; }
+
+function submitNote(){
+  if(!pendingModal) return;
+  var text = $("modalText").value.trim();
+  if(!text){ toast("اكتب الملاحظة الأول", true); return; }
+  var btn = $("modalSend");
+  btn.disabled = true; btn.textContent = "بتبعت…";
+  send({type:"note", task_id:pendingModal.id, task_title:pendingModal.title, text:text})
+    .then(function(){ closeModal(); toast("الملاحظة وصلت لمايا ✓"); return load(); })
+    .catch(function(){ toast("مش وصلت. جرّب تاني بعد لحظة.", true); })
+    .then(function(){ btn.disabled = false; btn.textContent = "ابعتها لمايا"; });
+}
+
+function cancelTask(id, title){
+  if(!confirm("ألغي المهمة: " + title + "؟")) return;
+  toast("بيبعت الإلغاء…");
+  send({type:"cancel", task_id:id, task_title:title, text:"إلغاء: " + title})
+    .then(function(){ toast("طلب الإلغاء وصل لمايا ✓"); return load(); })
+    .catch(function(){ toast("مش وصل. جرّب تاني.", true); });
+}
+
+function submitAsk(){
+  var box = $("askBox");
+  var text = box.value.trim();
+  if(!text){ toast("اكتب طلبك الأول", true); return; }
+  var btn = $("askBtn");
+  btn.disabled = true; btn.textContent = "بتبعت لمايا…";
+  send({type:"ask", text:text})
+    .then(function(){ box.value = ""; toast("وصلت لمايا ✓"); return load(); })
+    .catch(function(){ toast("مش وصلت لمايا. جرّب تاني — المكتوب لسه في الخانة.", true); })
+    .then(function(){ btn.disabled = false; btn.textContent = "ابعتها لمايا"; });
+}
+
+function submitNew(){
+  var title = $("newTitle").value.trim();
+  var details = $("newDetails").value.trim();
+  if(!title){ toast("اكتب عنوان المهمة", true); return; }
+  var btn = $("newSend");
+  btn.disabled = true; btn.textContent = "بتبعت…";
+  send({type:"add", task_title:title, text:details ? (title + " — " + details) : title})
+    .then(function(){
+      $("newTitle").value = ""; $("newDetails").value = "";
+      $("newForm").hidden = true;
+      toast("المهمة وصلت لمايا ✓");
+      return load();
+    })
+    .catch(function(){ toast("مش وصلت. جرّب تاني.", true); })
+    .then(function(){ btn.disabled = false; btn.textContent = "ابعتها لمايا"; });
+}
+
+/* ==== ربط ==== */
+$("askForm").addEventListener("submit", function(e){ e.preventDefault(); submitAsk(); });
+$("newBtn").addEventListener("click", function(){ $("newForm").hidden = false; $("newTitle").focus(); });
+$("newCancel").addEventListener("click", function(){ $("newForm").hidden = true; });
+$("newForm").addEventListener("submit", function(e){ e.preventDefault(); submitNew(); });
+$("modalSend").addEventListener("click", submitNote);
+$("modalCancel").addEventListener("click", closeModal);
+$("refresh").addEventListener("click", function(){ load(); });
+$("tabs").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-tab]");
+  if(!b) return;
+  S.tab = b.getAttribute("data-tab");
+  [].forEach.call($("tabs").children, function(x){ x.classList.remove("on"); });
+  b.classList.add("on");
+  render();
+});
+$("list").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-act]");
+  if(!b) return;
+  var act = b.getAttribute("data-act");
+  var id = b.getAttribute("data-id");
+  var title = b.getAttribute("data-title") || "";
+  if(act === "note") openModal(id, title);
+  else if(act === "cancel") cancelTask(id, title);
+});
+
+function boot(){
+  if(!API || API.indexOf("http") !== 0){
+    document.body.classList.add("soon");
+    var box = $("askBox"), btn = $("askBtn");
+    box.disabled = true;
+    box.placeholder = "الخانة دي بتفتح قريب — لسه بظبّط الاتصال بمايا";
+    btn.disabled = true;
+    btn.textContent = "قريب";
+    $("footLine").textContent = "المهام دي بتتحدّث من عندي على طول. خانة الطلب والملاحظات بتفتح قريب.";
+    $("reqs").innerHTML = '<div class="msg">الطلبات هتظهر هنا أول ما المزامنة تفتح.</div>';
   }
+}
 
-  /* ---------- new task ---------- */
-  document.getElementById("nt-send").addEventListener("click", function () {
-    var title = document.getElementById("nt-title").value.trim();
-    var body = document.getElementById("nt-body").value.trim();
-    if (!title) { toast("اكتب عنوان المهمة الأول"); return; }
-    var msg = "📌 مهمة جديدة مقترحة:\n" + title + (body ? "\n\n" + body : "");
-    sendToMaya(msg);
-  });
-  document.getElementById("nt-save").addEventListener("click", function () {
-    var title = document.getElementById("nt-title").value.trim();
-    var body = document.getElementById("nt-body").value.trim();
-    if (!title) { toast("اكتب عنوان المهمة الأول"); return; }
-    var all = getLocalTasks();
-    all.unshift({ id: "local-" + Date.now(), title: title, note: body, status: "local", updated: new Date().toISOString().slice(0, 10) });
-    setLocalTasks(all);
-    document.getElementById("nt-title").value = "";
-    document.getElementById("nt-body").value = "";
-    renderTasks();
-    toast("اتحفظت عندك");
-  });
+greet();
+boot();
+load();
+setInterval(function(){
+  if(document.visibilityState === "visible") load();
+}, 60000);
 
-  /* ---------- data ---------- */
-  function loadApps() {
-    return fetch("../../apps.json?t=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (d) { return (d && d.apps) || []; });
-  }
-  function loadPanel() {
-    return fetch("panel.json?t=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .catch(function () { return null; });
-  }
-
-  function boot() {
-    loadPanel().then(function (p) {
-      if (p && p.title) document.getElementById("title").textContent = p.title;
-      state.tasks = (p && p.tasks) || [];
-      state.updated = (p && p.updated) || "";
-      renderTasks();
-      document.getElementById("s-upd").textContent = state.updated || "—";
-    });
-    loadApps().then(function (l) { state.apps = l; renderApps(l); }).catch(function () {
-      var box = document.getElementById("apps");
-      box.innerHTML = "";
-      box.appendChild(el("div", "msg", "تعذّر تحميل نسخ التطبيقات — جرّب زر تحديث."));
-    });
-  }
-  document.getElementById("refresh").addEventListener("click", boot);
-  boot();
 })();
 </script>
 </body>
