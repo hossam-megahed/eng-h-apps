@@ -18,6 +18,7 @@
       notFound: "ما لقينا هالتطبيق.", all: "الكل", whatsNew: "ما الجديد", features: "المزايا",
       history: "سجل الإصدارات", install: "طريقة التثبيت", about: "عن التطبيق", privacy: "سياسة الخصوصية",
       screenshots: "صور من التطبيق", downloads: "تنزيل", visits: "زيارة", beta: "نسخة تجريبية", browse: "تصفّح كل التطبيقات", latest: "أحدث الإصدارات", featured: "تطبيق مميّز",
+      web: "جرّب على الويب",
       appCount: function (n) { return n === 1 ? "تطبيق واحد" : n + " تطبيقات"; },
       counts: { apps: ["تطبيق", "تطبيق واحد", "تطبيقان", "تطبيقات", "تطبيقاً"], releases: ["إصدار", "إصدار واحد", "إصداران", "إصدارات", "إصداراً"], categories: ["قسم", "قسم واحد", "قسمان", "أقسام", "قسماً"], languages: ["لغة", "لغة واحدة", "لغتان", "لغات", "لغة"] }
     },
@@ -31,6 +32,7 @@
       notFound: "App not found.", all: "All", whatsNew: "What's new", features: "Features",
       history: "Version history", install: "How to install", about: "About this app", privacy: "Privacy policy",
       screenshots: "Screenshots", downloads: "downloads", visits: "visits", beta: "Beta", browse: "Browse all apps", latest: "Latest releases", featured: "Featured app",
+      web: "Try on the web",
       appCount: function (n) { return n === 1 ? "1 app" : n + " apps"; },
       counts: { apps: ["App", "App", "Apps", "Apps", "Apps"], releases: ["Release", "Release", "Releases", "Releases", "Releases"], categories: ["Category", "Category", "Categories", "Categories", "Categories"], languages: ["Language", "Language", "Languages", "Languages", "Languages"] }
     }
@@ -202,6 +204,15 @@
     dl.appendChild(el("span", null, t("download")));
     dl.appendChild(svgIcon("download"));
     foot.appendChild(dl);
+    if (webHref(app)) {
+      var web = el("a", "btn btn-ghost btn-sm");
+      web.href = webHref(app);
+      web.target = "_blank";
+      web.rel = "noopener";
+      web.appendChild(el("span", null, t("web")));
+      web.appendChild(svgIcon("globe"));
+      foot.appendChild(web);
+    }
     foot.appendChild(dlCount(app));
     var more = el("a", "btn btn-ghost btn-sm", t("details"));
     more.href = "app.html?id=" + encodeURIComponent(app.id);
@@ -214,6 +225,7 @@
     var paths = {
       download: '<path d="M12 3v12m0 0l4-4m-4 4l-4-4M5 21h14"/>',
       share: '<path d="M8.7 10.7l6.6-3.4M8.7 13.3l6.6 3.4"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/>',
+      globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/>',
       search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'
     };
     var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -291,6 +303,9 @@
   var live = { downloads: null, perApp: {}, visits: null };
 
   function dlHref(app) { return app.downloadUrl || app.file; }
+
+  /* optional browser build of the app */
+  function webHref(app) { return app.webUrl || ""; }
 
   function fmtNum(n) { try { return n.toLocaleString("en-US"); } catch (e) { return String(n); } }
 
@@ -536,6 +551,15 @@
     dl.appendChild(el("span", null, t("download") + " · " + fmtSize(app.size)));
     dl.appendChild(svgIcon("download"));
     cta.appendChild(dl);
+    if (webHref(app)) {
+      var webLink = el("a", "btn btn-ghost");
+      webLink.href = webHref(app);
+      webLink.target = "_blank";
+      webLink.rel = "noopener";
+      webLink.appendChild(el("span", null, t("web")));
+      webLink.appendChild(svgIcon("globe"));
+      cta.appendChild(webLink);
+    }
     cta.appendChild(dlCount(app));
     var share = el("button", "btn btn-ghost", t("share"));
     share.type = "button";
