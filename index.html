@@ -1,174 +1,639 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-lang="ar" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="dark" data-lang="ar">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.className+=" js";</script>
 <title>Stein Apps — تطبيقات المهندس حسام مجاهد</title>
-<meta name="description" content="المنصة الرسمية لتطبيقات المهندس حسام مجاهد. حمّل أحدث إصدارات تطبيقاته مباشرة، مجاناً، مع تفاصيل كل ملف.">
-<link rel="canonical" href="https://hossam-megahed.github.io/eng-h-apps/index.html">
+<meta name="description" content="المنصة الرسمية لتطبيقات المهندس حسام مجاهد. جرّب التطبيقات على الويب مباشرة أو حمّل أحدث إصداراتها، مع عدّاد حقيقي للتحميلات والزيارات.">
+<link rel="canonical" href="https://hossam-megahed.github.io/eng-h-apps/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stein Apps">
 <meta property="og:locale" content="ar_EG">
-<meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Stein Apps — تطبيقات المهندس حسام مجاهد">
-<meta property="og:description" content="المنصة الرسمية لتطبيقات المهندس حسام مجاهد. حمّل أحدث إصدارات تطبيقاته مباشرة، مجاناً، مع تفاصيل كل ملف.">
-<meta property="og:url" content="https://hossam-megahed.github.io/eng-h-apps/index.html">
+<meta property="og:description" content="جرّب التطبيقات على الويب مباشرة أو حمّل أحدث إصداراتها، مع عدّاد حقيقي للتحميلات والزيارات.">
+<meta property="og:url" content="https://hossam-megahed.github.io/eng-h-apps/">
 <meta property="og:image" content="https://hossam-megahed.github.io/eng-h-apps/assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Stein Apps — تطبيقات المهندس حسام مجاهد">
-<meta name="twitter:description" content="المنصة الرسمية لتطبيقات المهندس حسام مجاهد. حمّل أحدث إصدارات تطبيقاته مباشرة، مجاناً، مع تفاصيل كل ملف.">
-<meta name="twitter:image" content="https://hossam-megahed.github.io/eng-h-apps/assets/og.png">
-<meta name="theme-color" content="#061525">
+<meta name="theme-color" content="#04101f">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/site.css?v=202612260500">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Stein Apps", "url": "https://hossam-megahed.github.io/eng-h-apps/", "inLanguage": ["ar", "en"], "description": "The official platform for Eng. Hossam Megahed's apps. Download the latest releases directly, free, with full file details.", "founder": {"@type": "Person", "name": "Hossam Megahed", "nationality": "EG"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Stein Apps","url":"https://hossam-megahed.github.io/eng-h-apps/","inLanguage":["ar","en"],"description":"The official platform for Eng. Hossam Megahed's apps.","founder":{"@type":"Person","name":"Hossam Megahed","nationality":"EG"}}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+ --bg:#04101f; --bg2:#07192e; --panel:rgba(255,255,255,.055); --panel2:rgba(255,255,255,.028);
+ --line:rgba(150,180,215,.16); --line2:rgba(150,180,215,.28);
+ --ink:#eef5fd; --muted:#a2b6cd; --blue:#0a84ff; --cyan:#22d3ee;
+ --grad:linear-gradient(135deg,#0a84ff,#22d3ee);
+ --radius:20px; --radius-sm:13px; --maxw:1160px;
+ --shadow:0 24px 60px rgba(0,0,0,.42);
+ --font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Helvetica Neue",Arial,sans-serif;
+}
+html[data-theme="light"]{
+ --bg:#f2f7fd; --bg2:#e6f0fa; --panel:rgba(255,255,255,.86); --panel2:rgba(255,255,255,.62);
+ --line:rgba(8,25,45,.12); --line2:rgba(8,25,45,.2);
+ --ink:#08192b; --muted:#4c6076; --shadow:0 18px 44px rgba(8,25,45,.1);
+}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(900px 540px at 82% -10%,rgba(10,132,255,.26),transparent 62%),
+  radial-gradient(720px 460px at 6% 2%,rgba(34,211,238,.14),transparent 60%),
+  linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0 0 .5em;line-height:1.3;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+/* header */
+.site{position:sticky;top:0;z-index:40;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+ background:rgba(4,16,31,.82);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
+html[data-theme="light"] .site{background:rgba(242,247,253,.86)}
+.site .wrap{display:flex;align-items:center;gap:18px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.02rem;letter-spacing:-.01em}
+.brand img{width:38px;height:38px;border-radius:11px;box-shadow:0 6px 18px rgba(10,132,255,.35)}
+.nav{display:flex;gap:4px;margin-inline-start:14px;flex:1;flex-wrap:wrap}
+.nav a{padding:8px 11px;border-radius:10px;font-size:.9rem;color:var(--muted);transition:color .18s,background .18s}
+.nav a:hover{color:var(--ink);background:var(--panel)}
+.nav a[aria-current]{color:var(--ink);background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.tools{display:flex;align-items:center;gap:8px}
+.icon{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;border:1px solid var(--line);
+ background:var(--panel2);color:var(--ink);cursor:pointer;transition:transform .18s,border-color .18s}
+.icon:hover{transform:translateY(-1px);border-color:var(--line2)}
+.icon svg{width:18px;height:18px}
+.lang{display:flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--panel2)}
+.lang button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:.82rem;padding:8px 11px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--grad);color:#04101f;font-weight:700}
+.menu{display:none}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:13px;
+ font:inherit;font-weight:700;font-size:.94rem;border:1px solid transparent;cursor:pointer;
+ transition:transform .2s,box-shadow .2s,border-color .2s,background .2s;will-change:transform}
+.btn svg{width:17px;height:17px}
+.btn-primary{background:var(--grad);color:#03101d;box-shadow:0 10px 26px rgba(10,132,255,.34)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(10,132,255,.44)}
+.btn-ghost{background:var(--panel2);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{transform:translateY(-2px);border-color:var(--line2);background:var(--panel)}
+.btn-sm{padding:9px 14px;font-size:.86rem;border-radius:11px}
+/* hero */
+.hero{position:relative;padding:56px 0 18px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);
+ background:var(--panel2);color:var(--muted);font-size:.82rem;margin-bottom:20px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(34,211,238,.16)}
+.hero h1{font-size:clamp(2rem,4.4vw,3.35rem);line-height:1.18;margin-bottom:16px;font-weight:800}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:1.06rem;max-width:44ch;margin-bottom:26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-art{position:relative;display:grid;place-items:center}
+.hero-art .frame{position:relative;border-radius:28px;padding:14px;border:1px solid var(--line);background:var(--panel);
+ box-shadow:var(--shadow);animation:float 7s ease-in-out infinite}
+.hero-art img{width:100%;max-width:420px;border-radius:20px}
+.orb{position:absolute;inset:auto;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(10,132,255,.5),transparent 66%);
+ filter:blur(38px);z-index:-1;animation:drift 16s ease-in-out infinite alternate}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes drift{0%{transform:translate3d(-4%,-3%,0) scale(1)}100%{transform:translate3d(6%,5%,0) scale(1.12)}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:38px 0 8px}
+.stat{padding:18px 18px 16px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--panel2)}
+.stat b{display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:.84rem}
+/* sections */
+.section{padding:44px 0 8px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.section-head h2{font-size:1.5rem;margin:0}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+.section-head a{color:var(--cyan);font-size:.9rem;font-weight:600}
+/* app cards */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.app{position:relative;padding:22px;border-radius:var(--radius);border:1px solid var(--line);background:var(--panel);
+ display:flex;flex-direction:column;gap:14px;transition:transform .25s,border-color .25s,box-shadow .25s;overflow:hidden}
+.app::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+ background:radial-gradient(420px 220px at 82% 0%,rgba(10,132,255,.16),transparent 70%);transition:opacity .3s}
+.app:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:var(--shadow)}
+.app:hover::after{opacity:1}
+.app-top{display:flex;align-items:center;gap:14px}
+.app-top img{width:58px;height:58px;border-radius:15px;object-fit:cover;box-shadow:0 8px 20px rgba(0,0,0,.28)}
+.app-top h3{margin:0;font-size:1.1rem}
+.app-top .tag{margin:2px 0 0;color:var(--muted);font-size:.85rem}
+.ver{margin-inline-start:auto;font-size:.76rem;font-weight:700;padding:5px 10px;border-radius:999px;
+ border:1px solid var(--line);background:var(--panel2);color:var(--muted);white-space:nowrap}
+.app .desc{margin:0;color:var(--muted);font-size:.92rem}
+.metrics{display:flex;gap:10px;flex-wrap:wrap}
+.metric{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;color:var(--muted);
+ padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel2)}
+.metric svg{width:14px;height:14px;opacity:.85}
+.metric b{color:var(--ink);font-variant-numeric:tabular-nums}
+.app-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.soon{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;color:var(--muted);
+ padding:10px 14px;border-radius:11px;border:1px dashed var(--line2)}
+/* news */
+.news{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.news li{display:flex;gap:14px;padding:15px 18px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--panel2)}
+.news time{color:var(--cyan);font-size:.78rem;font-weight:700;white-space:nowrap;padding-top:3px}
+.news p{margin:0;font-size:.92rem;color:var(--muted)}
+/* founder + contact */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{padding:26px;border-radius:var(--radius);border:1px solid var(--line);background:var(--panel)}
+.founder{display:flex;gap:18px;align-items:center;margin-bottom:16px}
+.founder img{width:82px;height:82px;border-radius:50%;object-fit:cover;border:2px solid var(--line2)}
+.founder h3{margin:0 0 3px;font-size:1.08rem}
+.founder .role{margin:0;color:var(--cyan);font-size:.85rem;font-weight:600}
+.panel p.body{color:var(--muted);font-size:.93rem}
+.socials{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.social{display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:13px;border:1px solid var(--line);
+ background:var(--panel2);font-size:.9rem;font-weight:600;transition:transform .2s,border-color .2s,background .2s}
+.social:hover{transform:translateY(-2px);border-color:var(--line2);background:var(--panel)}
+.social svg{width:22px;height:22px;flex:none}
+.social small{display:block;font-weight:400;color:var(--muted);font-size:.76rem}
+/* footer */
+.foot{margin-top:52px;border-top:1px solid var(--line);padding:30px 0 34px}
+.foot-top{display:flex;gap:26px;justify-content:space-between;flex-wrap:wrap;align-items:flex-start}
+.foot .brand{font-size:1rem}
+.foot p{margin:10px 0 0;color:var(--muted);font-size:.88rem;max-width:34ch}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap;font-size:.88rem}
+.foot-links a{color:var(--muted)}
+.foot-links a:hover{color:var(--ink)}
+.foot-bottom{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:12px;
+ justify-content:space-between;flex-wrap:wrap;color:var(--muted);font-size:.82rem}
+.credit{color:var(--ink);font-weight:600}
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.3,1),transform .6s cubic-bezier(.2,.7,.3,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .js .reveal{opacity:1;transform:none;transition:none}
+ .hero-art .frame,.orb{animation:none}
+ .btn,.app,.social,.icon{transition:none}
+ .btn:hover,.app:hover,.social:hover,.icon:hover{transform:none}
+}
+@media (max-width:980px){
+ .hero .wrap{grid-template-columns:1fr;gap:30px}
+ .hero-art{order:-1}
+ .hero-art img{max-width:300px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid,.split{grid-template-columns:1fr}
+ .nav{display:none}
+ .menu{display:grid}
+ .site.nav-open .nav{display:flex;position:absolute;inset-inline:14px;top:70px;flex-direction:column;
+  padding:10px;border-radius:16px;border:1px solid var(--line);background:var(--bg2);box-shadow:var(--shadow);z-index:50}
+}
+@media (max-width:560px){
+ .wrap{padding-inline:16px}
+ .hero{padding-top:34px}
+ .lead{font-size:1rem}
+ .cta .btn{flex:1 1 auto}
+ .socials{grid-template-columns:1fr}
+ .stats{gap:10px}
+ .stat b{font-size:1.3rem}
+ .panel{padding:20px}
+ .app{padding:18px}
+}
+</style>
 </head>
-<body data-page="home" data-title-ar="Stein Apps — تطبيقات المهندس حسام مجاهد" data-title-en="Stein Apps — Eng. Hossam Megahed&#x27;s apps" data-desc-ar="المنصة الرسمية لتطبيقات المهندس حسام مجاهد. حمّل أحدث إصدارات تطبيقاته مباشرة، مجاناً، مع تفاصيل كل ملف." data-desc-en="The official platform for Eng. Hossam Megahed&#x27;s apps. Download the latest releases directly, free, with full file details.">
-<div id="splash">
-  <div class="splash-inner">
-    <div class="splash-mark" aria-hidden="true">EH</div>
-    <div class="splash-name">Stein Apps</div>
-    <div class="splash-text"><span data-ar="رؤية إنسانية. ذكاء اصطناعي. ابتكار بلا حدود." data-en="Human Vision. Artificial Intelligence. Endless Innovation.">رؤية إنسانية. ذكاء اصطناعي. ابتكار بلا حدود.</span></div>
-  </div>
-</div>
-<div id="toast" aria-live="polite"></div>
-<a class="skip" href="#main"><span data-ar="تخطَّ إلى المحتوى" data-en="Skip to content">تخطَّ إلى المحتوى</span></a>
-<header class="site-header">
+<body>
+<a class="sr" href="#main" data-ar="تخطَّ إلى المحتوى" data-en="Skip to content">تخطَّ إلى المحتوى</a>
+<header class="site" id="siteHeader">
   <div class="wrap">
-    <a class="brand" href="index.html"><img class="mark" src="assets/mark-80.png" srcset="assets/mark-80.png 1x, assets/mark-160.png 2x" width="44" height="44" alt="" decoding="async"><span>Stein Apps</span></a>
-    <nav class="nav" id="primaryNav" aria-label="التنقل الرئيسي"><a href="index.html" aria-current="page"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a><a href="apps.html"><span data-ar="التطبيقات" data-en="Apps">التطبيقات</span></a><a href="story.html"><span data-ar="قصتنا" data-en="Our story">قصتنا</span></a><a href="founder.html"><span data-ar="المؤسس" data-en="Founder">المؤسس</span></a><a href="ai.html"><span data-ar="مبني بالذكاء الاصطناعي" data-en="Built with AI">مبني بالذكاء الاصطناعي</span></a><a href="support.html"><span data-ar="الدعم" data-en="Support">الدعم</span></a><a href="contact.html"><span data-ar="تواصل" data-en="Contact">تواصل</span></a></nav>
-    <div class="actions">
-      <a class="btn btn-primary btn-sm header-dl" href="https://github.com/hossam-megahed/eng-h-apps/releases/download/v2.9/SteinViewer-2.9.apk" download="SteinViewer-2.9.apk" aria-label="تحميل Stein Viewer 2.9" data-ar-label="تحميل Stein Viewer 2.9" data-en-label="Download Stein Viewer 2.9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M5 21h14"/></svg><span class="dl-text"><span data-ar="تحميل" data-en="Download">تحميل</span></span></a>
-      <div class="lang-switch" role="group" aria-label="اللغة">
+    <a class="brand" href="index.html">
+      <img src="assets/mark-80.png" srcset="assets/mark-80.png 1x, assets/mark-160.png 2x" width="38" height="38" alt="" decoding="async">
+      <span>Stein Apps</span>
+    </a>
+    <nav class="nav" id="primaryNav" aria-label="التنقل الرئيسي">
+      <a href="index.html" aria-current="page" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+      <a href="apps.html" data-ar="التطبيقات" data-en="Apps">التطبيقات</a>
+      <a href="story.html" data-ar="قصتنا" data-en="Our story">قصتنا</a>
+      <a href="founder.html" data-ar="المؤسس" data-en="Founder">المؤسس</a>
+      <a href="ai.html" data-ar="مبني بالذكاء الاصطناعي" data-en="Built with AI">مبني بالذكاء الاصطناعي</a>
+      <a href="support.html" data-ar="الدعم" data-en="Support">الدعم</a>
+      <a href="contact.html" data-ar="تواصل" data-en="Contact">تواصل</a>
+    </nav>
+    <div class="tools">
+      <a class="btn btn-primary btn-sm header-dl" id="headerDl" href="https://github.com/hossam-megahed/eng-h-apps/releases/download/v2.9/SteinViewer-2.9.apk" data-track="dl" data-app="hos-viewer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M5 21h14"/></svg>
+        <span data-ar="تحميل" data-en="Download">تحميل</span>
+      </a>
+      <div class="lang" role="group" aria-label="اللغة">
         <button type="button" data-set-lang="ar" aria-pressed="true">عربي</button>
         <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
       </div>
-      <button class="icon-btn" id="themeToggle" type="button" aria-label="تبديل الوضع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button>
-      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="icon" id="themeToggle" type="button" aria-label="تبديل الوضع" data-ar-label="تبديل الوضع" data-en-label="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="icon menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="القائمة" data-ar-label="القائمة" data-en-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </div>
 </header>
 <main id="main">
-<section class="hero-band">
-  <div class="wrap">
   <section class="hero">
-    <div class="hero-text">
-      <span class="eyebrow"><span data-ar="منصة تطبيقات رسمية" data-en="Official app platform">منصة تطبيقات رسمية</span></span>
-      <h1><span data-ar="اكتشف مستقبل" data-en="Discover the Future of">اكتشف مستقبل</span><br><span class="grad"><span data-ar="الابتكار الرقمي." data-en="Digital Innovation.">الابتكار الرقمي.</span></span></h1>
-      <p class="lead"><span data-ar="استكشف منظومة متنامية من التطبيقات الذكية المصممة لتبسيط حياتك الرقمية." data-en="Explore a growing ecosystem of intelligent applications designed to simplify your digital life.">استكشف منظومة متنامية من التطبيقات الذكية المصممة لتبسيط حياتك الرقمية.</span></p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="apps.html"><span data-ar="تصفّح التطبيقات" data-en="Browse the apps">تصفّح التطبيقات</span></a>
-        <a class="btn btn-ghost" href="founder.html"><span data-ar="تعرّف على المؤسس" data-en="Meet the founder">تعرّف على المؤسس</span></a>
+    <div class="wrap">
+      <div class="hero-text">
+        <span class="eyebrow reveal"><i></i><span data-ar="منصة تطبيقات رسمية" data-en="Official app platform">منصة تطبيقات رسمية</span></span>
+        <h1 class="reveal"><span data-ar="اكتشف مستقبل" data-en="Discover the Future of">اكتشف مستقبل</span><br><span class="grad" data-ar="الابتكار الرقمي." data-en="Digital Innovation.">الابتكار الرقمي.</span></h1>
+        <p class="lead reveal" data-ar="جرّب التطبيقات على الويب في ثانية من غير تحميل، أو نزّل النسخة الكاملة لأندرويد. كل تطبيق بلوغوه وإصداره وعدّاد تحميلاته الحقيقي." data-en="Try the apps on the web in seconds with no download, or install the full Android build. Every app with its logo, version and real download count.">جرّب التطبيقات على الويب في ثانية من غير تحميل، أو نزّل النسخة الكاملة لأندرويد. كل تطبيق بلوغوه وإصداره وعدّاد تحميلاته الحقيقي.</p>
+        <div class="cta reveal">
+          <a class="btn btn-primary" href="#apps">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+            <span data-ar="تصفّح التطبيقات" data-en="Browse the apps">تصفّح التطبيقات</span>
+          </a>
+          <a class="btn btn-ghost" href="https://hossam-megahed.github.io/viewer/" target="_blank" rel="noopener" data-track="web" data-app="hos-viewer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg>
+            <span data-ar="جرّب Stein Viewer على الويب" data-en="Try Stein Viewer on the web">جرّب Stein Viewer على الويب</span>
+          </a>
+        </div>
       </div>
-    </div>
-    <div class="hero-media">
-      <img src="assets/brand-520.webp" srcset="assets/brand-520.webp 520w, assets/brand-1040.webp 1040w" sizes="(max-width: 900px) 92vw, 480px" width="1040" height="1040" fetchpriority="high" alt="Stein Apps" data-ar-alt="شعار Stein Apps — منصة التطبيقات الرسمية للمهندس حسام مجاهد" data-en-alt="Stein Apps logo — the official apps platform of Eng. Hossam Megahed">
-    </div>
-  </section>
-  </div>
-</section>
-
-<div class="wrap">
-  <div class="stats" id="stats"></div>
-
-  <section class="section" aria-labelledby="featuredTitle">
-    <div class="section-head"><h2 id="featuredTitle"><span data-ar="تطبيق مميّز" data-en="Featured app">تطبيق مميّز</span></h2></div>
-    <div class="app-grid" id="featured"></div>
-  </section>
-
-  <section class="section" aria-labelledby="catalogueTitle">
-    <div class="section-head">
-      <div>
-        <h2 id="catalogueTitle"><span data-ar="التطبيقات" data-en="Apps">التطبيقات</span></h2>
-        <p><span data-ar="ابحث باسم التطبيق أو اختَر قسماً." data-en="Search by name or pick a category.">ابحث باسم التطبيق أو اختَر قسماً.</span></p>
-      </div>
-      <a href="apps.html"><span data-ar="كل التطبيقات" data-en="All apps">كل التطبيقات</span></a>
-    </div>
-    <div class="searchbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="homeSearch" type="search" autocomplete="off" placeholder="ابحث عن تطبيق…" data-ar-placeholder="ابحث عن تطبيق…" data-en-placeholder="Search apps…" aria-label="ابحث عن تطبيق…" data-ar-label="ابحث عن تطبيق…" data-en-label="Search apps…"></div>
-    <div class="chips" id="homeChips" role="group" aria-label="الأقسام"></div>
-    <div class="app-grid" id="homeGrid"></div>
-  </section>
-
-  <section class="section" aria-labelledby="latestTitle">
-    <div class="section-head">
-      <div>
-        <h2 id="latestTitle"><span data-ar="أحدث الإصدارات" data-en="Latest releases">أحدث الإصدارات</span></h2>
-        <p><span data-ar="آخر ما نُشر على المنصة." data-en="The newest builds published here.">آخر ما نُشر على المنصة.</span></p>
-      </div>
-    </div>
-    <div class="app-grid" id="latest"></div>
-  </section>
-
-  <section class="slogan-band" aria-label="شعار المنصة">
-    <strong><span data-ar="رؤية إنسانية. ذكاء اصطناعي. ابتكار بلا حدود." data-en="Human Vision. Artificial Intelligence. Endless Innovation.">رؤية إنسانية. ذكاء اصطناعي. ابتكار بلا حدود.</span></strong>
-    <span><span data-ar="وُلد في مصر. صُمّم للعالم." data-en="Born in Egypt. Designed for the World.">وُلد في مصر. صُمّم للعالم.</span></span>
-  </section>
-
-  <section class="section" aria-labelledby="founderTitle">
-    <div class="founder-band">
-      <img src="assets/founder.jpg" alt="المهندس حسام مجاهد" width="132" height="132" loading="lazy">
-      <div>
-        <h3 id="founderTitle"><span data-ar="المهندس حسام مجاهد" data-en="Eng. Hossam Megahed">المهندس حسام مجاهد</span></h3>
-        <p class="role"><span data-ar="المؤسس والمطوّر — Stein Apps" data-en="Founder &amp; developer — Stein Apps">المؤسس والمطوّر — Stein Apps</span></p>
-        <p><span data-ar="مهندس مصري يبني تطبيقات كاملة بالذكاء الاصطناعي وهندسة الأوامر: من الفكرة والتصميم إلى نسخة جاهزة تُثبَّت على جهازك." data-en="An Egyptian engineer who builds complete applications with artificial intelligence and prompt engineering: from the idea and the design to a release you can install on your device.">مهندس مصري يبني تطبيقات كاملة بالذكاء الاصطناعي وهندسة الأوامر: من الفكرة والتصميم إلى نسخة جاهزة تُثبَّت على جهازك.</span></p>
-        <a class="btn btn-ghost btn-sm" href="founder.html"><span data-ar="المزيد عن المؤسس" data-en="More about the founder">المزيد عن المؤسس</span></a>
-        <a class="btn btn-primary btn-sm" href="developer.html" style="margin-inline-start:8px"><span data-ar="الملف الكامل للمطوّر" data-en="Full developer profile">الملف الكامل للمطوّر</span></a>
+      <div class="hero-art">
+        <div class="orb" aria-hidden="true"></div>
+        <div class="frame reveal">
+          <img src="assets/brand-520.webp" srcset="assets/brand-520.webp 520w, assets/brand-1040.webp 1040w" sizes="(max-width:980px) 300px, 420px" width="1040" height="1040" fetchpriority="high" alt="Stein Apps" data-ar-alt="شعار Stein Apps — منصة التطبيقات الرسمية للمهندس حسام مجاهد" data-en-alt="Stein Apps logo — the official apps platform of Eng. Hossam Megahed">
+        </div>
       </div>
     </div>
   </section>
-
-  <section class="section" aria-labelledby="newsTitle">
-    <div class="section-head"><h2 id="newsTitle"><span data-ar="آخر الأخبار" data-en="Latest news">آخر الأخبار</span></h2></div>
-    <ul class="news" id="news"></ul>
-  </section>
-</div>
-</main>
-<footer class="site-footer">
   <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a class="brand" href="index.html"><img class="mark" src="assets/mark-80.png" srcset="assets/mark-80.png 1x, assets/mark-160.png 2x" width="44" height="44" alt="" decoding="async"><span>Stein Apps</span></a>
-        <p style="margin:12px 0 0;max-width:34ch"><span data-ar="رؤية إنسانية. ذكاء اصطناعي. ابتكار بلا حدود." data-en="Human Vision. Artificial Intelligence. Endless Innovation.">رؤية إنسانية. ذكاء اصطناعي. ابتكار بلا حدود.</span></p>
-        <div class="socials"><a href="https://www.facebook.com/share/1A6xPcqRA9/" target="_blank" rel="noopener" aria-label="فيسبوك" data-ar-label="فيسبوك" data-en-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#1877F2"/><path fill="#fff" d="M13.9 20.5v-6.3h2.1l.32-2.45h-2.42V10.2c0-.71.2-1.19 1.21-1.19h1.3V6.82c-.22-.03-.99-.1-1.88-.1-1.87 0-3.15 1.14-3.15 3.24v1.81H9.25v2.45h2.14v6.3z"/></svg></a><a href="https://www.instagram.com/7os.h1?gwpx=MXhka2Nqc2x6YW9xZA==" target="_blank" rel="noopener" aria-label="إنستغرام" data-ar-label="إنستغرام" data-en-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="ig2" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD600"/><stop offset=".28" stop-color="#FA7E1E"/><stop offset=".55" stop-color="#D62976"/><stop offset=".78" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#ig2)"/><rect x="5.4" y="5.4" width="13.2" height="13.2" rx="4.1" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="16.6" cy="7.4" r="1.05" fill="#fff"/></svg></a><a href="https://www.linkedin.com/in/hossam-megahed-828a95177?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener" aria-label="لينكدإن" data-ar-label="لينكدإن" data-en-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#0A66C2"/><circle cx="7.5" cy="8.1" r="1.45" fill="#fff"/><rect x="6.15" y="10.4" width="2.7" height="7.3" rx=".4" fill="#fff"/><path fill="#fff" d="M10.9 10.4h2.6v1c.36-.62 1.15-1.2 2.35-1.2 1.95 0 3.05 1.28 3.05 3.55v3.95h-2.7v-3.6c0-1.05-.4-1.62-1.28-1.62-.9 0-1.32.6-1.32 1.62v3.6h-2.7z"/></svg></a><a href="mailto:hosamk2000@gmail.com" aria-label="البريد الإلكتروني" data-ar-label="البريد الإلكتروني" data-en-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1.4" y="4.4" width="21.2" height="15.2" rx="2.4" fill="#fff" stroke="rgba(6,21,37,.14)" stroke-width=".7"/><path d="M1.8 5.2 6.4 8.9V19" fill="none" stroke="#4285F4" stroke-width="2.5" stroke-linecap="round"/><path d="M22.2 5.2 17.6 8.9V19" fill="none" stroke="#34A853" stroke-width="2.5" stroke-linecap="round"/><path d="M2.6 5.4 12 12.6" fill="none" stroke="#FBBC04" stroke-width="2.7" stroke-linecap="round"/><path d="M21.4 5.4 12 12.6" fill="none" stroke="#EA4335" stroke-width="2.7" stroke-linecap="round"/></svg></a></div>
+    <div class="stats reveal" id="stats">
+      <div class="stat"><b id="statApps">4</b><span data-ar="تطبيقات على المنصة" data-en="apps on the platform">تطبيقات على المنصة</span></div>
+      <div class="stat"><b id="statDl">—</b><span data-ar="تحميل من الموقع" data-en="downloads from the site">تحميل من الموقع</span></div>
+      <div class="stat"><b id="statWeb">—</b><span data-ar="فتح تطبيق على الويب" data-en="web app opens">فتح تطبيق على الويب</span></div>
+      <div class="stat"><b id="statVer">—</b><span data-ar="آخر إصدار" data-en="latest release">آخر إصدار</span></div>
+    </div>
+  </div>
+  <section class="section" id="apps" aria-labelledby="appsTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <h2 id="appsTitle" data-ar="التطبيقات" data-en="Apps">التطبيقات</h2>
+          <p data-ar="اختر تطبيقاً: استخدمه على الويب فوراً أو حمّل نسخة أندرويد. العدّادات حقيقية وبتزيد مع كل تحميل وكل فتح على الويب." data-en="Pick an app: use it on the web right away or install the Android build. The counters are real and grow with every download and every web open.">اختر تطبيقاً: استخدمه على الويب فوراً أو حمّل نسخة أندرويد. العدّادات حقيقية وبتزيد مع كل تحميل وكل فتح على الويب.</p>
+        </div>
+        <a href="apps.html" data-ar="كل التطبيقات ←" data-en="All apps →">كل التطبيقات ←</a>
       </div>
-      <div>
-        <h4><span data-ar="المنصة" data-en="Platform">المنصة</span></h4>
-        <ul class="foot-links">
-          <li><a href="apps.html"><span data-ar="كل التطبيقات" data-en="All apps">كل التطبيقات</span></a></li>
-          <li><a href="story.html"><span data-ar="قصتنا" data-en="Our story">قصتنا</span></a></li>
-          <li><a href="founder.html"><span data-ar="تعرّف على المؤسس" data-en="Meet the founder">تعرّف على المؤسس</span></a></li>
-          <li><a href="developer.html"><span data-ar="المطوّر" data-en="Developer">المطوّر</span></a></li>
-          <li><a href="ai.html"><span data-ar="مبني بالذكاء الاصطناعي" data-en="Built with AI">مبني بالذكاء الاصطناعي</span></a></li>
-        </ul>
+      <div class="grid" id="appsGrid"></div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="section-head reveal"><div><h2 id="newsTitle" data-ar="آخر الأخبار" data-en="Latest news">آخر الأخبار</h2></div></div>
+      <ul class="news" id="news"></ul>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="section-head reveal"><div><h2 id="contactTitle" data-ar="تواصل معنا" data-en="Contact us">تواصل معنا</h2>
+        <p data-ar="المطوّر والمؤسس وراء كل تطبيق على المنصة، وأقصر طريق ليه." data-en="The developer and founder behind every app here, and the shortest way to reach him.">المطوّر والمؤسس وراء كل تطبيق على المنصة، وأقصر طريق ليه.</p></div></div>
+      <div class="split">
+        <div class="panel reveal">
+          <div class="founder">
+            <img src="assets/founder.jpg" alt="المهندس حسام مجاهد" data-ar-alt="المهندس حسام مجاهد" data-en-alt="Eng. Hossam Megahed" width="82" height="82" loading="lazy">
+            <div>
+              <h3 data-ar="المهندس حسام مجاهد" data-en="Eng. Hossam Megahed">المهندس حسام مجاهد</h3>
+              <p class="role" data-ar="المؤسس والمطوّر — Stein Apps" data-en="Founder &amp; developer — Stein Apps">المؤسس والمطوّر — Stein Apps</p>
+            </div>
+          </div>
+          <p class="body" data-ar="مهندس اتصالات وإلكترونيات مصري، بيبني تطبيقات كاملة بالذكاء الاصطناعي وهندسة الأوامر: من الفكرة والتصميم لحد نسخة جاهزة تتثبّت على جهازك. وُلد في مصر. صُمّم للعالم." data-en="An Egyptian communications and electronics engineer who builds complete apps with artificial intelligence and prompt engineering: from the idea and the design to a release you can install on your device. Born in Egypt. Designed for the World.">مهندس اتصالات وإلكترونيات مصري، بيبني تطبيقات كاملة بالذكاء الاصطناعي وهندسة الأوامر: من الفكرة والتصميم لحد نسخة جاهزة تتثبّت على جهازك. وُلد في مصر. صُمّم للعالم.</p>
+          <div class="cta">
+            <a class="btn btn-ghost btn-sm" href="founder.html" data-ar="عن المؤسس" data-en="About the founder">عن المؤسس</a>
+            <a class="btn btn-ghost btn-sm" href="developer.html" data-ar="الملف الكامل للمطوّر" data-en="Full developer profile">الملف الكامل للمطوّر</a>
+          </div>
+        </div>
+        <div class="panel reveal">
+          <div class="socials">
+            <a class="social" href="https://www.facebook.com/share/1A6xPcqRA9/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#1877F2"/><path fill="#fff" d="M13.9 20.5v-6.3h2.1l.32-2.45h-2.42V10.2c0-.71.2-1.19 1.21-1.19h1.3V6.82c-.22-.03-.99-.1-1.88-.1-1.87 0-3.15 1.14-3.15 3.24v1.81H9.25v2.45h2.14v6.3z"/></svg>
+              <span>Facebook<small>@steinapps</small></span>
+            </a>
+            <a class="social" href="https://www.instagram.com/7os.h1?gwpx=MXhka2Nqc2x6YW9xZA==" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD600"/><stop offset=".28" stop-color="#FA7E1E"/><stop offset=".55" stop-color="#D62976"/><stop offset=".78" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#ig)"/><rect x="5.4" y="5.4" width="13.2" height="13.2" rx="4.1" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="16.6" cy="7.4" r="1.05" fill="#fff"/></svg>
+              <span>Instagram<small>@7os.h1</small></span>
+            </a>
+            <a class="social" href="https://www.linkedin.com/in/hossam-megahed-828a95177?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0A66C2"/><circle cx="7.5" cy="8.1" r="1.45" fill="#fff"/><rect x="6.15" y="10.4" width="2.7" height="7.3" rx=".4" fill="#fff"/><path fill="#fff" d="M10.9 10.4h2.6v1c.36-.62 1.15-1.2 2.35-1.2 1.95 0 3.05 1.28 3.05 3.55v3.95h-2.7v-3.6c0-1.05-.4-1.62-1.28-1.62-.9 0-1.32.6-1.32 1.62v3.6h-2.7z"/></svg>
+              <span>LinkedIn<small data-ar="حسام مجاهد" data-en="Hossam Megahed">حسام مجاهد</small></span>
+            </a>
+            <a class="social" href="mailto:hosamk2000@gmail.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.4" y="4.4" width="21.2" height="15.2" rx="2.4" fill="#fff" stroke="rgba(6,21,37,.14)" stroke-width=".7"/><path d="M1.8 5.2 6.4 8.9V19" fill="none" stroke="#4285F4" stroke-width="2.5" stroke-linecap="round"/><path d="M22.2 5.2 17.6 8.9V19" fill="none" stroke="#34A853" stroke-width="2.5" stroke-linecap="round"/><path d="M2.6 5.4 12 12.6" fill="none" stroke="#FBBC04" stroke-width="2.7" stroke-linecap="round"/><path d="M21.4 5.4 12 12.6" fill="none" stroke="#EA4335" stroke-width="2.7" stroke-linecap="round"/></svg>
+              <span><span data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</span><small>hosamk2000@gmail.com</small></span>
+            </a>
+          </div>
+        </div>
       </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
       <div>
-        <h4><span data-ar="الدعم" data-en="Support">الدعم</span></h4>
-        <ul class="foot-links">
-          <li><a href="support.html"><span data-ar="الدعم والأسئلة" data-en="Support &amp; FAQ">الدعم والأسئلة</span></a></li>
-          <li><a href="contact.html"><span data-ar="تواصل معنا" data-en="Contact">تواصل معنا</span></a></li>
-          <li><a href="mailto:hosamk2000@gmail.com">hosamk2000@gmail.com</a></li>
-        </ul>
+        <a class="brand" href="index.html"><img src="assets/mark-80.png" width="34" height="34" alt="" loading="lazy"><span>Stein Apps</span></a>
+        <p data-ar="رؤية إنسانية. ذكاء اصطناعي. ابتكار بلا حدود. — وُلد في مصر. صُمّم للعالم." data-en="Human Vision. Artificial Intelligence. Endless Innovation. — Born in Egypt. Designed for the World.">رؤية إنسانية. ذكاء اصطناعي. ابتكار بلا حدود. — وُلد في مصر. صُمّم للعالم.</p>
       </div>
-      <div>
-        <h4><span data-ar="قانوني" data-en="Legal">قانوني</span></h4>
-        <ul class="foot-links">
-          <li><a href="privacy.html"><span data-ar="سياسة الخصوصية" data-en="Privacy policy">سياسة الخصوصية</span></a></li>
-          <li><a href="terms.html"><span data-ar="الشروط" data-en="Terms">الشروط</span></a></li>
-        </ul>
+      <div class="foot-links">
+        <a href="apps.html" data-ar="كل التطبيقات" data-en="All apps">كل التطبيقات</a>
+        <a href="story.html" data-ar="قصتنا" data-en="Our story">قصتنا</a>
+        <a href="founder.html" data-ar="المؤسس" data-en="Founder">المؤسس</a>
+        <a href="support.html" data-ar="الدعم" data-en="Support">الدعم</a>
+        <a href="privacy.html" data-ar="الخصوصية" data-en="Privacy">الخصوصية</a>
+        <a href="terms.html" data-ar="الشروط" data-en="Terms">الشروط</a>
       </div>
     </div>
     <div class="foot-bottom">
       <span>© <span id="year">2026</span> Stein Apps · <span data-ar="المهندس حسام مجاهد" data-en="Eng. Hossam Megahed">المهندس حسام مجاهد</span></span>
-      <span><span data-ar="وُلد في مصر. صُمّم للعالم." data-en="Born in Egypt. Designed for the World.">وُلد في مصر. صُمّم للعالم.</span></span>
+      <span class="credit">Created by Eng. Hossam Megahed · Proudly Egyptian</span>
     </div>
   </div>
 </footer>
-<script src="assets/site.js?v=202612260500" defer></script>
+<script>
+(function () {
+  "use strict";
+  document.documentElement.classList.add("js");
+
+  var LS_LANG = "stein.lang", LS_THEME = "stein.theme";
+  var NS = "steinapps";
+  var AB = "https://abacus.jasoncameron.dev";
+  var GH = "https://api.github.com/repos/hossam-megahed/eng-h-apps/releases?per_page=100";
+  var WEB_FALLBACK = { "hos-viewer": "https://hossam-megahed.github.io/viewer/" };
+  var REDUCE = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var state = { lang: "ar", theme: "dark", apps: [], counts: {}, news: [] };
+  try { var l = localStorage.getItem(LS_LANG); if (l === "en" || l === "ar") state.lang = l; } catch (e) {}
+  try { var th = localStorage.getItem(LS_THEME); if (th === "light" || th === "dark") state.theme = th; } catch (e) {}
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function el(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
+  function fmt(n) { try { return Number(n).toLocaleString(state.lang === "ar" ? "ar-EG" : "en-US"); } catch (e) { return String(n); } }
+  function fmtSize(b) {
+    if (!b) return "";
+    if (b < 1024) return b + " B";
+    if (b < 1048576) return Math.round(b / 1024) + " KB";
+    return (b / 1048576).toFixed(1) + " MB";
+  }
+  function webUrl(a) { return a.webUrl || WEB_FALLBACK[a.id] || ""; }
+
+  /* ---------- real counters ---------- */
+  function readCount(key) {
+    return fetch(AB + "/get/" + NS + "/" + encodeURIComponent(key), { cache: "no-store" })
+      .then(function (r) { if (r.status === 404) return 0; if (!r.ok) throw new Error("counter " + r.status); return r.json(); })
+      .then(function (j) { var v = Number(j && j.value); return isFinite(v) ? v : null; })
+      .catch(function () { return null; });
+  }
+  function bump(key) {
+    try { fetch(AB + "/hit/" + NS + "/" + encodeURIComponent(key), { cache: "no-store", keepalive: true }).catch(function () {}); } catch (e) {}
+  }
+  function ghCounts() {
+    return fetch(GH, { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("gh " + r.status); return r.json(); })
+      .then(function (rel) {
+        var per = {}, pref = {};
+        state.apps.forEach(function (a) { if (a.releasePrefix) pref[a.releasePrefix] = a.id; });
+        (rel || []).forEach(function (x) {
+          (x.assets || []).forEach(function (as) {
+            Object.keys(pref).forEach(function (p) {
+              if (as.name && as.name.indexOf(p) === 0) { per[pref[p]] = (per[pref[p]] || 0) + (as.download_count || 0); }
+            });
+          });
+        });
+        return per;
+      });
+  }
+  function loadCounts() {
+    return Promise.all(state.apps.map(function (a) {
+      return Promise.all([readCount("dl-" + a.id), webUrl(a) ? readCount("web-" + a.id) : Promise.resolve(null)])
+        .then(function (v) { state.counts[a.id] = { dl: v[0], web: v[1] }; });
+    })).then(function () {
+      var missing = state.apps.some(function (a) { return state.counts[a.id].dl === null; });
+      if (!missing) return;
+      return ghCounts().then(function (per) {
+        state.apps.forEach(function (a) {
+          if (state.counts[a.id].dl === null && per[a.id] != null) state.counts[a.id].dl = per[a.id];
+        });
+      }).catch(function () {});
+    });
+  }
+
+  /* ---------- render ---------- */
+  function t(ar, en) { return state.lang === "ar" ? ar : en; }
+
+  function appCard(a, i) {
+    var L = state.lang, c = state.counts[a.id] || {};
+    var name = (a.name && (a.name[L] || a.name.ar)) || a.id;
+    var tag = (a.tagline && (a.tagline[L] || a.tagline.ar)) || "";
+    var desc = (a.shortDesc && (a.shortDesc[L] || a.shortDesc.ar)) || "";
+    var href = a.downloadUrl || a.file || "#";
+    var wu = webUrl(a);
+    var card = el("article", "app reveal");
+    card.style.transitionDelay = (i % 4) * 70 + "ms";
+    card.innerHTML =
+      '<div class="app-top">' +
+        '<img src="' + (a.logo || "") + '" alt="" width="58" height="58" loading="lazy" decoding="async">' +
+        '<div><h3>' + name + '</h3><p class="tag">' + tag + '</p></div>' +
+        (a.version ? '<span class="ver">v' + a.version + '</span>' : '') +
+      '</div>' +
+      '<p class="desc">' + desc + '</p>' +
+      '<div class="metrics">' +
+        '<span class="metric" title="' + t("تحميل من الموقع", "downloads from the site") + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M5 21h14"/></svg>' +
+          '<b data-count="dl-' + a.id + '">' + (c.dl == null ? "—" : fmt(c.dl)) + '</b>' +
+          '<span>' + t("تحميل", "downloads") + '</span>' +
+        '</span>' +
+        (wu ? '<span class="metric" title="' + t("فتح على الويب", "web opens") + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg>' +
+          '<b data-count="web-' + a.id + '">' + (c.web == null ? "—" : fmt(c.web)) + '</b>' +
+          '<span>' + t("زيارة ويب", "web visits") + '</span>' +
+        '</span>' : '') +
+      '</div>' +
+      '<div class="app-actions">' +
+        '<a class="btn btn-primary btn-sm" href="' + href + '" data-track="dl" data-app="' + a.id + '"' + (a.fileName ? ' download="' + a.fileName + '"' : '') + '>' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M5 21h14"/></svg>' +
+          '<span>' + t("تحميل", "Download") + (a.size ? " · " + fmtSize(a.size) : "") + '</span>' +
+        '</a>' +
+        (wu
+          ? '<a class="btn btn-ghost btn-sm" href="' + wu + '" target="_blank" rel="noopener" data-track="web" data-app="' + a.id + '">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg>' +
+            '<span>' + t("استخدمه على الويب", "Use it on the web") + '</span></a>'
+          : '<span class="soon">' + t("تحميل فقط — مفيش نسخة ويب", "Download only — no web version") + '</span>') +
+      '</div>';
+    return card;
+  }
+
+  function renderApps() {
+    var grid = $("#appsGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    state.apps.forEach(function (a, i) { grid.appendChild(appCard(a, i)); });
+    observeReveals();
+  }
+
+  function renderNews() {
+    var ul = $("#news");
+    if (!ul) return;
+    ul.innerHTML = "";
+    state.news.slice(0, 4).forEach(function (n) {
+      var li = el("li", "reveal");
+      li.innerHTML = '<time datetime="' + (n.date || "") + '">' + (n.date || "") + '</time>' +
+        '<p>' + ((n[state.lang] || n.ar || "")) + '</p>';
+      ul.appendChild(li);
+    });
+    observeReveals();
+  }
+
+  function sumCounts(kind) {
+    var total = 0, known = 0;
+    state.apps.forEach(function (a) {
+      var v = (state.counts[a.id] || {})[kind];
+      if (v != null) { total += v; known++; }
+    });
+    return known ? total : null;
+  }
+
+  function countUp(node, target) {
+    if (target == null) { node.textContent = "—"; return; }
+    if (REDUCE) { node.textContent = fmt(target); return; }
+    var start = performance.now(), dur = 900;
+    function step(now) {
+      var p = Math.min(1, (now - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      node.textContent = fmt(Math.round(target * eased));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function renderStats() {
+    if (!state.apps.length) return;
+    var appsN = $("#statApps"); if (appsN) countUp(appsN, state.apps.length);
+    var dl = $("#statDl"); if (dl) countUp(dl, sumCounts("dl"));
+    var web = $("#statWeb"); if (web) countUp(web, sumCounts("web"));
+    var ver = $("#statVer");
+    if (ver) {
+      var latest = state.apps.slice().sort(function (a, b) { return String(b.updated || b.released || "").localeCompare(String(a.updated || a.released || "")); })[0];
+      ver.textContent = latest && latest.version ? "v" + latest.version : "—";
+    }
+  }
+
+  function refreshCountDisplays() {
+    state.apps.forEach(function (a) {
+      var c = state.counts[a.id] || {};
+      var dn = document.querySelector('[data-count="dl-' + a.id + '"]');
+      if (dn) dn.textContent = c.dl == null ? "—" : fmt(c.dl);
+      var wn = document.querySelector('[data-count="web-' + a.id + '"]');
+      if (wn) wn.textContent = c.web == null ? "—" : fmt(c.web);
+    });
+  }
+
+  /* ---------- language / theme ---------- */
+  function applyLang(lang) {
+    state.lang = lang === "en" ? "en" : "ar";
+    var html = document.documentElement;
+    html.lang = state.lang;
+    html.dir = state.lang === "ar" ? "rtl" : "ltr";
+    html.setAttribute("data-lang", state.lang);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ar]"), function (n) {
+      var v = n.getAttribute("data-" + state.lang);
+      if (v != null) n.textContent = v;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ar-alt]"), function (n) {
+      var v = n.getAttribute("data-" + state.lang + "-alt");
+      if (v != null) n.setAttribute("alt", v);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ar-label]"), function (n) {
+      var v = n.getAttribute("data-" + state.lang + "-label");
+      if (v != null) n.setAttribute("aria-label", v);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-set-lang]"), function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === state.lang));
+    });
+    renderApps(); renderNews(); renderStats();
+    try { localStorage.setItem(LS_LANG, state.lang); } catch (e) {}
+  }
+  function applyTheme(theme) {
+    state.theme = theme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", state.theme);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", state.theme === "light" ? "#f2f7fd" : "#04101f");
+    try { localStorage.setItem(LS_THEME, state.theme); } catch (e) {}
+  }
+
+  /* ---------- reveals ---------- */
+  var io = null;
+  function observeReveals() {
+    if (REDUCE || !("IntersectionObserver" in window)) {
+      Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function (n) { n.classList.add("in"); });
+      return;
+    }
+    if (!io) {
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll(".reveal:not(.in)"), function (n) { io.observe(n); });
+  }
+
+  /* ---------- tracking ---------- */
+  function wireTracking() {
+    document.addEventListener("click", function (ev) {
+      var a = ev.target.closest && ev.target.closest("[data-track]");
+      if (!a) return;
+      var kind = a.getAttribute("data-track"), id = a.getAttribute("data-app");
+      if (!kind || !id) return;
+      bump(kind + "-" + id);
+      if (kind === "web") {
+        setTimeout(function () {
+          readCount("web-" + id).then(function (v) {
+            if (v == null) return;
+            state.counts[id] = state.counts[id] || {};
+            state.counts[id].web = v;
+            refreshCountDisplays(); renderStats();
+          });
+        }, 900);
+      }
+    }, true);
+  }
+
+  /* ---------- init ---------- */
+  function init() {
+    applyTheme(state.theme);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-set-lang]"), function (b) {
+      b.addEventListener("click", function () { applyLang(b.getAttribute("data-set-lang")); });
+    });
+    var tt = $("#themeToggle");
+    if (tt) tt.addEventListener("click", function () { applyTheme(state.theme === "dark" ? "light" : "dark"); });
+    var mb = $("#menuBtn"), header = $("#siteHeader");
+    if (mb && header) mb.addEventListener("click", function () {
+      var open = header.classList.toggle("nav-open");
+      mb.setAttribute("aria-expanded", String(open));
+    });
+    var y = $("#year"); if (y) y.textContent = new Date().getFullYear();
+    wireTracking();
+    applyLang(state.lang);
+
+    fetch("apps.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("apps.json " + r.status); return r.json(); })
+      .then(function (data) {
+        state.apps = (data.apps || []).slice();
+        state.news = (data.news || []).slice().sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
+        renderApps(); renderNews(); renderStats();
+        return loadCounts();
+      })
+      .then(function () { renderApps(); refreshCountDisplays(); renderStats(); })
+      .catch(function () {
+        var grid = $("#appsGrid");
+        if (grid) grid.innerHTML = '<p style="color:var(--muted)">' + t("تعذّر تحميل قائمة التطبيقات. حدّث الصفحة أو افتح صفحة التطبيقات.", "Could not load the app list. Reload the page or open the apps page.") + '</p>';
+      });
+
+    observeReveals();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
 </body>
 </html>
