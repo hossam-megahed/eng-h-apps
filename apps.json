@@ -1493,14 +1493,14 @@
         "education"
       ],
       "logo": "assets/zaker-logo.webp",
-      "version": "0.5.0",
-      "versionCode": 20,
+      "version": "0.5.1",
+      "versionCode": 21,
       "size": 854612,
       "released": "2026-12-28",
       "updated": "2026-12-28",
-      "file": "releases/Zaker-0.5.0.apk",
-      "fileName": "Zaker-0.5.0.apk",
-      "sha256": "27f167b7dcd408e329894ad76a4b65af1a8e2bd06186cbb76ea82debd6ca77da",
+      "file": "releases/Zaker-0.5.1.apk",
+      "fileName": "Zaker-0.5.1.apk",
+      "sha256": "5e88ded321d15a96db1ad02140d64c61aedd1b1f8e86e49bd2d4b93206e0aebd",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -1528,20 +1528,14 @@
       },
       "whatsNew": {
         "ar": [
-          "شاشة عداد أذكار جديدة: دايرة تقدّم للذكر الحالي وهدف لكل ذكر (٣٣ / ١٠٠ وغيرها)",
-          "زرار «اذكر» كبير للعدّ بلمسة واحدة",
-          "تبويب لكل صلاة + أذكار الصباح والمساء",
-          "عدّاد إجمالي وسلسلة أيام متواصلة",
-          "رسائل تحفيزية عند الوصول للهدف أو كسر رقمك السابق",
-          "الإصدار ده موقّع بمفتاح جديد، فلازم تشيل نسخة 0.4.11 الأول قبل التثبيت"
+          "شاشة افتتاح بآية «أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ» (الرعد ٢٨) مع اسم السورة",
+          "إصلاح: عرض الشاشة الأولى كان ممكن يتأخر لحظة على الأجهزة البطيئة",
+          "إذا لسا على 0.4.11 أو أقدم، لازم تشيل النسخة القديمة الأول — 0.5.0 و0.5.1 بنفس المفتاح"
         ],
         "en": [
-          "A new adhkar counter screen: a progress ring for the current dhikr and a target for each one (33 / 100 and others)",
-          "A large \"I remembered\" button to count with one tap",
-          "A tab for each prayer, plus morning and evening adhkar",
-          "A total counter and a streak of consecutive days",
-          "Encouraging messages when you reach the target or beat your previous best",
-          "This build is signed with a new key, so uninstall 0.4.11 first before installing"
+          "An opening screen with the verse \"Verily, in the remembrance of Allah do hearts find rest\" (Ar-Ra’d 28), with the surah name",
+          "Fix: the first screen could take a moment to appear on slower devices",
+          "If you are still on 0.4.11 or older, uninstall the old version first - 0.5.0 and 0.5.1 use the same key"
         ]
       },
       "requirements": {
@@ -1624,10 +1618,30 @@
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.5.0/Zaker-0.5.0.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.5.1/Zaker-0.5.1.apk",
       "releasePrefix": "Zaker-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/zaker/",
       "history": [
+        {
+          "version": "0.5.1",
+          "versionCode": 21,
+          "date": "2026-12-28",
+          "size": 854612,
+          "sha256": "5e88ded321d15a96db1ad02140d64c61aedd1b1f8e86e49bd2d4b93206e0aebd",
+          "file": "releases/Zaker-0.5.1.apk",
+          "notes": {
+            "ar": [
+              "شاشة افتتاح بآية «أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ» (الرعد ٢٨) مع اسم السورة",
+              "إصلاح: عرض الشاشة الأولى كان ممكن يتأخر لحظة على الأجهزة البطيئة",
+              "إذا لسا على 0.4.11 أو أقدم، لازم تشيل النسخة القديمة الأول — 0.5.0 و0.5.1 بنفس المفتاح"
+            ],
+            "en": [
+              "An opening screen with the verse \"Verily, in the remembrance of Allah do hearts find rest\" (Ar-Ra’d 28), with the surah name",
+              "Fix: the first screen could take a moment to appear on slower devices",
+              "If you are still on 0.4.11 or older, uninstall the old version first - 0.5.0 and 0.5.1 use the same key"
+            ]
+          }
+        },
         {
           "version": "0.5.0",
           "versionCode": 20,
