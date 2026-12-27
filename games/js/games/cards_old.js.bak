@@ -1,0 +1,397 @@
+/* Stein Cards: an UNO-style shedding game. You against three computers.
+   Number cards, skip, reverse, draw two, wild and wild draw four, and the
+   last-card call. ES5 only. */
+var Games = window.Games || { impl: {}, list: [], byId: {} };
+window.Games = Games;
+
+Games.impl.cards = {
+  start: function (root, opts, api) {
+    var COLORS = ['R', 'G', 'B', 'Y'];
+    var CN = { R: '#E8453C', G: '#3FA96A', B: '#2F7BD0', Y: '#E8B84B' };
+    var NAMES = ['أنت', 'نديم', 'ليلى', 'سيف'];
+    var NAMES_EN = ['You', 'Nadim', 'Layla', 'Seif'];
+
+    var deck = [], hands = [[], [], [], []], discard = [];
+    var color = 'R', value = '0', turn = 0, dir = 1, over = false;
+    var feed = '', busy = false, pendingWild = null, drawnThisTurn = false;
+    var finished = false;
+
+    function mk(c, v) { return { c: c, v: v }; }
+
+    function buildDeck() {
+      var d = [], i, k, col;
+      for (k = 0; k < 4; k++) {
+        col = COLORS[k];
+        d.push(mk(col, '0'));
+        for (i = 1; i <= 9; i++) { d.push(mk(col, '' + i)); d.push(mk(col, '' + i)); }
+        d.push(mk(col, 'S')); d.push(mk(col, 'S'));
+        d.push(mk(col, 'V')); d.push(mk(col, 'V'));
+        d.push(mk(col, 'D2')); d.push(mk(col, 'D2'));
+      }
+      for (i = 0; i < 4; i++) { d.push(mk('W', 'W')); d.push(mk('W', 'W4')); }
+      return d;
+    }
+
+    function shuffle(a) {
+      var i, j, t;
+      for (i = a.length - 1; i > 0; i--) {
+        j = Math.floor(Math.random() * (i + 1));
+        t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+
+    function label(v) {
+      if (v === 'S') { return '⊘'; }
+      if (v === 'V') { return '⇄'; }
+      if (v === 'D2') { return '+2'; }
+      if (v === 'W') { return '★'; }
+      if (v === 'W4') { return '+4'; }
+      return v;
+    }
+
+    function cardName(c) {
+      if (c.v === 'S') { return UI.t('cd_skip'); }
+      if (c.v === 'V') { return UI.t('cd_rev'); }
+      if (c.v === 'D2') { return UI.t('cd_d2'); }
+      if (c.v === 'W') { return UI.t('cd_wild'); }
+      if (c.v === 'W4') { return UI.t('cd_w4'); }
+      return c.v;
+    }
+
+    function playerName(i) {
+      var pack = (Store.get().lang === 'ar') ? NAMES : NAMES_EN;
+      return pack[i];
+    }
+
+    root.innerHTML = '<div class="cd-wrap">' +
+      '<div class="cd-table">' +
+      '<div class="cd-opps">' +
+      '<div class="cd-opp" id="cdp1"></div>' +
+      '<div class="cd-opp cd-opp-t" id="cdp2"></div>' +
+      '<div class="cd-opp" id="cdp3"></div>' +
+      '</div>' +
+      '<div class="cd-center">' +
+      '<button type="button" class="cd-pile" id="cddeck"><span class="cd-pile-back">' + UI.icon('cat_cards', 26) + '</span>' +
+      '<span class="cd-pile-n" id="cddeckn">0</span></button>' +
+      '<div class="cd-top" id="cdtop"></div>' +
+      '</div>' +
+      '<div class="cd-feed" id="cdfeed"></div>' +
+      '</div>' +
+      '<div class="cd-hand" id="cdhand"></div>' +
+      '<div class="cd-bar"><span class="cd-badge" id="cdbadge"></span></div>' +
+      '</div>';
+
+    var handEl = root.querySelector('#cdhand');
+    var topEl = root.querySelector('#cdtop');
+    var feedEl = root.querySelector('#cdfeed');
+    var badgeEl = root.querySelector('#cdbadge');
+    var deckEl = root.querySelector('#cddeck');
+    var deckN = root.querySelector('#cddeckn');
+
+    function cardEl(c, small) {
+      var bg = c.c === 'W' ? 'linear-gradient(135deg,#E8453C 0%,#E8B84B 34%,#3FA96A 67%,#2F7BD0 100%)' : CN[c.c];
+      return '<span class="cd-card' + (small ? ' cd-card-sm' : '') + '" style="background:' + bg + '">' +
+        '<span class="cd-oval"></span><span class="cd-val" dir="ltr">' + UI.esc(label(c.v)) + '</span>' +
+        '<span class="cd-corner" dir="ltr">' + UI.esc(label(c.v)) + '</span></span>';
+    }
+
+    var FACE_COL = ['#E8B84B', '#4E9BF5', '#B98CF0', '#3FA96A'];
+    function face(i) {
+      var c = FACE_COL[i % 4];
+      return '<svg class="cd-face" viewBox="0 0 40 40" width="30" height="30">' +
+        '<circle cx="20" cy="20" r="19" fill="' + c + '"/>' +
+        '<circle cx="20" cy="19" r="13" fill="#F6DFC0"/>' +
+        '<circle cx="15.5" cy="17" r="2.1" fill="#22303F"/>' +
+        '<circle cx="24.5" cy="17" r="2.1" fill="#22303F"/>' +
+        '<path d="M14 24q6 5 12 0" stroke="#22303F" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
+        '<path d="M7 33q13-8 26 0" fill="' + c + '" opacity="0.85"/>' +
+        '</svg>';
+    }
+
+    function renderOpp(i) {
+      var el = root.querySelector('#cdp' + i);
+      if (!el) { return; }
+      var n = hands[i].length;
+      var active = (turn === i && !over) ? ' cd-opp-on' : '';
+      el.className = 'cd-opp' + (i === 2 ? ' cd-opp-t' : '') + active;
+      el.innerHTML = '<span class="cd-av">' + face(i) + '</span>' +
+        '<span class="cd-oinfo"><span class="cd-oname">' + UI.esc(playerName(i)) + '</span>' +
+        '<span class="cd-ocount" dir="ltr">' + n + '</span></span>' +
+        '<span class="cd-fan">' + (n > 0 ? '<i></i><i></i><i></i>' : '') + '</span>';
+    }
+
+    function playable(c) {
+      if (over) { return false; }
+      if (c.c === 'W') { return true; }
+      return c.c === color || c.v === value;
+    }
+
+    function render() {
+      var i;
+      for (i = 1; i <= 3; i++) { renderOpp(i); }
+      if (topEl) {
+        var top = discard[discard.length - 1];
+        topEl.innerHTML = top ? cardEl(top, false) : '';
+        topEl.className = 'cd-top cd-top-' + color;
+      }
+      if (deckN) { deckN.innerHTML = String(deck.length); }
+      if (feedEl) { feedEl.innerHTML = UI.esc(feed); }
+      if (badgeEl) {
+        badgeEl.innerHTML = over ? '' : (turn === 0 ? UI.t('cd_your_turn') : UI.t('cd_turn_of') + ' ' + playerName(turn));
+        badgeEl.className = 'cd-badge' + (turn === 0 && !over ? ' cd-badge-on' : '');
+      }
+      var html = '', k;
+      for (k = 0; k < hands[0].length; k++) {
+        var c = hands[0][k];
+        var ok = turn === 0 && !busy && playable(c);
+        html += '<button type="button" class="cd-hbtn' + (ok ? '' : ' cd-dim') + '" data-i="' + k + '">' +
+          cardEl(c, true) + '</button>';
+      }
+      if (handEl) {
+        handEl.innerHTML = html;
+        handEl.className = 'cd-hand' + (hands[0].length > 5 ? ' cd-tight' : '');
+      }
+      if (!over) {
+        api.status(UI.t('cd_round') + ' · ' + playerName(turn) + '  ·  ' + UI.t('cd_color') + ': ' + colorName(color));
+      }
+    }
+
+    function colorName(c) {
+      return UI.t('cd_c_' + c);
+    }
+
+    function drawCard() {
+      if (deck.length === 0) {
+        /* reshuffle the discard except its top card */
+        var top = discard.pop(), rest = discard.slice(0);
+        discard = [top];
+        deck = shuffle(rest);
+      }
+      return deck.pop();
+    }
+
+    function deal(n, who) {
+      var i;
+      for (i = 0; i < n; i++) {
+        var c = drawCard();
+        if (c) { hands[who].push(c); }
+      }
+    }
+
+    function start() {
+      deck = shuffle(buildDeck());
+      hands = [[], [], [], []];
+      discard = [];
+      var i;
+      for (i = 0; i < 4; i++) { deal(7, i); }
+      var first = drawCard();
+      while (first.c === 'W') { discard.push(first); first = drawCard(); }
+      discard.push(first);
+      color = first.c;
+      value = first.v;
+      turn = 0; dir = 1; over = false; feed = UI.t('cd_start');
+      render();
+    }
+
+    function nextTurn(steps) {
+      var n = steps || 1, i;
+      for (i = 0; i < n; i++) { turn = (turn + dir + 4) % 4; }
+      drawnThisTurn = false;
+      render();
+      if (turn !== 0 && !over) { window.setTimeout(aiTurn, 900); }
+    }
+
+    function flyCard(who, c) {
+      var fromEl = who === 0 ? handEl : root.querySelector('#cdp' + who);
+      if (!fromEl || !topEl) { return; }
+      var fr = fromEl.getBoundingClientRect(), tr = topEl.getBoundingClientRect();
+      var el = document.createElement('div');
+      el.className = 'cd-fly';
+      el.innerHTML = cardEl(c, false);
+      el.style.left = fr.left + fr.width / 2 - 29 + 'px';
+      el.style.top = fr.top + fr.height / 2 - 42 + 'px';
+      document.body.appendChild(el);
+      var dx = (tr.left + tr.width / 2 - 29) - parseFloat(el.style.left);
+      var dy = (tr.top + tr.height / 2 - 42) - parseFloat(el.style.top);
+      window.setTimeout(function () {
+        el.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(.86) rotate(-8deg)';
+        el.style.opacity = '0.95';
+      }, 20);
+      window.setTimeout(function () { if (el.parentNode) { el.parentNode.removeChild(el); } }, 360);
+    }
+
+    function announce(who, c) {
+      feed = playerName(who) + ' ' + UI.t('cd_played') + ' ' + cardName(c) +
+        (c.c === 'W' ? '' : ' (' + colorName(c.c) + ')');
+    }
+
+    function takeCards(who, n) {
+      var i;
+      for (i = 0; i < n; i++) {
+        var c = drawCard();
+        if (c) { hands[who].push(c); }
+      }
+      UI.beep('drop');
+    }
+
+    function afterPlay(who, c) {
+      flyCard(who, c);
+      announce(who, c);
+      if (hands[who].length === 0) { win(who); return; }
+      if (hands[who].length === 1) { feed += '  ·  ' + UI.t('cd_uno') + '!'; UI.beep('coin'); }
+      if (c.c === 'W') {
+        /* the computer picks the colour it holds most of */
+        if (who === 0) { pendingWild = c; renderWildPicker(); return; }
+        var counts = { R: 0, G: 0, B: 0, Y: 0 }, k;
+        for (k = 0; k < hands[who].length; k++) {
+          if (counts[hands[who][k].c] !== undefined) { counts[hands[who][k].c]++; }
+        }
+        var best = 'R';
+        for (k in counts) { if (counts.hasOwnProperty(k) && counts[k] > counts[best]) { best = k; } }
+        color = best;
+      }
+      var skip = false;
+      if (c.v === 'S') { skip = true; }
+      if (c.v === 'V') { dir = -dir; }
+      if (c.v === 'D2') {
+        var victim = (turn + dir + 4) % 4;
+        takeCards(victim, 2);
+        feed += '  ·  ' + playerName(victim) + ' ' + UI.t('cd_drew') + ' 2';
+        skip = true;
+      }
+      if (c.v === 'W4') {
+        var vic2 = (turn + dir + 4) % 4;
+        takeCards(vic2, 4);
+        feed += '  ·  ' + playerName(vic2) + ' ' + UI.t('cd_drew') + ' 4';
+        skip = true;
+      }
+      render();
+      nextTurn(skip ? 2 : 1);
+    }
+
+    function renderWildPicker() {
+      var ov = document.createElement('div');
+      ov.className = 'cd-wild';
+      ov.innerHTML = '<div class="cd-wild-box"><div class="cd-wild-t">' + UI.esc(UI.t('cd_pick_color')) + '</div>' +
+        '<div class="cd-wild-row">' +
+        '<button type="button" class="cd-wbtn" data-col="R" style="background:' + CN.R + '"></button>' +
+        '<button type="button" class="cd-wbtn" data-col="G" style="background:' + CN.G + '"></button>' +
+        '<button type="button" class="cd-wbtn" data-col="B" style="background:' + CN.B + '"></button>' +
+        '<button type="button" class="cd-wbtn" data-col="Y" style="background:' + CN.Y + '"></button>' +
+        '</div></div>';
+      root.appendChild(ov);
+      ov.onclick = function (ev) {
+        var el = ev.target;
+        while (el && el !== ov && !el.getAttribute('data-col')) { el = el.parentNode; }
+        if (!el || el === ov) { return; }
+        color = el.getAttribute('data-col');
+        if (ov.parentNode) { ov.parentNode.removeChild(ov); }
+        var c = pendingWild;
+        pendingWild = null;
+        UI.beep('select');
+        afterWildPlayed(c);
+      };
+    }
+
+    function afterWildPlayed(c) {
+      feed += '  ·  ' + UI.t('cd_color') + ': ' + colorName(color);
+      render();
+      nextTurn((c.v === 'W4') ? 2 : 1);
+    }
+
+    function win(who) {
+      over = true;
+      var title = who === 0 ? UI.t('you_win') : (playerName(who) + ' ' + UI.t('lu_won'));
+      api.status(title, who === 0 ? 'status-win' : 'status-lose');
+      api.finish({ outcome: who === 0 ? 'win' : 'lose', title: title, sub: UI.t('cd_sub') });
+      render();
+    }
+
+    /* ---------- turns ---------- */
+    function humanPlay(idx) {
+      if (turn !== 0 || busy || over) { return; }
+      var c = hands[0][idx];
+      if (!c || !playable(c)) { UI.beep('reject'); return; }
+      hands[0].splice(idx, 1);
+      discard.push(c);
+      color = c.c === 'W' ? color : c.c;
+      value = c.v;
+      UI.beep('place');
+      UI.vibrate(10);
+      afterPlay(0, c);
+    }
+
+    function humanDraw() {
+      if (turn !== 0 || busy || over || drawnThisTurn) { return; }
+      var c = drawCard();
+      if (!c) { return; }
+      hands[0].push(c);
+      drawnThisTurn = true;
+      UI.beep('flip');
+      feed = UI.t('cd_you_drew') + ' ' + cardName(c);
+      render();
+      if (playable(c)) { UI.toast(UI.t('cd_can_play')); }
+      else { window.setTimeout(function () { if (turn === 0 && !over) { nextTurn(1); } }, 700); }
+    }
+
+    function aiTurn() {
+      if (over || turn === 0) { return; }
+      var hand = hands[turn], i, pick = -1, best = -1;
+      for (i = 0; i < hand.length; i++) {
+        if (!playable(hand[i])) { continue; }
+        /* prefer action cards when the next player is close to winning */
+        var score = 1;
+        if (hand[i].v === 'D2' || hand[i].v === 'W4') { score = 6; }
+        else if (hand[i].v === 'S' || hand[i].v === 'V') { score = 5; }
+        else if (hand[i].v === 'W') { score = 4; }
+        if (hands[(turn + dir + 4) % 4].length <= 2) { score += 3; }
+        if (score > best) { best = score; pick = i; }
+      }
+      if (pick < 0) {
+        var c = drawCard();
+        if (c) { hand.push(c); }
+        feed = playerName(turn) + ' ' + UI.t('cd_drew') + ' 1';
+        UI.beep('flip');
+        render();
+        window.setTimeout(function () {
+          if (over) { return; }
+          if (c && playable(c)) { aiPlay(hand.length - 1); }
+          else { nextTurn(1); }
+        }, 600);
+        return;
+      }
+      aiPlay(pick);
+    }
+
+    function aiPlay(idx) {
+      if (over) { return; }
+      var c = hands[turn][idx];
+      if (!c) { nextTurn(1); return; }
+      hands[turn].splice(idx, 1);
+      discard.push(c);
+      color = c.c === 'W' ? color : c.c;
+      value = c.v;
+      UI.beep('place');
+      afterPlay(turn, c);
+    }
+
+    /* ---------- input ---------- */
+    if (handEl) {
+      handEl.onclick = function (ev) {
+        var el = ev.target;
+        while (el && el !== handEl && el.getAttribute('data-i') === null) { el = el.parentNode; }
+        if (!el || el === handEl) { return; }
+        humanPlay(parseInt(el.getAttribute('data-i'), 10));
+      };
+    }
+    if (deckEl) { deckEl.onclick = humanDraw; }
+
+    start();
+
+    return {
+      hint: function () { UI.toast(UI.t('cd_hint')); },
+      destroy: function () { over = true; }
+    };
+  }
+};
