@@ -93,7 +93,7 @@ html[data-theme="light"] .site{background:rgba(242,247,253,.86)}
 .hero-art{position:relative;display:grid;place-items:center}
 .hero-art .frame{position:relative;border-radius:28px;padding:14px;border:1px solid var(--line);background:var(--panel);
  box-shadow:var(--shadow);animation:float 7s ease-in-out infinite}
-.hero-art img{width:100%;max-width:420px;border-radius:20px}
+.hero-art img{width:100%;max-width:420px;height:auto;max-height:min(52vh,460px);object-fit:contain;border-radius:20px}
 .orb{position:absolute;inset:auto;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(10,132,255,.5),transparent 66%);
  filter:blur(38px);z-index:-1;animation:drift 16s ease-in-out infinite alternate}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
@@ -124,9 +124,8 @@ html[data-theme="light"] .site{background:rgba(242,247,253,.86)}
 .ver{margin-inline-start:auto;font-size:.76rem;font-weight:700;padding:5px 10px;border-radius:999px;
  border:1px solid var(--line);background:var(--panel2);color:var(--muted);white-space:nowrap}
 .app .desc{margin:0;color:var(--muted);font-size:.92rem}
-.metrics{display:flex;gap:10px;flex-wrap:wrap}
-.metric{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;color:var(--muted);
- padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel2)}
+.metrics{display:flex;gap:16px;flex-wrap:wrap}
+.metric{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--muted);padding:0;background:none;border:0}
 .metric svg{width:14px;height:14px;opacity:.85}
 .metric b{color:var(--ink);font-variant-numeric:tabular-nums}
 .app-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
@@ -138,7 +137,7 @@ html[data-theme="light"] .site{background:rgba(242,247,253,.86)}
 .news time{color:var(--cyan);font-size:.78rem;font-weight:700;white-space:nowrap;padding-top:3px}
 .news p{margin:0;font-size:.92rem;color:var(--muted)}
 /* founder + contact */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
 .panel{padding:26px;border-radius:var(--radius);border:1px solid var(--line);background:var(--panel)}
 .founder{display:flex;gap:18px;align-items:center;margin-bottom:16px}
 .founder img{width:82px;height:82px;border-radius:50%;object-fit:cover;border:2px solid var(--line2)}
@@ -300,13 +299,14 @@ html[data-theme="light"] .site{background:rgba(242,247,253,.86)}
           <div class="cta">
             <a class="btn btn-ghost btn-sm" href="founder.html" data-ar="عن المؤسس" data-en="About the founder">عن المؤسس</a>
             <a class="btn btn-ghost btn-sm" href="developer.html" data-ar="الملف الكامل للمطوّر" data-en="Full developer profile">الملف الكامل للمطوّر</a>
+            <a class="btn btn-primary btn-sm" href="/about/" data-ar="عن المطوّر" data-en="About the developer">عن المطوّر</a>
           </div>
         </div>
         <div class="panel reveal">
           <div class="socials">
             <a class="social" href="https://www.facebook.com/share/1A6xPcqRA9/" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#1877F2"/><path fill="#fff" d="M13.9 20.5v-6.3h2.1l.32-2.45h-2.42V10.2c0-.71.2-1.19 1.21-1.19h1.3V6.82c-.22-.03-.99-.1-1.88-.1-1.87 0-3.15 1.14-3.15 3.24v1.81H9.25v2.45h2.14v6.3z"/></svg>
-              <span>Facebook<small>@steinapps</small></span>
+              <span>Facebook</span>
             </a>
             <a class="social" href="https://www.instagram.com/7os.h1?gwpx=MXhka2Nqc2x6YW9xZA==" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD600"/><stop offset=".28" stop-color="#FA7E1E"/><stop offset=".55" stop-color="#D62976"/><stop offset=".78" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#ig)"/><rect x="5.4" y="5.4" width="13.2" height="13.2" rx="4.1" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="16.6" cy="7.4" r="1.05" fill="#fff"/></svg>
@@ -337,6 +337,7 @@ html[data-theme="light"] .site{background:rgba(242,247,253,.86)}
         <a href="apps.html" data-ar="كل التطبيقات" data-en="All apps">كل التطبيقات</a>
         <a href="story.html" data-ar="قصتنا" data-en="Our story">قصتنا</a>
         <a href="founder.html" data-ar="المؤسس" data-en="Founder">المؤسس</a>
+        <a href="/about/" data-ar="عن المطوّر" data-en="About the developer">عن المطوّر</a>
         <a href="support.html" data-ar="الدعم" data-en="Support">الدعم</a>
         <a href="privacy.html" data-ar="الخصوصية" data-en="Privacy">الخصوصية</a>
         <a href="terms.html" data-ar="الشروط" data-en="Terms">الشروط</a>
@@ -618,6 +619,13 @@ html[data-theme="light"] .site{background:rgba(242,247,253,.86)}
       .then(function (r) { if (!r.ok) throw new Error("apps.json " + r.status); return r.json(); })
       .then(function (data) {
         state.apps = (data.apps || []).slice();
+        var hv = state.apps.filter(function (a) { return a.id === "hos-viewer"; })[0] || state.apps[0];
+        var hd = $("#headerDl");
+        if (hv && hd) {
+          hd.href = hv.downloadUrl || hv.file || "#";
+          hd.setAttribute("data-app", hv.id);
+          if (hv.fileName) hd.setAttribute("download", hv.fileName);
+        }
         state.news = (data.news || []).slice().sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
         renderApps(); renderNews(); renderStats();
         return loadCounts();
