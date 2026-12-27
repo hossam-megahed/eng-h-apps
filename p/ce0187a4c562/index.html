@@ -185,7 +185,7 @@ var $ = function(id){ return document.getElementById(id); };
 /* ==== تحية حسب وقت اليوم ==== */
 function greet(){
   var h = new Date().getHours();
-  var hi = (h >= 4 && h < 12) ? "صباح الخير يا باشمهندس" : "مساء الخير يا باشمهندس";
+  var hi = (h >= 4 && h < 13) ? "صباح الخير يا باشمهندس" : "مساء الخير يا باشمهندس";
   $("greet").textContent = hi;
 }
 
