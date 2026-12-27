@@ -1493,14 +1493,14 @@
         "education"
       ],
       "logo": "assets/zaker-logo.webp",
-      "version": "0.4.11",
-      "versionCode": 19,
-      "size": 821916,
-      "released": "2026-12-25",
-      "updated": "2026-12-26",
-      "file": "releases/Zaker-0.4.11.apk",
-      "fileName": "Zaker-0.4.11.apk",
-      "sha256": "6b5ebe189accf3ad44a81d7a9a363d1841cd073da3fca649e1a4f2ff3f8073b4",
+      "version": "0.5.0",
+      "versionCode": 20,
+      "size": 854612,
+      "released": "2026-12-28",
+      "updated": "2026-12-28",
+      "file": "releases/Zaker-0.5.0.apk",
+      "fileName": "Zaker-0.5.0.apk",
+      "sha256": "27f167b7dcd408e329894ad76a4b65af1a8e2bd06186cbb76ea82debd6ca77da",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -1528,12 +1528,12 @@
       },
       "whatsNew": {
         "ar": [
-          "قلب الورد بقى مستقيم في نص الدايرة وبيمتلي أحمر من تحت لفوق بنسبة تقدمك (٢٥٪ ربع، ٥٠٪ نص، ١٠٠٪ كامل مع نبضة)",
-          "نظام الوقت ١٢/٢٤ ساعة: الافتراضي ١٢ ساعة بصيغة «5:17 م»، وخيار في الإعدادات بيطبّق على المواقيت والعدّاد وتذكير الورد وتنبيهات الأذكار وإشعارات الأذان"
+          "عداد الأذكار",
+          "الإصدار ده موقّع بمفتاح جديد، فلازم تشيل نسخة 0.4.11 الأول قبل التثبيت"
         ],
         "en": [
-          "The wird heart is upright in the ring and fills red from the bottom up with your progress (a quarter at 25%, half at 50%, full at 100% with a pulse)",
-          "A 12/24 hour clock setting: 12-hour is the default (\"5:17 PM\"), and the setting applies to prayer times, the countdown, the wird reminder and the adhkar and adhan notifications"
+          "The adhkar counter",
+          "This build is signed with a new key, so uninstall 0.4.11 first before installing"
         ]
       },
       "requirements": {
@@ -1616,10 +1616,28 @@
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.4.11/Zaker-0.4.11.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.5.0/Zaker-0.5.0.apk",
       "releasePrefix": "Zaker-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/zaker/",
       "history": [
+        {
+          "version": "0.5.0",
+          "versionCode": 20,
+          "date": "2026-12-28",
+          "size": 854612,
+          "sha256": "27f167b7dcd408e329894ad76a4b65af1a8e2bd06186cbb76ea82debd6ca77da",
+          "file": "releases/Zaker-0.5.0.apk",
+          "notes": {
+            "ar": [
+              "عداد الأذكار",
+              "مفتاح توقيع جديد: شيل 0.4.11 الأول"
+            ],
+            "en": [
+              "The adhkar counter",
+              "New signing key: uninstall 0.4.11 first"
+            ]
+          }
+        },
         {
           "version": "0.4.11",
           "versionCode": 19,
