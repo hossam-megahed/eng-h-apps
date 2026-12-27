@@ -59,7 +59,9 @@
     var texts = document.querySelectorAll("div,span,p,small,footer");
     for (var k = 0; k < texts.length; k++) {
       var el = texts[k];
-      if (el.childElementCount !== 0) continue;
+      /* a plain text node, or text with a single <br> in it */
+      if (el.childElementCount > 1) continue;
+      if (el.childElementCount === 1 && el.firstElementChild && el.firstElementChild.tagName !== "BR") continue;
       var t = (el.textContent || "").trim();
       if (t.length > 60 || t.indexOf("Stein Apps") < 0 || !/powered by/i.test(t)) continue;
       if (hasCredit(el.parentNode)) continue;
