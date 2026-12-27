@@ -103,6 +103,10 @@ p{margin:0 0 1em}
   backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:var(--shadow);
   display:flex; flex-direction:column; gap:12px; transition:transform .2s, border-color .2s}
 .app-card:hover{transform:translateY(-3px); border-color:var(--line-strong)}
+@media (prefers-reduced-motion: no-preference){
+  .app-card.enter{animation:cardIn .42s cubic-bezier(.22,.61,.36,1) both}
+  @keyframes cardIn{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+}
 .app-card .top{display:flex; gap:14px; align-items:center}
 .app-card .logo{width:58px; height:58px; border-radius:14px; object-fit:cover; background:rgba(255,255,255,.06); border:1px solid var(--line)}
 .app-card h3{margin:0; font-size:1.06rem}

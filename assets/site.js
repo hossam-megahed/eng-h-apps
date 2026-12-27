@@ -411,7 +411,12 @@
       container.appendChild(el("p", "empty-state", t("noResults")));
       return;
     }
-    list.forEach(function (a, i) { container.appendChild(appCard(a, featuredFirst && i === 0)); });
+    list.forEach(function (a, i) {
+      var card = appCard(a, featuredFirst && i === 0);
+      card.classList.add("enter");
+      card.style.animationDelay = Math.min(i, 8) * 45 + "ms";
+      container.appendChild(card);
+    });
   }
 
   function renderHome() {

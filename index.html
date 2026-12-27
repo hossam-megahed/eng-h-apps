@@ -12,12 +12,12 @@
 <meta property="og:title" content="Stein Apps — تطبيقات المهندس حسام مجاهد">
 <meta property="og:description" content="جرّب التطبيقات على الويب مباشرة أو حمّل أحدث إصداراتها، مع عدّاد حقيقي للتحميلات والزيارات.">
 <meta property="og:url" content="https://hossam-megahed.github.io/eng-h-apps/">
-<meta property="og:image" content="https://hossam-megahed.github.io/eng-h-apps/assets/og.png">
+<meta property="og:image" content="https://hossam-megahed.github.io/eng-h-apps/assets/og-v2.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#04101f">
-<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/favicon-32-v2.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-v2.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180-v2.png">
 <link rel="manifest" href="manifest.webmanifest">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Stein Apps","url":"https://hossam-megahed.github.io/eng-h-apps/","inLanguage":["ar","en"],"description":"The official platform for Eng. Hossam Megahed's apps.","founder":{"@type":"Person","name":"Hossam Megahed","nationality":"EG"}}</script>
 <style>
@@ -103,6 +103,7 @@ html[data-theme="light"] .site{background:rgba(242,247,253,.86)}
 .stat{padding:18px 18px 16px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--panel2)}
 .stat b{display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
 .stat span{color:var(--muted);font-size:.84rem}
+.stat .sub{display:block;margin-top:5px;font-size:.74rem;color:var(--muted);opacity:.92}
 /* sections */
 .section{padding:44px 0 8px}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
@@ -208,7 +209,7 @@ html[data-theme="light"] .site{background:rgba(242,247,253,.86)}
 <header class="site" id="siteHeader">
   <div class="wrap">
     <a class="brand" href="index.html">
-      <img src="assets/mark-80.png" srcset="assets/mark-80.png 1x, assets/mark-160.png 2x" width="38" height="38" alt="" decoding="async">
+      <img src="assets/mark-80-v2.png" srcset="assets/mark-80-v2.png 1x, assets/mark-160-v2.png 2x" width="38" height="38" alt="" decoding="async">
       <span>Stein Apps</span>
     </a>
     <nav class="nav" id="primaryNav" aria-label="التنقل الرئيسي">
@@ -259,7 +260,7 @@ html[data-theme="light"] .site{background:rgba(242,247,253,.86)}
       <div class="hero-art">
         <div class="orb" aria-hidden="true"></div>
         <div class="frame reveal">
-          <img src="assets/brand-520.webp" srcset="assets/brand-520.webp 520w, assets/brand-1040.webp 1040w" sizes="(max-width:980px) 300px, 420px" width="1040" height="1040" fetchpriority="high" alt="Stein Apps" data-ar-alt="شعار Stein Apps — منصة التطبيقات الرسمية للمهندس حسام مجاهد" data-en-alt="Stein Apps logo — the official apps platform of Eng. Hossam Megahed">
+          <picture><source type="image/webp" srcset="assets/brand-520-v2.webp 520w, assets/brand-1040-v2.webp 1040w" sizes="(max-width:980px) 300px, 420px"><img src="assets/brand-1040-v2.png" srcset="assets/brand-520-v2.png 520w, assets/brand-1040-v2.png 1040w" sizes="(max-width:980px) 300px, 420px" width="1040" height="1040" fetchpriority="high" alt="Stein Apps" data-ar-alt="شعار Stein Apps — منصة التطبيقات الرسمية للمهندس حسام مجاهد" data-en-alt="Stein Apps logo — the official apps platform of Eng. Hossam Megahed"></picture>
         </div>
       </div>
     </div>
@@ -267,7 +268,7 @@ html[data-theme="light"] .site{background:rgba(242,247,253,.86)}
   <div class="wrap">
     <div class="stats reveal" id="stats">
       <div class="stat"><b id="statApps">4</b><span data-ar="تطبيقات على المنصة" data-en="apps on the platform">تطبيقات على المنصة</span></div>
-      <div class="stat"><b id="statDl">—</b><span data-ar="تحميل من الموقع" data-en="downloads from the site">تحميل من الموقع</span></div>
+      <div class="stat"><b id="statDl">—</b><span data-ar="تحميل من الموقع" data-en="downloads from the site">تحميل من الموقع</span><span class="sub" id="statGh" hidden></span></div>
       <div class="stat"><b id="statWeb">—</b><span data-ar="فتح تطبيق على الويب" data-en="web app opens">فتح تطبيق على الويب</span></div>
       <div class="stat"><b id="statVer">—</b><span data-ar="آخر إصدار" data-en="latest release">آخر إصدار</span></div>
     </div>
@@ -338,7 +339,7 @@ html[data-theme="light"] .site{background:rgba(242,247,253,.86)}
   <div class="wrap">
     <div class="foot-top">
       <div>
-        <a class="brand" href="index.html"><img src="assets/mark-80.png" width="34" height="34" alt="" loading="lazy"><span>Stein Apps</span></a>
+        <a class="brand" href="index.html"><img src="assets/mark-80-v2.png" width="34" height="34" alt="" loading="lazy"><span>Stein Apps</span></a>
         <p data-ar="رؤية إنسانية. ذكاء اصطناعي. ابتكار بلا حدود. — وُلد في مصر. صُمّم للعالم." data-en="Human Vision. Artificial Intelligence. Endless Innovation. — Born in Egypt. Designed for the World.">رؤية إنسانية. ذكاء اصطناعي. ابتكار بلا حدود. — وُلد في مصر. صُمّم للعالم.</p>
       </div>
       <div class="foot-links">
@@ -432,6 +433,11 @@ html[data-theme="light"] .site{background:rgba(242,247,253,.86)}
           '<b data-count="web-' + a.id + '">' + (c.web == null ? "—" : fmt(c.web)) + '</b>' +
           '<span>' + t("زيارة ويب", "web visits") + '</span>' +
         '</span>' : '') +
+        '<span class="metric" data-gh-wrap="' + a.id + '" hidden title="' + t("تحميل من GitHub", "downloads from GitHub") + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M5 21h14"/></svg>' +
+          '<b data-gh="' + a.id + '">—</b>' +
+          '<span>GitHub</span>' +
+        '</span>' +
       '</div>' +
       '<div class="app-actions">' +
         '<a class="btn btn-primary btn-sm" href="' + href + '" data-track="dl" data-app="' + a.id + '"' + (a.fileName ? ' download="' + a.fileName + '"' : '') + '>' +
@@ -452,6 +458,7 @@ html[data-theme="light"] .site{background:rgba(242,247,253,.86)}
     if (!grid) return;
     grid.innerHTML = "";
     state.apps.forEach(function (a, i) { grid.appendChild(appCard(a, i)); });
+    applyGh();
     observeReveals();
   }
 
@@ -510,6 +517,57 @@ html[data-theme="light"] .site{background:rgba(242,247,253,.86)}
       var wn = document.querySelector('[data-count="web-' + a.id + '"]');
       if (wn) wn.textContent = c.web == null ? "—" : fmt(c.web);
     });
+  }
+
+  /* ---------- GitHub release download counts (real source) ---------- */
+  var SS_GH = "stein.ghdl";
+  var ghState = { total: null, perApp: {} };
+  function ghFor(a) {
+    if (!a.releasePrefix || !ghState.perApp) return null;
+    var total = 0, seen = false;
+    Object.keys(ghState.perApp).forEach(function (name) {
+      if (name.indexOf(a.releasePrefix) === 0) { total += ghState.perApp[name]; seen = true; }
+    });
+    return (seen && total > 0) ? total : null;
+  }
+  function applyGh() {
+    state.apps.forEach(function (a) {
+      var wrap = document.querySelector('[data-gh-wrap="' + a.id + '"]');
+      if (!wrap) return;
+      var n = ghFor(a);
+      if (n == null) { wrap.hidden = true; return; }
+      wrap.hidden = false;
+      var b = wrap.querySelector("[data-gh]");
+      if (b) b.textContent = fmt(n);
+    });
+    var g = $("#statGh");
+    if (g) {
+      if (ghState.total == null) { g.hidden = true; }
+      else { g.hidden = false; g.textContent = t("من GitHub: ", "from GitHub: ") + fmt(ghState.total); }
+    }
+  }
+  function loadGH() {
+    var cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem(SS_GH) || "null"); } catch (e) { cached = null; }
+    if (cached && cached.at && (Date.now() - cached.at) < 600000 && cached.perApp) {
+      ghState.total = cached.total; ghState.perApp = cached.perApp; applyGh(); return;
+    }
+    fetch(GH, { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (r) { if (!r.ok) throw new Error("gh " + r.status); return r.json(); })
+      .then(function (list) {
+        if (!Array.isArray(list)) throw new Error("shape");
+        var perApp = {}, total = 0;
+        list.forEach(function (rel) {
+          (rel.assets || []).forEach(function (asset) {
+            perApp[asset.name] = (perApp[asset.name] || 0) + (asset.download_count || 0);
+            total += (asset.download_count || 0);
+          });
+        });
+        ghState.total = total; ghState.perApp = perApp;
+        try { sessionStorage.setItem(SS_GH, JSON.stringify({ at: Date.now(), total: total, perApp: perApp })); } catch (e) {}
+        applyGh();
+      })
+      .catch(function () { /* leave it hidden rather than show a made-up number */ });
   }
 
   /* ---------- language / theme ---------- */
@@ -615,7 +673,7 @@ html[data-theme="light"] .site{background:rgba(242,247,253,.86)}
         renderApps(); renderNews(); renderStats();
         return loadCounts();
       })
-      .then(function () { renderApps(); refreshCountDisplays(); renderStats(); })
+      .then(function () { renderApps(); refreshCountDisplays(); renderStats(); loadGH(); })
       .catch(function () {
         var grid = $("#appsGrid");
         if (grid) grid.innerHTML = '<p style="color:var(--muted)">' + t("تعذّر تحميل قائمة التطبيقات. حدّث الصفحة أو افتح صفحة التطبيقات.", "Could not load the app list. Reload the page or open the apps page.") + '</p>';
