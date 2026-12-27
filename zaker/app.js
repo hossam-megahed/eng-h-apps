@@ -2774,12 +2774,25 @@ function boot() {
     save(); applyTheme(); if (N) N.toast(S.theme === 'auto' ? 'المظهر: تلقائي' : S.theme === 'dark' ? 'المظهر: ليلي' : 'المظهر: نهاري');
   };
   mountNetChip();
-  var nativeSplash = !!(window.N && N.audioPlay);
-  if (nativeSplash) {
-    var sp0 = $('#splash'); if (sp0 && sp0.parentNode) sp0.parentNode.removeChild(sp0);
-  } else {
-    setTimeout(function () { var sp = $('#splash'); if (sp) sp.classList.add('hide'); }, 650);
-    setTimeout(function () { var sp = $('#splash'); if (sp && sp.parentNode) sp.parentNode.removeChild(sp); }, 1100);
-  }
+  // Opening screen: the ayah stays ~1.8s, then fades once the app has painted.
+  // Hard fallback at 3.2s so it can never stick, and it never reveals a blank screen.
+  (function () {
+    var sp = $('#splash');
+    if (!sp) return;
+    var MIN = 1800, MAX = 3200, t0 = Date.now(), gone = false;
+    function hideSplash() {
+      if (gone) return; gone = true;
+      sp.classList.add('hide');
+      setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 480);
+    }
+    function afterPaint() {
+      var wait = MIN - (Date.now() - t0);
+      setTimeout(hideSplash, wait > 0 ? wait : 0);
+    }
+    if (window.requestAnimationFrame) {
+      requestAnimationFrame(function () { requestAnimationFrame(afterPaint); });
+    } else { setTimeout(afterPaint, 80); }
+    setTimeout(hideSplash, MAX);
+  })();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
