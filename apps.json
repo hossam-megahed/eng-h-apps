@@ -1325,16 +1325,16 @@
         "utilities",
         "productivity"
       ],
-      "logo": "assets/stein-apps-logo-v2.png",
-      "version": "1.0.1",
-      "versionCode": 2,
-      "size": 160902,
-      "released": "2026-12-25",
-      "updated": "2026-12-25",
-      "file": "releases/SteinApps-1.0.1.apk",
-      "fileName": "SteinApps-1.0.1.apk",
-      "sha256": "2d3cca7aeff104f98aea2b7687a814be3ac65e6a6c73ad5c2f29d50cc13dafdc",
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v1.0.1/SteinApps-1.0.1.apk",
+      "logo": "assets/stein-apps-logo-v3.png",
+      "version": "1.0.2",
+      "versionCode": 3,
+      "size": 439636,
+      "released": "2026-12-27",
+      "updated": "2026-12-27",
+      "file": "releases/SteinApps-1.0.2.apk",
+      "fileName": "SteinApps-1.0.2.apk",
+      "sha256": "6578254a8b7842845fbddf84a9c974acbd5349a7b0f0085952eb0048396c3699",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v1.0.2/SteinApps-1.0.2.apk",
       "releasePrefix": "SteinApps-",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
@@ -1361,17 +1361,33 @@
       },
       "whatsNew": {
         "ar": [
-          "أول إصدار: 1.0.0 من متجر Stein Apps على أندرويد",
-          "الكتالوج والأخبار وصفحات التطبيقات من الموقع مباشرة",
-          "بحث فوري وتصنيفات، وتخزين آخر نسخة للعمل بدون نت"
+          "أيقونة تطبيق جديدة",
+          "الإصدار ده موقّع بمفتاح جديد، فلازم تشيل نسخة 1.0.1 الأول قبل التثبيت"
         ],
         "en": [
-          "First release: Stein Apps 1.0.0 for Android",
-          "The catalogue, news and app pages come straight from the site",
-          "Instant search and categories, with the last copy cached for offline use"
+          "A new app icon",
+          "This build is signed with a new key, so uninstall 1.0.1 first before installing"
         ]
       },
       "history": [
+        {
+          "version": "1.0.2",
+          "versionCode": 3,
+          "date": "2026-12-27",
+          "size": 439636,
+          "sha256": "6578254a8b7842845fbddf84a9c974acbd5349a7b0f0085952eb0048396c3699",
+          "file": "releases/SteinApps-1.0.2.apk",
+          "notes": {
+            "ar": [
+              "أيقونة تطبيق جديدة",
+              "مفتاح توقيع جديد: شيل 1.0.1 الأول"
+            ],
+            "en": [
+              "A new app icon",
+              "New signing key: uninstall 1.0.1 first"
+            ]
+          }
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-25",
