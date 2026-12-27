@@ -49,6 +49,17 @@ a{color:var(--green);text-decoration:none}
 #splash .s-name{margin-top:18px;font-size:26px;font-weight:700;letter-spacing:.5px}
 #splash .s-sub{margin-top:6px;color:var(--gold-2);font-size:14px}
 #splash.hide{opacity:0;pointer-events:none}
+/* opening screen: the ayah */
+#splash{pointer-events:none}
+#splash .s-ayah-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 28px;max-width:520px;text-align:center;animation:sAyahIn .9s ease both}
+#splash .s-ayah{margin:0;font-family:"Noto Naskh Arabic","Noto Sans Arabic","Droid Arabic Naskh",serif;font-size:clamp(22px,7vw,33px);line-height:1.95;color:#F8F3E5;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+#splash .s-ref{color:var(--gold-2);font-size:13px;letter-spacing:.4px;opacity:.95}
+#splash .s-orn{width:68px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(182,152,80,.85),transparent)}
+#splash .s-mark{position:absolute;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:8px;opacity:.92}
+#splash .s-mark img{width:28px;height:28px;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+#splash .s-mark span{font-size:13px;color:rgba(255,255,255,.82);letter-spacing:.6px}
+@keyframes sAyahIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#splash .s-ayah-wrap{animation:none}}
 
 /* ---------- header ---------- */
 .hero{
@@ -257,10 +268,17 @@ html[data-theme="dark"] .d-ringwrap .arc{stroke:#3f9c7d}
 </style>
 </head>
 <body>
-<div id="splash">
-  <img src="logo.webp" alt="Zaker" onerror="this.onerror=null;this.src=window.LOGO_FALLBACK">
-  <div class="s-name">ذَكِر | Zaker</div>
-  <div class="s-sub">رفيقك في طريقك إلى الله</div>
+<div id="splash" role="img" aria-label="أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ">
+  <div class="s-ayah-wrap">
+    <span class="s-orn" aria-hidden="true"></span>
+    <p class="s-ayah">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</p>
+    <span class="s-ref">سُورَةُ الرَّعْد · ٢٨</span>
+    <span class="s-orn" aria-hidden="true"></span>
+  </div>
+  <div class="s-mark">
+    <img src="logo.webp" alt="" onerror="this.onerror=null;this.src=window.LOGO_FALLBACK">
+    <span>ذَكِر</span>
+  </div>
 </div>
 
 <div id="app">
@@ -487,8 +505,7 @@ html[data-theme="dark"] .d-ringwrap .arc{stroke:#3f9c7d}
 <script src="quran.js"></script>
 <script src="adhkar.js"></script>
 <script src="bukhari.js"></script>
-<script src="web.js?v=0.5.0"></script>
-<script src="app.js?v=0.5.0"></script>
-<script src="../assets/stein-badge.js?v=5" defer></script>
+<script src="web.js?v=0.5.1"></script>
+<script src="app.js?v=0.5.1"></script>
 </body>
 </html>
