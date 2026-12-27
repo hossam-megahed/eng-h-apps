@@ -210,15 +210,23 @@ function toast(msg, isErr){
 function stamp(iso){
   if(!iso) return "—";
   try{
-    var d = new Date(iso);
+    var d = parseAny(iso);
     if(isNaN(d)) return String(iso);
     return d.toLocaleString("ar-EG", {day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"});
   }catch(e){ return String(iso); }
 }
+function parseAny(s){
+  if(!s) return null;
+  var d = new Date(s);
+  if(!isNaN(d)) return d;
+  var t = String(s).replace(/^[A-Za-z]+,\s*/, "").replace(/\s+EET$/, " GMT+0200").replace(/\s+EEST$/, " GMT+0300");
+  d = new Date(t);
+  return isNaN(d) ? null : d;
+}
 function shortStamp(s){
   if(!s) return "";
   try{
-    var d = new Date(s);
+    var d = parseAny(s);
     if(isNaN(d)) return String(s);
     return d.toLocaleString("ar-EG", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"});
   }catch(e){ return String(s); }
@@ -272,7 +280,7 @@ function setSync(mode){
   d.className = "sdot";
   if(mode === "loading"){ t.textContent = "بتحدّث…"; }
   else if(mode === "live"){ d.className = "sdot live"; t.textContent = "متوصلة بمايا"; }
-  else if(mode === "fallback"){ d.className = "sdot warn"; t.textContent = "المهام محدّثة — التزامن واقف دلوقتي"; }
+  else if(mode === "fallback"){ d.className = "sdot warn"; t.textContent = "المهام محدّثة — المزامنة بتفتح قريب"; }
   else { d.className = "sdot dead"; t.textContent = "مش قادرة توصل"; }
 }
 
@@ -347,7 +355,7 @@ function chipFor(t){
 function ownerLabel(o){
   if(o === "agent") return "على مايا";
   if(o === "user") return "عليك";
-  if(o === "world") return "مستنية الدنيا";
+  if(o === "world") return "مستنية حد برّه";
   return "";
 }
 
@@ -384,8 +392,8 @@ function render(){
     el.innerHTML = list.map(card).join("");
   }
   renderReqs();
-  $("stamp").textContent = "آخر تحديث للمهام: " + (S.updated ? stamp(S.updated) : "—") +
-    (S.source === "live" ? " · التزامن شغال" : S.source === "fallback" ? " · التزامن واقف" : "");
+  var syncNote = S.source === "live" ? " · متوصلة بمايا" : (S.source === "fallback" ? (API ? " · التزامن واقف دلوقتي" : "") : "");
+  $("stamp").textContent = "آخر تحديث للمهام: " + (S.updated ? stamp(S.updated) : "—") + syncNote;
 }
 
 function card(t){
