@@ -13,8 +13,8 @@ for Stein Browser are listed in MODIFICATIONS.md and are repeated here:
   - Application name changed to "Stein Browser".
   - Package name changed to com.steinapps.browser.
   - Launcher icon and app branding changed.
-  - Built for arm64-v8a devices only; the armeabi-v7a and x86 native
-    libraries are not included.
+  - Native libraries for arm64-v8a and armeabi-v7a are included (universal
+    build); the x86 / x86_64 native libraries are not.
 
 This program is free software: you can redistribute it and/or modify it under
 the terms of the GNU General Public License as published by the Free Software
@@ -33,4 +33,5 @@ Corresponding source code: the source for this build is the Cromite source
 published at https://github.com/uazo/cromite, at the base revision named in
 MODIFICATIONS.md, together with the changes described there. No source code
 files of Cromite or Chromium were modified for this build; the changes are
-application name, package name, launcher icon and the set of included ABIs.
+application name, package name, launcher icon, signing key and the set of
+included ABIs.

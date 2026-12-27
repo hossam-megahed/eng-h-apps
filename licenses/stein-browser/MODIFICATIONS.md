@@ -15,8 +15,8 @@ Chromium 153.0.8010.37, and it is the base this build carries (versionName
 1. **Application name** changed to "Stein Browser".
 2. **Package name** changed to `com.steinapps.browser`.
 3. **Launcher icon** and in-app branding replaced with Stein Apps artwork.
-4. **ABI set**: the build contains `arm64-v8a` native libraries only.
-   `armeabi-v7a` and `x86` / `x86_64` libraries are not included.
+4. **ABI set**: the build contains `arm64-v8a` and `armeabi-v7a` native
+   libraries (universal). `x86` / `x86_64` libraries are not included.
 5. **Native library alignment**: shared libraries are aligned for 16 KB page
    sizes (`zipalign -P 16`).
 6. **Signing**: the APK is signed with the Stein Apps release key
