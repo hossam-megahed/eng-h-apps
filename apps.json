@@ -1528,11 +1528,19 @@
       },
       "whatsNew": {
         "ar": [
-          "عداد الأذكار",
+          "شاشة عداد أذكار جديدة: دايرة تقدّم للذكر الحالي وهدف لكل ذكر (٣٣ / ١٠٠ وغيرها)",
+          "زرار «اذكر» كبير للعدّ بلمسة واحدة",
+          "تبويب لكل صلاة + أذكار الصباح والمساء",
+          "عدّاد إجمالي وسلسلة أيام متواصلة",
+          "رسائل تحفيزية عند الوصول للهدف أو كسر رقمك السابق",
           "الإصدار ده موقّع بمفتاح جديد، فلازم تشيل نسخة 0.4.11 الأول قبل التثبيت"
         ],
         "en": [
-          "The adhkar counter",
+          "A new adhkar counter screen: a progress ring for the current dhikr and a target for each one (33 / 100 and others)",
+          "A large \"I remembered\" button to count with one tap",
+          "A tab for each prayer, plus morning and evening adhkar",
+          "A total counter and a streak of consecutive days",
+          "Encouraging messages when you reach the target or beat your previous best",
           "This build is signed with a new key, so uninstall 0.4.11 first before installing"
         ]
       },
@@ -1629,11 +1637,19 @@
           "file": "releases/Zaker-0.5.0.apk",
           "notes": {
             "ar": [
-              "عداد الأذكار",
+              "شاشة عداد أذكار جديدة: دايرة تقدّم للذكر الحالي وهدف لكل ذكر (٣٣ / ١٠٠ وغيرها)",
+              "زرار «اذكر» كبير للعدّ بلمسة واحدة",
+              "تبويب لكل صلاة + أذكار الصباح والمساء",
+              "عدّاد إجمالي وسلسلة أيام متواصلة",
+              "رسائل تحفيزية عند الوصول للهدف أو كسر رقمك السابق",
               "مفتاح توقيع جديد: شيل 0.4.11 الأول"
             ],
             "en": [
-              "The adhkar counter",
+              "A new adhkar counter screen: a progress ring for the current dhikr and a target for each one (33 / 100 and others)",
+              "A large \"I remembered\" button to count with one tap",
+              "A tab for each prayer, plus morning and evening adhkar",
+              "A total counter and a streak of consecutive days",
+              "Encouraging messages when you reach the target or beat your previous best",
               "New signing key: uninstall 0.4.11 first"
             ]
           }
