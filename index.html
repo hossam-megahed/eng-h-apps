@@ -394,35 +394,11 @@ html[data-theme="light"] .site{background:rgba(242,247,253,.86)}
   function bump(key) {
     try { fetch(AB + "/hit/" + NS + "/" + encodeURIComponent(key), { cache: "no-store", keepalive: true }).catch(function () {}); } catch (e) {}
   }
-  function ghCounts() {
-    return fetch(GH, { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error("gh " + r.status); return r.json(); })
-      .then(function (rel) {
-        var per = {}, pref = {};
-        state.apps.forEach(function (a) { if (a.releasePrefix) pref[a.releasePrefix] = a.id; });
-        (rel || []).forEach(function (x) {
-          (x.assets || []).forEach(function (as) {
-            Object.keys(pref).forEach(function (p) {
-              if (as.name && as.name.indexOf(p) === 0) { per[pref[p]] = (per[pref[p]] || 0) + (as.download_count || 0); }
-            });
-          });
-        });
-        return per;
-      });
-  }
   function loadCounts() {
     return Promise.all(state.apps.map(function (a) {
       return Promise.all([readCount("dl-" + a.id), webUrl(a) ? readCount("web-" + a.id) : Promise.resolve(null)])
         .then(function (v) { state.counts[a.id] = { dl: v[0], web: v[1] }; });
-    })).then(function () {
-      var missing = state.apps.some(function (a) { return state.counts[a.id].dl === null; });
-      if (!missing) return;
-      return ghCounts().then(function (per) {
-        state.apps.forEach(function (a) {
-          if (state.counts[a.id].dl === null && per[a.id] != null) state.counts[a.id].dl = per[a.id];
-        });
-      }).catch(function () {});
-    });
+    }));
   }
 
   /* ---------- render ---------- */
