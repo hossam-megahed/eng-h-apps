@@ -708,14 +708,14 @@
         "utilities"
       ],
       "logo": "assets/stein-flash-logo-85aad1d0.png",
-      "version": "1.3.0",
-      "versionCode": 5,
-      "size": 264828,
+      "version": "1.3.1",
+      "versionCode": 6,
+      "size": 318497,
       "released": "2026-12-27",
       "updated": "2026-12-27",
-      "file": "releases/SteinFlash-1.3.0.apk",
-      "fileName": "SteinFlash-1.3.0.apk",
-      "sha256": "e004fbe88737d06f5cd16de5fd87332cd6b043fa569c3e3689a0e4303a5ceb6c",
+      "file": "releases/SteinFlash-1.3.1.apk",
+      "fileName": "SteinFlash-1.3.1.apk",
+      "sha256": "9eb2f53ee5f23d8b5712b6280544d37ed7fc341588842b3427ee07eaf6f418bf",
       "os": {
         "ar": "أندرويد 7.0 وأحدث",
         "en": "Android 7.0 and newer"
@@ -745,15 +745,29 @@
       },
       "whatsNew": {
         "ar": [
-          "كارت تشخيص: بيوريك الوصول للإشعارات مفعّل ولا لأ، وآخر إشعار وصل (وقته واسم التطبيق)، ونتيجة آخر دورة فلاش",
-          "زر «جرّب فلاش إشعار» جنب زر تجربة الكشاف ٣ ثواني، عشان تتأكد من فلاش الإشعارات على التليفون"
+          "أيقونة جديدة للتطبيق"
         ],
         "en": [
-          "A diagnostics card: whether notification access is on, the last notification that arrived (time and app), and the result of the last flash cycle",
-          "A separate \"Test notification\" button beside the 3 second torch test, so notification flashing can be checked on the phone"
+          "A new launcher icon"
         ]
       },
       "history": [
+        {
+          "version": "1.3.1",
+          "versionCode": 6,
+          "date": "2026-12-27",
+          "size": 318497,
+          "sha256": "9eb2f53ee5f23d8b5712b6280544d37ed7fc341588842b3427ee07eaf6f418bf",
+          "file": "releases/SteinFlash-1.3.1.apk",
+          "notes": {
+            "ar": [
+              "أيقونة تطبيق جديدة"
+            ],
+            "en": [
+              "A new launcher icon"
+            ]
+          }
+        },
         {
           "version": "1.3.0",
           "versionCode": 5,
@@ -847,12 +861,12 @@
         "ar": [
           "أندرويد 7.0 (API 24) وأحدث",
           "إذن الكاميرا لتشغيل الليد، وإذن الوصول للإشعارات لو فعّلت الفلاش مع الإشعارات",
-          "مساحة فارغة حوالي 260 كيلوبايت"
+          "مساحة فارغة حوالي 320 كيلوبايت"
         ],
         "en": [
           "Android 7.0 (API 24) and newer",
           "Camera permission to drive the LED, and notification access if you turn on notification flashing",
-          "About 260 KB of free space"
+          "About 320 KB of free space"
         ]
       },
       "install": {
@@ -869,7 +883,7 @@
           "Tap Install, then open the app."
         ]
       },
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/flash-v1.3.0/SteinFlash-1.3.0.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/flash-v1.3.1/SteinFlash-1.3.1.apk",
       "releasePrefix": "SteinFlash-"
     },
     {
