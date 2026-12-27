@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070E1A">
+<meta name="description" content="Stein Notes — ملاحظات وقوائم ومذكرات صوتية وتذكيرات، تعمل من المتصفح بدون تحميل.">
+<title>Stein Notes — مفكرة ذكية</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/stein-notes-logo.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stein Notes">
+<style>
+:root{
+  --bg:#070E1A; --bg2:#0B1731; --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --ink:#EEF4FB; --muted:#93A4BA; --blue:#2E6BFF; --cyan:#00D9FF; --purple:#8B5CF6;
+  --grad:linear-gradient(135deg,#2E6BFF,#8B5CF6); --ok:#2ED47A; --warn:#FFB020; --bad:#FF5C5C;
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  background:
+    radial-gradient(900px 520px at 80% -10%, rgba(46,107,255,.20), transparent 62%),
+    radial-gradient(760px 460px at 5% 0%, rgba(139,92,246,.16), transparent 60%),
+    linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+  background-attachment:fixed; color:var(--ink); font-size:16px; line-height:1.55;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:var(--cyan);text-decoration:none}
+.wrap{max-width:820px;margin:0 auto;padding:0 14px calc(90px + env(safe-area-inset-bottom))}
+header.app{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 14px 8px;max-width:820px;margin:0 auto}
+.back{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:18px;flex:0 0 auto;color:var(--ink)}
+.logo{width:44px;height:44px;border-radius:13px;flex:0 0 auto;box-shadow:0 8px 22px rgba(46,107,255,.28)}
+.titles{flex:1;min-width:0}
+.titles h1{margin:0;font-size:1.02rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.titles p{margin:1px 0 0;font-size:.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:520px){.titles p{display:none}.titles h1{font-size:1.05rem}}
+.iconbtn svg{width:18px;height:18px}
+.iconbtn{display:grid;place-items:center;min-width:40px;height:40px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:.82rem;font-weight:700;color:var(--muted)}
+.iconbtn:hover{border-color:var(--line2);color:var(--ink)}
+.iconbtn.danger{color:var(--bad)}
+.search{display:flex;gap:8px;align-items:center;margin:6px 0 10px}
+.search input{flex:1;padding:12px 14px;border-radius:13px;border:1px solid var(--line);background:rgba(0,0,0,.22);outline:none}
+.search input:focus{border-color:rgba(46,107,255,.6)}
+.chiprow{display:flex;gap:7px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.chiprow::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:.82rem;font-weight:600}
+.chip[aria-pressed="true"]{background:rgba(46,107,255,.2);border-color:rgba(46,107,255,.5);color:var(--ink)}
+.note{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:9px;position:relative;transition:border-color .15s,transform .1s}
+.note:active{transform:scale(.995)}
+.note:hover{border-color:var(--line2)}
+.note h3{margin:0 0 3px;font-size:.98rem;font-weight:800;display:flex;align-items:center;gap:7px}
+.note p{margin:0;font-size:.85rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.note .meta{display:flex;gap:10px;align-items:center;margin-top:8px;font-size:.72rem;color:var(--muted);flex-wrap:wrap}
+.tag{padding:2px 8px;border-radius:999px;background:rgba(46,107,255,.16);color:#bcd0ff;font-size:.7rem;font-weight:700}
+.tag.voice{background:rgba(139,92,246,.18);color:#d8c7ff}
+.tag.list{background:rgba(0,217,255,.14);color:#a8e9ff}
+.tag.lock{background:rgba(255,176,32,.16);color:#ffd591}
+.tag.rem{background:rgba(46,212,122,.16);color:#a9f0c9;display:inline-flex;align-items:center;gap:4px}
+.tag svg{width:12px;height:12px}
+.empty{text-align:center;color:var(--muted);padding:44px 14px;font-size:.92rem;line-height:1.9}
+.empty b{display:block;font-size:1.05rem;color:var(--ink);margin-bottom:4px}
+.fab{position:fixed;inset-inline-end:18px;bottom:calc(20px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:19px;background:var(--grad);color:#04121f;font-size:30px;font-weight:700;display:grid;place-items:center;box-shadow:0 14px 34px rgba(46,107,255,.42);z-index:40}
+.fabmenu{position:fixed;inset-inline-end:18px;bottom:calc(86px + env(safe-area-inset-bottom));display:none;flex-direction:column;gap:8px;z-index:41}
+.fabmenu.open{display:flex}
+.fabmenu button{background:#101C2E;border:1px solid var(--line2);color:var(--ink);padding:11px 16px;border-radius:13px;font-size:.88rem;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.45);display:flex;gap:9px;align-items:center}
+/* editor */
+.screen{display:none}
+.screen.active{display:block}
+.editor-head{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.editor-head .grow{flex:1}
+.title-inp{width:100%;background:none;border:0;outline:none;font-size:1.22rem;font-weight:800;padding:6px 2px}
+.title-inp::placeholder{color:var(--muted)}
+.body-inp{width:100%;min-height:38vh;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;outline:none;resize:vertical;line-height:1.75;font-size:.97rem}
+.body-inp:focus{border-color:rgba(46,107,255,.55)}
+.toolbar{display:flex;gap:7px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.toolbar::-webkit-scrollbar{display:none}
+.toolbar button svg{width:15px;height:15px;flex:0 0 auto}
+.toolbar button{white-space:nowrap;display:flex;gap:6px;align-items:center;padding:9px 13px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.83rem;font-weight:600}
+.toolbar button:hover{border-color:var(--line2)}
+.toolbar button.on{background:rgba(46,107,255,.2);border-color:rgba(46,107,255,.5)}
+.items{display:flex;flex-direction:column;gap:6px}
+.item{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.item input[type=checkbox]{width:20px;height:20px;accent-color:#2E6BFF;flex:0 0 auto}
+.item input[type=text]{flex:1;background:none;border:0;outline:none;font-size:.94rem}
+.item.done input[type=text]{text-decoration:line-through;color:var(--muted)}
+.item .del{color:var(--muted);font-size:16px;padding:2px 6px}
+.additem{display:flex;gap:8px;margin-top:8px}
+.additem input{flex:1;padding:11px 13px;border-radius:12px;border:1px dashed var(--line2);background:rgba(0,0,0,.18);outline:none}
+.audio{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.audio audio{flex:1;height:38px}
+.sheet{position:fixed;inset:0;background:rgba(2,6,14,.62);backdrop-filter:blur(4px);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.sheet .inner{background:#0C1829;border:1px solid var(--line2);border-radius:20px 20px 0 0;width:100%;max-width:560px;padding:18px 16px calc(20px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto;animation:up .22s ease}
+@keyframes up{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}
+.sheet h2{margin:0 0 12px;font-size:1rem}
+label.f{display:block;margin-bottom:11px}
+label.f > span{display:block;font-size:.8rem;color:var(--muted);margin-bottom:5px}
+.inp{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);outline:none}
+.inp:focus{border-color:rgba(46,107,255,.6)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;background:var(--grad);color:#04121f;font-weight:800;font-size:.9rem}
+.btn.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line);font-weight:600}
+.btn.sm{padding:9px 13px;font-size:.83rem}
+.btn.wide{width:100%}
+.btn.danger{background:rgba(255,92,92,.16);color:#ffb3b3;border:1px solid rgba(255,92,92,.35)}
+.toast{position:fixed;inset-inline:0;bottom:calc(96px + env(safe-area-inset-bottom));margin:auto;width:max-content;max-width:90%;background:#101C2E;border:1px solid var(--line2);padding:10px 16px;border-radius:12px;font-size:.86rem;box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;transform:translateY(10px);transition:.22s;pointer-events:none;z-index:80}
+.toast.show{opacity:1;transform:none}
+footer.app{text-align:center;color:var(--muted);font-size:.74rem;padding:16px 12px calc(20px + env(safe-area-inset-bottom))}
+@media print{
+  body{background:#fff;color:#000}
+  header.app,.fab,.fabmenu,.toolbar,.search,.chiprow,.toast,footer.app,.editor-head .iconbtn{display:none!important}
+  .wrap{padding:0;max-width:none}
+  .body-inp{border:0;background:none;color:#000;min-height:auto}
+  .title-inp{color:#000}
+}
+</style>
+</head>
+<body>
+<header class="app">
+  <a class="back" href="../" aria-label="رجوع إلى Stein Apps">←</a>
+  <img class="logo" src="../assets/stein-notes-logo.png" alt="Stein Notes" onerror="this.style.display='none'">
+  <div class="titles">
+    <h1>Stein Notes</h1>
+    <p id="sub" data-i18n="sub">ملاحظات وقوائم ومذكرات صوتية — على جهازك</p>
+  </div>
+  <button class="iconbtn" id="langBtn" title="Language">EN</button>
+  <button class="iconbtn" id="settingsBtn" title="الإعدادات"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.3a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 13.9H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.7 7a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</header>
+
+<div class="wrap">
+  <!-- ============ LIST ============ -->
+  <section class="screen active" id="screen-list">
+    <div class="search">
+      <input id="q" type="search" placeholder="ابحث في الملاحظات" data-i18n-ph="searchPh">
+      <button class="iconbtn" id="clearQ" title="مسح">✕</button>
+    </div>
+    <div class="chiprow" id="filters"></div>
+    <div id="notesList"></div>
+  </section>
+
+  <!-- ============ EDITOR ============ -->
+  <section class="screen" id="screen-editor">
+    <div class="editor-head">
+      <button class="iconbtn" id="edBack" title="رجوع">→</button>
+      <div class="grow"></div>
+      <button class="iconbtn" id="edRemind" title="تذكير"></button>
+      <button class="iconbtn" id="edLock" title="قفل"></button>
+      <button class="iconbtn" id="edShare" title="مشاركة"></button>
+      <button class="iconbtn danger" id="edDelete" title="حذف"></button>
+    </div>
+    <input class="title-inp" id="edTitle" placeholder="العنوان" data-i18n-ph="titlePh">
+    <div class="toolbar" id="edTools"></div>
+    <div id="edArea"></div>
+    <div id="edReminderBadge"></div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section class="screen" id="screen-settings">
+    <div class="editor-head">
+      <button class="iconbtn" id="setBack" title="رجوع">→</button>
+      <div class="grow"></div>
+    </div>
+    <h2 style="margin:0 0 12px;font-size:1.1rem" data-i18n="settings">الإعدادات</h2>
+    <div class="sheet-open"></div>
+    <div id="settingsBody"></div>
+  </section>
+</div>
+
+<button class="fab" id="fab" aria-label="جديد">+</button>
+<div class="fabmenu" id="fabmenu">
+  <button data-new="note"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h11l5 5v11H4z"/><path d="M8 12h8M8 16h5"/></svg> <span data-i18n="newNote">ملاحظة جديدة</span></button>
+  <button data-new="list"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M2 6h.01M2 12h.01M2 18h.01"/></svg> <span data-i18n="newList">قائمة جديدة</span></button>
+  <button data-new="voice"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> <span data-i18n="newVoice">مذكرة صوتية</span></button>
+</div>
+
+<div class="sheet" id="sheet"><div class="inner" id="sheetInner"></div></div>
+<div class="toast" id="toast"></div>
+
+<footer class="app">
+  Stein Notes · <span data-i18n="foot">من تطوير Stein Apps — المهندس حسام مجاهد</span> · <a href="../">Stein Apps</a>
+</footer>
+<script>
+/* ============ Stein Notes — web app ============ */
+
+/* ---------- inline icons ---------- */
+const svg = (d, extra='') => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
+const ICON = {
+  bell: svg('<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>'),
+  lock: svg('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),
+  unlock: svg('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/>'),
+  share: svg('<path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/>'),
+  trash: svg('<path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/>'),
+  mic: svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),
+  mic2: svg('<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>'),
+  image: svg('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/>'),
+  spark: svg('<path d="M12 3l1.8 4.7L18.5 9.5 13.8 11.3 12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 17l.9 2.1L21 20l-2.1.9L18 23l-.9-2.1L15 20l2.1-.9z"/>'),
+  check: svg('<path d="M4 12.5l5 5L20 6.5"/>'),
+  doc: svg('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/>'),
+  plus: svg('<path d="M12 5v14M5 12h14"/>')
+};
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const I18N = {
+ ar:{sub:"ملاحظات وقوائم ومذكرات صوتية — على جهازك",searchPh:"ابحث في الملاحظات",titlePh:"العنوان",settings:"الإعدادات",
+   foot:"من تطوير Stein Apps — المهندس حسام مجاهد",newNote:"ملاحظة جديدة",newList:"قائمة جديدة",newVoice:"مذكرة صوتية",
+   all:"الكل",notes:"ملاحظات",lists:"قوائم",voice:"صوتية",locked:"مقفولة",reminders:"تذكيرات",
+   emptyTitle:"مفيش ملاحظات لسه",emptySub:"دوس + واكتب ملاحظة أو قائمة أو مذكرة صوتية.",
+   emptySearch:"مفيش نتائج للبحث ده",saved:"اتحفظ",deleted:"اتحذفت",undo:"تراجع",
+   delConfirm:"تحذف الملاحظة دي؟",cancel:"إلغاء",delete:"حذف",ok:"تمام",close:"إغلاق",
+   addItem:"إضافة عنصر",itemPh:"عنصر القائمة",listTag:"قائمة",voiceTag:"صوتية",lockTag:"مقفولة",remTag:"تذكير",
+   noteTitle:"ملاحظة",listTitle:"قائمة",voiceTitle:"مذكرة صوتية",untitled:"بدون عنوان",
+   record:"تسجيل",stop:"إيقاف",recording:"جاري التسجيل",savedVoice:"اتحفظت المذكرة الصوتية",micDenied:"محتاج صلاحية المايك",
+   dictate:"إملاء",dictating:"بسمعك…",dictFail:"التعرف على الكلام مش متاح",dictNoSupport:"المتصفح مش بيدعم الإملاء",
+   remindSet:"اتضبط التذكير",remindClear:"إزالة التذكير",remindTitle:"تذكير على الملاحظة",remindWhen:"الوقت والتاريخ",
+   remindNeedPerm:"فعّل الإشعارات من المتصفح عشان يوصلك التنبيه في وقته",reminderFired:"تذكير",
+   lockTitle:"قفل الملاحظة",lockSet:"اقفل بالرقم السري",pin:"رقم سري (4 أرقام أو أكتر)",pinConfirm:"أكد الرقم",
+   lockOn:"اتقفلت",lockOff:"اتفك القفل",unlock:"افتح",wrongPin:"الرقم غلط",pinShort:"الرقم قصير",pinMismatch:"الرقمين مش زي بعض",
+   lockedMsg:"الملاحظة دي مقفولة",lockedHint:"اكتب الرقم السري أو استخدم البصمة",biometric:"بصمة",bioUnsupported:"البصمة مش متاحة على الجهاز ده",
+   ocr:"صورة إلى نص",ocrNeed:"محتاج إنترنت أول مرة (تحميل محرّك OCR)",ocrWorking:"بقرا الصورة…",ocrFail:"مش قادر أقرا الصورة",ocrEmpty:"مفيش نص في الصورة دي",ocrDone:"اتستخرج النص",
+   pdf:"PDF",share:"مشاركة",shareUnsupported:"المشاركة مش متاحة — اتنزل ملف نصي",exported:"اتنزّل الملف",
+   aiSum:"تلخيص",aiFix:"تصحيح",aiNeed:"ضيف الـendpoint والمفتاح من الإعدادات الأول",aiWorking:"بشتغل…",aiFail:"طلب الـAI فشل",
+   aiTitle:"الذكاء الاصطناعي (اختياري)",aiEndpoint:"العنوان (Endpoint)",aiModel:"الموديل",aiKey:"مفتاح API",
+   aiHint:"خصائص الذكاء الاصطناعي اختيارية ومحتاجة إنترنت ومفتاح API بتاعك. المفتاح بيتخزن على جهازك بس.",
+   storage:"التخزين",storageLine:"ملاحظات محفوظة",clearAll:"مسح كل الملاحظات",clearAllConfirm:"هتمسح كل الملاحظات نهائيًا. متأكد؟",
+   about:"عن التطبيق",aboutLine:"Stein Notes — نسخة ويب تعمل من المتصفح بدون تحميل. كل ملاحظاتك على جهازك في تخزين المتصفح، مفيش حساب ومفيش رفع لأي سيرفر.",
+   webLimits:"اللي مش متاح في الويب: الودجت على الشاشة الرئيسية، وقفل بالبصمة على الأجهزة اللي مش بتدعم WebAuthn، والتنبيه بيشتغل والتطبيق مفتوح (أو من الإشعارات لو المتصفح سمح).",
+   lang:"English",save:"حفظ",reminderAt:"التذكير",none:"مفيش",total:"الإجمالي",today:"النهاردة",yesterday:"امبارح",
+   inMinutes:"بعد دقايق",overdue:"فات وقته"},
+ en:{sub:"Notes, lists and voice memos — on your device",searchPh:"Search notes",titlePh:"Title",settings:"Settings",
+   foot:"built by Stein Apps — Eng. Hossam Megahed",newNote:"New note",newList:"New list",newVoice:"Voice memo",
+   all:"All",notes:"Notes",lists:"Lists",voice:"Voice",locked:"Locked",reminders:"Reminders",
+   emptyTitle:"No notes yet",emptySub:"Tap + to write a note, a list or a voice memo.",
+   emptySearch:"Nothing matches that search",saved:"Saved",deleted:"Deleted",undo:"Undo",
+   delConfirm:"Delete this note?",cancel:"Cancel",delete:"Delete",ok:"OK",close:"Close",
+   addItem:"Add item",itemPh:"List item",listTag:"List",voiceTag:"Voice",lockTag:"Locked",remTag:"Reminder",
+   noteTitle:"Note",listTitle:"List",voiceTitle:"Voice memo",untitled:"Untitled",
+   record:"Record",stop:"Stop",recording:"Recording",savedVoice:"Voice memo saved",micDenied:"Microphone permission needed",
+   dictate:"Dictate",dictating:"Listening…",dictFail:"Speech recognition failed",dictNoSupport:"This browser has no speech recognition",
+   remindSet:"Reminder set",remindClear:"Remove reminder",remindTitle:"Reminder",remindWhen:"Date and time",
+   remindNeedPerm:"Allow notifications so the reminder reaches you on time",reminderFired:"Reminder",
+   lockTitle:"Lock note",lockSet:"Set a passcode",pin:"Passcode (4+ digits)",pinConfirm:"Confirm passcode",
+   lockOn:"Locked",lockOff:"Unlocked",unlock:"Unlock",wrongPin:"Wrong passcode",pinShort:"Passcode too short",pinMismatch:"Passcodes differ",
+   lockedMsg:"This note is locked",lockedHint:"Enter the passcode or use your fingerprint",biometric:"Fingerprint",bioUnsupported:"Fingerprint is not available here",
+   ocr:"Image to text",ocrNeed:"Needs internet the first time (OCR engine download)",ocrWorking:"Reading the image…",ocrFail:"Could not read the image",ocrEmpty:"No text in this image",ocrDone:"Text extracted",
+   pdf:"PDF",share:"Share",shareUnsupported:"Sharing unavailable — text file downloaded",exported:"File downloaded",
+   aiSum:"Summarise",aiFix:"Proofread",aiNeed:"Add the endpoint and key in settings first",aiWorking:"Working…",aiFail:"AI request failed",
+   aiTitle:"AI (optional)",aiEndpoint:"Endpoint",aiModel:"Model",aiKey:"API key",
+   aiHint:"AI features are optional and need internet plus your own API key. The key stays on your device.",
+   storage:"Storage",storageLine:"notes saved",clearAll:"Delete all notes",clearAllConfirm:"This deletes every note permanently. Sure?",
+   about:"About",aboutLine:"Stein Notes — a web version that runs in your browser with nothing to install. All notes live on your device in browser storage: no account, nothing uploaded.",
+   webLimits:"Not available on the web: the home-screen widget, fingerprint unlock on devices without WebAuthn, and reminders only fire while the app is open (or through notifications if the browser allows).",
+   lang:"عربي",save:"Save",reminderAt:"Reminder",none:"none",total:"Total",today:"Today",yesterday:"Yesterday",
+   inMinutes:"in a few minutes",overdue:"overdue"}
+};
+let LANG = localStorage.getItem('stein_notes_lang') || 'ar';
+const t = k => (I18N[LANG][k] ?? k);
+let NOTES = [], filter = 'all', query = '', current = null, dirty = false;
+
+/* ---------- storage ---------- */
+let db;
+function openDB(){
+  return new Promise((res, rej) => {
+    const r = indexedDB.open('stein_notes', 2);
+    r.onupgradeneeded = () => {
+      const d = r.result;
+      if (!d.objectStoreNames.contains('notes')) d.createObjectStore('notes', {keyPath:'id'});
+    };
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+function idbPut(n){
+  return new Promise((res, rej) => {
+    const tx = db.transaction('notes', 'readwrite');
+    tx.objectStore('notes').put(n);
+    tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error);
+  });
+}
+function idbDel(id){
+  return new Promise((res, rej) => {
+    const tx = db.transaction('notes', 'readwrite');
+    tx.objectStore('notes').delete(id);
+    tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error);
+  });
+}
+function idbAll(){
+  return new Promise((res, rej) => {
+    const tx = db.transaction('notes', 'readonly');
+    const req = tx.objectStore('notes').getAll();
+    req.onsuccess = () => res(req.result || []); req.onerror = () => rej(req.error);
+  });
+}
+async function loadAll(){
+  NOTES = (await idbAll()).sort((a,b)=> (b.updatedAt||0) - (a.updatedAt||0));
+}
+
+/* ---------- misc ---------- */
+let toastT;
+function toast(m){ const el=$('#toast'); el.textContent=m; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1900); }
+function esc(s){ return String(s??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function fmtDate(ts){
+  const d = new Date(ts), now = new Date();
+  const sameDay = d.toDateString() === now.toDateString();
+  const y = new Date(now.getTime() - 86400000).toDateString() === d.toDateString();
+  if (sameDay) return d.toLocaleTimeString(LANG==='ar'?'ar-EG':'en-GB',{hour:'2-digit',minute:'2-digit'});
+  if (y) return t('yesterday');
+  return d.toLocaleDateString(LANG==='ar'?'ar-EG':'en-GB',{day:'numeric',month:'short',year: d.getFullYear()===now.getFullYear()?undefined:'numeric'});
+}
+const uid = () => 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+
+/* ---------- render list ---------- */
+function filtersHTML(){
+  const f = [['all',t('all')],['note',t('notes')],['list',t('lists')],['voice',t('voice')],['locked',t('locked')],['rem',t('reminders')]];
+  return f.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${l}</button>`).join('');
+}
+function visibleNotes(){
+  return NOTES.filter(n=>{
+    if (filter === 'note' && n.type !== 'note') return false;
+    if (filter === 'list' && n.type !== 'list') return false;
+    if (filter === 'voice' && n.type !== 'voice') return false;
+    if (filter === 'locked' && !n.locked) return false;
+    if (filter === 'rem' && !n.reminderAt) return false;
+    if (query){
+      const hay = (n.title||'') + ' ' + (n.body||'') + ' ' + (n.items||[]).map(i=>i.text).join(' ');
+      if (!hay.toLowerCase().includes(query.toLowerCase())) return false;
+    }
+    return true;
+  });
+}
+function noteCard(n){
+  const tags = [];
+  if (n.type === 'list') tags.push(`<span class="tag list">${t('listTag')} ${n.items?.filter(i=>i.done).length||0}/${n.items?.length||0}</span>`);
+  if (n.type === 'voice') tags.push(`<span class="tag voice">${t('voiceTag')}</span>`);
+  if (n.locked) tags.push(`<span class="tag lock">🔒 ${t('lockTag')}</span>`);
+  if (n.reminderAt) tags.push(`<span class="tag rem">⏰ ${new Date(n.reminderAt).toLocaleString(LANG==='ar'?'ar-EG':'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span>`);
+  const preview = n.locked ? t('lockedMsg') : (n.type === 'list' ? (n.items||[]).map(i=>(i.done?'✓ ':'• ')+i.text).join('\n') : (n.body||''));
+  const title = n.locked ? '•••••' : (n.title || t('untitled'));
+  return `<button class="note" data-open="${n.id}">
+    <h3>${n.type==='voice'?'🎙 ':''}${esc(title)}</h3>
+    <p>${esc(preview).slice(0,220) || '&nbsp;'}</p>
+    <div class="meta"><span>${fmtDate(n.updatedAt||n.createdAt)}</span>${tags.join('')}</div>
+  </button>`;
+}
+function renderList(){
+  $('#filters').innerHTML = filtersHTML();
+  const list = visibleNotes();
+  $('#notesList').innerHTML = list.length ? list.map(noteCard).join('')
+    : `<div class="empty"><b>${query?t('emptySearch'):t('emptyTitle')}</b>${query?'':t('emptySub')}</div>`;
+}
+
+/* ---------- screens ---------- */
+function showScreen(id){
+  $$('.screen').forEach(s=>s.classList.toggle('active', s.id === 'screen-' + id));
+  window.scrollTo({top:0});
+}
+async function openNote(id){
+  const n = NOTES.find(x=>x.id===id);
+  if (!n) return;
+  if (n.locked){ askUnlock(n, ()=>reallyOpen(n)); return; }
+  reallyOpen(n);
+}
+function reallyOpen(n){
+  current = JSON.parse(JSON.stringify(n));
+  if (current.audioBlob) current.audioBlob = n.audioBlob;
+  renderEditor();
+  showScreen('editor');
+}
+function renderEditor(){
+  const n = current;
+  $('#edTitle').value = n.title || '';
+  $('#edTitle').placeholder = t('titlePh');
+  $('#edRemind').innerHTML = ICON.bell;
+  $('#edLock').innerHTML = n.locked ? ICON.unlock : ICON.lock;
+  $('#edShare').innerHTML = ICON.share;
+  $('#edDelete').innerHTML = ICON.trash;
+  const tools = [];
+  if (n.type === 'voice'){
+    tools.push(`<button data-tool="record">${ICON.mic}${t('record')}</button>`);
+    tools.push(`<button data-tool="dictate">${ICON.mic2}${t('dictate')}</button>`);
+    tools.push(`<button data-tool="share">${ICON.share}${t('share')}</button>`);
+  } else if (n.type === 'list'){
+    tools.push(`<button data-tool="additem">${ICON.plus}${t('addItem')}</button>`);
+    tools.push(`<button data-tool="dictate">${ICON.mic2}${t('dictate')}</button>`);
+    tools.push(`<button data-tool="share">${ICON.share}${t('share')}</button>`);
+  } else {
+    tools.push(`<button data-tool="dictate">${ICON.mic2}${t('dictate')}</button>`);
+    tools.push(`<button data-tool="ocr">${ICON.image}${t('ocr')}</button>`);
+    tools.push(`<button data-tool="aiSum">${ICON.spark}${t('aiSum')}</button>`);
+    tools.push(`<button data-tool="aiFix">${ICON.check}${t('aiFix')}</button>`);
+    tools.push(`<button data-tool="print">${ICON.doc}${t('pdf')}</button>`);
+    tools.push(`<button data-tool="share">${ICON.share}${t('share')}</button>`);
+  }
+  $('#edTools').innerHTML = tools.join('');
+  const area = $('#edArea');
+  if (n.type === 'list'){
+    area.innerHTML = `<div class="items" id="items">${(n.items||[]).map((it,i)=>itemHTML(it,i)).join('')}</div>
+      <div class="additem"><input id="newItem" placeholder="${t('itemPh')}" data-i18n-ph="itemPh"><button class="btn sm" id="addItemBtn">＋</button></div>`;
+  } else if (n.type === 'voice'){
+    area.innerHTML = `<div class="audio">${n.audioBlob ? `<audio controls id="audioEl"></audio>` : `<span class="muted small">${t('record')}…</span>`}<span id="recState" class="small muted"></span></div>
+      <textarea class="body-inp" id="edBody" placeholder="${t('untitled')}"></textarea>`;
+    if (n.audioBlob) $('#audioEl').src = URL.createObjectURL(n.audioBlob);
+    $('#edBody').value = n.body || '';
+    $('#edBody').addEventListener('input', onBodyInput);
+  } else {
+    area.innerHTML = `<textarea class="body-inp" id="edBody" placeholder="${t('untitled')}"></textarea>`;
+    $('#edBody').value = n.body || '';
+    $('#edBody').addEventListener('input', onBodyInput);
+  }
+  renderReminderBadge();
+  bindEditorArea();
+}
+function itemHTML(it, i){
+  return `<div class="item${it.done?' done':''}" data-i="${i}">
+    <input type="checkbox" ${it.done?'checked':''} data-check="${i}">
+    <input type="text" value="${esc(it.text)}" data-text="${i}">
+    <button class="del" data-del="${i}">✕</button>
+  </div>`;
+}
+function renderReminderBadge(){
+  const n = current, box = $('#edReminderBadge');
+  if (!box) return;
+  if (!n.reminderAt){ box.innerHTML = ''; return; }
+  const d = new Date(n.reminderAt);
+  box.innerHTML = `<div class="audio" style="margin-top:12px"><span class="tag rem">${ICON.bell} ${d.toLocaleString(LANG==='ar'?'ar-EG':'en-GB')}</span><div style="flex:1"></div><button class="btn ghost sm" id="clearRem">${t('remindClear')}</button></div>`;
+  $('#clearRem').onclick = async ()=>{ delete current.reminderAt; current.reminderFired = false; await saveCurrent(); renderReminderBadge(); toast(t('remindClear')); };
+}
+function bindEditorArea(){
+  const body = $('#edBody');
+  if (body) body.addEventListener('input', onBodyInput);
+  const items = $('#items');
+  if (items){
+    items.addEventListener('click', e=>{
+      const del = e.target.closest('[data-del]');
+      if (del){ current.items.splice(+del.dataset.del,1); renderEditor(); saveCurrent(); }
+    });
+    items.addEventListener('change', e=>{
+      const c = e.target.closest('[data-check]');
+      if (c){ current.items[+c.dataset.check].done = c.checked; saveCurrent(); renderEditor(); }
+    });
+    items.addEventListener('input', e=>{
+      const tx = e.target.closest('[data-text]');
+      if (tx){ current.items[+tx.dataset.text].text = tx.value; scheduleSave(); }
+    });
+  }
+  const addBtn = $('#addItemBtn'), newItem = $('#newItem');
+  if (addBtn){
+    const add = ()=>{ const v = newItem.value.trim(); if (!v) return; current.items.push({text:v, done:false}); newItem.value=''; renderEditor(); saveCurrent(); $('#newItem')?.focus(); };
+    addBtn.onclick = add;
+    newItem.addEventListener('keydown', e=>{ if (e.key==='Enter'){ e.preventDefault(); add(); } });
+  }
+}
+let saveT;
+function scheduleSave(){ clearTimeout(saveT); saveT = setTimeout(saveCurrent, 600); }
+function onBodyInput(){ current.body = $('#edBody').value; scheduleSave(); }
+async function saveCurrent(){
+  if (!current) return;
+  current.updatedAt = Date.now();
+  if (!current.title && current.body) current.title = current.body.split('\n')[0].slice(0,60);
+  const copy = {...current};
+  await idbPut(copy);
+  const i = NOTES.findIndex(n=>n.id===copy.id);
+  if (i >= 0) NOTES[i] = copy; else NOTES.unshift(copy);
+  NOTES.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+}
+
+/* ---------- creating ---------- */
+async function createNote(type){
+  const n = {id:uid(), type, title:'', body:'', items: type==='list'?[]:undefined, createdAt:Date.now(), updatedAt:Date.now()};
+  await idbPut(n);
+  NOTES.unshift(n);
+  current = n;
+  renderEditor(); showScreen('editor'); renderList();
+  if (type === 'voice') setTimeout(()=>startRecording(), 300);
+  return n;
+}
+
+/* ---------- voice ---------- */
+let recorder = null, recChunks = [], recStart = 0, recTimer = null;
+async function startRecording(){
+  if (!navigator.mediaDevices?.getUserMedia){ toast(t('micDenied')); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus'
+      : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '');
+    recorder = new MediaRecorder(stream, mime ? {mimeType:mime} : undefined);
+    recChunks = []; recStart = Date.now();
+    recorder.ondataavailable = e => { if (e.data.size) recChunks.push(e.data); };
+    recorder.onstop = async ()=>{
+      stream.getTracks().forEach(tr=>tr.stop());
+      const blob = new Blob(recChunks, {type: recorder.mimeType || 'audio/webm'});
+      current.audioBlob = blob;
+      current.type = 'voice';
+      await saveCurrent();
+      renderEditor(); renderList();
+      toast(t('savedVoice'));
+    };
+    recorder.start();
+    const st = $('#recState');
+    const tick = ()=>{ if (st) st.textContent = '● ' + t('recording') + ' ' + Math.floor((Date.now()-recStart)/1000) + 's'; };
+    tick(); recTimer = setInterval(tick, 500);
+    toast(t('recording') + ' — ' + t('stop'));
+  } catch(e){ toast(t('micDenied')); }
+}
+function stopRecording(){
+  clearInterval(recTimer);
+  if (recorder && recorder.state !== 'inactive') recorder.stop();
+  recorder = null;
+}
+function toggleRecord(){ if (recorder) stopRecording(); else startRecording(); }
+
+/* ---------- dictation ---------- */
+function dictate(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR){ toast(t('dictNoSupport')); return; }
+  const r = new SR();
+  r.lang = LANG === 'ar' ? 'ar-EG' : 'en-US';
+  r.interimResults = false; r.continuous = false;
+  r.onresult = ev => {
+    const txt = [...ev.results].map(x=>x[0].transcript).join(' ');
+    if (current.type === 'list'){ current.items.push({text:txt, done:false}); }
+    else { current.body = (current.body ? current.body + '\n' : '') + txt; }
+    saveCurrent(); renderEditor();
+  };
+  r.onerror = ()=> toast(t('dictFail'));
+  r.start(); toast(t('dictating'));
+}
+
+/* ---------- reminders ---------- */
+function askReminder(){
+  openSheet(`<h2>⏰ ${t('remindTitle')}</h2>
+    <label class="f"><span>${t('remindWhen')}</span><input class="inp" type="datetime-local" id="remInput" value="${toLocalInput(current.reminderAt)}"></label>
+    <div style="display:flex;gap:8px"><button class="btn wide" id="remSave">${t('save')}</button><button class="btn ghost wide" id="remCancel">${t('cancel')}</button></div>`);
+  $('#remCancel').onclick = closeSheet;
+  $('#remSave').onclick = async ()=>{
+    const v = $('#remInput').value;
+    if (!v) return closeSheet();
+    current.reminderAt = new Date(v).getTime();
+    current.reminderFired = false;
+    await saveCurrent();
+    if (window.Notification && Notification.permission === 'default'){ try { await Notification.requestPermission(); } catch(e){} }
+    if (window.Notification && Notification.permission === 'denied') toast(t('remindNeedPerm'));
+    closeSheet(); renderReminderBadge(); renderList(); toast(t('remindSet'));
+  };
+}
+function toLocalInput(ts){
+  if (!ts) return '';
+  const d = new Date(ts - new Date().getTimezoneOffset()*60000);
+  return d.toISOString().slice(0,16);
+}
+function checkReminders(){
+  const now = Date.now();
+  NOTES.forEach(async n=>{
+    if (n.reminderAt && !n.reminderFired && n.reminderAt <= now){
+      n.reminderFired = true; await idbPut(n);
+      const title = t('reminderFired') + ': ' + (n.locked ? t('lockedMsg') : (n.title || t('untitled')));
+      try { if (window.Notification && Notification.permission === 'granted') new Notification(title, {body: n.locked ? '' : (n.body||'').slice(0,120)}); } catch(e){}
+      toast(title);
+      renderList();
+    }
+  });
+}
+
+/* ---------- lock ---------- */
+async function sha256(str){
+  if (crypto?.subtle){
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+  let h = 2166136261;
+  for (let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return 'f' + (h >>> 0).toString(16);
+}
+function askLock(){
+  if (current.locked){
+    delete current.locked; delete current.pinHash; delete current.bioId;
+    saveCurrent(); renderEditor(); renderList(); toast(t('lockOff')); return;
+  }
+  openSheet(`<h2>🔒 ${t('lockTitle')}</h2>
+    <label class="f"><span>${t('pin')}</span><input class="inp" id="pin1" type="password" inputmode="numeric" autocomplete="new-password"></label>
+    <label class="f"><span>${t('pinConfirm')}</span><input class="inp" id="pin2" type="password" inputmode="numeric" autocomplete="new-password"></label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="pinSave">${t('lockSet')}</button>
+      <button class="btn ghost" id="pinBio">👆 ${t('biometric')}</button>
+      <button class="btn ghost" id="pinCancel">${t('cancel')}</button>
+    </div>`);
+  $('#pinCancel').onclick = closeSheet;
+  $('#pinSave').onclick = async ()=>{
+    const a = $('#pin1').value.trim(), b = $('#pin2').value.trim();
+    if (a.length < 4) return toast(t('pinShort'));
+    if (a !== b) return toast(t('pinMismatch'));
+    current.locked = true; current.pinHash = await sha256('stein:' + a);
+    await saveCurrent(); closeSheet(); renderEditor(); renderList(); toast(t('lockOn'));
+  };
+  $('#pinBio').onclick = async ()=>{
+    const id = await bioRegister();
+    if (!id) return toast(t('bioUnsupported'));
+    current.locked = true; current.bioId = id;
+    const a = $('#pin1').value.trim();
+    if (a.length >= 4) current.pinHash = await sha256('stein:' + a);
+    await saveCurrent(); closeSheet(); renderEditor(); renderList(); toast(t('lockOn'));
+  };
+}
+function b64(buf){ return btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function unb64(s){ s = s.replace(/-/g,'+').replace(/_/g,'/'); return Uint8Array.from(atob(s), c=>c.charCodeAt(0)); }
+async function bioRegister(){
+  try {
+    if (!window.PublicKeyCredential || !await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()) return null;
+    const cred = await navigator.credentials.create({publicKey:{
+      challenge: crypto.getRandomValues(new Uint8Array(32)),
+      rp: {name:'Stein Notes', id: location.hostname},
+      user: {id: crypto.getRandomValues(new Uint8Array(16)), name:'stein-notes', displayName:'Stein Notes'},
+      pubKeyCredParams: [{type:'public-key', alg:-7}, {type:'public-key', alg:-257}],
+      authenticatorSelection: {authenticatorAttachment:'platform', userVerification:'required'},
+      timeout: 60000, attestation:'none'
+    }});
+    return cred ? b64(cred.rawId) : null;
+  } catch(e){ return null; }
+}
+async function bioAuth(n){
+  try {
+    if (!n.bioId) return false;
+    const res = await navigator.credentials.get({publicKey:{
+      challenge: crypto.getRandomValues(new Uint8Array(32)),
+      allowCredentials: [{type:'public-key', id: unb64(n.bioId)}],
+      userVerification:'required', timeout: 60000
+    }});
+    return !!res;
+  } catch(e){ return false; }
+}
+function askUnlock(n, onOk){
+  openSheet(`<h2>🔒 ${t('lockedMsg')}</h2>
+    <p class="small" style="color:var(--muted);margin-top:-4px">${t('lockedHint')}</p>
+    <label class="f"><span>${t('pin')}</span><input class="inp" id="pinIn" type="password" inputmode="numeric" autocomplete="off"></label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="unlockBtn">${t('unlock')}</button>
+      ${n.bioId?`<button class="btn ghost" id="bioBtn">👆 ${t('biometric')}</button>`:''}
+      <button class="btn ghost" id="unlockCancel">${t('cancel')}</button>
+    </div>`);
+  $('#unlockCancel').onclick = closeSheet;
+  $('#unlockBtn').onclick = async ()=>{
+    const v = $('#pinIn').value.trim();
+    if (await sha256('stein:' + v) === n.pinHash){ closeSheet(); onOk(); }
+    else toast(t('wrongPin'));
+  };
+  if (n.bioId) $('#bioBtn').onclick = async ()=>{ if (await bioAuth(n)){ closeSheet(); onOk(); } else toast(t('wrongPin')); };
+  setTimeout(()=>$('#pinIn')?.focus(), 120);
+}
+
+/* ---------- OCR / AI / share / print ---------- */
+async function loadTesseract(){
+  if (window.Tesseract) return window.Tesseract;
+  await new Promise((res, rej)=>{
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js';
+    s.onload = res; s.onerror = ()=>rej(new Error('cdn'));
+    document.head.appendChild(s);
+  });
+  return window.Tesseract;
+}
+async function ocrImage(){
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = 'image/*';
+  inp.onchange = async ()=>{
+    const f = inp.files?.[0]; if (!f) return;
+    toast(t('ocrWorking'));
+    try {
+      const T = await loadTesseract();
+      const res = await T.recognize(f, 'ara+eng');
+      const txt = (res?.data?.text || '').trim();
+      if (!txt) return toast(t('ocrEmpty'));
+      current.body = (current.body ? current.body + '\n' : '') + txt;
+      await saveCurrent(); renderEditor(); toast(t('ocrDone'));
+    } catch(e){ toast(t('ocrFail') + ' — ' + t('ocrNeed')); }
+  };
+  inp.click();
+}
+function aiCfg(){ try { return JSON.parse(localStorage.getItem('stein_notes_ai') || '{}'); } catch(e){ return {}; } }
+async function aiRun(kind){
+  const c = aiCfg();
+  if (!c.endpoint || !c.key) return toast(t('aiNeed'));
+  const text = current.body || '';
+  if (!text.trim()) return;
+  const prompt = kind === 'sum'
+    ? 'لخّص الملاحظة دي في نقاط قصيرة وواضحة، بنفس لغتها:\n\n' + text
+    : 'صحّح الأخطاء الإملائية والنحوية في النص ده من غير ما تغيّر المعنى، وارجع النص بس:\n\n' + text;
+  toast(t('aiWorking'));
+  try {
+    const res = await fetch(c.endpoint, {
+      method:'POST',
+      headers:{'Content-Type':'application/json', 'Authorization':'Bearer ' + c.key},
+      body: JSON.stringify({model: c.model || 'gpt-4o-mini', messages:[{role:'user', content: prompt}], temperature: 0.2})
+    });
+    if (!res.ok) throw new Error('http ' + res.status);
+    const j = await res.json();
+    const out = j.choices?.[0]?.message?.content || j.output_text || '';
+    if (!out) throw new Error('empty');
+    current.body = kind === 'sum' ? (text + '\n\n— ' + t('aiSum') + ' —\n' + out) : out;
+    await saveCurrent(); renderEditor();
+  } catch(e){ toast(t('aiFail')); }
+}
+async function shareNote(){
+  const txt = (current.title ? current.title + '\n\n' : '') + (current.type==='list' ? (current.items||[]).map(i=>(i.done?'✓ ':'• ')+i.text).join('\n') : (current.body||''));
+  if (navigator.share){
+    try { await navigator.share({title: current.title || 'Stein Notes', text: txt}); return; } catch(e){ if (e.name === 'AbortError') return; }
+  }
+  const blob = new Blob([txt], {type:'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = (current.title || 'stein-note').replace(/[\\/:*?"<>|]/g,'-') + '.txt';
+  a.click(); URL.revokeObjectURL(a.href);
+  toast(t('exported'));
+}
+
+/* ---------- sheet ---------- */
+function openSheet(html){ $('#sheetInner').innerHTML = html; $('#sheet').classList.add('open'); }
+function closeSheet(){ $('#sheet').classList.remove('open'); }
+$('#sheet')?.addEventListener('click', e=>{ if (e.target.id === 'sheet') closeSheet(); });
+
+/* ---------- settings ---------- */
+function renderSettings(){
+  const ai = aiCfg();
+  $('#settingsBody').innerHTML = `
+    <div class="card" style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px">
+      <h2 style="margin:0 0 10px;font-size:.95rem">${t('storage')}</h2>
+      <div class="small" style="color:var(--muted)">${NOTES.length} ${t('storageLine')}</div>
+      <button class="btn danger sm" id="clearAll" style="margin-top:10px">${t('clearAll')}</button>
+    </div>
+    <div class="card" style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px">
+      <h2 style="margin:0 0 10px;font-size:.95rem">${t('aiTitle')}</h2>
+      <label class="f"><span>${t('aiEndpoint')}</span><input class="inp" id="aiEndpoint" placeholder="https://api.openai.com/v1/chat/completions" value="${esc(ai.endpoint||'')}"></label>
+      <label class="f"><span>${t('aiModel')}</span><input class="inp" id="aiModel" placeholder="gpt-4o-mini" value="${esc(ai.model||'')}"></label>
+      <label class="f"><span>${t('aiKey')}</span><input class="inp" id="aiKey" type="password" value="${esc(ai.key||'')}"></label>
+      <div class="small" style="color:var(--muted)">${t('aiHint')}</div>
+      <button class="btn sm" id="aiSave" style="margin-top:10px">${t('save')}</button>
+    </div>
+    <div class="card" style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px">
+      <h2 style="margin:0 0 8px;font-size:.95rem">${t('about')}</h2>
+      <p class="small" style="color:var(--muted);margin:0 0 8px">${t('aboutLine')}</p>
+      <p class="small" style="color:var(--muted);margin:0">${t('webLimits')}</p>
+    </div>`;
+  $('#aiSave').onclick = ()=>{
+    localStorage.setItem('stein_notes_ai', JSON.stringify({endpoint:$('#aiEndpoint').value.trim(), model:$('#aiModel').value.trim(), key:$('#aiKey').value.trim()}));
+    toast(t('saved'));
+  };
+  $('#clearAll').onclick = async ()=>{
+    if (!confirm(t('clearAllConfirm'))) return;
+    for (const n of NOTES) await idbDel(n.id);
+    NOTES = []; renderList(); renderSettings(); toast(t('deleted'));
+  };
+}
+
+/* ---------- lang ---------- */
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+  $('#langBtn').textContent = t('lang');
+  $$('[data-i18n]').forEach(el=>{ el.textContent = t(el.dataset.i18n); });
+  $$('[data-i18n-ph]').forEach(el=>{ el.placeholder = t(el.dataset.i18nPh); });
+  localStorage.setItem('stein_notes_lang', LANG);
+  renderList();
+  if (current && $('#screen-editor').classList.contains('active')) renderEditor();
+  if ($('#screen-settings').classList.contains('active')) renderSettings();
+}
+
+/* ---------- wiring ---------- */
+function wire(){
+  $('#langBtn').onclick = ()=>{ LANG = LANG==='ar'?'en':'ar'; applyLang(); };
+  $('#settingsBtn').onclick = ()=>{ renderSettings(); showScreen('settings'); };
+  $('#setBack').onclick = ()=> showScreen('list');
+  $('#edBack').onclick = async ()=>{ await saveCurrent(); current = null; renderList(); showScreen('list'); };
+  $('#fab').onclick = ()=> $('#fabmenu').classList.toggle('open');
+  $('#fabmenu').onclick = e=>{
+    const b = e.target.closest('[data-new]'); if (!b) return;
+    $('#fabmenu').classList.remove('open');
+    createNote(b.dataset.new);
+  };
+  $('#q').addEventListener('input', e=>{ query = e.target.value.trim(); renderList(); });
+  $('#clearQ').onclick = ()=>{ $('#q').value=''; query=''; renderList(); };
+  $('#filters').addEventListener('click', e=>{
+    const b = e.target.closest('[data-f]'); if (!b) return;
+    filter = b.dataset.f; renderList();
+  });
+  $('#notesList').addEventListener('click', e=>{
+    const b = e.target.closest('[data-open]'); if (!b) return;
+    openNote(b.dataset.open);
+  });
+  $('#edTitle').addEventListener('input', e=>{ current.title = e.target.value; scheduleSave(); });
+  $('#edTools').addEventListener('click', e=>{
+    const b = e.target.closest('[data-tool]'); if (!b) return;
+    const tool = b.dataset.tool;
+    if (tool === 'record') toggleRecord();
+    else if (tool === 'dictate') dictate();
+    else if (tool === 'ocr') ocrImage();
+    else if (tool === 'aiSum') aiRun('sum');
+    else if (tool === 'aiFix') aiRun('fix');
+    else if (tool === 'print'){ window.print(); }
+    else if (tool === 'share') shareNote();
+    else if (tool === 'additem'){ current.items.push({text:'', done:false}); renderEditor(); $('#newItem')?.focus(); }
+  });
+  $('#edRemind').onclick = askReminder;
+  $('#edLock').onclick = askLock;
+  $('#edShare').onclick = shareNote;
+  $('#edDelete').onclick = async ()=>{
+    if (!confirm(t('delConfirm'))) return;
+    if (current.type === 'voice') stopRecording();
+    await idbDel(current.id);
+    NOTES = NOTES.filter(n=>n.id !== current.id);
+    current = null; renderList(); showScreen('list'); toast(t('deleted'));
+  };
+  document.addEventListener('keydown', e=>{
+    if (e.key === 'Escape'){ if ($('#sheet').classList.contains('open')) closeSheet(); }
+  });
+  window.addEventListener('beforeunload', ()=>{ if (current) saveCurrent(); });
+  setInterval(checkReminders, 20000);
+  setInterval(()=>{ if (current && dirty) saveCurrent(); }, 15000);
+}
+
+/* ---------- init ---------- */
+(async function init(){
+  db = await openDB();
+  await loadAll();
+  applyLang(); wire(); renderList();
+  checkReminders();
+})();
+
+</script>
+</body>
+</html>

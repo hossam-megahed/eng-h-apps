@@ -1,0 +1,17 @@
+{
+  "name": "Stein Viewer",
+  "short_name": "Viewer",
+  "description": "عارض ملفات: PDF، Word، Excel، ODF، نصوص وصور — يعمل من المتصفح بدون تحميل.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#011A3D",
+  "theme_color": "#011A3D",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {"src": "../assets/stein-viewer-icon-192-62ff32da.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "../assets/stein-viewer-icon-512-62ff32da.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}

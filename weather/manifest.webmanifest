@@ -1,0 +1,17 @@
+{
+  "name": "Stein Weather",
+  "short_name": "Weather",
+  "description": "طقسك الآن: الحالة الحالية، توقعات بالساعة ولـ14 يوم، جودة الهوا ومؤشر UV، وتنبيهات محلية.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070E1A",
+  "theme_color": "#070E1A",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {"src": "../assets/stein-weather-icon-192-0ac2d7b8.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "../assets/stein-weather-icon-192-0ac2d7b8.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"}
+  ]
+}

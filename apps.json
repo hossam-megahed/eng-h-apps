@@ -418,6 +418,7 @@
       ],
       "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v3.11.0/SteinViewer-3.11.0.apk",
       "releasePrefix": "SteinViewer-",
+      "webUrl": "https://hossam-megahed.github.io/eng-h-apps/viewer/",
       "notes": {
         "ar": [
           "كل ملفاتك. تطبيق واحد قوي."
@@ -459,6 +460,7 @@
       "sha256": "01e7ad66c994bdfad7bc0a94600b398f9851f515134a7fac624b72f7d234385e",
       "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/weather-v1.5.0/SteinWeather-1.5.0.apk",
       "releasePrefix": "SteinWeather-",
+      "webUrl": "https://hossam-megahed.github.io/eng-h-apps/weather/",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -1064,7 +1066,8 @@
         ]
       },
       "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/calculator-v1.0.1/SteinCalculator-1.0.1.apk",
-      "releasePrefix": "SteinCalculator-"
+      "releasePrefix": "SteinCalculator-",
+      "webUrl": "https://hossam-megahed.github.io/eng-h-apps/calculator/"
     },
     {
       "id": "stein-notes",
@@ -1169,7 +1172,8 @@
         ]
       },
       "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/notes-v1.0.0/SteinNotes-1.0.0.apk",
-      "releasePrefix": "SteinNotes-"
+      "releasePrefix": "SteinNotes-",
+      "webUrl": "https://hossam-megahed.github.io/eng-h-apps/notes/"
     },
     {
       "id": "stein-tools",
@@ -1274,7 +1278,8 @@
         ]
       },
       "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/tools-v1.0.0/SteinTools-1.0.0.apk",
-      "releasePrefix": "SteinTools-"
+      "releasePrefix": "SteinTools-",
+      "webUrl": "https://hossam-megahed.github.io/eng-h-apps/tools/"
     },
     {
       "id": "stein-apps",

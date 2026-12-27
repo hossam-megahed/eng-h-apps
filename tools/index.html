@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070E1A">
+<meta name="description" content="Stein Tools — صندوق أدوات ذكي: QR، بوصلة، ميزان، مسطرة، زوايا، مسافة، مكبّرة، نغمات، ضوضاء، اختبارات، سرعة الإنترنت. تعمل من المتصفح.">
+<title>Stein Tools — صندوق أدوات ذكي</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/stein-tools-logo.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stein Tools">
+<style>
+:root{
+  --bg:#070E1A; --bg2:#0B1731; --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.08);
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --ink:#EEF4FB; --muted:#93A4BA; --blue:#2E6BFF; --cyan:#00D9FF; --purple:#8B5CF6;
+  --grad:linear-gradient(135deg,#2E6BFF,#8B5CF6); --ok:#2ED47A; --warn:#FFB020; --bad:#FF5C5C;
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  background:
+    radial-gradient(900px 520px at 80% -10%, rgba(46,107,255,.20), transparent 62%),
+    radial-gradient(760px 460px at 5% 0%, rgba(139,92,246,.14), transparent 60%),
+    linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+  background-attachment:fixed; color:var(--ink); font-size:16px; line-height:1.55;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:var(--cyan);text-decoration:none}
+.wrap{max-width:860px;margin:0 auto;padding:0 14px calc(28px + env(safe-area-inset-bottom))}
+header.app{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 14px 8px;max-width:860px;margin:0 auto}
+.back{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:18px;flex:0 0 auto;color:var(--ink)}
+.logo{width:44px;height:44px;border-radius:13px;flex:0 0 auto;box-shadow:0 8px 22px rgba(46,107,255,.28)}
+.titles{flex:1;min-width:0}
+.titles h1{margin:0;font-size:1.02rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.titles p{margin:1px 0 0;font-size:.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:520px){.titles p{display:none}}
+.iconbtn{display:grid;place-items:center;min-width:40px;height:40px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:.82rem;font-weight:700;color:var(--muted)}
+.iconbtn svg{width:18px;height:18px}
+.screen{display:none}
+.screen.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+.tile{display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:15px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-align:start;transition:border-color .15s,transform .1s,background .15s}
+.tile:hover{border-color:var(--line2);background:var(--card2)}
+.tile:active{transform:scale(.99)}
+.tile .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(46,107,255,.16);color:#bcd0ff}
+.tile .ic svg{width:20px;height:20px}
+.tile b{font-size:.94rem;font-weight:800}
+.tile span{font-size:.76rem;color:var(--muted);line-height:1.45}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 10px;font-size:.95rem}
+.tool-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.tool-head h2{margin:0;font-size:1.06rem;font-weight:800;flex:1}
+label.f{display:block;margin-bottom:10px}
+label.f > span{display:block;font-size:.8rem;color:var(--muted);margin-bottom:5px}
+.inp{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);outline:none}
+.inp:focus{border-color:rgba(46,107,255,.6)}
+textarea.inp{min-height:80px;resize:vertical;line-height:1.6;color:var(--ink)}
+select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(0% + 16px) 55%,calc(0% + 21px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+html[dir="ltr"] select.inp{background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%}
+select.inp option{background:#0B1731}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;background:var(--grad);color:#04121f;font-weight:800;font-size:.9rem}
+.btn.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line);font-weight:600}
+.btn.sm{padding:9px 13px;font-size:.83rem}
+.btn.wide{width:100%}
+.btn.danger{background:rgba(255,92,92,.16);color:#ffb3b3;border:1px solid rgba(255,92,92,.35)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chiprow{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:.82rem;font-weight:600}
+.chip[aria-pressed="true"]{background:rgba(46,107,255,.2);border-color:rgba(46,107,255,.5);color:var(--ink)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.88rem}
+.kv:last-child{border-bottom:0}
+.kv b{font-weight:700;direction:ltr;text-align:end}
+.big{font-size:2.1rem;font-weight:800;letter-spacing:-.02em;direction:ltr;text-align:center;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:.8rem}
+.note{font-size:.78rem;color:var(--muted);line-height:1.6;margin-top:8px}
+.toast{position:fixed;inset-inline:0;bottom:calc(20px + env(safe-area-inset-bottom));margin:auto;width:max-content;max-width:90%;background:#101C2E;border:1px solid var(--line2);padding:10px 16px;border-radius:12px;font-size:.86rem;box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;transform:translateY(10px);transition:.22s;pointer-events:none;z-index:80}
+.toast.show{opacity:1;transform:none}
+video,canvas{max-width:100%;border-radius:14px;display:block}
+video{background:#000}
+footer.app{text-align:center;color:var(--muted);font-size:.74rem;padding:16px 12px calc(20px + env(safe-area-inset-bottom))}
+/* compass */
+.dial{width:min(300px,80vw);aspect-ratio:1;margin:8px auto;border-radius:50%;border:1px solid var(--line2);background:radial-gradient(circle at 50% 45%,rgba(46,107,255,.18),rgba(7,14,26,.9) 70%);position:relative;display:grid;place-items:center}
+.dial .needle{position:absolute;inset:0;display:grid;place-items:center;transition:transform .12s linear}
+.dial .needle:before{content:"";width:4px;height:38%;background:linear-gradient(180deg,#FF5C5C 0 50%,#C5CEDB 50% 100%);border-radius:3px;transform:translateY(-50%)}
+.dial .lbl{position:absolute;font-size:.8rem;font-weight:800;color:var(--muted)}
+.dial .n{top:8px;left:50%;transform:translateX(-50%)}
+.dial .e{right:8px;top:50%;transform:translateY(-50%)}
+.dial .s{bottom:8px;left:50%;transform:translateX(-50%)}
+.dial .w{left:8px;top:50%;transform:translateY(-50%)}
+/* level */
+.bubble{width:min(260px,72vw);aspect-ratio:1;margin:8px auto;border-radius:50%;border:1px solid var(--line2);position:relative;background:radial-gradient(circle,rgba(46,107,255,.12),rgba(7,14,26,.9) 70%)}
+.bubble .ring{position:absolute;inset:26%;border-radius:50%;border:1px dashed rgba(255,255,255,.22)}
+.bubble .dot{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--grad);left:50%;top:50%;transform:translate(-50%,-50%);transition:background .2s;box-shadow:0 0 18px rgba(46,107,255,.6)}
+.bubble .dot.ok{background:radial-gradient(circle,#2ED47A,#0f7a45)}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0}
+.bar > i{display:block;height:100%;width:0%;background:var(--grad);transition:width .1s}
+/* ruler */
+.rulerbox{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line2);background:#0A1526;touch-action:none}
+#rulerCanvas{display:block;width:100%;height:170px}
+/* screen test */
+#screenTest{position:fixed;inset:0;z-index:99;display:none;place-items:center;font-size:1rem;color:#fff;text-align:center}
+#screenTest.on{display:grid}
+#screenTest .hint{position:absolute;bottom:26px;font-size:.8rem;opacity:.7}
+</style>
+</head>
+<body>
+<header class="app">
+  <a class="back" href="../" aria-label="رجوع إلى Stein Apps">←</a>
+  <img class="logo" src="../assets/stein-tools-logo.png" alt="Stein Tools" onerror="this.style.display='none'">
+  <div class="titles">
+    <h1 id="appTitle">Stein Tools</h1>
+    <p id="appSub">صندوق أدوات ذكي — تعمل من المتصفح</p>
+  </div>
+  <button class="iconbtn" id="langBtn" title="Language">EN</button>
+</header>
+
+<div class="wrap">
+  <section class="screen active" id="screen-home">
+    <div class="grid" id="toolGrid"></div>
+    <p class="note" id="homeNote"></p>
+  </section>
+  <section class="screen" id="screen-tool">
+    <div class="tool-head">
+      <button class="iconbtn" id="toolBack">→</button>
+      <h2 id="toolTitle"></h2>
+    </div>
+    <div id="toolBody"></div>
+  </section>
+</div>
+
+<div id="screenTest"><span id="stLabel"></span><span class="hint"></span></div>
+<div class="toast" id="toast"></div>
+<footer class="app">
+  Stein Tools · <span id="footTxt">من تطوير Stein Apps — المهندس حسام مجاهد</span> · <a href="../">Stein Apps</a>
+</footer>
+<script>
+/* QR generator (qrcode-generator 1.4.4, MIT, Kazuhiko Arase) + jsQR 1.4.0 (MIT, cozmo) inlined below */
+</script>
+<script src="qr-libs.js"></script>
+<script>
+/* ================= Stein Tools — web app ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const svgI = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const IC = {
+  qr: svgI('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14h1M14 20h1M18 18h3v3h-3z"/>'),
+  compass: svgI('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 5.3-5.3 2.2 2.2-5.3z"/>'),
+  level: svgI('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>'),
+  ruler: svgI('<path d="M3 15L15 3l6 6L9 21z"/><path d="M7 11l2 2M10 8l2 2M13 5l2 2"/>'),
+  angle: svgI('<path d="M4 19h16"/><path d="M4 19L17 6"/><path d="M11 19a7 7 0 0 0-2-5"/>'),
+  distance: svgI('<path d="M4 20L20 4"/><path d="M4 20h6M4 20v-6"/><circle cx="18" cy="6" r="2"/>'),
+  magnifier: svgI('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M8.5 11h5"/>'),
+  tones: svgI('<path d="M3 12h2l2-6 3 12 3-15 3 18 2-9h3"/>'),
+  noise: svgI('<path d="M4 12h1M7 8v8M10 5v14M13 9v6M16 6v12M19 10v4"/>'),
+  screen: svgI('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>'),
+  speaker: svgI('<path d="M4 9v6h3l5 4V5L7 9z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6.5a7.5 7.5 0 0 1 0 11"/>'),
+  mic: svgI('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),
+  speed: svgI('<path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-5"/>'),
+  device: svgI('<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>'),
+  sensors: svgI('<circle cx="12" cy="12" r="2"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 16.5a6.4 6.4 0 0 0 0-9"/><path d="M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 19.5a10.6 10.6 0 0 0 0-15"/>'),
+  light: svgI('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>')
+};
+const T = {
+ ar:{
+  sub:"صندوق أدوات ذكي — تعمل من المتصفح",
+  homeNote:"13 أداة للقياس والفحص تشتغل من المتصفح. الأدوات اللي بتعتمد على حسّاسات الموبايل (البوصلة، الميزان، الزوايا، المسافة) بتشتغل على الموبايل، وعلى الكمبيوتر بتظهر رسالة إن الحسّاس مش موجود. مفيش إعلانات ومفيش حسابات، ومفيش حاجة بتترفع لأي مكان.",
+  qr_t:"قارئ ومولد QR", qr_d:"امسح كود أو أنشئ واحد",
+  compass_t:"بوصلة", compass_d:"اتجاه الشمال والدرجات",
+  level_t:"ميزان استواء", level_d:"ميل السطح بالدرجات",
+  ruler_t:"مسطرة رقمية", ruler_d:"قياس بالسنتيمتر بعد المعايرة",
+  angle_t:"قياس الزوايا والميل", angle_d:"زاوية وميل بالنسبة لمرجع",
+  distance_t:"تقدير المسافة", distance_d:"تقدير تقريبي مش قياس",
+  magnifier_t:"عدسة تكبير", magnifier_d:"تكبير الكاميرا مع إضاءة",
+  tones_t:"مولّد نغمات", tones_d:"نغمات يمين/يسار للاختبار",
+  noise_t:"قياس الضوضاء", noise_d:"مستوى الصوت بالديسيبل (تقديري)",
+  screen_t:"اختبار الشاشة", screen_d:"شوف لو فيه بكسلات ميتة",
+  speaker_t:"اختبار السماعات", speaker_d:"الصوت يمين/يسار/الاتنين",
+  mic_t:"اختبار المايك", mic_d:"بيسمع… اسمع",
+  speed_t:"سرعة الإنترنت", speed_d:"تنزيل ورفع وزمن الاستجابة",
+  device_t:"معلومات الجهاز", device_d:"المعالج والذاكرة والبطارية",
+  sensors_t:"الحسّاسات", sensors_d:"الحسّاسات المتاحة والقيم",
+  light_t:"حسّاس الضوء", light_d:"اللكس من حسّاس الضوء",
+  generate:"إنشاء", read:"قراءة", textOrLink:"اكتب نص أو لينك", create:"أنشئ الكود", download:"تحميل PNG",
+  camScan:"امسح بالكاميرا", fromImage:"من صورة", scanning:"وجّه الكاميرا ناحية الكود", result:"النتيجة",
+  openLink:"افتح اللينك", noCam:"تعذّر فتح الكاميرا", noCode:"مفيش كود في الصورة", copy:"نسخ", copied:"اتنسخ",
+  needPerm:"محتاج صلاحية", enable:"تشغيل", stop:"إيقاف", start:"ابدأ",
+  compassHint:"حرّك التليفون على شكل ٨ في الهوا لو القراءة مش ثابتة، وابعد عن المعادن.",
+  heading:"الاتجاه", noSensor:"الجهاز مش فيه الحسّاس ده",
+  levelHint:"حطّ التليفون على السطح. لو مش مسطح، حرّك لحد ما الفقاعة تبقى في النص.",
+  tilt:"الميل", flat:"مسطح", notFlat:"مش مسطح", zeroHere:"تصفير على السطح ده", zeroed:"اتصفّر المرجع",
+  rulerHint:"حطّ بطاقة بنكية أو بطاقة هوية على الشاشة وحرّك الشريط لحد ما عرض المستطيل يساوي 85.6 مم، وبعدها اسحب على الشاشة للقياس.",
+  cardWidth:"عرض البطاقة", calibrate:"معايرة", measure:"القياس", reset:"تصفير",
+  angleHint:"حطّ التليفون على السطح وادوس تصفير المرجع، وبعدين قيس الميل بالنسبة له.",
+  reference:"تصفير المرجع", currentAngle:"الزاوية",
+  distanceHint:"اختار ارتفاع الشيء اللي بتقيسه، وصوّب على قاعدته وبعدين على أعلاه.",
+  objectHeight:"ارتفاع الشيء", base:"قاعدة", top:"أعلى", distance:"المسافة",
+  person:"شخص 1.7م", ball:"كرة 22سم", door:"باب 2م", custom:"مخصص",
+  magnifierHint:"قرّب التليفون من السطح. التكبير بيستخدم كاميرا الجهاز.",
+  zoom:"تكبير", torch:"إضاءة", noTorch:"الجهاز مش فيه فلاش",
+  tonesHint:"استخدمه لاختبار السماعات أو نغمات بسيطة. خد بالك من سمعك.",
+  freq:"التردد (هرتز)", channel:"القناة", left:"يسار", right:"يمين", both:"الاتنين",
+  wave:"الموجة", play:"شغّل", volume:"مستوى الصوت",
+  noiseHint:"القياس تقديري وبمقارنة، مش مايك قياس. سيب التليفون ثابت لحظة.",
+  avg:"المتوسط", peak:"أعلى قراءة", now:"الآن",
+  screenHint:"دوس على الشاشة للون اللي بعده. اضغط مرتين للخروج.",
+  speakerHint:"دوس على كل زرار واسمعلك: الصوت لازم يطلع من الناحية المكتوبة بس.",
+  micHint:"اتكلم والعداد بيتحرك. لو شغّلت السماع هتسمع نفسك — استخدم هيدفون.",
+  monitor:"سماع",
+  speedHint:"الاختبار بيستهلك بيانات: حوالي 10 ميجا تنزيل و3 ميجا رفع. النتيجة بتتأثر بالواي فاي والشبكة وقت الاختبار.",
+  downloadMbps:"التنزيل", uploadMbps:"الرفع", latency:"زمن الاستجابة", testing:"بيختبر…", testFail:"الاختبار فشل — اتأكد من النت",
+  deviceInfo:"معلومات الجهاز", cores:"الأنوية", memory:"الذاكرة", battery:"البطارية", connection:"الاتصال",
+  screenSize:"الشاشة", dpr:"كثافة البكسل", platform:"النظام", ua:"متصفح", lang:"اللغة", tz:"التوقيت", online:"متصل", offline:"مفيش اتصال",
+  sensorsHint:"الحسّاسات المتاحة على الجهاز ده. لو المتصفح طلب صلاحية، وافق.",
+  notAvailable:"مش متاح على الجهاز ده", lux:"اللكس", dark:"مظلم جدًا", bright:"ضوء شمس مباشر",
+  lang:"English", foot:"من تطوير Stein Apps — المهندس حسام مجاهد", close:"إغلاق"
+ },
+ en:{
+  sub:"A smart toolbox — runs in the browser",
+  homeNote:"13 tools for measuring and testing, right in the browser. Tools that rely on phone sensors (compass, level, angles, distance) work on a phone; on a desktop they say the sensor is missing. No ads, no accounts, nothing uploaded.",
+  qr_t:"QR reader & generator", qr_d:"Scan a code or make one",
+  compass_t:"Compass", compass_d:"Heading and degrees",
+  level_t:"Spirit level", level_d:"Surface tilt in degrees",
+  ruler_t:"On-screen ruler", ruler_d:"Centimetres after calibration",
+  angle_t:"Angle meter", angle_d:"Angle and tilt from a reference",
+  distance_t:"Distance estimate", distance_d:"An estimate, not a measurement",
+  magnifier_t:"Magnifier", magnifier_d:"Camera zoom with light",
+  tones_t:"Tone generator", tones_d:"Left/right test tones",
+  noise_t:"Noise meter", noise_d:"Sound level in dB (estimated)",
+  screen_t:"Screen test", screen_d:"Check for dead pixels",
+  speaker_t:"Speaker test", speaker_d:"Left / right / both",
+  mic_t:"Microphone test", mic_d:"Listen to yourself",
+  speed_t:"Internet speed", speed_d:"Download, upload, latency",
+  device_t:"Device info", device_d:"CPU, memory, battery",
+  sensors_t:"Sensors", sensors_d:"Available sensors and values",
+  light_t:"Light sensor", light_d:"Lux from the light sensor",
+  generate:"Generate", read:"Read", textOrLink:"Type text or a link", create:"Create code", download:"Download PNG",
+  camScan:"Scan with camera", fromImage:"From an image", scanning:"Point the camera at the code", result:"Result",
+  openLink:"Open the link", noCam:"Could not open the camera", noCode:"No code found in that image", copy:"Copy", copied:"Copied",
+  needPerm:"Permission needed", enable:"Enable", stop:"Stop", start:"Start",
+  compassHint:"Wave the phone in a figure 8 if the reading drifts, and keep away from metal.",
+  heading:"Heading", noSensor:"This device has no such sensor",
+  levelHint:"Put the phone on the surface. If it is not level, move it until the bubble sits in the middle.",
+  tilt:"Tilt", flat:"Level", notFlat:"Not level", zeroHere:"Zero on this surface", zeroed:"Reference zeroed",
+  rulerHint:"Place a bank card on the screen and drag the slider until the rectangle matches the card's 85.6 mm width, then drag on the screen to measure.",
+  cardWidth:"Card width", calibrate:"Calibrate", measure:"Measurement", reset:"Reset",
+  angleHint:"Put the phone on the surface, tap zero reference, then measure tilt from it.",
+  reference:"Zero reference", currentAngle:"Angle",
+  distanceHint:"Pick the height of the object, aim at its base, then at its top.",
+  objectHeight:"Object height", base:"Base", top:"Top", distance:"Distance",
+  person:"Person 1.7 m", ball:"Ball 22 cm", door:"Door 2 m", custom:"Custom",
+  magnifierHint:"Move the phone close to the surface. Zoom uses the device camera.",
+  zoom:"Zoom", torch:"Light", noTorch:"No flash on this device",
+  tonesHint:"Use it to test speakers or play simple tones. Mind your hearing.",
+  freq:"Frequency (Hz)", channel:"Channel", left:"Left", right:"Right", both:"Both",
+  wave:"Wave", play:"Play", volume:"Volume",
+  noiseHint:"The reading is relative and estimated, not a calibrated meter. Hold the phone still.",
+  avg:"Average", peak:"Peak", now:"Now",
+  screenHint:"Tap to cycle colours. Double-tap to exit.",
+  speakerHint:"Tap each button and listen: sound must come only from the side named.",
+  micHint:"Talk and watch the meter. With monitoring on you hear yourself — use headphones.",
+  monitor:"Monitor",
+  speedHint:"The test uses data: about 10 MB down and 3 MB up. Results depend on your Wi-Fi and network at that moment.",
+  downloadMbps:"Download", uploadMbps:"Upload", latency:"Latency", testing:"Testing…", testFail:"Test failed — check your connection",
+  deviceInfo:"Device info", cores:"Cores", memory:"Memory", battery:"Battery", connection:"Connection",
+  screenSize:"Screen", dpr:"Pixel ratio", platform:"Platform", ua:"Browser", lang:"Language", tz:"Time zone", online:"online", offline:"offline",
+  sensorsHint:"The sensors this device exposes. If the browser asks for permission, allow it.",
+  notAvailable:"Not available on this device", lux:"lux", dark:"very dark", bright:"direct sunlight",
+  lang:"عربي", foot:"built by Stein Apps — Eng. Hossam Megahed", close:"Close"
+ }
+};
+let LANG = localStorage.getItem('stein_tools_lang') || 'ar';
+const t = k => (T[LANG][k] ?? k);
+let toastT;
+function toast(m){ const el=$('#toast'); el.textContent=m; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1900); }
+function esc(s){ return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+const TOOLS = ['qr','compass','level','ruler','angle','distance','magnifier','tones','noise','screen','speaker','mic','speed','device','sensors','light'];
+let activeTool = null, cleanups = [];
+
+function renderHome(){
+  $('#toolGrid').innerHTML = TOOLS.map(k=>`<button class="tile" data-tool="${k}">
+      <span class="ic">${IC[k]}</span><b>${t(k+'_t')}</b><span>${t(k+'_d')}</span></button>`).join('');
+  $('#homeNote').textContent = t('homeNote');
+  $('#appSub').textContent = t('sub');
+  $('#footTxt').textContent = t('foot');
+  $('#langBtn').textContent = t('lang');
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+  localStorage.setItem('stein_tools_lang', LANG);
+}
+function showScreen(id){
+  $$('.screen').forEach(s=>s.classList.toggle('active', s.id === 'screen-' + id));
+  window.scrollTo({top:0});
+}
+function openTool(key){
+  runCleanup();
+  activeTool = key;
+  $('#toolTitle').textContent = t(key+'_t');
+  $('#toolBody').innerHTML = '';
+  showScreen('tool');
+  TOOL_IMPL[key]?.();
+}
+function closeTool(){
+  runCleanup(); activeTool = null; showScreen('home'); $('#toolBody').innerHTML = '';
+}
+function onCleanup(fn){ cleanups.push(fn); }
+function runCleanup(){ cleanups.forEach(f=>{ try{ f(); }catch(e){} }); cleanups = []; }
+
+/* ================= QR ================= */
+function utf8bytes(s){ return [...new TextEncoder().encode(s)].map(b=>String.fromCharCode(b)).join(''); }
+function drawQR(canvas, text, size=320){
+  const qr = qrcode(0, 'M');
+  qr.addData(utf8bytes(text), 'Byte');
+  qr.make();
+  const n = qr.getModuleCount(), quiet = 4, total = n + quiet*2;
+  const scale = Math.max(2, Math.floor(size / total));
+  canvas.width = canvas.height = total * scale;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = '#000';
+  for (let r=0;r<n;r++) for (let c=0;c<n;c++)
+    if (qr.isDark(r,c)) ctx.fillRect((c+quiet)*scale, (r+quiet)*scale, scale, scale);
+  return canvas;
+}
+const TOOL_IMPL = {};
+TOOL_IMPL.qr = () => {
+  const body = $('#toolBody');
+  body.innerHTML = `
+    <div class="chiprow" id="qrTabs">
+      <button class="chip" data-q="gen" aria-pressed="true">${t('generate')}</button>
+      <button class="chip" data-q="read" aria-pressed="false">${t('read')}</button>
+    </div>
+    <div class="card" id="qrGen">
+      <label class="f"><span>${t('textOrLink')}</span><textarea class="inp" id="qrText" placeholder="https://hossam-megahed.github.io/eng-h-apps/">https://hossam-megahed.github.io/eng-h-apps/</textarea></label>
+      <button class="btn wide" id="qrMake">${t('create')}</button>
+      <div style="display:grid;place-items:center;margin-top:12px"><canvas id="qrCanvas" style="max-width:300px;border-radius:12px"></canvas></div>
+      <div class="row2" style="margin-top:12px"><button class="btn ghost" id="qrDownload">${t('download')}</button><button class="btn ghost" id="qrCopy">${t('copy')}</button></div>
+    </div>
+    <div class="card" id="qrRead" hidden>
+      <div class="row2"><button class="btn" id="qrCam">${t('camScan')}</button><button class="btn ghost" id="qrImg">${t('fromImage')}</button></div>
+      <div style="margin-top:12px;position:relative"><video id="qrVideo" playsinline muted style="width:100%;max-height:340px;object-fit:cover;border-radius:14px;display:none"></video></div>
+      <div class="note" id="qrHint">${t('scanning')}</div>
+      <div class="kv" style="margin-top:8px"><span>${t('result')}</span><b id="qrResult" style="word-break:break-all;direction:ltr">—</b></div>
+      <div id="qrActions"></div>
+    </div>`;
+  drawQR($('#qrCanvas'), $('#qrText').value);
+  $('#qrMake').onclick = ()=>{ try { drawQR($('#qrCanvas'), $('#qrText').value || ' '); } catch(e){ toast('QR: ' + e.message); } };
+  $('#qrDownload').onclick = ()=>{
+    const a = document.createElement('a');
+    a.href = $('#qrCanvas').toDataURL('image/png'); a.download = 'stein-qr.png'; a.click();
+  };
+  $('#qrCopy').onclick = async ()=>{ try { await navigator.clipboard.writeText($('#qrText').value); toast(t('copied')); } catch(e){} };
+  $('#qrTabs').onclick = e=>{
+    const b = e.target.closest('[data-q]'); if (!b) return;
+    $$('#qrTabs .chip').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+    const gen = b.dataset.q === 'gen';
+    $('#qrGen').hidden = !gen; $('#qrRead').hidden = gen;
+    if (gen) stopQRCam();
+  };
+  let stream = null, raf = null, detector = null;
+  async function stopQRCam(){
+    if (raf) cancelAnimationFrame(raf), raf = null;
+    if (stream){ stream.getTracks().forEach(tr=>tr.stop()); stream = null; }
+    const v = $('#qrVideo'); if (v) v.style.display = 'none';
+  }
+  onCleanup(stopQRCam);
+  function showResult(txt){
+    $('#qrResult').textContent = txt;
+    $('#qrActions').innerHTML = /^https?:\/\//i.test(txt)
+      ? `<a class="btn sm" href="${esc(txt)}" target="_blank" rel="noopener" style="margin-top:10px">${t('openLink')}</a>` : '';
+  }
+  function scanFrame(){
+    const v = $('#qrVideo'), cv = document.createElement('canvas');
+    const tick = async ()=>{
+      if (!stream) return;
+      if (v.readyState === v.HAVE_ENOUGH_DATA){
+        if (detector){
+          try {
+            const codes = await detector.detect(v);
+            if (codes && codes.length){ showResult(codes[0].rawValue); stopQRCam(); return; }
+          } catch(e){}
+        } else {
+          cv.width = v.videoWidth; cv.height = v.videoHeight;
+          const ctx = cv.getContext('2d', {willReadFrequently:true});
+          ctx.drawImage(v, 0, 0);
+          const img = ctx.getImageData(0, 0, cv.width, cv.height);
+          const res = window.jsQR ? jsQR(img.data, img.width, img.height, {inversionAttempts:'dontInvert'}) : null;
+          if (res && res.data){ showResult(res.data); stopQRCam(); return; }
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    tick();
+  }
+  $('#qrCam').onclick = async ()=>{
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}});
+      const v = $('#qrVideo'); v.srcObject = stream; v.style.display = 'block'; await v.play();
+      if ('BarcodeDetector' in window){ try { detector = new BarcodeDetector({formats:['qr_code']}); } catch(e){ detector = null; } }
+      scanFrame();
+    } catch(e){ toast(t('noCam')); }
+  };
+  $('#qrImg').onclick = ()=>{
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+    inp.onchange = async ()=>{
+      const f = inp.files?.[0]; if (!f) return;
+      const img = new Image();
+      img.onload = ()=>{
+        const cv = document.createElement('canvas');
+        cv.width = img.width; cv.height = img.height;
+        const ctx = cv.getContext('2d'); ctx.drawImage(img,0,0);
+        const d = ctx.getImageData(0,0,cv.width,cv.height);
+        const res = window.jsQR ? jsQR(d.data, d.width, d.height) : null;
+        if (res && res.data) showResult(res.data); else toast(t('noCode'));
+      };
+      img.src = URL.createObjectURL(f);
+    };
+    inp.click();
+  };
+};
+
+/* ================= COMPASS ================= */
+TOOL_IMPL.compass = () => {
+  const body = $('#toolBody');
+  body.innerHTML = `
+    <div class="card">
+      <div class="dial"><div class="needle" id="needle"></div>
+        <span class="lbl n">N</span><span class="lbl e">E</span><span class="lbl s">S</span><span class="lbl w">W</span></div>
+      <div class="big" id="headVal">—</div>
+      <div style="text-align:center" class="muted" id="cardinal"></div>
+      <div class="row2" style="margin-top:12px"><button class="btn" id="startBtn">${t('enable')}</button><button class="btn ghost" id="stopBtn">${t('stop')}</button></div>
+      <div class="note">${t('compassHint')}</div>
+    </div>`;
+  const card = (h) => {
+    const names = LANG==='ar' ? ['شمال','شمال شرق','شرق','جنوب شرق','جنوب','جنوب غرب','غرب','شمال غرب'] : ['N','NE','E','SE','S','SW','W','NW'];
+    return names[Math.round(((h % 360) / 45)) % 8];
+  };
+  let handler = null;
+  const onOrient = e => {
+    let h = e.webkitCompassHeading;
+    if (h == null && e.alpha != null) h = (360 - e.alpha) % 360;
+    if (h == null || isNaN(h)){ $('#headVal').textContent = t('noSensor'); return; }
+    h = Math.round(h);
+    $('#headVal').textContent = h + '°';
+    $('#cardinal').textContent = card(h);
+    $('#needle').style.transform = `rotate(${-h}deg)`;
+  };
+  async function start(){
+    try {
+      if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function'){
+        const p = await DeviceOrientationEvent.requestPermission();
+        if (p !== 'granted') return toast(t('needPerm'));
+      }
+      handler = onOrient;
+      window.addEventListener('deviceorientationabsolute', handler, true);
+      window.addEventListener('deviceorientation', handler, true);
+      toast(LANG==='ar'?'البوصلة شغالة':'Compass on');
+    } catch(e){ toast(t('noSensor')); }
+  }
+  $('#startBtn').onclick = start;
+  $('#stopBtn').onclick = ()=>{ if (handler){ window.removeEventListener('deviceorientationabsolute', handler, true); window.removeEventListener('deviceorientation', handler, true); handler = null; } };
+  onCleanup(()=>{ if (handler){ window.removeEventListener('deviceorientationabsolute', handler, true); window.removeEventListener('deviceorientation', handler, true); } });
+};
+
+/* ================= LEVEL ================= */
+TOOL_IMPL.level = () => {
+  const body = $('#toolBody');
+  body.innerHTML = `
+    <div class="card">
+      <div class="bubble"><div class="ring"></div><div class="dot" id="bub"></div></div>
+      <div class="row2"><div class="kv"><span>X</span><b id="lx">0.0°</b></div><div class="kv"><span>Y</span><b id="ly">0.0°</b></div></div>
+      <div class="big" id="lstate" style="font-size:1.2rem;margin-top:6px">—</div>
+      <div class="row2" style="margin-top:12px"><button class="btn" id="zeroBtn">${t('zeroHere')}</button><button class="btn ghost" id="startBtn">${t('enable')}</button></div>
+      <div class="note">${t('levelHint')}</div>
+    </div>`;
+  let zx = 0, zy = 0, running = false;
+  const onMotion = e => {
+    const g = e.accelerationIncludingGravity;
+    if (!g) return;
+    const x = Math.atan2(g.x || 0, g.z || 1) * 180 / Math.PI - zx;
+    const y = Math.atan2(g.y || 0, g.z || 1) * 180 / Math.PI - zy;
+    $('#lx').textContent = x.toFixed(1) + '°';
+    $('#ly').textContent = y.toFixed(1) + '°';
+    const max = 25;
+    const px = Math.max(-1, Math.min(1, x / max)) * 38;
+    const py = Math.max(-1, Math.min(1, y / max)) * 38;
+    const dot = $('#bub');
+    dot.style.left = (50 + px) + '%'; dot.style.top = (50 + py) + '%';
+    const flat = Math.abs(x) < 1.2 && Math.abs(y) < 1.2;
+    dot.classList.toggle('ok', flat);
+    $('#lstate').textContent = flat ? t('flat') : t('notFlat');
+    $('#lstate').style.color = flat ? 'var(--ok)' : 'var(--warn)';
+  };
+  async function start(){
+    try {
+      if (window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === 'function'){
+        const p = await DeviceMotionEvent.requestPermission();
+        if (p !== 'granted') return toast(t('needPerm'));
+      }
+      window.addEventListener('devicemotion', onMotion, true);
+      running = true; toast(LANG==='ar'?'الميزان شغال':'Level on');
+    } catch(e){ toast(t('noSensor')); }
+  }
+  $('#startBtn').onclick = start;
+  $('#zeroBtn').onclick = ()=>{ zx = parseFloat($('#lx').textContent) || 0; zy = parseFloat($('#ly').textContent) || 0; toast(t('zeroed')); };
+  onCleanup(()=>{ if (running) window.removeEventListener('devicemotion', onMotion, true); });
+};
+
+/* ================= RULER ================= */
+TOOL_IMPL.ruler = () => {
+  const body = $('#toolBody');
+  body.innerHTML = `
+    <div class="card">
+      <div class="note" style="margin-top:0">${t('rulerHint')}</div>
+      <label class="f" style="margin-top:10px"><span>${t('cardWidth')} — <b id="ppmm">—</b></span>
+        <input class="inp" type="range" id="calib" min="2" max="14" step="0.05" value="6.2"></label>
+      <div class="rulerbox" id="rbox"><canvas id="rulerCanvas"></canvas></div>
+      <div class="row2" style="margin-top:10px">
+        <div class="kv"><span>${t('measure')}</span><b id="rval">0.0 cm</b></div>
+        <button class="btn ghost sm" id="rreset">${t('reset')}</button>
+      </div>
+    </div>`;
+  const cv = $('#rulerCanvas'), ctx = cv.getContext('2d');
+  let ppmm = parseFloat(localStorage.getItem('stein_ruler_ppmm') || '6.2');
+  let a = null, b = null, dragging = false;
+  $('#calib').value = ppmm;
+  function resize(){
+    const rect = $('#rbox').getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    cv.width = rect.width * dpr; cv.height = 170 * dpr;
+    cv.style.height = '170px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    draw();
+  }
+  function draw(){
+    const w = cv.width / (window.devicePixelRatio||1), h = 170;
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle = '#0A1526'; ctx.fillRect(0,0,w,h);
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.fillStyle = 'rgba(255,255,255,.75)';
+    ctx.font = '10px system-ui'; ctx.textAlign = 'center';
+    const step = ppmm;
+    for (let mm = 0; mm * step < w; mm++){
+      const x = mm * step;
+      const big = mm % 10 === 0, mid = mm % 5 === 0;
+      ctx.beginPath();
+      ctx.moveTo(x, h); ctx.lineTo(x, h - (big ? 34 : mid ? 22 : 12));
+      ctx.lineWidth = big ? 1.4 : 1; ctx.stroke();
+      if (big && mm > 0) ctx.fillText(String(mm / 10), x, h - 40);
+    }
+    /* card calibration rectangle (85.6mm) */
+    const cardW = 85.6 * step;
+    ctx.strokeStyle = 'rgba(0,217,255,.75)'; ctx.lineWidth = 2;
+    ctx.strokeRect(10, 12, cardW, 54 * 0.6 + 20);
+    ctx.fillStyle = 'rgba(0,217,255,.85)'; ctx.textAlign = 'start';
+    ctx.fillText('85.6 mm', 12, 8);
+    /* measurement */
+    if (a != null && b != null){
+      ctx.strokeStyle = '#2E6BFF'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(a, 0); ctx.lineTo(a, h); ctx.stroke();
+      ctx.strokeStyle = '#8B5CF6';
+      ctx.beginPath(); ctx.moveTo(b, 0); ctx.lineTo(b, h); ctx.stroke();
+      const cm = Math.abs(b - a) / step / 10;
+      $('#rval').textContent = cm.toFixed(1) + ' cm';
+    } else $('#rval').textContent = '0.0 cm';
+  }
+  function pos(e){
+    const r = cv.getBoundingClientRect();
+    const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    return Math.max(0, Math.min(r.width, x));
+  }
+  cv.addEventListener('pointerdown', e=>{ dragging = true; a = pos(e); b = pos(e); draw(); });
+  cv.addEventListener('pointermove', e=>{ if (!dragging) return; b = pos(e); draw(); });
+  cv.addEventListener('pointerup', ()=>{ dragging = false; });
+  $('#calib').addEventListener('input', e=>{
+    ppmm = parseFloat(e.target.value);
+    localStorage.setItem('stein_ruler_ppmm', String(ppmm));
+    $('#ppmm').textContent = ppmm.toFixed(2) + ' px/mm';
+    draw();
+  });
+  $('#rreset').onclick = ()=>{ a = b = null; draw(); };
+  window.addEventListener('resize', resize);
+  onCleanup(()=> window.removeEventListener('resize', resize));
+  $('#ppmm').textContent = ppmm.toFixed(2) + ' px/mm';
+  resize();
+};
+
+/* ================= ANGLE ================= */
+TOOL_IMPL.angle = () => {
+  const body = $('#toolBody');
+  body.innerHTML = `
+    <div class="card">
+      <div class="big" id="angVal">—</div>
+      <div class="kv"><span>${t('tilt')}</span><b id="tiltVal">—</b></div>
+      <div class="row2" style="margin-top:12px"><button class="btn" id="zeroBtn">${t('reference')}</button><button class="btn ghost" id="startBtn">${t('enable')}</button></div>
+      <div class="note">${t('angleHint')}</div>
+    </div>`;
+  let ref = null, cur = null;
+  const onOrient = e => {
+    if (e.beta == null) return;
+    cur = e.beta;
+    if (ref == null) ref = e.beta;
+    const rel = cur - ref;
+    $('#angVal').textContent = rel.toFixed(1) + '°';
+    $('#tiltVal').textContent = cur.toFixed(1) + '°';
+  };
+  async function start(){
+    try {
+      if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function'){
+        const p = await DeviceOrientationEvent.requestPermission();
+        if (p !== 'granted') return toast(t('needPerm'));
+      }
+      window.addEventListener('deviceorientation', onOrient, true);
+    } catch(e){ toast(t('noSensor')); }
+  }
+  $('#startBtn').onclick = start;
+  $('#zeroBtn').onclick = ()=>{ ref = cur; toast(t('zeroed')); };
+  onCleanup(()=> window.removeEventListener('deviceorientation', onOrient, true));
+};
+
+/* ================= DISTANCE ================= */
+TOOL_IMPL.distance = () => {
+  const body = $('#toolBody');
+  body.innerHTML = `
+    <div class="card">
+      <div class="note" style="margin-top:0">${t('distanceHint')}</div>
+      <label class="f" style="margin-top:10px"><span>${t('objectHeight')}</span>
+        <select class="inp" id="objH">
+          <option value="1.7">${t('person')}</option>
+          <option value="0.22">${t('ball')}</option>
+          <option value="2">${t('door')}</option>
+          <option value="custom">${t('custom')}</option>
+        </select></label>
+      <label class="f" id="customWrap" hidden><span>m</span><input class="inp" id="customH" type="number" step="0.01" value="1"></label>
+      <div class="row2"><button class="btn" id="baseBtn">${t('base')}</button><button class="btn" id="topBtn">${t('top')}</button></div>
+      <div class="kv" style="margin-top:12px"><span>${t('base')}</span><b id="baseVal">—</b></div>
+      <div class="kv"><span>${t('top')}</span><b id="topVal">—</b></div>
+      <div class="kv"><span>${t('distance')}</span><b id="distVal" style="font-size:1.1rem;color:var(--cyan)">—</b></div>
+      <div class="row2" style="margin-top:10px"><button class="btn ghost sm" id="startBtn">${t('enable')}</button><button class="btn ghost sm" id="resetBtn">${t('reset')}</button></div>
+    </div>`;
+  let pitch = null, base = null, top = null;
+  const onOrient = e => { if (e.beta != null) pitch = e.beta; };
+  async function start(){
+    try {
+      if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function'){
+        const p = await DeviceOrientationEvent.requestPermission();
+        if (p !== 'granted') return toast(t('needPerm'));
+      }
+      window.addEventListener('deviceorientation', onOrient, true);
+      toast(LANG==='ar'?'صوّب على القاعدة الأول':'Aim at the base first');
+    } catch(e){ toast(t('noSensor')); }
+  }
+  const height = () => {
+    const v = $('#objH').value;
+    return v === 'custom' ? (parseFloat($('#customH').value) || 0) : parseFloat(v);
+  };
+  $('#objH').onchange = ()=>{ $('#customWrap').hidden = $('#objH').value !== 'custom'; };
+  $('#startBtn').onclick = start;
+  $('#baseBtn').onclick = ()=>{ if (pitch == null) return toast(t('noSensor')); base = pitch; $('#baseVal').textContent = base.toFixed(1) + '°'; calc(); };
+  $('#topBtn').onclick = ()=>{ if (pitch == null) return toast(t('noSensor')); top = pitch; $('#topVal').textContent = top.toFixed(1) + '°'; calc(); };
+  $('#resetBtn').onclick = ()=>{ base = top = null; $('#baseVal').textContent = '—'; $('#topVal').textContent = '—'; $('#distVal').textContent = '—'; };
+  function calc(){
+    if (base == null || top == null) return;
+    const d = Math.abs(top - base);
+    if (d < 0.3) return $('#distVal').textContent = '—';
+    const dist = height() / Math.tan(d * Math.PI / 180);
+    $('#distVal').textContent = (dist > 0 && isFinite(dist)) ? dist.toFixed(2) + ' m' : '—';
+  }
+  onCleanup(()=> window.removeEventListener('deviceorientation', onOrient, true));
+};
+
+/* ================= MAGNIFIER ================= */
+TOOL_IMPL.magnifier = () => {
+  const body = $('#toolBody');
+  body.innerHTML = `
+    <div class="card">
+      <video id="magVideo" playsinline muted></video>
+      <label class="f" style="margin-top:10px"><span>${t('zoom')}</span><input class="inp" type="range" id="zoom" min="1" max="6" step="0.1" value="2"></label>
+      <div class="row2"><button class="btn" id="camBtn">${t('enable')}</button><button class="btn ghost" id="torchBtn">${t('torch')}</button></div>
+      <div class="note">${t('magnifierHint')}</div>
+    </div>`;
+  let stream = null, track = null;
+  async function start(){
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}, width:{ideal:1920}}});
+      const v = $('#magVideo'); v.srcObject = stream; await v.play();
+      track = stream.getVideoTracks()[0];
+      const caps = track.getCapabilities ? track.getCapabilities() : {};
+      if (!caps.torch) toast(t('noTorch'));
+      if (caps.zoom){
+        const z = $('#zoom');
+        z.min = caps.zoom.min; z.max = Math.min(caps.zoom.max, 8); z.value = caps.zoom.min;
+      }
+    } catch(e){ toast(t('noCam')); }
+  }
+  $('#camBtn').onclick = start;
+  $('#zoom').oninput = e=>{
+    const v = $('#magVideo');
+    v.style.transform = `scale(${e.target.value})`;
+    v.style.transformOrigin = 'center center';
+    try { if (track?.getCapabilities?.().zoom) track.applyConstraints({advanced:[{zoom: parseFloat(e.target.value)}]}); } catch(_){}
+  };
+  $('#torchBtn').onclick = async ()=>{
+    try {
+      if (!track) return;
+      const on = !track.__torchOn;
+      await track.applyConstraints({advanced:[{torch: on}]});
+      track.__torchOn = on;
+    } catch(e){ toast(t('noTorch')); }
+  };
+  onCleanup(()=>{ if (stream) stream.getTracks().forEach(tr=>tr.stop()); });
+};
+
+/* ================= TONES ================= */
+TOOL_IMPL.tones = () => {
+  const body = $('#toolBody');
+  body.innerHTML = `
+    <div class="card">
+      <label class="f"><span>${t('freq')}</span><input class="inp" type="range" id="freq" min="40" max="12000" step="1" value="440"><b id="freqVal" style="display:block;margin-top:4px;direction:ltr">440 Hz</b></label>
+      <div class="chiprow" id="chan">
+        <button class="chip" data-c="left" aria-pressed="false">${t('left')}</button>
+        <button class="chip" data-c="both" aria-pressed="true">${t('both')}</button>
+        <button class="chip" data-c="right" aria-pressed="false">${t('right')}</button>
+      </div>
+      <div class="chiprow" id="waveSel">
+        <button class="chip" data-w="sine" aria-pressed="true">sine</button>
+        <button class="chip" data-w="square" aria-pressed="false">square</button>
+        <button class="chip" data-w="triangle" aria-pressed="false">triangle</button>
+        <button class="chip" data-w="sawtooth" aria-pressed="false">saw</button>
+      </div>
+      <label class="f"><span>${t('volume')}</span><input class="inp" type="range" id="vol" min="0" max="1" step="0.02" value="0.35"></label>
+      <button class="btn wide" id="playBtn">${t('play')}</button>
+      <div class="note">${t('tonesHint')}</div>
+    </div>`;
+  let ac = null, osc = null, gain = null, pan = null, playing = false;
+  let ch = 'both', wave = 'sine';
+  function build(){
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    osc = ac.createOscillator(); gain = ac.createGain(); pan = ac.createStereoPanner();
+    osc.type = wave; osc.frequency.value = parseFloat($('#freq').value);
+    gain.gain.value = parseFloat($('#vol').value);
+    pan.pan.value = ch === 'left' ? -1 : ch === 'right' ? 1 : 0;
+    osc.connect(gain); gain.connect(pan); pan.connect(ac.destination);
+    osc.start(); playing = true;
+    $('#playBtn').textContent = t('stop');
+  }
+  function stop(){
+    if (osc){ try { osc.stop(); } catch(e){} osc.disconnect(); }
+    osc = null; playing = false; $('#playBtn').textContent = t('play');
+  }
+  $('#playBtn').onclick = ()=>{ playing ? stop() : build(); };
+  $('#freq').oninput = e=>{ $('#freqVal').textContent = e.target.value + ' Hz'; if (osc) osc.frequency.value = parseFloat(e.target.value); };
+  $('#vol').oninput = e=>{ if (gain) gain.gain.value = parseFloat(e.target.value); };
+  $('#chan').onclick = e=>{
+    const b = e.target.closest('[data-c]'); if (!b) return;
+    ch = b.dataset.c;
+    $$('#chan .chip').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+    if (pan) pan.pan.value = ch === 'left' ? -1 : ch === 'right' ? 1 : 0;
+  };
+  $('#waveSel').onclick = e=>{
+    const b = e.target.closest('[data-w]'); if (!b) return;
+    wave = b.dataset.w;
+    $$('#waveSel .chip').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+    if (osc) osc.type = wave;
+  };
+  onCleanup(stop);
+};
+
+/* ================= NOISE ================= */
+TOOL_IMPL.noise = () => {
+  const body = $('#toolBody');
+  body.innerHTML = `
+    <div class="card">
+      <div class="big" id="dbVal">—</div>
+      <div class="bar"><i id="dbBar"></i></div>
+      <div class="row2"><div class="kv"><span>${t('avg')}</span><b id="dbAvg">—</b></div><div class="kv"><span>${t('peak')}</span><b id="dbPeak">—</b></div></div>
+      <div class="row2" style="margin-top:10px"><button class="btn" id="startBtn">${t('enable')}</button><button class="btn ghost" id="stopBtn">${t('stop')}</button></div>
+      <div class="note">${t('noiseHint')}</div>
+    </div>`;
+  let stream = null, ac = null, an = null, raf = null, sum = 0, n = 0, peak = 0;
+  async function start(){
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}});
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      const src = ac.createMediaStreamSource(stream);
+      an = ac.createAnalyser(); an.fftSize = 2048; src.connect(an);
+      const buf = new Float32Array(an.fftSize);
+      const loop = ()=>{
+        an.getFloatTimeDomainData(buf);
+        let rms = 0;
+        for (let i=0;i<buf.length;i++) rms += buf[i]*buf[i];
+        rms = Math.sqrt(rms / buf.length);
+        const db = Math.max(0, Math.min(120, 20 * Math.log10(rms || 1e-8) + 100));
+        $('#dbVal').textContent = db.toFixed(0) + ' dB';
+        $('#dbBar').style.width = Math.min(100, db) + '%';
+        sum += db; n++; peak = Math.max(peak, db);
+        $('#dbAvg').textContent = (sum/n).toFixed(0) + ' dB';
+        $('#dbPeak').textContent = peak.toFixed(0) + ' dB';
+        raf = requestAnimationFrame(loop);
+      };
+      loop();
+    } catch(e){ toast(t('needPerm')); }
+  }
+  function stop(){
+    if (raf) cancelAnimationFrame(raf), raf = null;
+    if (stream){ stream.getTracks().forEach(t=>t.stop()); stream = null; }
+    if (ac){ try { ac.close(); } catch(e){} ac = null; }
+  }
+  $('#startBtn').onclick = start;
+  $('#stopBtn').onclick = stop;
+  onCleanup(stop);
+};
+
+/* ================= SCREEN TEST ================= */
+TOOL_IMPL.screen = () => {
+  const body = $('#toolBody');
+  body.innerHTML = `<div class="card"><div class="note" style="margin-top:0">${t('screenHint')}</div>
+    <button class="btn wide" id="startTest" style="margin-top:10px">${t('start')}</button></div>`;
+  const colors = ['#ffffff','#000000','#ff0000','#00ff00','#0000ff','#808080','#ff00ff','#00ffff','#ffff00'];
+  let i = 0, el = null;
+  $('#startTest').onclick = ()=>{
+    i = 0; el = $('#screenTest'); el.classList.add('on');
+    const lbl = $('#stLabel');
+    const paint = ()=>{
+      el.style.background = colors[i % colors.length];
+      lbl.textContent = colors[i % colors.length];
+      lbl.style.color = (i % colors.length === 0 || i % colors.length === 7 || i % colors.length === 3 || i % colors.length === 8) ? '#000' : '#fff';
+      el.querySelector('.hint').textContent = t('screenHint');
+    };
+    paint();
+    el.onclick = ()=>{ i++; paint(); };
+    el.ondblclick = ()=>{ el.classList.remove('on'); el.onclick = null; el.ondblclick = null; };
+  };
+  onCleanup(()=>{ $('#screenTest')?.classList.remove('on'); });
+};
+
+/* ================= SPEAKER TEST ================= */
+TOOL_IMPL.speaker = () => {
+  const body = $('#toolBody');
+  body.innerHTML = `
+    <div class="card">
+      <div class="row2"><button class="btn" id="leftBtn">${t('left')}</button><button class="btn" id="rightBtn">${t('right')}</button></div>
+      <button class="btn ghost wide" id="bothBtn" style="margin-top:10px">${t('both')}</button>
+      <div class="note">${t('speakerHint')}</div>
+    </div>`;
+  let ac = null;
+  function beep(side){
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain(), p = ac.createStereoPanner();
+    o.type = 'sine'; o.frequency.value = 660;
+    p.pan.value = side === 'left' ? -1 : side === 'right' ? 1 : 0;
+    g.gain.setValueAtTime(0, ac.currentTime);
+    g.gain.linearRampToValueAtTime(0.25, ac.currentTime + 0.05);
+    g.gain.linearRampToValueAtTime(0, ac.currentTime + 1.1);
+    o.connect(g); g.connect(p); p.connect(ac.destination);
+    o.start(); o.stop(ac.currentTime + 1.2);
+  }
+  $('#leftBtn').onclick = ()=> beep('left');
+  $('#rightBtn').onclick = ()=> beep('right');
+  $('#bothBtn').onclick = ()=> beep('both');
+  onCleanup(()=>{ if (ac) try { ac.close(); } catch(e){} });
+};
+
+/* ================= MIC TEST ================= */
+TOOL_IMPL.mic = () => {
+  const body = $('#toolBody');
+  body.innerHTML = `
+    <div class="card">
+      <div class="bar"><i id="micBar"></i></div>
+      <div class="kv"><span>${t('now')}</span><b id="micDb">—</b></div>
+      <div class="chiprow" style="margin-top:10px"><button class="chip" id="monChip" aria-pressed="false">${t('monitor')}</button></div>
+      <div class="row2"><button class="btn" id="startBtn">${t('enable')}</button><button class="btn ghost" id="stopBtn">${t('stop')}</button></div>
+      <div class="note">${t('micHint')}</div>
+    </div>`;
+  let stream = null, ac = null, raf = null, monitor = false, monGain = null;
+  async function start(){
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      const src = ac.createMediaStreamSource(stream);
+      const an = ac.createAnalyser(); an.fftSize = 1024; src.connect(an);
+      monGain = ac.createGain(); monGain.gain.value = 0;
+      src.connect(monGain); monGain.connect(ac.destination);
+      const buf = new Float32Array(an.fftSize);
+      const loop = ()=>{
+        an.getFloatTimeDomainData(buf);
+        let rms = 0; for (let i=0;i<buf.length;i++) rms += buf[i]*buf[i];
+        rms = Math.sqrt(rms/buf.length);
+        const db = Math.max(0, Math.min(120, 20*Math.log10(rms||1e-8) + 100));
+        $('#micBar').style.width = Math.min(100, db) + '%';
+        $('#micDb').textContent = db.toFixed(0) + ' dB';
+        raf = requestAnimationFrame(loop);
+      };
+      loop();
+    } catch(e){ toast(t('needPerm')); }
+  }
+  function stop(){
+    if (raf) cancelAnimationFrame(raf), raf = null;
+    if (stream){ stream.getTracks().forEach(t=>t.stop()); stream = null; }
+    if (ac){ try { ac.close(); } catch(e){} ac = null; }
+  }
+  $('#monChip').onclick = ()=>{
+    monitor = !monitor;
+    $('#monChip').setAttribute('aria-pressed', String(monitor));
+    if (monGain) monGain.gain.value = monitor ? 0.9 : 0;
+    if (monitor) toast(LANG==='ar'?'خد بالك من الرجع — استخدم هيدفون':'Use headphones to avoid feedback');
+  };
+  $('#startBtn').onclick = start;
+  $('#stopBtn').onclick = stop;
+  onCleanup(stop);
+};
+
+/* ================= SPEED TEST ================= */
+TOOL_IMPL.speed = () => {
+  const body = $('#toolBody');
+  body.innerHTML = `
+    <div class="card">
+      <div class="kv"><span>${t('downloadMbps')}</span><b id="dlVal">—</b></div>
+      <div class="kv"><span>${t('uploadMbps')}</span><b id="ulVal">—</b></div>
+      <div class="kv"><span>${t('latency')}</span><b id="latVal">—</b></div>
+      <button class="btn wide" id="goBtn" style="margin-top:12px">${t('start')}</button>
+      <div class="note">${t('speedHint')}</div>
+    </div>`;
+  const dl = async (bytes) => {
+    const t0 = performance.now();
+    const r = await fetch('https://speed.cloudflare.com/__down?bytes=' + bytes, {cache:'no-store'});
+    const blob = await r.blob();
+    const dt = (performance.now() - t0) / 1000;
+    return {mbps: (blob.size * 8) / dt / 1e6, dt};
+  };
+  $('#goBtn').onclick = async ()=>{
+    const btn = $('#goBtn'); btn.disabled = true; btn.textContent = t('testing');
+    $('#dlVal').textContent = $('#ulVal').textContent = $('#latVal').textContent = '…';
+    try {
+      /* latency: 3 small requests */
+      let lat = [];
+      for (let i=0;i<3;i++){
+        const t0 = performance.now();
+        await fetch('https://speed.cloudflare.com/__down?bytes=1', {cache:'no-store'});
+        lat.push(performance.now() - t0);
+      }
+      $('#latVal').textContent = Math.round(lat.reduce((a,b)=>a+b,0)/lat.length) + ' ms';
+      /* download ~10MB */
+      const d = await dl(10000000);
+      $('#dlVal').textContent = d.mbps.toFixed(1) + ' Mbps';
+      /* upload ~3MB */
+      const payload = new Uint8Array(3000000);
+      const t0 = performance.now();
+      await fetch('https://speed.cloudflare.com/__up', {method:'POST', body: payload, cache:'no-store'});
+      const dt = (performance.now() - t0) / 1000;
+      $('#ulVal').textContent = ((payload.length * 8) / dt / 1e6).toFixed(1) + ' Mbps';
+    } catch(e){
+      toast(t('testFail'));
+    }
+    btn.disabled = false; btn.textContent = t('start');
+  };
+};
+
+/* ================= DEVICE INFO ================= */
+TOOL_IMPL.device = async () => {
+  const body = $('#toolBody');
+  const rows = [];
+  const add = (k,v)=> rows.push(`<div class="kv"><span>${k}</span><b>${esc(v ?? '—')}</b></div>`);
+  add(t('screenSize'), `${screen.width}×${screen.height}`);
+  add(t('dpr'), window.devicePixelRatio || 1);
+  add(t('cores'), navigator.hardwareConcurrency || '—');
+  add(t('memory'), navigator.deviceMemory ? navigator.deviceMemory + ' GB' : '—');
+  add(t('platform'), navigator.platform || '—');
+  add(t('lang'), navigator.language);
+  add(t('tz'), Intl.DateTimeFormat().resolvedOptions().timeZone);
+  add(t('online'), navigator.onLine ? t('online') : t('offline'));
+  const c = navigator.connection;
+  add(t('connection'), c ? `${c.effectiveType || '—'} · ${c.downlink ? c.downlink + ' Mbps' : '—'}` : '—');
+  add(t('ua'), navigator.userAgent);
+  body.innerHTML = `<div class="card"><h2>${t('deviceInfo')}</h2>${rows.join('')}<div class="kv" id="battRow" hidden><span>${t('battery')}</span><b id="battVal">—</b></div></div>`;
+  try {
+    if (navigator.getBattery){
+      const b = await navigator.getBattery();
+      $('#battRow').hidden = false;
+      const upd = ()=>{ $('#battVal').textContent = Math.round(b.level*100) + '%' + (b.charging ? ' ⚡' : ''); };
+      upd(); b.addEventListener('levelchange', upd); b.addEventListener('chargingchange', upd);
+    }
+  } catch(e){}
+};
+
+/* ================= SENSORS ================= */
+TOOL_IMPL.sensors = () => {
+  const body = $('#toolBody');
+  const list = [
+    ['Accelerometer','تسارع','Acceleration'],
+    ['Gyroscope','دوران','Rotation'],
+    ['Magnetometer','مجال مغناطيسي','Magnetic field'],
+    ['AmbientLightSensor','ضوء','Light']
+  ];
+  body.innerHTML = `<div class="card"><div class="note" style="margin-top:0">${t('sensorsHint')}</div>
+    <div id="sensorRows" style="margin-top:10px"></div></div>`;
+  const rows = list.map(([cls, ar, en])=>{
+    const avail = cls in window;
+    return `<div class="kv"><span>${LANG==='ar'?ar:en}</span><b id="s_${cls}">${avail ? '…' : t('notAvailable')}</b></div>`;
+  }).join('');
+  $('#sensorRows').innerHTML = rows;
+  const started = [];
+  for (const [cls] of list){
+    if (!(cls in window)) continue;
+    try {
+      const s = new window[cls]({frequency: 10});
+      s.addEventListener('reading', ()=>{
+        let v = '';
+        if (cls === 'Accelerometer') v = `x ${s.x?.toFixed(2)} y ${s.y?.toFixed(2)} z ${s.z?.toFixed(2)}`;
+        else if (cls === 'Gyroscope') v = `α ${s.x?.toFixed(1)} β ${s.y?.toFixed(1)} γ ${s.z?.toFixed(1)}`;
+        else if (cls === 'Magnetometer') v = `x ${s.x?.toFixed(1)} y ${s.y?.toFixed(1)} z ${s.z?.toFixed(1)} µT`;
+        else if (cls === 'AmbientLightSensor') v = `${s.illuminance?.toFixed(0)} lux`;
+        const el = document.getElementById('s_' + cls);
+        if (el) el.textContent = v;
+      });
+      s.addEventListener('error', ()=>{ const el = document.getElementById('s_' + cls); if (el) el.textContent = t('notAvailable'); });
+      s.start();
+      started.push(s);
+    } catch(e){
+      const el = document.getElementById('s_' + cls); if (el) el.textContent = t('notAvailable');
+    }
+  }
+  onCleanup(()=> started.forEach(s=>{ try { s.stop(); } catch(e){} }));
+};
+
+/* ================= LIGHT ================= */
+TOOL_IMPL.light = () => {
+  const body = $('#toolBody');
+  body.innerHTML = `
+    <div class="card">
+      <div class="big" id="luxVal">—</div>
+      <div class="muted" id="luxState" style="text-align:center"></div>
+      <div class="row2" style="margin-top:12px"><button class="btn" id="startBtn">${t('enable')}</button><button class="btn ghost" id="stopBtn">${t('stop')}</button></div>
+      <div class="note">${LANG==='ar'?'القراءة جاية من حسّاس الضوء اللي بيظبّط سطوع الشاشة. غطّي الحسّاس بإيدك وشوف الرقم بيقل.':'The reading comes from the light sensor that drives screen brightness. Cover it with your hand and watch the number drop.'}</div>
+    </div>`;
+  let sensor = null;
+  $('#startBtn').onclick = ()=>{
+    if (!('AmbientLightSensor' in window)) return toast(t('notAvailable'));
+    try {
+      sensor = new AmbientLightSensor({frequency: 5});
+      sensor.addEventListener('reading', ()=>{
+        const l = sensor.illuminance || 0;
+        $('#luxVal').textContent = l.toFixed(0) + ' ' + t('lux');
+        $('#luxState').textContent = l < 10 ? t('dark') : l > 10000 ? t('bright') : '';
+      });
+      sensor.addEventListener('error', ()=> toast(t('notAvailable')));
+      sensor.start();
+    } catch(e){ toast(t('notAvailable')); }
+  };
+  $('#stopBtn').onclick = ()=>{ try { sensor?.stop(); } catch(e){} };
+  onCleanup(()=>{ try { sensor?.stop(); } catch(e){} });
+};
+
+/* ================= wiring ================= */
+function applyLang(){
+  renderHome();
+  if (activeTool){ const k = activeTool; openTool(k); }
+}
+document.addEventListener('click', e=>{
+  const tile = e.target.closest('[data-tool]');
+  if (tile){ openTool(tile.dataset.tool); }
+});
+$('#toolBack').addEventListener('click', closeTool);
+$('#langBtn').addEventListener('click', ()=>{ LANG = LANG === 'ar' ? 'en' : 'ar'; applyLang(); });
+document.addEventListener('keydown', e=>{
+  if (e.key === 'Escape'){
+    if ($('#screenTest')?.classList.contains('on')){ $('#screenTest').classList.remove('on'); return; }
+    if (activeTool) closeTool();
+  }
+});
+renderHome();
+
+</script>
+</body>
+</html>

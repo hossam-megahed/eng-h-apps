@@ -1,0 +1,15 @@
+Stein Tools — third-party libraries bundled locally (no CDN at runtime)
+
+1) qrcode-generator 1.4.4
+   Copyright (c) 2009 Kazuhiko Arase
+   MIT License — http://www.opensource.org/licenses/mit-license.php
+   File: tools/qr-libs.js (first part)
+
+2) jsQR 1.4.0
+   Copyright (c) 2016 Cosmo Wolfe
+   Apache License 2.0 — https://github.com/cozmo/jsQR/blob/master/LICENSE
+   File: tools/qr-libs.js (second part)
+
+Weather data: Open-Meteo (https://open-meteo.com) — CC BY 4.0, no API key.
+Currency rates: open.er-api.com (free daily rates).
+Viewer: PDF rendering uses the pdf.js engine already bundled inside Stein Viewer's app.html (Apache-2.0).

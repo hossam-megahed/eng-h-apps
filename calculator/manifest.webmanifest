@@ -1,0 +1,17 @@
+{
+  "name": "Stein Calculator",
+  "short_name": "Calculator",
+  "description": "حاسبة شاملة: حساب، تحويل وحدات، عملات، سجل، وحاسبات جاهزة.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070E1A",
+  "theme_color": "#070E1A",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {"src": "../assets/stein-calculator-logo.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "../assets/stein-calculator-logo.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"}
+  ]
+}
