@@ -86,13 +86,13 @@
   "news": [
     {
       "date": "2026-12-27",
-      "ar": "ستة تطبيقات جديدة بقت على المنصة: Stein Games (٦٨ لعبة أوفلاين) وStein Flash (كشاف ذكي) وStein Alarm وStein Calculator وStein Notes وStein Tools ، وكمان Stein Weather 1.5.0 وStein Viewer 3.11.0 بماسح مستندات وOCR عربي.",
+      "ar": "ستة تطبيقات جديدة بقت على المنصة: Stein Games (٦٨ لعبة أوفلاين) وStein Flash (كشاف ذكي) وStein Alarm وStein Calculator وStein Notes وStein Tools، وكمان Stein Weather 1.5.0 وStein Viewer 3.11.0 بماسح مستندات وOCR عربي.",
       "en": "Six new apps are on the platform: Stein Games (68 offline games), Stein Flash (a smart torch), Stein Alarm, Stein Calculator, Stein Notes and Stein Tools, plus Stein Weather 1.5.0 and Stein Viewer 3.11.0 with a document scanner and Arabic OCR."
     },
     {
       "date": "2026-12-25",
-      "ar": "انطلاق تطبيق ذَكِر | Zaker 0.1: المصحف بالرسم العثماني أوفلاين، مواقيت الصلاة، القبلة، 133 باب أذكار، السبحة والتقويم الهجري ، ونسخة ويب (PWA) تشتغل على الآيفون من الموقع.",
-      "en": "Zaker 0.1 arrives: the Quran in Uthmani script offline, prayer times, qibla, 133 adhkar chapters, tasbih and the Hijri calendar, plus a web (PWA) version for iPhone on the site."
+      "ar": "انطلاق تطبيق ذَكِر | Zaker 0.1: المصحف بالرسم العثماني أوفلاين، مواقيت الصلاة، القبلة، 133 باب أذكار، السبحة والتقويم الهجري — ونسخة ويب (PWA) تشتغل على الآيفون من الموقع.",
+      "en": "Zaker 0.1 arrives: the Quran in Uthmani script offline, prayer times, qibla, 133 adhkar chapters, tasbih and the Hijri calendar — plus a web (PWA) version for iPhone on the site."
     },
     {
       "date": "2026-12-25",
@@ -152,12 +152,12 @@
         "en": "All Your Files. One Powerful App."
       },
       "shortDesc": {
-        "ar": "عارض وكاتب ملفات شامل + مشغّل فيديو وصوت: يعرض المستند، تعدّل نصه، تكتب فوقه بالقلم، وتحفظه ، ودلوقتي بيشغّل mp4/mkv/webm/3gp وmp3/m4a/aac/wav/ogg/flac من جوّه التطبيق أو من «فتح باستخدام»، مع تشغيل في الخلفية وإشعار تحكّم.",
-        "en": "A complete file viewer, editor and now a video and audio player: view a document, edit its text, draw on it and save it, and play mp4/mkv/webm/3gp and mp3/m4a/aac/wav/ogg/flac from inside the app or from Open with, with background playback and a media notification."
+        "ar": "عارض وكاتب ملفات شامل + مشغّل فيديو وصوت: يعرض المستند، تعدّل نصه، تكتب فوقه بالقلم، وتحفظه — ودلوقتي بيشغّل mp4/mkv/webm/3gp وmp3/m4a/aac/wav/ogg/flac من جوّه التطبيق أو من «فتح باستخدام»، مع تشغيل في الخلفية وإشعار تحكّم.",
+        "en": "A complete file viewer, editor and now a video and audio player: view a document, edit its text, draw on it and save it — and play mp4/mkv/webm/3gp and mp3/m4a/aac/wav/ogg/flac from inside the app or from Open with, with background playback and a media notification."
       },
       "longDesc": {
-        "ar": "Stein Viewer عارض وكاتب ملفات شامل: يفتح PDF وWord وExcel وPowerPoint وODT وODS وCSV وRTF والنصوص والصور وملفات ZIP، كلها في مكان واحد على جهازك.\n\nتعرض المستند، وتعدّل نص Word وODT والنص العادي وتحفظه في مكانه، وتكتب بالقلم فوق أي ملف، وتصدّر الكتابة PDF أو صورة.\n\nأسّسه وطوّره المهندس حسام مجاهد بالذكاء الاصطناعي وهندسة الأوامر، من دون كتابة سطر كود واحد يدوياً.\n\nاللي مش مدعوم: الفيديو والصوت، التطبيق ما بيفتحهم ولا بيشغّلهم.\n\nالتطبيق يعمل بدون إنترنت. إذن التخزين لفتح ملفاتك وحفظها على جهازك، وإذن الإنترنت لفحص التحديثات فقط، وملفاتك تبقى على جهازك ولا تُرفع لأي جهة.\n\nالجديد في 3.0.0: مشغّل فيديو وصوت حقيقي ، MediaPlayer + SurfaceView، تشغيل/إيقاف، شريط تقدّم، تقديم/تأخير 10 ثوانٍ، سرعة 0.5×–2×، تكرار، ملء الشاشة ودوران، والصوت بيكمل والشاشة مقفولة مع إشعار تحكّم وMediaSession.",
-        "en": "Stein Viewer is a universal file viewer and writer: it opens PDF, Word, Excel, PowerPoint, ODT, ODS, CSV, RTF, text, images and ZIP files, all in one place on your device.\n\nView a document, edit the text of Word, ODT and plain-text files and save it in place, write on any file with a pen, and export your writing as a PDF or an image.\n\nIt was founded and developed by Eng. Hossam Megahed using artificial intelligence and Prompt Engineering, without manually writing a single line of code.\n\nNot supported: video and audio. The app does not open or play them.\n\nThe app works without internet. Storage permission is for opening your files and saving them back to your device; internet permission is used only to check for updates. Your files stay on your device and are not uploaded anywhere.\n\nNew in 3.0.0: a real video and audio player, MediaPlayer + SurfaceView, play/pause, a seek bar, ±10 second jumps, 0.5x–2x speed, repeat, fullscreen and rotation, with audio continuing while the screen is off through a media notification and MediaSession."
+        "ar": "Stein Viewer عارض وكاتب ملفات شامل: يفتح PDF وWord وExcel وPowerPoint وODT وODS وCSV وRTF والنصوص والصور وملفات ZIP، كلها في مكان واحد على جهازك.\n\nتعرض المستند، وتعدّل نص Word وODT والنص العادي وتحفظه في مكانه، وتكتب بالقلم فوق أي ملف، وتصدّر الكتابة PDF أو صورة.\n\nأسّسه وطوّره المهندس حسام مجاهد بالذكاء الاصطناعي وهندسة الأوامر، من دون كتابة سطر كود واحد يدوياً.\n\nاللي مش مدعوم: الفيديو والصوت، التطبيق ما بيفتحهم ولا بيشغّلهم.\n\nالتطبيق يعمل بدون إنترنت. إذن التخزين لفتح ملفاتك وحفظها على جهازك، وإذن الإنترنت لفحص التحديثات فقط، وملفاتك تبقى على جهازك ولا تُرفع لأي جهة.\n\nالجديد في 3.0.0: مشغّل فيديو وصوت حقيقي — MediaPlayer + SurfaceView، تشغيل/إيقاف، شريط تقدّم، تقديم/تأخير 10 ثوانٍ، سرعة 0.5×–2×، تكرار، ملء الشاشة ودوران، والصوت بيكمل والشاشة مقفولة مع إشعار تحكّم وMediaSession.",
+        "en": "Stein Viewer is a universal file viewer and writer: it opens PDF, Word, Excel, PowerPoint, ODT, ODS, CSV, RTF, text, images and ZIP files, all in one place on your device.\n\nView a document, edit the text of Word, ODT and plain-text files and save it in place, write on any file with a pen, and export your writing as a PDF or an image.\n\nIt was founded and developed by Eng. Hossam Megahed using artificial intelligence and Prompt Engineering, without manually writing a single line of code.\n\nNot supported: video and audio. The app does not open or play them.\n\nThe app works without internet. Storage permission is for opening your files and saving them back to your device; internet permission is used only to check for updates. Your files stay on your device and are not uploaded anywhere.\n\nNew in 3.0.0: a real video and audio player — MediaPlayer + SurfaceView, play/pause, a seek bar, ±10 second jumps, 0.5x–2x speed, repeat, fullscreen and rotation, with audio continuing while the screen is off through a media notification and MediaSession."
       },
       "categories": [
         "productivity",
@@ -303,10 +303,10 @@
           "date": "2026-12-25",
           "notes": {
             "ar": [
-              "عدّاد كلمات «تفاصيل الملف» صار يعطي نفس الرقم من أي مكان تفتحه منه ، كان يعطي 55 من القارئ و36 من «عن التطبيق»"
+              "عدّاد كلمات «تفاصيل الملف» صار يعطي نفس الرقم من أي مكان تفتحه منه — كان يعطي 55 من القارئ و36 من «عن التطبيق»"
             ],
             "en": [
-              "The file-details word count is now the same wherever you open it from, it used to report 55 from the reader and 36 from About"
+              "The file-details word count is now the same wherever you open it from — it used to report 55 from the reader and 36 from About"
             ]
           }
         },
@@ -434,16 +434,16 @@
         "en": "Stein Weather"
       },
       "tagline": {
-        "ar": "طقس ذكي ، في أي وقت، في أي مكان.",
+        "ar": "طقس ذكي — في أي وقت، في أي مكان.",
         "en": "Smart weather, any time, anywhere."
       },
       "shortDesc": {
-        "ar": "طقسك الآن: الحالة الحالية، والتوقعات بالساعة ولـ14 يوماً، وجودة الهوا ومؤشر UV، وتنبيهات محلية عن الأمطار والعواصف وتغيّر الحرارة ، لكل مدنك.",
-        "en": "Your weather now: current conditions, hourly and 14-day forecasts, air quality and UV, and local alerts for rain, storms and temperature swings, for all your cities."
+        "ar": "طقسك الآن: الحالة الحالية، والتوقعات بالساعة ولـ14 يوماً، وجودة الهوا ومؤشر UV، وتنبيهات محلية عن الأمطار والعواصف وتغيّر الحرارة — لكل مدنك.",
+        "en": "Your weather now: current conditions, hourly and 14-day forecasts, air quality and UV, and local alerts for rain, storms and temperature swings — for all your cities."
       },
       "longDesc": {
-        "ar": "Stein Weather تطبيق طقس عربي: يعرض الحالة الحالية ، درجة الحرارة والمحسوسة والعظمى والصغرى، الرطوبة، الضغط، احتمال الأمطار، الرياح، الشروق والغروب، مؤشر UV، وجودة الهوا ، مع التوقعات بالساعة وتوقعات 14 يوماً، لكل مدينة تضيفها.\n\nالتنبيهات محلية بالكامل: التطبيق يبنيها من آخر بيانات وصلته (أمطار، عواصف رعدية، تغيّر كبير في الحرارة خلال 24 ساعة)، مفيش سيرفر ولا إعلانات. أندرويد بيسمح بتحديث دوري في الخلفية كل 15 دقيقة على الأقل، وبيقلّله أو يوقفه لما البطارية تخلص أو التطبيق يفضل مكتوم من إعدادات النظام، فممكن التنبيه يتأخر.\n\nالبيانات من Open-Meteo (مفتوح المصدر ومجاني، بدون مفتاح)، وبيانات نموذجية من نماذج أرصاد وطنية، ورموز حالة الطقس بتصنيف WMO، وجودة الهوا من Open-Meteo Air Quality. لو سمحت بصلاحية الموقع، الإحداثيات بس هي اللي بتتبعت لمزوّد الطقس، ومفيش أي تتبّع؛ ولو رفضت الصلاحية، تضيف مدنك يدوياً والتطبيق يشتغل عادي.\n\nمفيش جمع بيانات: مفيش حسابات ولا اسم أو إيميل، ولا إعلانات ولا تحليلات، ومفيش نسخ احتياطي على السحابة ، المدن وآخر بيانات الطقس والإعدادات كلها على جهازك، وبتفضل مقروءة بدون إنترنت.\n\nأسّسه وطوّره المهندس حسام مجاهد، والتطبيق من تطوير Stein Apps.\n\nالتوقعات تقديرية وممكن تختلف عن الواقع، وما ينفعش تعتمد عليها كلياً في قرارات سلامة أو طيران أو بحر.",
-        "en": "Stein Weather is an Arabic weather app: it shows current conditions, temperature, feels like, high and low, humidity, pressure, rain chance, wind, sunrise and sunset, the UV index and air quality, with an hourly forecast and a 14-day forecast, for every city you add.\n\nAlerts are fully local: the app builds them from the last data it received (rain, thunderstorms, a big temperature swing within 24 hours), with no server and no ads. Android allows periodic background refresh no more often than every 15 minutes, and slows or stops it when the battery is low or the app is restricted in system settings, so an alert can arrive late.\n\nData comes from Open-Meteo (open source, free, no API key), with model data from national weather services, WMO weather codes, and air quality from Open-Meteo Air Quality. If you allow location, only the coordinates go to the weather provider and nothing is tracked; if you decline, you add your cities by hand and the app works the same.\n\nNo data collection: no accounts, no name or email, no ads and no analytics, and no cloud backup, your cities, the last weather data and your settings all stay on your device, and keep working without internet.\n\nFounded and developed by Eng. Hossam Megahed; the app is developed by Stein Apps.\n\nForecasts are estimates and can differ from reality; do not rely on them alone for safety, aviation or marine decisions."
+        "ar": "Stein Weather تطبيق طقس عربي: يعرض الحالة الحالية — درجة الحرارة والمحسوسة والعظمى والصغرى، الرطوبة، الضغط، احتمال الأمطار، الرياح، الشروق والغروب، مؤشر UV، وجودة الهوا — مع التوقعات بالساعة وتوقعات 14 يوماً، لكل مدينة تضيفها.\n\nالتنبيهات محلية بالكامل: التطبيق يبنيها من آخر بيانات وصلته (أمطار، عواصف رعدية، تغيّر كبير في الحرارة خلال 24 ساعة)، مفيش سيرفر ولا إعلانات. أندرويد بيسمح بتحديث دوري في الخلفية كل 15 دقيقة على الأقل، وبيقلّله أو يوقفه لما البطارية تخلص أو التطبيق يفضل مكتوم من إعدادات النظام، فممكن التنبيه يتأخر.\n\nالبيانات من Open-Meteo (مفتوح المصدر ومجاني، بدون مفتاح)، وبيانات نموذجية من نماذج أرصاد وطنية، ورموز حالة الطقس بتصنيف WMO، وجودة الهوا من Open-Meteo Air Quality. لو سمحت بصلاحية الموقع، الإحداثيات بس هي اللي بتتبعت لمزوّد الطقس، ومفيش أي تتبّع؛ ولو رفضت الصلاحية، تضيف مدنك يدوياً والتطبيق يشتغل عادي.\n\nمفيش جمع بيانات: مفيش حسابات ولا اسم أو إيميل، ولا إعلانات ولا تحليلات، ومفيش نسخ احتياطي على السحابة — المدن وآخر بيانات الطقس والإعدادات كلها على جهازك، وبتفضل مقروءة بدون إنترنت.\n\nأسّسه وطوّره المهندس حسام مجاهد، والتطبيق من تطوير Stein Apps.\n\nالتوقعات تقديرية وممكن تختلف عن الواقع، وما ينفعش تعتمد عليها كلياً في قرارات سلامة أو طيران أو بحر.",
+        "en": "Stein Weather is an Arabic weather app: it shows current conditions — temperature, feels like, high and low, humidity, pressure, rain chance, wind, sunrise and sunset, the UV index and air quality — with an hourly forecast and a 14-day forecast, for every city you add.\n\nAlerts are fully local: the app builds them from the last data it received (rain, thunderstorms, a big temperature swing within 24 hours), with no server and no ads. Android allows periodic background refresh no more often than every 15 minutes, and slows or stops it when the battery is low or the app is restricted in system settings, so an alert can arrive late.\n\nData comes from Open-Meteo (open source, free, no API key), with model data from national weather services, WMO weather codes, and air quality from Open-Meteo Air Quality. If you allow location, only the coordinates go to the weather provider and nothing is tracked; if you decline, you add your cities by hand and the app works the same.\n\nNo data collection: no accounts, no name or email, no ads and no analytics, and no cloud backup — your cities, the last weather data and your settings all stay on your device, and keep working without internet.\n\nFounded and developed by Eng. Hossam Megahed; the app is developed by Stein Apps.\n\nForecasts are estimates and can differ from reality; do not rely on them alone for safety, aviation or marine decisions."
       },
       "categories": [
         "utilities"
@@ -568,7 +568,7 @@
       ],
       "notes": {
         "ar": [
-          "طقس ذكي ، في أي وقت، في أي مكان."
+          "طقس ذكي — في أي وقت، في أي مكان."
         ],
         "en": [
           "Smart weather, any time, anywhere."
@@ -586,11 +586,11 @@
         "en": "68 games. One app. No internet."
       },
       "shortDesc": {
-        "ar": "تطبيق ألعاب كامل على جهازك: ٦٨ لعبة ، شطرنج وداما ودومينو وكوتشينة وأونو وسودوكو و2048 والثعبان والبلياردو وتنس الطاولة وأكتر ، بتشتغل كلها من غير إنترنت، ومعاها عملات ونقاط خبرة ومهام يومية.",
+        "ar": "تطبيق ألعاب كامل على جهازك: ٦٨ لعبة، شطرنج وداما ودومينو وكوتشينة وأونو وسودوكو و2048 والثعبان والبلياردو وتنس الطاولة وأكتر، بتشتغل كلها من غير إنترنت، ومعاها عملات ونقاط خبرة ومهام يومية.",
         "en": "A complete games app on your device: 68 games, chess, checkers, dominoes, cards, UNO, sudoku, 2048, snake, pool, table tennis and more, all working without internet, with coins, XP and daily missions."
       },
       "longDesc": {
-        "ar": "Stein Games بيفتح على مكتبة ألعاب كاملة جوه التطبيق: ألعاب سبورة وورق، ألعاب ذكاء وأرقام، وألعاب أركيد سريعة. مفيش أي صلاحية إنترنت في التطبيق ، الصلاحية الوحيدة هي الاهتزاز ، يعني كل حاجة بتشتغل على الجهاز ومفيش أي حاجة بتطلع منه.\n\nكل لعبة ليها مستويات صعوبة ووضع لشخصين على نفس الجهاز: الشطرنج والداما والدومينو والكوتشينة والأونو والكونكت ٤ والسودوكو و2048 والذاكرة والثعبان والبلياردو والبولينج وتنس الطاولة والهوكي والجولف وكرة السلة وأكتر.\n\nفيه نظام تقدّم: عملات Stein Coins ونقاط خبرة ومستويات، مكافأة دخول يومي بالسلسلة، مهام يومية بتتصفر كل يوم، إنجازات، ومتجر أشكال للشخصية ، كلها محفوظة على جهازك.\n\nاللعب الجماعي أونلاين وغرف الأصدقاء لسه مش في النسخة دي، والشاشة بتقول ده بوضوح. التطبيق مبني بالذكاء الاصطناعي وهندسة الأوامر بإشراف المهندس حسام مجاهد.",
+        "ar": "Stein Games بيفتح على مكتبة ألعاب كاملة جوه التطبيق: ألعاب سبورة وورق، ألعاب ذكاء وأرقام، وألعاب أركيد سريعة. مفيش أي صلاحية إنترنت في التطبيق، الصلاحية الوحيدة هي الاهتزاز، يعني كل حاجة بتشتغل على الجهاز ومفيش أي حاجة بتطلع منه.\n\nكل لعبة ليها مستويات صعوبة ووضع لشخصين على نفس الجهاز: الشطرنج والداما والدومينو والكوتشينة والأونو والكونكت ٤ والسودوكو و2048 والذاكرة والثعبان والبلياردو والبولينج وتنس الطاولة والهوكي والجولف وكرة السلة وأكتر.\n\nفيه نظام تقدّم: عملات Stein Coins ونقاط خبرة ومستويات، مكافأة دخول يومي بالسلسلة، مهام يومية بتتصفر كل يوم، إنجازات، ومتجر أشكال للشخصية، كلها محفوظة على جهازك.\n\nاللعب الجماعي أونلاين وغرف الأصدقاء لسه مش في النسخة دي، والشاشة بتقول ده بوضوح. التطبيق مبني بالذكاء الاصطناعي وهندسة الأوامر بإشراف المهندس حسام مجاهد.",
         "en": "Stein Games opens on a full library inside the app: board and card games, puzzles and numbers, and quick arcade games. The app has no internet permission at all, vibration is its only permission, so everything runs on the device and nothing leaves it.\n\nEach game has difficulty levels and a two-player mode on the same device: chess, checkers, dominoes, cards, UNO, Connect 4, sudoku, 2048, memory, snake, pool, bowling, table tennis, air hockey, golf, basketball and more.\n\nThere is a progression system: Stein Coins, XP and levels, a daily streak bonus, daily missions that reset every day, achievements and an avatar shop, all saved on your device.\n\nOnline play and friend rooms are not in this version yet, and the screen says so plainly. The app is built with artificial intelligence and prompt engineering under Eng. Hossam Megahed."
       },
       "categories": [
@@ -614,7 +614,7 @@
         "ar": [
           "٦٨ لعبة داخل التطبيق: شطرنج، داما، دومينو، كوتشينة، أونو، كونكت ٤، سودوكو، 2048، ذاكرة، ثعبان، بلياردو، بولينج، تنس طاولة، هوكي، جولف، كرة سلة وأكتر",
           "كل لعبة بوضع لشخصين على نفس الجهاز ومستويات صعوبة",
-          "بدون أي صلاحية إنترنت ، كل حاجة على الجهاز",
+          "بدون أي صلاحية إنترنت، كل حاجة على الجهاز",
           "عملات ونقاط خبرة ومستويات ومكافأة يومي ومهام وإنجازات ومتجر أشكال",
           "واجهة عربي وإنجليزي، ووضع ليلي ونهاري",
           "حجم صغير ويفتح بسرعة"
@@ -649,7 +649,7 @@
       "requirements": {
         "ar": [
           "أندرويد 5.0 (API 21) وأحدث",
-          "مفيش صلاحيات إنترنت ، الصلاحية الوحيدة الاهتزاز",
+          "مفيش صلاحيات إنترنت، الصلاحية الوحيدة الاهتزاز",
           "مساحة فارغة حوالي 1.9 ميجابايت"
         ],
         "en": [
@@ -690,7 +690,7 @@
         "en": "A smart torch with a simple interface: steady mode, strobe at your own speed, SOS, brightness control on devices that support it, a timer that turns it off by itself, and a battery reading. It can also flash on calls and notifications if you want."
       },
       "longDesc": {
-        "ar": "Stein Flash كشاف سريع وبسيط: دوسة واحدة والكشاف يولّع. تلات أوضاع ، ثابت، وميض، وSOS ، وسرعة الوميض بتتظبط من ١ لـ٥، وشدة الإضاءة بتشتغل على الأجهزة اللي بتدعم التحكم في شدة الليد (ولو الجهاز مش بيدعمها التطبيق بيقولك).\n\nفيه مؤقت بيطفي الكشاف لوحده بعد المدة اللي تختارها، وقراءة بطارية على الشاشة، وواجهة عربي/إنجليزي ووضع ليلي.\n\nوكمان تقدر تخلي الكشاف يفلش لما تيجي مكالمة أو لما يجيلك إشعار: تختار المدة، وتختار التطبيقات اللي تفلش معاها، وتختار وميض خفيف (نبضة قصيرة هادية) بدل الوميض السريع. في المكالمات الوميض بيقف فورًا أول ما ترد أو المكالمة تتقفل، وفي الإشعارات لحد ٦٠ ثانية كحد أمان.\n\nمبني بالذكاء الاصطناعي وهندسة الأوامر بإشراف المهندس حسام مجاهد.",
+        "ar": "Stein Flash كشاف سريع وبسيط: دوسة واحدة والكشاف يولّع. تلات أوضاع، ثابت، وميض، وSOS، وسرعة الوميض بتتظبط من ١ لـ٥، وشدة الإضاءة بتشتغل على الأجهزة اللي بتدعم التحكم في شدة الليد (ولو الجهاز مش بيدعمها التطبيق بيقولك).\n\nفيه مؤقت بيطفي الكشاف لوحده بعد المدة اللي تختارها، وقراءة بطارية على الشاشة، وواجهة عربي/إنجليزي ووضع ليلي.\n\nوكمان تقدر تخلي الكشاف يفلش لما تيجي مكالمة أو لما يجيلك إشعار: تختار المدة، وتختار التطبيقات اللي تفلش معاها، وتختار وميض خفيف (نبضة قصيرة هادية) بدل الوميض السريع. في المكالمات الوميض بيقف فورًا أول ما ترد أو المكالمة تتقفل، وفي الإشعارات لحد ٦٠ ثانية كحد أمان.\n\nمبني بالذكاء الاصطناعي وهندسة الأوامر بإشراف المهندس حسام مجاهد.",
         "en": "Stein Flash is a fast, simple torch: one tap and the light is on. Three modes, steady, strobe and SOS, with strobe speed from 1 to 5, and brightness control on devices that support dimming the LED (the app tells you when yours does not).\n\nThere is a timer that turns the torch off by itself after the duration you pick, a battery reading on screen, and an Arabic/English interface with a dark theme.\n\nYou can also make the torch flash on incoming calls and on notifications: pick the duration, pick which apps may flash, and pick a soft pulse (a short gentle pulse) instead of the fast blink. For calls the flashing stops the moment you answer or the call ends; for notifications it runs up to a 60 second safety cap.\n\nBuilt with artificial intelligence and prompt engineering under Eng. Hossam Megahed."
       },
       "categories": [
@@ -1080,7 +1080,7 @@
         "en": "Write notes, voice memos, task and shopping lists; set reminders, lock notes with your fingerprint, pull text out of images, export PDF, and put your notes on the home screen. Everything works without internet."
       },
       "longDesc": {
-        "ar": "Stein Notes مكان واحد لكل حاجة عايز تكتبها: ملاحظات نصية، مذكرات صوتية بتتسجل بالمايك، وقوائم فيها عناصر بتعلّم عليها واحدة واحدة.\n\nتقدر تضبط تذكير على أي ملاحظة، وتقفل ملاحظة معيّنة بالبصمة أو بقفل الشاشة عشان تفضل خاصة، وتصوّر ورقة أو صورة والتطبيق يستخرج النص منها (OCR)، وتصدّر الملاحظة PDF.\n\nوفيه ودجت على الشاشة الرئيسية عشان تلاقي ملاحظاتك بسرعة، والتطبيق بيشتغل على الجهاز بدون إنترنت ومفيش حاجة بتترفع لأي مكان. وفيه خصائص ذكاء اصطناعي اختيارية (تلخيص وتصحيح) بتشتغل بمفتاح API بتاعك وانت اللي بتفعّلها ، ومقفولة افتراضيًا.\n\nمبني بالذكاء الاصطناعي وهندسة الأوامر بإشراف المهندس حسام مجاهد.",
+        "ar": "Stein Notes مكان واحد لكل حاجة عايز تكتبها: ملاحظات نصية، مذكرات صوتية بتتسجل بالمايك، وقوائم فيها عناصر بتعلّم عليها واحدة واحدة.\n\nتقدر تضبط تذكير على أي ملاحظة، وتقفل ملاحظة معيّنة بالبصمة أو بقفل الشاشة عشان تفضل خاصة، وتصوّر ورقة أو صورة والتطبيق يستخرج النص منها (OCR)، وتصدّر الملاحظة PDF.\n\nوفيه ودجت على الشاشة الرئيسية عشان تلاقي ملاحظاتك بسرعة، والتطبيق بيشتغل على الجهاز بدون إنترنت ومفيش حاجة بتترفع لأي مكان. وفيه خصائص ذكاء اصطناعي اختيارية (تلخيص وتصحيح) بتشتغل بمفتاح API بتاعك وانت اللي بتفعّلها، ومقفولة افتراضيًا.\n\nمبني بالذكاء الاصطناعي وهندسة الأوامر بإشراف المهندس حسام مجاهد.",
         "en": "Stein Notes is one place for everything you want to write down: text notes, voice memos recorded from the mic, and lists whose items you tick off one by one.\n\nYou can set a reminder on any note, lock a particular note behind your fingerprint or the screen lock so it stays private, photograph a page or an image and let the app pull the text out (OCR), and export a note as PDF.\n\nThere is a home screen widget so you find your notes fast, the app runs on the device without internet, and nothing is uploaded anywhere. Optional AI features (summarising and correcting) run on your own API key and you turn them on yourself, they are off by default.\n\nBuilt with artificial intelligence and prompt engineering under Eng. Hossam Megahed."
       },
       "categories": [
@@ -1181,7 +1181,7 @@
         "en": "A toolbox in your pocket: measure, compass, level, QR."
       },
       "shortDesc": {
-        "ar": "صندوق أدوات للشغل اليومي: مولد وقراءة QR، بوصلة، ميزان مائي، مسطرة، قياس زوايا، قياس مسافة وسرعة، عدسة مكبّرة، ومولّد نغمات ، كلها من غير إنترنت.",
+        "ar": "صندوق أدوات للشغل اليومي: مولد وقراءة QR، بوصلة، ميزان مائي، مسطرة، قياس زوايا، قياس مسافة وسرعة، عدسة مكبّرة، ومولّد نغمات، كلها من غير إنترنت.",
         "en": "A toolbox for everyday work: a QR generator and reader, a compass, a spirit level, a ruler, an angle meter, distance and speed measurement, a magnifier and a tone generator, all without internet."
       },
       "longDesc": {
@@ -1433,16 +1433,16 @@
         "en": "Zaker"
       },
       "tagline": {
-        "ar": "رفيق المسلم في حياته اليومية ، صدقة جارية.",
-        "en": "Your daily companion in worship, a lasting charity."
+        "ar": "رفيق المسلم في حياته اليومية — صدقة جارية.",
+        "en": "Your daily companion in worship — a lasting charity."
       },
       "shortDesc": {
-        "ar": "المصحف بالرسم العثماني أوفلاين، مواقيت الصلاة بحساب كامل، القبلة بالحساسات، 133 باب أذكار بعدّادات، السبحة، والتقويم الهجري ، بدون نت وبدون إعلانات وبدون تسجيل دخول.",
-        "en": "The Quran in Uthmani script offline, full prayer-time calculation, sensor qibla, 133 adhkar chapters with counters, tasbih and the Hijri calendar, offline, no ads, no sign-in."
+        "ar": "المصحف بالرسم العثماني أوفلاين، مواقيت الصلاة بحساب كامل، القبلة بالحساسات، 133 باب أذكار بعدّادات، السبحة، والتقويم الهجري — بدون نت وبدون إعلانات وبدون تسجيل دخول.",
+        "en": "The Quran in Uthmani script offline, full prayer-time calculation, sensor qibla, 133 adhkar chapters with counters, tasbih and the Hijri calendar — offline, no ads, no sign-in."
       },
       "longDesc": {
-        "ar": "ذَكِر تطبيق إسلامي متكامل يجمع احتياجات المسلم اليومية في مكان واحد.\n\nالمصحف: نص المصحف كامل (6236 آية) بالرسم العثماني جوّه التطبيق، بتقسيم صفحات مصحف المدينة (604 صفحة) والأجزاء والسور، مع بحث في نص الآيات، علامة مرجعية، حفظ آخر موضع قراءة، وضع ليلي، وتكبير خط.\n\nمواقيت الصلاة: حساب فلكي أوفلاين كامل (12 طريقة حساب: مصر، أم القرى، رابطة العالم الإسلامي، ISNA، كراتشي، دبي، الكويت، قطر، سنغافورة، تركيا، طهران، فرنسا) مع مذهب العصر وتعديل دقائق لكل صلاة، تحديد الموقع بالـGPS أو يدويًا.\n\nالقبلة: بوصلة من حساسات الهاتف بدرجة الاتجاه ومسافة الكعبة ومعايرة.\n\nالأذكار: 133 بابًا و302 ذكر من «حصن المسلم» مع العدد والمصدر وعدّاد لكل ذكر ومفضلة.\n\nالسبحة: عدّاد بهدف قابل للتعديل واهتزاز وإحصاء يومي.\n\nالتقويم الهجري: أم القرى مع تعديل الرؤية والمناسبات وعدّاد رمضان وتذكيرات الاثنين والخميس والأيام البيض والكهف.\n\nإشعارات محلية لمواقيت الصلاة والتذكير قبلها وأذكار الصباح والمساء ، بدون إنترنت.",
-        "en": "Zaker brings the Muslim's daily needs into one app.\n\nQuran: the complete text (6,236 verses) in Uthmani script inside the app, laid out on Madinah mushaf pages (604), with juz and surah indexes, verse search, a bookmark, automatic last-position saving, night mode and font scaling.\n\nPrayer times: a full offline astronomical calculation (12 methods: Egyptian, Umm al-Qura, MWL, ISNA, Karachi, Dubai, Kuwait, Qatar, Singapore, Turkey, Tehran, France) with asr madhhab and per-prayer minute adjustments, located by GPS or set manually.\n\nQibla: a compass from the phone sensors with the bearing, distance to the Kaaba and calibration.\n\nAdhkar: 133 chapters and 302 adhkar from Hisn al-Muslim with the count, the source, a counter for each and favourites.\n\nTasbih: a counter with an adjustable target, vibration and daily stats.\n\nHijri calendar: Umm al-Qura with a sighting offset, Islamic occasions, a Ramadan countdown and Monday/Thursday, white-days and al-Kahf reminders.\n\nLocal notifications for prayer times, pre-prayer reminders and morning/evening adhkar, no internet needed."
+        "ar": "ذَكِر تطبيق إسلامي متكامل يجمع احتياجات المسلم اليومية في مكان واحد.\n\nالمصحف: نص المصحف كامل (6236 آية) بالرسم العثماني جوّه التطبيق، بتقسيم صفحات مصحف المدينة (604 صفحة) والأجزاء والسور، مع بحث في نص الآيات، علامة مرجعية، حفظ آخر موضع قراءة، وضع ليلي، وتكبير خط.\n\nمواقيت الصلاة: حساب فلكي أوفلاين كامل (12 طريقة حساب: مصر، أم القرى، رابطة العالم الإسلامي، ISNA، كراتشي، دبي، الكويت، قطر، سنغافورة، تركيا، طهران، فرنسا) مع مذهب العصر وتعديل دقائق لكل صلاة، تحديد الموقع بالـGPS أو يدويًا.\n\nالقبلة: بوصلة من حساسات الهاتف بدرجة الاتجاه ومسافة الكعبة ومعايرة.\n\nالأذكار: 133 بابًا و302 ذكر من «حصن المسلم» مع العدد والمصدر وعدّاد لكل ذكر ومفضلة.\n\nالسبحة: عدّاد بهدف قابل للتعديل واهتزاز وإحصاء يومي.\n\nالتقويم الهجري: أم القرى مع تعديل الرؤية والمناسبات وعدّاد رمضان وتذكيرات الاثنين والخميس والأيام البيض والكهف.\n\nإشعارات محلية لمواقيت الصلاة والتذكير قبلها وأذكار الصباح والمساء — بدون إنترنت.",
+        "en": "Zaker brings the Muslim's daily needs into one app.\n\nQuran: the complete text (6,236 verses) in Uthmani script inside the app, laid out on Madinah mushaf pages (604), with juz and surah indexes, verse search, a bookmark, automatic last-position saving, night mode and font scaling.\n\nPrayer times: a full offline astronomical calculation (12 methods: Egyptian, Umm al-Qura, MWL, ISNA, Karachi, Dubai, Kuwait, Qatar, Singapore, Turkey, Tehran, France) with asr madhhab and per-prayer minute adjustments, located by GPS or set manually.\n\nQibla: a compass from the phone sensors with the bearing, distance to the Kaaba and calibration.\n\nAdhkar: 133 chapters and 302 adhkar from Hisn al-Muslim with the count, the source, a counter for each and favourites.\n\nTasbih: a counter with an adjustable target, vibration and daily stats.\n\nHijri calendar: Umm al-Qura with a sighting offset, Islamic occasions, a Ramadan countdown and Monday/Thursday, white-days and al-Kahf reminders.\n\nLocal notifications for prayer times, pre-prayer reminders and morning/evening adhkar — no internet needed."
       },
       "categories": [
         "utilities",
@@ -1469,7 +1469,7 @@
           "القبلة ببوصلة من حساسات الهاتف مع درجة الاتجاه ومسافة الكعبة",
           "133 باب أذكار و302 ذكر من حصن المسلم بالعدد والمصدر وعدّاد لكل ذكر",
           "السبحة بهدف واهتزاز وإحصاء يومي، والتقويم الهجري بالمناسبات وعدّاد رمضان",
-          "إشعارات محلية لمواقيت الصلاة والأذكار ، بدون إنترنت",
+          "إشعارات محلية لمواقيت الصلاة والأذكار — بدون إنترنت",
           "بدون إعلانات، بدون تسجيل دخول، وكل بياناتك على جهازك"
         ],
         "en": [
@@ -1478,7 +1478,7 @@
           "Qibla compass from the phone sensors with bearing and distance to the Kaaba",
           "133 adhkar chapters and 302 adhkar from Hisn al-Muslim with counts, sources and a counter each",
           "Tasbih with a target, vibration and daily stats; Hijri calendar with occasions and a Ramadan countdown",
-          "Local prayer-time and adhkar notifications, no internet needed",
+          "Local prayer-time and adhkar notifications — no internet needed",
           "No ads, no sign-in, and all your data stays on your device"
         ]
       },
@@ -1546,8 +1546,8 @@
         {
           "src": "assets/shots/zaker-05-adhkar.webp",
           "cap": {
-            "ar": "الأذكار: 133 بابًا من حصن المسلم ، أذكار الاستيقاظ واللبس والوضوء والمنزل ، مع المفضلة",
-            "en": "Adhkar: 133 chapters from Hisn al-Muslim, waking, clothing, wudu and home, plus favourites"
+            "ar": "الأذكار: 133 بابًا من حصن المسلم — أذكار الاستيقاظ واللبس والوضوء والمنزل — مع المفضلة",
+            "en": "Adhkar: 133 chapters from Hisn al-Muslim — waking, clothing, wudu and home — plus favourites"
           }
         },
         {
@@ -1821,10 +1821,10 @@
       ],
       "notes": {
         "ar": [
-          "رفيق المسلم في حياته اليومية ، صدقة جارية."
+          "رفيق المسلم في حياته اليومية — صدقة جارية."
         ],
         "en": [
-          "Your daily companion in worship, a lasting charity."
+          "Your daily companion in worship — a lasting charity."
         ]
       }
     },
@@ -1839,12 +1839,12 @@
         "en": "Fast. Smart. Secure."
       },
       "shortDesc": {
-        "ar": "متصفح أندرويد بواجهة أصلية: تبويبات وتصفح خفي، Stein Shield لحجب الإعلانات والمتتبعات، كارت طقس للمدينة في الشاشة الرئيسية، وضع قراءة وسطح مكتب وLite، بحث داخل الصفحة، حفظ PDF ولقطة صفحة، مدير تحميلات بإشعارات، و6 محركات بحث ، عربي وإنجليزي.\n\nتم تطوير هذا التطبيق بهندسة الأوامر (Prompt Engineering) ، دون كتابة سطر كود واحد.\n\nالنسخة الخفيفة: 259 كيلوبايت فقط، واجهة أندرويد أصلية فوق WebView.",
-        "en": "An Android browser with a native UI: tabs and incognito, Stein Shield ad and tracker blocking, a weather card for your city on the home screen, reading mode, desktop and Lite modes, find in page, PDF export and page screenshots, a download manager with notifications, and 6 search engines, Arabic and English.\n\nBuilt with prompt engineering, not a single line of code written by hand.\n\nThe lightweight build: only 259 KB, a native Android UI over WebView."
+        "ar": "متصفح أندرويد بواجهة أصلية: تبويبات وتصفح خفي، Stein Shield لحجب الإعلانات والمتتبعات، كارت طقس للمدينة في الشاشة الرئيسية، وضع قراءة وسطح مكتب وLite، بحث داخل الصفحة، حفظ PDF ولقطة صفحة، مدير تحميلات بإشعارات، و6 محركات بحث — عربي وإنجليزي.\n\nتم تطوير هذا التطبيق بهندسة الأوامر (Prompt Engineering) — دون كتابة سطر كود واحد.\n\nالنسخة الخفيفة: 259 كيلوبايت فقط، واجهة أندرويد أصلية فوق WebView.",
+        "en": "An Android browser with a native UI: tabs and incognito, Stein Shield ad and tracker blocking, a weather card for your city on the home screen, reading mode, desktop and Lite modes, find in page, PDF export and page screenshots, a download manager with notifications, and 6 search engines — Arabic and English.\n\nBuilt with prompt engineering — not a single line of code written by hand.\n\nThe lightweight build: only 259 KB, a native Android UI over WebView."
       },
       "longDesc": {
-        "ar": "Stein Browser متصفح أندرويد بواجهة أصلية مبنية بـJava فوق محرك Android System WebView (Chromium المدمج في النظام) ، مش تغليف لصفحة ويب.\n\nالتبويبات: تبويبات متعددة بعدّاد وقائمة وإغلاق، تبويب خفي مش بيسجّل في السجل، وضع سطح المكتب، واستعادة التبويبات المغلقة.\n\nStein Shield: قائمة حجب محلية مدمجة (أكثر من 3500 دومين إعلانات ومتتبعات)، منع النوافذ المنبثقة، وHTTPS-Only، وحذف الكوكيز والسجل.\n\nالقراءة والتصفح: وضع قراءة يستخرج نص المقال، Lite Mode بيمنع تحميل الصور، بحث داخل الصفحة، مشاركة الصفحة، حفظ PDF، ولقطة صفحة كاملة.\n\nالطقس: كارت في الشاشة الرئيسية فيه المدينة ودرجة الحرارة والحالة وتوقّع اليوم، بيتحدّث تلقائيًا (كاش 30 دقيقة) من Open-Meteo، والمدينة إما من GPS بإذنك أو تختارها يدويًا من الإعدادات.\n\nالإشعارات: قناة إشعارات حقيقية لانتهاء التحميل، وطلب إذن الإشعارات على أندرويد 13+.\n\nالإعدادات: مظهر فاتح/غامق/تلقائي، لغة عربية وإنجليزية كاملة مع اتجاه RTL، 6 محركات بحث، إدارة التحميلات، شاشة المطوّر والتواصل، سياسة الخصوصية، وتراخيص المصادر المفتوحة.\n\nملاحظة صريحة: التطبيق واجهة أندرويد أصلية فوق محرك WebView المدمج في النظام ، مش بناء مستقل لمحرك Chromium. ومش في 0.1.0: Stein AI، المزامنة، مدير كلمات المرور، الترجمة، PiP، وقسم الأخبار.",
-        "en": "Stein Browser is an Android browser with a native Java UI over the Android System WebView engine (the Chromium engine built into Android), not a wrapped web page.\n\nTabs: multiple tabs with a counter, list and close, an incognito tab that is not saved to history, desktop mode, and reopen-closed-tab.\n\nStein Shield: a bundled local blocklist (3500+ ad and tracker domains), popup blocking, HTTPS-only, and cookie/history clearing.\n\nReading and browsing: reading mode that extracts the article text, Lite Mode that stops images loading, find in page, share, PDF export and full-page screenshots.\n\nWeather: a home-screen card with the city, temperature, condition and today's range, refreshed automatically (30-minute cache) from Open-Meteo, with the city taken from GPS with your permission or picked by hand in settings.\n\nNotifications: a real notification channel for finished downloads, and the Android 13+ notification permission request.\n\nSettings: light/dark/auto theme, full Arabic and English with correct RTL, 6 search engines, downloads, developer and contact screens, privacy policy and open source licenses.\n\nStated plainly: this is a native Android shell over the system WebView engine, not an independent Chromium build. Not in 0.1.0: Stein AI, sync, password manager, translation, picture-in-picture, and the news feed."
+        "ar": "Stein Browser متصفح أندرويد بواجهة أصلية مبنية بـJava فوق محرك Android System WebView (Chromium المدمج في النظام) — مش تغليف لصفحة ويب.\n\nالتبويبات: تبويبات متعددة بعدّاد وقائمة وإغلاق، تبويب خفي مش بيسجّل في السجل، وضع سطح المكتب، واستعادة التبويبات المغلقة.\n\nStein Shield: قائمة حجب محلية مدمجة (أكثر من 3500 دومين إعلانات ومتتبعات)، منع النوافذ المنبثقة، وHTTPS-Only، وحذف الكوكيز والسجل.\n\nالقراءة والتصفح: وضع قراءة يستخرج نص المقال، Lite Mode بيمنع تحميل الصور، بحث داخل الصفحة، مشاركة الصفحة، حفظ PDF، ولقطة صفحة كاملة.\n\nالطقس: كارت في الشاشة الرئيسية فيه المدينة ودرجة الحرارة والحالة وتوقّع اليوم، بيتحدّث تلقائيًا (كاش 30 دقيقة) من Open-Meteo، والمدينة إما من GPS بإذنك أو تختارها يدويًا من الإعدادات.\n\nالإشعارات: قناة إشعارات حقيقية لانتهاء التحميل، وطلب إذن الإشعارات على أندرويد 13+.\n\nالإعدادات: مظهر فاتح/غامق/تلقائي، لغة عربية وإنجليزية كاملة مع اتجاه RTL، 6 محركات بحث، إدارة التحميلات، شاشة المطوّر والتواصل، سياسة الخصوصية، وتراخيص المصادر المفتوحة.\n\nملاحظة صريحة: التطبيق واجهة أندرويد أصلية فوق محرك WebView المدمج في النظام — مش بناء مستقل لمحرك Chromium. ومش في 0.1.0: Stein AI، المزامنة، مدير كلمات المرور، الترجمة، PiP، وقسم الأخبار.",
+        "en": "Stein Browser is an Android browser with a native Java UI over the Android System WebView engine (the Chromium engine built into Android) — not a wrapped web page.\n\nTabs: multiple tabs with a counter, list and close, an incognito tab that is not saved to history, desktop mode, and reopen-closed-tab.\n\nStein Shield: a bundled local blocklist (3500+ ad and tracker domains), popup blocking, HTTPS-only, and cookie/history clearing.\n\nReading and browsing: reading mode that extracts the article text, Lite Mode that stops images loading, find in page, share, PDF export and full-page screenshots.\n\nWeather: a home-screen card with the city, temperature, condition and today's range, refreshed automatically (30-minute cache) from Open-Meteo, with the city taken from GPS with your permission or picked by hand in settings.\n\nNotifications: a real notification channel for finished downloads, and the Android 13+ notification permission request.\n\nSettings: light/dark/auto theme, full Arabic and English with correct RTL, 6 search engines, downloads, developer and contact screens, privacy policy and open source licenses.\n\nStated plainly: this is a native Android shell over the system WebView engine — not an independent Chromium build. Not in 0.1.0: Stein AI, sync, password manager, translation, picture-in-picture, and the news feed."
       },
       "categories": [
         "productivity",
@@ -1866,7 +1866,7 @@
       "featured": true,
       "features": {
         "ar": [
-          "واجهة أندرويد أصلية (Java) فوق محرك WebView ، مش صفحة ويب مغلّفة",
+          "واجهة أندرويد أصلية (Java) فوق محرك WebView — مش صفحة ويب مغلّفة",
           "تبويبات متعددة + تبويب خفي + وضع سطح المكتب + استعادة التبويبات المغلقة",
           "كارت طقس في الشاشة الرئيسية: المدينة والحرارة والحالة وتوقّع اليوم (Open-Meteo) مع تحديد المدينة بالـGPS أو يدويًا",
           "Stein Shield: حجب إعلانات ومتتبعات بقائمة محلية مدمجة + منع النوافذ المنبثقة + HTTPS-Only",
@@ -1877,7 +1877,7 @@
           "شاشات المطوّر والتواصل وموقع Stein Apps وسياسة الخصوصية وتراخيص المصادر المفتوحة"
         ],
         "en": [
-          "A native Android UI (Java) over the WebView engine, not a wrapped web page",
+          "A native Android UI (Java) over the WebView engine — not a wrapped web page",
           "Multiple tabs, incognito, desktop mode and reopen closed tabs",
           "A weather card on the home screen: city, temperature, condition and today's range (Open-Meteo), with the city from GPS or picked by hand",
           "Stein Shield: ad and tracker blocking from a bundled local list, popup blocking, HTTPS-only",
@@ -1991,16 +1991,16 @@
         "en": "Stein Browser"
       },
       "tagline": {
-        "ar": "متصفح كامل بمحرك Chromium ، سريع. ذكي. آمن.",
-        "en": "A full Chromium browser, Fast. Smart. Secure."
+        "ar": "متصفح كامل بمحرك Chromium — سريع. ذكي. آمن.",
+        "en": "A full Chromium browser — Fast. Smart. Secure."
       },
       "shortDesc": {
-        "ar": "متصفح كامل مبني على Chromium (نسخة Cromite 153) بالاسم والهوية الجديدة ، بحزمة `com.steinapps.browser` فبيتركّب جنب Cromite من غير تعارض توقيع. universal: arm64 + 32-bit، من أندرويد 8، ومحاذاة 16 كيلوبايت.",
-        "en": "A full Chromium browser (Cromite 153 base) under the new name and identity, packaged as `com.steinapps.browser` so it installs next to Cromite with no signature conflict. Universal: arm64 + 32-bit, from Android 8, 16 KB page aligned."
+        "ar": "متصفح كامل مبني على Chromium (نسخة Cromite 153) بالاسم والهوية الجديدة — بحزمة `com.steinapps.browser` فبيتركّب جنب Cromite من غير تعارض توقيع. universal: arm64 + 32-bit، من أندرويد 8، ومحاذاة 16 كيلوبايت.",
+        "en": "A full Chromium browser (Cromite 153 base) under the new name and identity — packaged as `com.steinapps.browser` so it installs next to Cromite with no signature conflict. Universal: arm64 + 32-bit, from Android 8, 16 KB page aligned."
       },
       "longDesc": {
-        "ar": "Stein Browser (Chromium) مبني على Cromite ، نسخة Chromium مفتوحة المصدر بترخيص GPLv3 ، ومُعاد تلبيسه بالكامل بهوية Stein Apps: الاسم والأيقونة والنصوص. الكود نفسه لم يُعدّل.\n\nإيه اللي جوّاه: محرك Chromium كامل (نفس عائلة كروم) بميزاته الأصلية ، حجب إعلانات ومتتبعات مدمج، حماية من البصمة الرقمية، وضع ليلي، إدارة تبويبات ومجموعات، ترجمة صفحات، تصفح خفي، مدير تحميلات، وقراءة أوفلاين.\n\nالحجم: 309 ميجابايت لأن محرك Chromium مضمّن داخل التطبيق (مش معتمد على WebView النظام).\n\nمهم: التحديثات يدوية ، كل إصدار جديد من Cromite يُعاد تلبيسه وننشره من جديد. التطبيق موقّع بمفتاح Stein Apps، فمحدّث Cromite الذاتي مش شغال، وممكن Play Protect ينبّه إن التطبيق معدّل.\n\nالسورس المطابق: https://github.com/uazo/cromite عند الإصدار v153.0.8010.37، والتغييرات موثّقة في ملف السورس المرفق بالـrelease (BUILD.md وCHANGES.md) بترخيص GPLv3.\n\nتم تطوير التلبيس بهندسة الأوامر (Prompt Engineering) ، دون كتابة سطر كود واحد.",
-        "en": "Stein Browser (Chromium) is built on Cromite, an open-source Chromium fork under GPLv3, and fully rebranded for Stein Apps: name, icon and text. The code itself is unmodified.\n\nWhat you get: a full Chromium engine (the same family as Chrome) with its features, built-in ad and tracker blocking, fingerprinting protection, dark mode, tabs and tab groups, page translation, incognito, a download manager and offline reading.\n\nSize: 309 MB because the Chromium engine ships inside the app instead of relying on the system WebView.\n\nImportant: updates are manual, each new Cromite release is rebranded and published again. The app is signed with the Stein Apps key, so Cromite's own updater does not work, and Play Protect may warn that the app has been modified.\n\nCorresponding source: https://github.com/uazo/cromite at v153.0.8010.37; the modifications are documented in the source archive attached to this release (BUILD.md and CHANGES.md) under GPLv3.\n\nThe rebranding was built with prompt engineering, not a single line of code written by hand."
+        "ar": "Stein Browser (Chromium) مبني على Cromite — نسخة Chromium مفتوحة المصدر بترخيص GPLv3 — ومُعاد تلبيسه بالكامل بهوية Stein Apps: الاسم والأيقونة والنصوص. الكود نفسه لم يُعدّل.\n\nإيه اللي جوّاه: محرك Chromium كامل (نفس عائلة كروم) بميزاته الأصلية — حجب إعلانات ومتتبعات مدمج، حماية من البصمة الرقمية، وضع ليلي، إدارة تبويبات ومجموعات، ترجمة صفحات، تصفح خفي، مدير تحميلات، وقراءة أوفلاين.\n\nالحجم: 309 ميجابايت لأن محرك Chromium مضمّن داخل التطبيق (مش معتمد على WebView النظام).\n\nمهم: التحديثات يدوية — كل إصدار جديد من Cromite يُعاد تلبيسه وننشره من جديد. التطبيق موقّع بمفتاح Stein Apps، فمحدّث Cromite الذاتي مش شغال، وممكن Play Protect ينبّه إن التطبيق معدّل.\n\nالسورس المطابق: https://github.com/uazo/cromite عند الإصدار v153.0.8010.37، والتغييرات موثّقة في ملف السورس المرفق بالـrelease (BUILD.md وCHANGES.md) بترخيص GPLv3.\n\nتم تطوير التلبيس بهندسة الأوامر (Prompt Engineering) — دون كتابة سطر كود واحد.",
+        "en": "Stein Browser (Chromium) is built on Cromite — an open-source Chromium fork under GPLv3 — and fully rebranded for Stein Apps: name, icon and text. The code itself is unmodified.\n\nWhat you get: a full Chromium engine (the same family as Chrome) with its features — built-in ad and tracker blocking, fingerprinting protection, dark mode, tabs and tab groups, page translation, incognito, a download manager and offline reading.\n\nSize: 309 MB because the Chromium engine ships inside the app instead of relying on the system WebView.\n\nImportant: updates are manual — each new Cromite release is rebranded and published again. The app is signed with the Stein Apps key, so Cromite's own updater does not work, and Play Protect may warn that the app has been modified.\n\nCorresponding source: https://github.com/uazo/cromite at v153.0.8010.37; the modifications are documented in the source archive attached to this release (BUILD.md and CHANGES.md) under GPLv3.\n\nThe rebranding was built with prompt engineering — not a single line of code written by hand."
       },
       "categories": [
         "utilities",
@@ -2027,7 +2027,7 @@
           "وضع ليلي، تبويبات ومجموعات، تصفح خفي، ترجمة صفحات، قراءة أوفلاين",
           "مدير تحميلات وإدارة صلاحيات المواقع",
           "هوية Stein Apps: الاسم والأيقونة والنصوص",
-          "التحديثات يدوية ، السورس المطابق منشور مع الـrelease"
+          "التحديثات يدوية — السورس المطابق منشور مع الـrelease"
         ],
         "en": [
           "A full embedded Chromium engine (built on open-source Cromite, GPLv3)",
@@ -2035,18 +2035,18 @@
           "Dark mode, tabs and tab groups, incognito, page translation, offline reading",
           "A download manager and per-site permission control",
           "Stein Apps identity: name, icon and text",
-          "Manual updates, the corresponding source ships with the release"
+          "Manual updates — the corresponding source ships with the release"
         ]
       },
       "whatsNew": {
         "ar": [
-          "حزمة جديدة `com.steinapps.browser` ، بتتركّب حتى لو Cromite أو نسخة قديمة متثبّتة بتوقيع تاني",
+          "حزمة جديدة `com.steinapps.browser` — بتتركّب حتى لو Cromite أو نسخة قديمة متثبّتة بتوقيع تاني",
           "كل الـproviders والصلاحيات اتسمّت من جديد فمفيش تعارض بين النسختين",
           "universal: arm64-v8a + armeabi-v7a · minSdk 26 · محاذاة 16 كيلوبايت",
           "توقيع stein-release.jks، versionCode 1"
         ],
         "en": [
-          "New package `com.steinapps.browser`, installs even when Cromite or an older copy signed with another key is already there",
+          "New package `com.steinapps.browser` — installs even when Cromite or an older copy signed with another key is already there",
           "Every provider authority and custom permission renamed, so both builds can live side by side",
           "Universal: arm64-v8a + armeabi-v7a · minSdk 26 · 16 KB page aligned",
           "Signed with stein-release.jks, versionCode 1"
@@ -2110,10 +2110,10 @@
       "default": true,
       "notes": {
         "ar": [
-          "متصفح كامل بمحرك Chromium ، سريع. ذكي. آمن."
+          "متصفح كامل بمحرك Chromium — سريع. ذكي. آمن."
         ],
         "en": [
-          "A full Chromium browser, Fast. Smart. Secure."
+          "A full Chromium browser — Fast. Smart. Secure."
         ]
       }
     },
@@ -2124,16 +2124,16 @@
         "en": "Stein Browser (Cromite package)"
       },
       "tagline": {
-        "ar": "متصفح كامل بمحرك Chromium ، سريع. ذكي. آمن.",
-        "en": "A full Chromium browser, Fast. Smart. Secure."
+        "ar": "متصفح كامل بمحرك Chromium — سريع. ذكي. آمن.",
+        "en": "A full Chromium browser — Fast. Smart. Secure."
       },
       "shortDesc": {
         "ar": "نفس Stein Browser لكن بحزمة `org.cromite.cromite` الأصلية. لو Cromite متثبّت على الجهاز لازم تشيله الأول، وإلا أندرويد هيرفض التثبيت بتعارض توقيع. استخدم النسخة الافتراضية إلا لو عندك سبب.",
         "en": "The same Stein Browser but under the original `org.cromite.cromite` package. If Cromite is installed you must uninstall it first, otherwise Android refuses the install with a signature conflict. Use the default build unless you have a reason."
       },
       "longDesc": {
-        "ar": "Stein Browser (Chromium) مبني على Cromite ، نسخة Chromium مفتوحة المصدر بترخيص GPLv3 ، ومُعاد تلبيسه بالكامل بهوية Stein Apps: الاسم والأيقونة والنصوص. الكود نفسه لم يُعدّل.\n\nإيه اللي جوّاه: محرك Chromium كامل (نفس عائلة كروم) بميزاته الأصلية ، حجب إعلانات ومتتبعات مدمج، حماية من البصمة الرقمية، وضع ليلي، إدارة تبويبات ومجموعات، ترجمة صفحات، تصفح خفي، مدير تحميلات، وقراءة أوفلاين.\n\nالحجم: 309 ميجابايت لأن محرك Chromium مضمّن داخل التطبيق (مش معتمد على WebView النظام).\n\nمهم: التحديثات يدوية ، كل إصدار جديد من Cromite يُعاد تلبيسه وننشره من جديد. التطبيق موقّع بمفتاح Stein Apps، فمحدّث Cromite الذاتي مش شغال، وممكن Play Protect ينبّه إن التطبيق معدّل.\n\nالسورس المطابق: https://github.com/uazo/cromite عند الإصدار v153.0.8010.37، والتغييرات موثّقة في ملف السورس المرفق بالـrelease (BUILD.md وCHANGES.md) بترخيص GPLv3.\n\nتم تطوير التلبيس بهندسة الأوامر (Prompt Engineering) ، دون كتابة سطر كود واحد.",
-        "en": "Stein Browser (Chromium) is built on Cromite, an open-source Chromium fork under GPLv3, and fully rebranded for Stein Apps: name, icon and text. The code itself is unmodified.\n\nWhat you get: a full Chromium engine (the same family as Chrome) with its features, built-in ad and tracker blocking, fingerprinting protection, dark mode, tabs and tab groups, page translation, incognito, a download manager and offline reading.\n\nSize: 309 MB because the Chromium engine ships inside the app instead of relying on the system WebView.\n\nImportant: updates are manual, each new Cromite release is rebranded and published again. The app is signed with the Stein Apps key, so Cromite's own updater does not work, and Play Protect may warn that the app has been modified.\n\nCorresponding source: https://github.com/uazo/cromite at v153.0.8010.37; the modifications are documented in the source archive attached to this release (BUILD.md and CHANGES.md) under GPLv3.\n\nThe rebranding was built with prompt engineering, not a single line of code written by hand."
+        "ar": "Stein Browser (Chromium) مبني على Cromite — نسخة Chromium مفتوحة المصدر بترخيص GPLv3 — ومُعاد تلبيسه بالكامل بهوية Stein Apps: الاسم والأيقونة والنصوص. الكود نفسه لم يُعدّل.\n\nإيه اللي جوّاه: محرك Chromium كامل (نفس عائلة كروم) بميزاته الأصلية — حجب إعلانات ومتتبعات مدمج، حماية من البصمة الرقمية، وضع ليلي، إدارة تبويبات ومجموعات، ترجمة صفحات، تصفح خفي، مدير تحميلات، وقراءة أوفلاين.\n\nالحجم: 309 ميجابايت لأن محرك Chromium مضمّن داخل التطبيق (مش معتمد على WebView النظام).\n\nمهم: التحديثات يدوية — كل إصدار جديد من Cromite يُعاد تلبيسه وننشره من جديد. التطبيق موقّع بمفتاح Stein Apps، فمحدّث Cromite الذاتي مش شغال، وممكن Play Protect ينبّه إن التطبيق معدّل.\n\nالسورس المطابق: https://github.com/uazo/cromite عند الإصدار v153.0.8010.37، والتغييرات موثّقة في ملف السورس المرفق بالـrelease (BUILD.md وCHANGES.md) بترخيص GPLv3.\n\nتم تطوير التلبيس بهندسة الأوامر (Prompt Engineering) — دون كتابة سطر كود واحد.",
+        "en": "Stein Browser (Chromium) is built on Cromite — an open-source Chromium fork under GPLv3 — and fully rebranded for Stein Apps: name, icon and text. The code itself is unmodified.\n\nWhat you get: a full Chromium engine (the same family as Chrome) with its features — built-in ad and tracker blocking, fingerprinting protection, dark mode, tabs and tab groups, page translation, incognito, a download manager and offline reading.\n\nSize: 309 MB because the Chromium engine ships inside the app instead of relying on the system WebView.\n\nImportant: updates are manual — each new Cromite release is rebranded and published again. The app is signed with the Stein Apps key, so Cromite's own updater does not work, and Play Protect may warn that the app has been modified.\n\nCorresponding source: https://github.com/uazo/cromite at v153.0.8010.37; the modifications are documented in the source archive attached to this release (BUILD.md and CHANGES.md) under GPLv3.\n\nThe rebranding was built with prompt engineering — not a single line of code written by hand."
       },
       "categories": [
         "utilities",
@@ -2160,7 +2160,7 @@
           "وضع ليلي، تبويبات ومجموعات، تصفح خفي، ترجمة صفحات، قراءة أوفلاين",
           "مدير تحميلات وإدارة صلاحيات المواقع",
           "هوية Stein Apps: الاسم والأيقونة والنصوص",
-          "التحديثات يدوية ، السورس المطابق منشور مع الـrelease"
+          "التحديثات يدوية — السورس المطابق منشور مع الـrelease"
         ],
         "en": [
           "A full embedded Chromium engine (built on open-source Cromite, GPLv3)",
@@ -2168,17 +2168,17 @@
           "Dark mode, tabs and tab groups, incognito, page translation, offline reading",
           "A download manager and per-site permission control",
           "Stein Apps identity: name, icon and text",
-          "Manual updates, the corresponding source ships with the release"
+          "Manual updates — the corresponding source ships with the release"
         ]
       },
       "whatsNew": {
         "ar": [
           "universal: arm64-v8a + armeabi-v7a · minSdk 26 · محاذاة 16 كيلوبايت · توقيع واحد بمفتاح Stein Apps",
-          "الحزمة لسه org.cromite.cromite ، بتتعارض مع Cromite المتثبّت"
+          "الحزمة لسه org.cromite.cromite — بتتعارض مع Cromite المتثبّت"
         ],
         "en": [
           "Universal: arm64-v8a + armeabi-v7a · minSdk 26 · 16 KB page aligned · a single Stein Apps signature",
-          "Package is still org.cromite.cromite, it conflicts with an installed Cromite"
+          "Package is still org.cromite.cromite — it conflicts with an installed Cromite"
         ]
       },
       "requirements": {
@@ -2223,10 +2223,10 @@
       "default": false,
       "notes": {
         "ar": [
-          "متصفح كامل بمحرك Chromium ، سريع. ذكي. آمن."
+          "متصفح كامل بمحرك Chromium — سريع. ذكي. آمن."
         ],
         "en": [
-          "A full Chromium browser, Fast. Smart. Secure."
+          "A full Chromium browser — Fast. Smart. Secure."
         ]
       }
     },
@@ -2241,12 +2241,12 @@
         "en": "Your dashboard, in your pocket."
       },
       "shortDesc": {
-        "ar": "تطبيق صغير (174 كيلوبايت) بيفتح لوحة متابعة مايا على طول ، من غير أي تسجيل دخول. اللوحة نسخة ثابتة على موقع Stein Apps بتقرأ نسخ التطبيقات لايف، وفيها عدّاد وحالات المهام وروابط تحميل كل تطبيق.\n\nتم تطوير هذا التطبيق بهندسة الأوامر (Prompt Engineering) ، دون كتابة سطر كود واحد.",
-        "en": "A tiny app (174 KB) that opens the Maya dashboard instantly, with no sign-in at all. The dashboard is a static copy on the Stein Apps site that reads app versions live, with counters, task statuses and a download link for every app.\n\nBuilt with prompt engineering, not a single line of code written by hand."
+        "ar": "تطبيق صغير (174 كيلوبايت) بيفتح لوحة متابعة مايا على طول — من غير أي تسجيل دخول. اللوحة نسخة ثابتة على موقع Stein Apps بتقرأ نسخ التطبيقات لايف، وفيها عدّاد وحالات المهام وروابط تحميل كل تطبيق.\n\nتم تطوير هذا التطبيق بهندسة الأوامر (Prompt Engineering) — دون كتابة سطر كود واحد.",
+        "en": "A tiny app (174 KB) that opens the Maya dashboard instantly — with no sign-in at all. The dashboard is a static copy on the Stein Apps site that reads app versions live, with counters, task statuses and a download link for every app.\n\nBuilt with prompt engineering — not a single line of code written by hand."
       },
       "longDesc": {
-        "ar": "لوحة مايا غلاف خفيف جدًا للوحة المتابعة: بيفتح على طول من غير تسجيل دخول، وبيسحب آخر نسخة ناجحة من الصفحة ويحتفظ بها على الجهاز ، فلو النت قطع بتفتح آخر نسخة محفوظة مع تنبيه.\n\nالجديد في 0.3.0: اللوحة بقت نسخة ثابتة على موقع Stein Apps (مسار خاص مش مفهرس) بدل الصفحة اللي كانت بتطلب رقم وتسجيل دخول. اللوحة بتقرأ نسخ التطبيقات لايف من apps.json، وبيانات المهام من panel.json، وفيها عدّاد للمكتمل والمفتوح وحالات لكل مهمة وروابط تحميل. التطبيق بيفعّل الكوكيز ويحفظها بين الجلسات، ولو الصفحة ردّت بطلب تسجيل دخول أو 401/403 بيعرض رسالة واضحة بدل شاشة بيضا.\n\nالمميزات: سحب لأسفل للتحديث، زر رجوع جوّه الصفحة، صفحة خطأ واضحة بزر «حاول تاني»، وواجهة عربية RTL، وكراش سكرين بيعرض أي استثناء بدل ما التطبيق يقفل.\n\nالصلاحيات: الإنترنت فقط، ومنع الاتصال غير المشفّر. مفيش أي SDK تتبّع.\n\nتم تطوير التطبيق بهندسة الأوامر (Prompt Engineering) ، دون كتابة سطر كود واحد.",
-        "en": "Maya Panel is a very thin shell around the dashboard: it opens instantly with no sign-in, and keeps the last successfully loaded copy on the device, so when the network drops it opens that copy with a notice.\n\nNew in 0.3.0: the dashboard is now a static copy on the Stein Apps site at a private, unindexed path, instead of the page that asked for a phone number and a sign-in. It reads app versions live from apps.json and the task list from panel.json, with counters for open and finished tasks, a status for every task, and download links. The app enables cookies and keeps them between sessions, and if the page answers with a sign-in form or 401/403 it shows a clear message instead of a blank screen.\n\nFeatures: pull to refresh, an in-page back button, a clear error page with Try again, an Arabic RTL interface, and a crash screen that shows any exception instead of closing.\n\nPermissions: internet only, cleartext traffic blocked. No tracking SDK.\n\nBuilt with prompt engineering, not a single line of code written by hand."
+        "ar": "لوحة مايا غلاف خفيف جدًا للوحة المتابعة: بيفتح على طول من غير تسجيل دخول، وبيسحب آخر نسخة ناجحة من الصفحة ويحتفظ بها على الجهاز — فلو النت قطع بتفتح آخر نسخة محفوظة مع تنبيه.\n\nالجديد في 0.3.0: اللوحة بقت نسخة ثابتة على موقع Stein Apps (مسار خاص مش مفهرس) بدل الصفحة اللي كانت بتطلب رقم وتسجيل دخول. اللوحة بتقرأ نسخ التطبيقات لايف من apps.json، وبيانات المهام من panel.json، وفيها عدّاد للمكتمل والمفتوح وحالات لكل مهمة وروابط تحميل. التطبيق بيفعّل الكوكيز ويحفظها بين الجلسات، ولو الصفحة ردّت بطلب تسجيل دخول أو 401/403 بيعرض رسالة واضحة بدل شاشة بيضا.\n\nالمميزات: سحب لأسفل للتحديث، زر رجوع جوّه الصفحة، صفحة خطأ واضحة بزر «حاول تاني»، وواجهة عربية RTL، وكراش سكرين بيعرض أي استثناء بدل ما التطبيق يقفل.\n\nالصلاحيات: الإنترنت فقط، ومنع الاتصال غير المشفّر. مفيش أي SDK تتبّع.\n\nتم تطوير التطبيق بهندسة الأوامر (Prompt Engineering) — دون كتابة سطر كود واحد.",
+        "en": "Maya Panel is a very thin shell around the dashboard: it opens instantly with no sign-in, and keeps the last successfully loaded copy on the device, so when the network drops it opens that copy with a notice.\n\nNew in 0.3.0: the dashboard is now a static copy on the Stein Apps site at a private, unindexed path, instead of the page that asked for a phone number and a sign-in. It reads app versions live from apps.json and the task list from panel.json, with counters for open and finished tasks, a status for every task, and download links. The app enables cookies and keeps them between sessions, and if the page answers with a sign-in form or 401/403 it shows a clear message instead of a blank screen.\n\nFeatures: pull to refresh, an in-page back button, a clear error page with Try again, an Arabic RTL interface, and a crash screen that shows any exception instead of closing.\n\nPermissions: internet only, cleartext traffic blocked. No tracking SDK.\n\nBuilt with prompt engineering — not a single line of code written by hand."
       },
       "categories": [
         "productivity"
