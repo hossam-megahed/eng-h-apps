@@ -63,7 +63,7 @@
       if (el.childElementCount > 1) continue;
       if (el.childElementCount === 1 && el.firstElementChild && el.firstElementChild.tagName !== "BR") continue;
       var t = (el.textContent || "").trim();
-      if (t.length > 60 || t.indexOf("Stein Apps") < 0 || !/powered by/i.test(t)) continue;
+      if (t.length > 140 || t.indexOf("Stein Apps") < 0 || !/powered by\s+stein apps/i.test(t)) continue;
       if (hasCredit(el.parentNode)) continue;
       el.parentNode.insertBefore(creditImg(), el);
     }
