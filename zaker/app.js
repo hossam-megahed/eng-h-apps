@@ -1,6 +1,6 @@
 /* ================= ذَكِر | Zaker — app logic ================= */
 'use strict';
-var APP_VERSION = '0.4.11';
+var APP_VERSION = '0.5.0';
 var N = (window.ZakerNative || null);
 var $ = function (s, r) { return (r || document).querySelector(s); };
 var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -71,7 +71,7 @@ var DEF = {
   lang: 'ar', theme: 'auto', method: 'egypt', madhab: 1,
   lat: 30.0131, lon: 31.2089, locName: 'الجيزة، مصر', autoLoc: true,
   adj: { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 },
-  hijriOffset: 0, fontScale: 1, tasbihTarget: 33, tasbihDhikr: 0,
+  hijriOffset: 0, fontScale: 1, tasbihTarget: 33, tasbihDhikr: 0, dhikrCat: 'fajr', dhikrIdx: 0, dhikrSound: false,
   wird: { on: true, mode: 'pages', target: 4, hour: 20 },
   tfMode: 'all', tfOne: 'muyassar', timeFmt: '12',
   prayerOn: { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true },
@@ -104,6 +104,7 @@ var L = {
     resume: 'استكمل قراءة القرآن', start: 'ابدأ قراءة القرآن', pickSurah: 'افتح المصحف واختر سورة',
     page: 'صفحة', surah: 'سورة', tiles_quran: 'القرآن الكريم', tiles_prayer: 'مواقيت الصلاة',
     tiles_qibla: 'اتجاه القبلة', tiles_adhkar: 'الأذكار والأدعية', tiles_tasbih: 'السبحة', tiles_cal: 'التقويم الهجري',
+    tiles_dhikr: 'عداد الأذكار', dhikr: 'عداد الأذكار', dToday: 'اليوم', dStreak: 'سلسلة',
     adhkar: 'الأذكار', tasbih: 'السبحة', cal: 'التقويم', about: 'حول', stein: 'Stein Apps',
     save: 'حفظ', cancel: 'إلغاء', reset: 'إعادة ضبط', search: 'بحث', close: 'إغلاق',
     surahs: 'السور', juzs: 'الأجزاء', pages: 'الصفحات', bookmark: 'العلامة', favs: 'المفضلة',
@@ -117,6 +118,7 @@ var L = {
     resume: 'Continue reading', start: 'Start reading the Quran', pickSurah: 'Open the Quran and pick a surah',
     page: 'Page', surah: 'Surah', tiles_quran: 'The Quran', tiles_prayer: 'Prayer times',
     tiles_qibla: 'Qibla', tiles_adhkar: 'Adhkar & Duas', tiles_tasbih: 'Tasbih', tiles_cal: 'Hijri calendar',
+    tiles_dhikr: 'Adhkar counter', dhikr: 'Adhkar counter', dToday: 'Today', dStreak: 'Streak',
     adhkar: 'Adhkar', tasbih: 'Tasbih', cal: 'Calendar', about: 'About', stein: 'Stein Apps',
     save: 'Save', cancel: 'Cancel', reset: 'Reset', search: 'Search', close: 'Close',
     surahs: 'Surahs', juzs: 'Juz', pages: 'Pages', bookmark: 'Bookmark', favs: 'Favourites',
@@ -339,6 +341,17 @@ function renderTiles() {
     d.onclick = function () { routeGo(x.go); };
     g.appendChild(d);
   });
+  if (ADHKAR) {
+    var dcat = dCat(), dp = dPct(), dstr = dLoad().streak.n;
+    var dt = el('button', 'tile wide');
+    dt.innerHTML = '<div class="ring">' + wirdRing(dp, 58) + '</div>' +
+      '<div class="tt" style="flex:1;min-width:0"><b style="font-size:14px;display:block">' + t('tiles_dhikr') + '</b>' +
+      '<span class="muted" style="font-size:12px;display:block;margin-top:3px">' + (dp >= 100 ? 'تمّ ✓ ' + dcat.n : 'أذكار ' + dcat.n + ' · ' + dp + '%') + '</span>' +
+      '<span class="muted" style="font-size:11.5px;display:block;margin-top:2px">' + (dstr > 0 ? '🔥 ' + t('dStreak') + ' ' + dstr + ' يوم' : 'ابدأ عدّادك النهاردة') + '</span></div>' +
+      '<div class="chev">‹</div>';
+    dt.onclick = function () { routeGo('dhikr'); };
+    g.appendChild(dt);
+  }
   var wg = wirdGoal(), wv = wirdValue(), pct = Math.min(100, Math.round(wv * 100 / Math.max(1, wg.target)));
   var st = wirdStreak();
   var w = el('button', 'tile wide');
@@ -355,6 +368,7 @@ function routeGo(k) {
   else if (k === 'prayer') { renderPrayer(); show('v-prayer'); }
   else if (k === 'qibla') { show('v-qibla'); startQibla(); }
   else if (k === 'adhkar') { renderAdhkar(); show('v-adhkar'); }
+  else if (k === 'dhikr') { renderDhikr(); show('v-dhikr'); }
   else if (k === 'tasbih') { renderTasbih(); show('v-tasbih'); }
   else if (k === 'cal') { renderCal(); show('v-cal'); }
   else if (k === 'wird') { renderWird(); show('v-wird'); }
@@ -470,7 +484,12 @@ function renderQuran() {
     var w = el('div', 'search');
     w.innerHTML = '<span>⌕</span><input id="q-find" placeholder="' + t('search') + ' سورة أو آية…">';
     box.appendChild(w);
-    var list = el('div', 'wrap');
+    var dbox = el('div', 'wrap');
+  var drow = el('div', 'row');
+  drow.innerHTML = '<div class="ic">' + svgIcon('tasbih', 20) + '</div><div class="tt"><b>' + t('tiles_dhikr') + '</b><span>هدف وعدّاد لكل ذكر — أذكار الصلاة والصباح والمساء</span></div><div class="chev">‹</div>';
+  drow.onclick = function () { routeGo('dhikr'); };
+  dbox.appendChild(drow); box.appendChild(dbox);
+  var list = el('div', 'wrap');
     QURAN.surahs.forEach(function (s) {
       var r = el('div', 'row');
       r.innerHTML = '<div class="ic" style="font-size:13px;font-weight:700">' + s.n + '</div><div class="tt"><b>' + sPlain(s) + '</b><span>' + s.en + ' • ' + s.ayahs.length + ' آية</span></div><div class="chev">‹</div>';
@@ -1434,6 +1453,16 @@ function openChapter(i) {
   head.style.padding = '12px 14px';
   head.innerHTML = '<div style="display:flex;align-items:center;gap:10px"><div style="flex:1;font-weight:700">' + ch.name + '</div>' +
     '<button class="chip' + (S.favs.indexOf(i) >= 0 ? ' on' : '') + '" id="ch-fav">♥ ' + t('favs') + '</button></div>';
+  if ([24, 26, 27, 28].indexOf(i) >= 0) {
+    var dc = null;
+    for (var q = 0; q < DCATS.length; q++) if (DCATS[q].ch === i) { dc = DCATS[q]; break; }
+    if (dc) {
+      var dbtn = el('button', 'btn', 'افتح في العداد');
+      dbtn.style.marginTop = '10px';
+      dbtn.onclick = function () { S.dhikrCat = dc.k; S.dhikrIdx = 0; save(); renderDhikr(); show('v-dhikr'); };
+      body.appendChild(dbtn);
+    }
+  }
   body.appendChild(head);
   head.querySelector('#ch-fav').onclick = function () {
     var k = S.favs.indexOf(i);
@@ -1493,6 +1522,216 @@ $('#t-minus').onclick = function () { tasbih.count = Math.max(0, tasbih.count - 
 $('#t-set').onclick = function () {
   var v = prompt('العدد المستهدف', String(S.tasbihTarget));
   if (v) { S.tasbihTarget = clamp(parseInt(v, 10) || 33, 1, 10000); save(); renderTasbih(); }
+};
+
+
+/* ---------- dhikr counter (عداد الأذكار) ---------- */
+var DCATS = [
+  { k: 'fajr', n: 'الفجر', ch: 24 },
+  { k: 'dhuhr', n: 'الظهر', ch: 24 },
+  { k: 'asr', n: 'العصر', ch: 24 },
+  { k: 'maghrib', n: 'المغرب', ch: 24 },
+  { k: 'isha', n: 'العشاء', ch: 24 },
+  { k: 'morning', n: 'الصباح', ch: 26 },
+  { k: 'evening', n: 'المساء', ch: 27 },
+  { k: 'sleep', n: 'النوم', ch: 28 }
+];
+var DPRAYER = [{"s": "أستغفر الله","t": "أَسْتَغْفِرُ اللَّهَ","g": 3,"r": "مسلم 1/ 414"},{"s": "اللهم أنت السلام","t": "اللَّهُمَّ أَنْتَ السَّلَامُ، وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الجَلَالِ وَالإِكْرَامِ","g": 1,"r": "مسلم 1/ 414"},{"s": "لا مانع لما أعطيت","t": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ وَلَا مُعْطِيَ لِمَا مَنَعْتَ وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ","g": 1,"r": "البخاري 1/ 255 ومسلم 1/ 414"},{"s": "سبحان الله","t": "سُبْحَانَ اللَّهُ","g": 33,"r": "مسلم 1/ 418"},{"s": "الحمد لله","t": "الحَمْدُ لِلَّهِ","g": 33,"r": "مسلم 1/ 418"},{"s": "الله أكبر","t": "اللَّهُ أَكْبَرُ","g": 33,"r": "مسلم 1/ 418"},{"s": "تمام المائة","t": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ المُلْكُ وَلَهُ الحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","g": 1,"r": "مسلم 1/ 418 — تمام المائة"},{"s": "آية الكرسي","t": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\r\n{اللّهُ لاَ إِلَـهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ}","g": 1,"r": "من قرأها دبر كل صلاة لم يمنعه من دخول الجنة إلا أن يموت . والنسائي في عمل اليوم والليلة برقم 100، وابن السني برقم 121 وصححه الجامع 5/ 339 وسلسلة الأحاديث الصحيحة 2/ 697 برقم 972"},{"s": "المعوذات","t": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\r\n{قُلْ هُوَ اللَّهُ أَحَدٌ * اللَّهُ الصَّمَدُ * لَمْ يَلِدْ وَلَمْ يُولَدْ * وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ}\r\n\r\nبِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\r\n{قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ * مِن شَرِّ مَا خَلَقَ * وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ * وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ * وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ}\r\n\r\nبِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\r\n{قُلْ أَعُوذُ بِرَبِّ النَّاسِ * مَلِكِ النَّاسِ * إِلَهِ النَّاسِ * مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ * الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ * مِنَ الْجِنَّةِ وَالنَّاسِ}","g": 1,"r": "أبو داود 2/ 86 والنسائي 3/ 68 وانظر صحيح التّرمذي 2/ 8 والسور الثلاث يقال لها المعوذات وانظر فتح الباري 9/ 62"}];
+var DMSG = [
+  'ما شاء الله — تمّ الهدف ✓',
+  'كمّلته، ربنا يتقبّل منك',
+  'ذكرٌ خفيف على اللسان، عظيم في الميزان',
+  'نور على نور ✨',
+  'أحسنت، خطوة جديدة في طريقك',
+  'واصل، الباقي قريب'
+];
+var D = null, dTimer = null;
+function dLoad() {
+  if (D) return D;
+  var o = null;
+  try { o = JSON.parse(localStorage.getItem('zaker.dhikr') || 'null'); } catch (e) { o = null; }
+  if (!o || typeof o !== 'object') o = {};
+  if (!o.counts || typeof o.counts !== 'object') o.counts = {};
+  if (typeof o.total !== 'number') o.total = 0;
+  if (!o.streak || typeof o.streak !== 'object') o.streak = { n: 0, last: '' };
+  if (o.day !== todayKey()) { o.day = todayKey(); o.counts = {}; }
+  D = o;
+  return D;
+}
+function dSave() { try { localStorage.setItem('zaker.dhikr', JSON.stringify(dLoad())); } catch (e) {} }
+function dCat() {
+  for (var i = 0; i < DCATS.length; i++) if (DCATS[i].k === S.dhikrCat) return DCATS[i];
+  return DCATS[0];
+}
+function dItems(cat) {
+  if (cat.ch === 24) return DPRAYER;
+  var ch = ADHKAR && ADHKAR.chapters ? ADHKAR.chapters[cat.ch] : null;
+  if (!ch) return [];
+  return ch.items.map(function (it) { return { s: '', t: it.t, g: it.c || 1, r: it.r || '' }; });
+}
+function dArr(k, make) {
+  var d = dLoad();
+  if (!d.counts[k]) { if (!make) return []; d.counts[k] = []; }
+  return d.counts[k];
+}
+function dVal(i) { var a = dArr(dCat().k, false); return a[i] || 0; }
+function dSet(i, v) { var a = dArr(dCat().k, true); a[i] = v; }
+function dShort(it) {
+  if (it.s) return it.s;
+  var w = String(it.t || '').replace(/[\r\n]+/g, ' ').replace(/\{[^}]*\}/g, ' ').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, '').replace(/\s+/g, ' ').trim().split(' ');
+  var s = w.slice(0, 3).join(' ');
+  if (s.length > 22) s = s.slice(0, 21) + '…';
+  else if (w.length > 3) s += '…';
+  return s;
+}
+function dCatDone(cat) {
+  var its = dItems(cat), a = dLoad().counts[cat.k] || [];
+  if (!its.length) return false;
+  for (var i = 0; i < its.length; i++) if ((a[i] || 0) < its[i].g) return false;
+  return true;
+}
+function dPct() {
+  var its = dItems(dCat()), a = dArr(dCat().k, false), tot = 0, got = 0;
+  for (var i = 0; i < its.length; i++) { tot += its[i].g; got += Math.min(a[i] || 0, its[i].g); }
+  return tot ? Math.round(got * 100 / tot) : 0;
+}
+function dDayTotal() {
+  var d = dLoad(), s = 0, k, i;
+  for (k in d.counts) if (d.counts.hasOwnProperty(k)) for (i = 0; i < d.counts[k].length; i++) s += (d.counts[k][i] || 0);
+  return s;
+}
+function dStageIdx(p) {
+  if (p >= 100) return 4;
+  if (p >= 75) return 3;
+  if (p >= 50) return 2;
+  if (p >= 25) return 1;
+  return 0;
+}
+function dStage(p) {
+  if (p >= 100) return 'مكتمل ✓';
+  if (p >= 75) return 'مصقول';
+  if (p >= 50) return 'يلمع';
+  if (p >= 25) return 'ينير';
+  return 'صافي';
+}
+function dTouchDay() {
+  var d = dLoad(), tk = todayKey();
+  if (d.streak.last === tk) return;
+  var y = new Date(); y.setDate(y.getDate() - 1);
+  var yk = y.getFullYear() + '-' + pad2(y.getMonth() + 1) + '-' + pad2(y.getDate());
+  d.streak.n = (d.streak.last === yk) ? (d.streak.n + 1) : 1;
+  d.streak.last = tk;
+}
+function dBeep() {
+  if (!S.dhikrSound) return;
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    dBeep.ac = dBeep.ac || new AC();
+    var a = dBeep.ac, o = a.createOscillator(), g = a.createGain();
+    o.type = 'sine'; o.frequency.value = 640;
+    g.gain.value = 0.05; o.connect(g); g.connect(a.destination);
+    o.start(); g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + 0.12);
+    o.stop(a.currentTime + 0.14);
+  } catch (e) {}
+}
+function dBanner(msg) {
+  var b = $('#d-banner');
+  if (!b) return;
+  b.textContent = msg;
+  b.className = 'd-banner show';
+  if (dTimer) clearTimeout(dTimer);
+  dTimer = setTimeout(function () { b.className = 'd-banner'; }, 3400);
+}
+function renderDhikr() {
+  if (!ADHKAR) return;
+  var cat = dCat(), its = dItems(cat);
+  if (!its.length) return;
+  if (typeof S.dhikrIdx !== 'number' || S.dhikrIdx >= its.length || S.dhikrIdx < 0) S.dhikrIdx = 0;
+  var a = dArr(cat.k, false);
+  var tabs = $('#d-tabs'); tabs.innerHTML = '';
+  DCATS.forEach(function (c) {
+    var b = el('button', 'chip' + (c.k === cat.k ? ' on' : ''), c.n + (dCatDone(c) ? ' ✓' : ''));
+    b.onclick = function () { S.dhikrCat = c.k; S.dhikrIdx = 0; save(); renderDhikr(); };
+    tabs.appendChild(b);
+  });
+  var row = $('#d-items'); row.innerHTML = '';
+  its.forEach(function (it, i) {
+    var v = Math.min(a[i] || 0, it.g);
+    var b = el('button', 'chip d-item' + (i === S.dhikrIdx ? ' on' : '') + (v >= it.g ? ' done' : ''));
+    b.innerHTML = '<span class="lb">' + esc(dShort(it)) + '</span><span class="cv">' + v + '/' + it.g + '</span>';
+    b.onclick = function () { S.dhikrIdx = i; save(); renderDhikr(); };
+    row.appendChild(b);
+  });
+  setTimeout(function () {
+    var sel = tabs.querySelector('.chip.on'), its2 = row.querySelector('.chip.on');
+    try { if (sel) sel.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
+    try { if (its2) its2.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
+  }, 30);
+  var it = its[S.dhikrIdx];
+  var qb = $('#d-text');
+  qb.innerHTML = esc(it.t).replace(/\r?\n/g, '<br>');
+  qb.scrollTop = 0;
+  qb.classList.toggle('long', qb.scrollHeight > qb.clientHeight + 4);
+  $('#d-src').textContent = it.r ? 'المصدر: ' + it.r : '';
+  var pctCat = dPct();
+  var pct = it.g ? Math.round(Math.min(a[S.dhikrIdx] || 0, it.g) * 100 / it.g) : 0;
+  var arc = $('#d-arc');
+  arc.setAttribute('pathLength', '100');
+  arc.setAttribute('stroke-dasharray', '100');
+  arc.setAttribute('stroke-dashoffset', String(100 - pct));
+  $('#d-count').textContent = Math.min(a[S.dhikrIdx] || 0, it.g);
+  $('#d-goal').textContent = 'من ' + it.g;
+  $('#d-stage').textContent = dStage(pctCat);
+  $('#d-sound').classList.toggle('on', !!S.dhikrSound);
+  $('#d-stats').textContent = 'الورد ' + pctCat + '% · اليوم ' + dDayTotal() + ' ذكر · ' + t('dStreak') + ' ' + dLoad().streak.n + ' يوم';
+}
+function dhikrAdd(n) {
+  var cat = dCat(), its = dItems(cat);
+  if (!its.length) return;
+  var i = S.dhikrIdx, it = its[i];
+  var pctBefore = dPct();
+  var before = dVal(i);
+  var v = clamp(before + n, 0, it.g);
+  if (v === before) { if (n > 0 && before >= it.g) dBanner('تمّ هذا الذكر ✓ — انتقل للي بعده'); return; }
+  dSet(i, v);
+  var d = dLoad();
+  if (n > 0) { d.total += 1; dTouchDay(); }
+  var justDone = (n > 0 && v >= it.g && before < it.g);
+  var catDone = (n > 0 && dCatDone(cat));
+  dSave();
+  renderDhikr();
+  if (n > 0) {
+    if (N) N.vibrate(justDone ? 70 : 10);
+    if (justDone) dBeep();
+    if (catDone) {
+      dBanner('تمّ ورد «' + cat.n + '» بالكامل ✓ — تقبّل الله منك');
+      if (N) { N.vibrate(120); if (N.toast) N.toast('تمّ ورد ' + cat.n + ' ✓'); }
+    } else if (justDone) {
+      dBanner(DMSG[Math.floor(Math.random() * DMSG.length)]);
+    } else if (dStageIdx(dPct()) > dStageIdx(pctBefore)) {
+      dBanner('وصلت لمحطة «' + dStage(dPct()) + '» ✨');
+    }
+  }
+}
+$('#d-say').onclick = function () { dhikrAdd(1); };
+$('#d-undo').onclick = function () { dhikrAdd(-1); };
+var dArm = 0;
+$('#d-reset').onclick = function () {
+  var cat = dCat(), now = Date.now();
+  if (now - dArm > 3000) {
+    dArm = now;
+    dBanner('اضغط ↺ تاني لتصفير عدّاد «' + cat.n + '»');
+    return;
+  }
+  dArm = 0;
+  var d = dLoad(); d.counts[cat.k] = []; dSave(); S.dhikrIdx = 0; save(); renderDhikr();
+  dBanner('تم تصفير عدّاد «' + cat.n + '»');
+};
+$('#d-sound').onclick = function () {
+  S.dhikrSound = !S.dhikrSound; save();
+  this.classList.toggle('on', !!S.dhikrSound);
+  if (S.dhikrSound) dBeep();
 };
 
 /* ---------- calendar ---------- */
