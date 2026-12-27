@@ -673,7 +673,8 @@
         ]
       },
       "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/games-v0.36.0/SteinGames-0.36.0.apk",
-      "releasePrefix": "SteinGames-"
+      "releasePrefix": "SteinGames-",
+      "webUrl": "https://hossam-megahed.github.io/eng-h-apps/games/"
     },
     {
       "id": "stein-flash",
