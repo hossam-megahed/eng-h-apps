@@ -1,0 +1,36 @@
+Stein Browser
+Copyright (C) 2026 Stein Apps
+
+Stein Browser is a modified build of Cromite, which is distributed under the
+GNU General Public License, version 3.
+
+  Cromite: https://github.com/uazo/cromite
+  Cromite is itself based on Chromium: https://www.chromium.org
+  Copyright (C) The Chromium Authors and the Cromite contributors.
+
+This is a MODIFIED version, not the original Cromite build. The changes made
+for Stein Browser are listed in MODIFICATIONS.md and are repeated here:
+  - Application name changed to "Stein Browser".
+  - Package name changed to com.steinapps.browser.
+  - Launcher icon and app branding changed.
+  - Built for arm64-v8a devices only; the armeabi-v7a and x86 native
+    libraries are not included.
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+The full text of the GNU General Public License version 3 is included with this
+application (file: gpl-3.0.txt) and is also available at
+https://www.gnu.org/licenses/gpl-3.0.txt
+
+Corresponding source code: the source for this build is the Cromite source
+published at https://github.com/uazo/cromite, at the base revision named in
+MODIFICATIONS.md, together with the changes described there. No source code
+files of Cromite or Chromium were modified for this build; the changes are
+application name, package name, launcher icon and the set of included ABIs.
