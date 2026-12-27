@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#07080C">
+<title>لوحة مايا</title>
+<style>
+:root{
+  --bg:#07080C; --card:#11131A; --card2:#0D0F15; --line:#1F2430;
+  --fg:#E8ECF4; --fg2:#8A94A6; --accent:#8B5CF6; --accent2:#3B82F6;
+  --ok:#34D399; --warn:#FBBF24; --info:#60A5FA; --muted:#5F6A7C;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"Segoe UI","Noto Kufi Arabic",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%}
+body{padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 40px}
+header{display:flex;gap:12px;align-items:center;padding:4px 0 14px}
+.logo{width:46px;height:46px;border-radius:50%;flex:0 0 auto;background:#000 url("../../assets/maya-panel-logo.webp") center/cover no-repeat;
+  box-shadow:0 0 0 1px #262B38,0 6px 18px rgba(139,92,246,.22)}
+.hd{flex:1;min-width:0}
+h1{font-size:17px;margin:0;font-weight:700}
+.sub{font-size:11.5px;color:var(--fg2);margin-top:3px;display:flex;align-items:center;gap:6px}
+.sdot{width:7px;height:7px;border-radius:50%;background:var(--muted);flex:0 0 auto}
+.sdot.live{background:var(--ok);box-shadow:0 0 8px rgba(52,211,153,.7)}
+.sdot.warn{background:var(--warn)}
+.sdot.dead{background:#EF4444}
+button{font-family:inherit;cursor:pointer}
+.refresh{background:transparent;border:1px solid var(--line);color:var(--fg2);border-radius:10px;padding:7px 12px;font-size:11.5px}
+
+.hero{background:linear-gradient(180deg,#151827,#0E1017);border:1px solid var(--line);border-radius:20px;padding:16px 15px 15px;margin-bottom:14px}
+.hero h2{margin:0;font-size:18px;font-weight:700;line-height:1.4}
+.hero .lead{margin:5px 0 12px;font-size:13px;color:var(--fg2)}
+textarea,input{width:100%;font-family:inherit;font-size:13.5px;color:var(--fg);background:#0A0C11;
+  border:1px solid var(--line);border-radius:12px;padding:11px 12px;outline:none;line-height:1.6}
+textarea{resize:vertical}
+textarea:focus,input:focus{border-color:var(--accent)}
+.send{width:100%;margin-top:9px;border:0;border-radius:12px;padding:12px;font-size:13.5px;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.send[disabled]{opacity:.6}
+body.soon .send{opacity:.45;cursor:not-allowed}
+body.soon textarea{opacity:.55}
+.soonbadge{display:none;font-size:10.5px;color:#1B1300;background:var(--warn);border-radius:999px;padding:3px 9px;margin-inline-start:8px;vertical-align:middle;font-weight:700}
+body.soon .soonbadge{display:inline-block}
+body.soon .t-actions{display:none}
+body.soon .newbtn{display:none}
+.send.small{width:auto;padding:9px 16px;font-size:12.5px;margin-top:0}
+
+.tabs{display:flex;gap:7px;margin:4px 0 12px;background:#0C0E14;border:1px solid var(--line);border-radius:14px;padding:4px}
+.tabs button{flex:1;background:transparent;border:0;color:var(--fg2);font-size:12.5px;padding:9px 6px;border-radius:10px;font-weight:600}
+.tabs button.on{background:linear-gradient(135deg,rgba(139,92,246,.9),rgba(59,130,246,.9));color:#fff}
+.tabs b{font-weight:700;opacity:.85;font-size:11.5px}
+
+.list{min-height:40px}
+.task{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:10px}
+.task.pend{border-color:rgba(251,191,36,.45)}
+.t-top{display:flex;gap:10px;align-items:flex-start}
+.t-title{flex:1;font-size:13.5px;font-weight:600;line-height:1.5;min-width:0}
+.chip{font-size:10.5px;padding:3px 9px;border-radius:999px;white-space:nowrap;flex:0 0 auto;font-weight:700}
+.chip.open{color:#04121F;background:var(--info)}
+.chip.done{color:#0B1512;background:var(--ok)}
+.chip.cancelled{color:#B9C0CE;background:#2A3040}
+.chip.wait{color:#1B1300;background:var(--warn)}
+.where{margin-top:9px;background:#0A0C11;border:1px solid #1A1F2A;border-radius:12px;padding:9px 11px}
+.where .lab{font-size:10.5px;color:var(--muted);margin-bottom:3px;letter-spacing:.2px}
+.where .val{font-size:12.5px;line-height:1.65;color:#D5DBE7}
+.where .next{margin-top:6px;font-size:12px;line-height:1.6;color:#C4B5FD}
+.notes{margin-top:9px;display:flex;flex-direction:column;gap:6px}
+.note{font-size:12px;line-height:1.6;color:var(--fg2);background:rgba(139,92,246,.07);border-inline-start:2px solid rgba(139,92,246,.5);
+  border-radius:8px;padding:6px 9px;white-space:pre-wrap;word-break:break-word}
+.note .nt{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+.note.pend{border-inline-start-color:var(--warn);background:rgba(251,191,36,.07)}
+.t-actions{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.t-actions button{background:transparent;border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:7px 11px;font-size:11.5px}
+.t-actions button:hover{border-color:#39405a}
+.t-actions button.danger{color:#FCA5A5;border-color:#3A2226}
+.meta{font-size:10.5px;color:var(--muted);margin-top:8px}
+
+.newbtn{width:100%;background:transparent;border:1px dashed #2B3242;color:var(--fg2);border-radius:14px;padding:12px;font-size:12.5px;margin-top:4px}
+.newtask{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+.newtask h3{margin:0 0 9px;font-size:12.5px;color:var(--fg2);font-weight:600}
+.newtask input{margin-bottom:8px}
+.form-btns{display:flex;gap:8px;margin-top:9px}
+.form-btns .send{flex:1;margin-top:0}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--fg);border-radius:12px;padding:11px 16px;font-size:12.5px}
+
+h2.sec{font-size:12.5px;margin:22px 0 9px;color:var(--fg2);font-weight:600}
+.reqs{display:flex;flex-direction:column;gap:7px}
+.req{background:#0C0E14;border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:12px;line-height:1.6}
+.req .rt{font-size:10px;color:var(--muted);margin-top:3px}
+.req .kind{font-size:10px;padding:2px 7px;border-radius:999px;background:#232A3A;color:#AEB6C6;margin-inline-end:6px}
+
+.msg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:12.5px;color:var(--fg2);text-align:center;line-height:1.7}
+footer{margin-top:26px;font-size:10.5px;color:var(--muted);line-height:1.8;text-align:center}
+
+.modal{position:fixed;inset:0;background:rgba(3,4,8,.8);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal[hidden]{display:none}
+.modal-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;width:100%;max-width:440px}
+.modal-title{font-size:13.5px;font-weight:700;margin-bottom:9px}
+.modal-btns{display:flex;gap:8px;margin-top:11px}
+.modal-btns button{flex:1;border-radius:11px;padding:11px 10px;font-size:12.5px;border:1px solid var(--line);background:transparent;color:var(--fg)}
+.modal-btns button.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:0;color:#fff;font-weight:700}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1B2030;border:1px solid #2C3448;color:var(--fg);
+  font-size:12.5px;padding:11px 16px;border-radius:12px;z-index:60;max-width:90vw;text-align:center;line-height:1.6;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast[hidden]{display:none}
+.toast.err{background:#2A1418;border-color:#5A2430;color:#FCA5A5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true"></div>
+    <div class="hd">
+      <h1>لوحة مايا</h1>
+      <div class="sub"><span id="syncDot" class="sdot"></span><span id="syncTxt">بتحدّث…</span></div>
+    </div>
+    <button class="refresh" id="refresh" type="button">تحديث</button>
+  </header>
+
+  <section class="hero">
+    <h2 id="greet">أهلاً يا باشمهندس</h2>
+    <p class="lead">أقدر أساعدك إزاي؟<span class="soonbadge">قريب</span></p>
+    <form id="askForm">
+      <textarea id="askBox" rows="2" placeholder="اكتب طلبك هنا… مثلاً: عايز أعرف وصلنا لفين في Stein Viewer"></textarea>
+      <button class="send" id="askBtn" type="submit">ابعتها لمايا</button>
+    </form>
+  </section>
+
+  <nav class="tabs" id="tabs">
+    <button type="button" data-tab="open" class="on">المعلقة <b id="cOpen">0</b></button>
+    <button type="button" data-tab="done">المكتملة <b id="cDone">0</b></button>
+    <button type="button" data-tab="all">الكل <b id="cAll">0</b></button>
+  </nav>
+
+  <div class="list" id="list"><div class="msg">بيتم التحميل…</div></div>
+
+  <button class="newbtn" id="newBtn" type="button">+ مهمة جديدة</button>
+  <form class="newtask" id="newForm" hidden>
+    <h3>مهمة جديدة</h3>
+    <input id="newTitle" placeholder="عنوان المهمة" autocomplete="off">
+    <textarea id="newDetails" rows="2" placeholder="تفاصيل أو موعد (اختياري)"></textarea>
+    <div class="form-btns">
+      <button class="send" type="submit" id="newSend">ابعتها لمايا</button>
+      <button class="ghost" type="button" id="newCancel">إلغاء</button>
+    </div>
+  </form>
+
+  <h2 class="sec">طلباتك لمايا</h2>
+  <div class="reqs" id="reqs"><div class="msg">مفيش طلبات لسه</div></div>
+
+  <footer>
+    <span id="footLine">اللي بتكتبه هنا بيوصل لمايا فعلاً وبتشوفه. المهام بتتحدّث من عندها.</span><br>
+    <span id="stamp">—</span>
+  </footer>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <div class="modal-title" id="modalTitle">ملاحظة على المهمة</div>
+    <textarea id="modalText" rows="3" placeholder="اكتب الملاحظة أو التعديل…"></textarea>
+    <div class="modal-btns">
+      <button class="primary" type="button" id="modalSend">ابعتها لمايا</button>
+      <button type="button" id="modalCancel">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ==== الإعداد ==== */
+var API = "__API__";               /* Apps Script web app /exec */
+var REPO = "https://raw.githubusercontent.com/hossam-megahed/eng-h-apps/main/p/ce0187a4c562/panel.json";
+
+var S = { tasks:[], requests:[], applied:[], updated:null, source:"none", tab:"open", loaded:false };
+var $ = function(id){ return document.getElementById(id); };
+
+/* ==== تحية حسب وقت اليوم ==== */
+function greet(){
+  var h = new Date().getHours();
+  var hi = (h >= 4 && h < 12) ? "صباح الخير يا باشمهندس" : "مساء الخير يا باشمهندس";
+  $("greet").textContent = hi;
+}
+
+/* ==== أدوات ==== */
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];
+  });
+}
+function rid(){
+  return "req-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,6);
+}
+var toastT = null;
+function toast(msg, isErr){
+  var t = $("toast");
+  t.textContent = msg;
+  t.className = "toast" + (isErr ? " err" : "");
+  t.hidden = false;
+  clearTimeout(toastT);
+  toastT = setTimeout(function(){ t.hidden = true; }, isErr ? 6000 : 3200);
+}
+function stamp(iso){
+  if(!iso) return "—";
+  try{
+    var d = parseAny(iso);
+    if(isNaN(d)) return String(iso);
+    return d.toLocaleString("ar-EG", {day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"});
+  }catch(e){ return String(iso); }
+}
+function parseAny(s){
+  if(!s) return null;
+  var d = new Date(s);
+  if(!isNaN(d)) return d;
+  var t = String(s).replace(/^[A-Za-z]+,\s*/, "").replace(/\s+EET$/, " GMT+0200").replace(/\s+EEST$/, " GMT+0300");
+  d = new Date(t);
+  return isNaN(d) ? null : d;
+}
+function shortStamp(s){
+  if(!s) return "";
+  try{
+    var d = parseAny(s);
+    if(isNaN(d)) return String(s);
+    return d.toLocaleString("ar-EG", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"});
+  }catch(e){ return String(s); }
+}
+
+/* ==== القراءة ==== */
+function apiUrl(action, extra){
+  var q = "action=" + encodeURIComponent(action) + "&t=" + Date.now();
+  if(extra) for(var k in extra){ if(extra[k] != null) q += "&" + k + "=" + encodeURIComponent(extra[k]); }
+  return API + (API.indexOf("?") < 0 ? "?" : "&") + q;
+}
+function withTimeout(p, ms){
+  return Promise.race([p, new Promise(function(_, rej){ setTimeout(function(){ rej(new Error("timeout")); }, ms); })]);
+}
+
+function load(){
+  setSync("loading");
+  var p;
+  if(API && API.indexOf("http") === 0){
+    p = withTimeout(fetch(apiUrl("state"), {cache:"no-store"}).then(function(r){ return r.json(); }), 12000)
+      .then(function(j){
+        if(!j || !j.ok) throw new Error("bad state");
+        S.tasks = j.tasks || [];
+        S.requests = j.requests || [];
+        S.applied = j.applied || [];
+        S.updated = j.updated || null;
+        S.source = "live";
+      });
+  } else {
+    p = Promise.reject(new Error("no api"));
+  }
+  return p.catch(function(){
+    /* احتياطي: الملف اللي مايا بتنشره، من غير الطلبات */
+    return withTimeout(fetch(REPO + "?t=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }), 12000)
+      .then(function(j){
+        S.tasks = (j && j.tasks) || [];
+        S.requests = [];
+        S.applied = (j && j.applied) || [];
+        S.updated = (j && j.updated) || null;
+        S.source = "fallback";
+      })
+      .catch(function(){ S.source = "dead"; });
+  }).then(function(){
+    S.loaded = true;
+    render();
+  });
+}
+
+function setSync(mode){
+  var d = $("syncDot"), t = $("syncTxt");
+  d.className = "sdot";
+  if(mode === "loading"){ t.textContent = "بتحدّث…"; }
+  else if(mode === "live"){ d.className = "sdot live"; t.textContent = "متوصلة بمايا"; }
+  else if(mode === "fallback"){ d.className = "sdot warn"; t.textContent = "المهام محدّثة — المزامنة بتفتح قريب"; }
+  else { d.className = "sdot dead"; t.textContent = "مش قادرة توصل"; }
+}
+
+/* ==== الكتابة ==== */
+function send(payload){
+  var p = payload;
+  p.id = p.id || rid();
+  p.ts = p.ts || new Date().toISOString();
+  if(!API || API.indexOf("http") !== 0){ return Promise.reject(new Error("endpoint")); }
+
+  function verify(){
+    return withTimeout(fetch(apiUrl("get", {id:p.id}), {cache:"no-store"}).then(function(r){ return r.json(); }), 10000)
+      .then(function(j){ return !!(j && j.ok && j.found); });
+  }
+
+  var post = withTimeout(fetch(API, {
+    method:"POST",
+    headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body: JSON.stringify(p)
+  }).then(function(r){ return r.json(); }), 15000)
+    .then(function(j){ return !!(j && j.ok && j.id === p.id); })
+    .catch(function(){ return false; });
+
+  return post.then(function(ok){
+    if(ok) return true;
+    /* بديل: GET (بيتجاوز مشاكل الـredirect) */
+    return withTimeout(fetch(apiUrl("add", {
+      id:p.id, ts:p.ts, type:p.type, task_id:p.task_id || "", task_title:p.task_title || "",
+      text:p.text || "", page:p.page || "panel"
+    }), {cache:"no-store"}).then(function(r){ return r.json(); }), 15000)
+      .then(function(j){ return !!(j && j.ok && j.id === p.id); })
+      .catch(function(){ return false; });
+  }).then(function(ok){
+    if(!ok) throw new Error("not-sent");
+    return verify();
+  }).then(function(found){
+    if(!found) throw new Error("not-confirmed");
+    return p.id;
+  });
+}
+
+/* ==== الرسم ==== */
+function statusOf(t){
+  var s = (t.status || "open").toLowerCase();
+  if(s === "done" || s === "completed") return "done";
+  if(s === "cancelled" || s === "canceled") return "cancelled";
+  return "open";
+}
+function isCancelling(t){
+  return S.requests.some(function(r){ return r.type === "cancel" && r.task_id === t.id && S.applied.indexOf(r.id) < 0; });
+}
+function noteRows(t){
+  var arr = [];
+  (S.requests || []).forEach(function(r){
+    if(r.type === "note" && r.task_id === t.id && S.applied.indexOf(r.id) < 0){
+      arr.push({text:r.text, t:r.ts, pending: S.applied.indexOf(r.id) < 0});
+    }
+  });
+  (t.notes || []).forEach(function(n){
+    arr.push({text:n.text, t:n.t || n.ts, pending:false});
+  });
+  arr.sort(function(a,b){ return String(a.t||"").localeCompare(String(b.t||"")); });
+  return arr;
+}
+function chipFor(t){
+  var st = statusOf(t);
+  if(st === "cancelled") return '<span class="chip cancelled">ملغية</span>';
+  if(st === "done") return '<span class="chip done">مكتملة</span>';
+  if(isCancelling(t)) return '<span class="chip wait">طلب إلغاء</span>';
+  return '<span class="chip open">مفتوحة</span>';
+}
+function ownerLabel(o){
+  if(o === "agent") return "على مايا";
+  if(o === "user") return "عليك";
+  if(o === "world") return "مستنية حد برّه";
+  return "";
+}
+
+function render(){
+  var tasks = S.tasks.slice();
+  var open = tasks.filter(function(t){ return statusOf(t) === "open"; }).length;
+  var done = tasks.filter(function(t){ return statusOf(t) === "done"; }).length;
+  $("cOpen").textContent = open;
+  $("cDone").textContent = done;
+  $("cAll").textContent = tasks.length;
+
+  if(S.source === "live") setSync("live");
+  else if(S.source === "fallback") setSync("fallback");
+  else setSync("dead");
+
+  var list = tasks.filter(function(t){
+    var st = statusOf(t);
+    if(S.tab === "open") return st === "open";
+    if(S.tab === "done") return st === "done";
+    return true;
+  });
+  if(S.tab === "all"){
+    list.sort(function(a,b){ return (statusOf(a)==="open"?0:1) - (statusOf(b)==="open"?0:1); });
+  }
+
+  var el = $("list");
+  if(!S.loaded){
+    el.innerHTML = '<div class="msg">بيتم التحميل…</div>';
+  } else if(S.source === "dead"){
+    el.innerHTML = '<div class="msg">مش قادرة أوصل للبيانات دلوقتي.<br>جرّب زر «تحديث» بعد شوية.</div>';
+  } else if(!list.length){
+    el.innerHTML = '<div class="msg">مفيش مهام في القسم ده.</div>';
+  } else {
+    el.innerHTML = list.map(card).join("");
+  }
+  renderReqs();
+  var syncNote = S.source === "live" ? " · متوصلة بمايا" : (S.source === "fallback" ? (API ? " · التزامن واقف دلوقتي" : "") : "");
+  $("stamp").textContent = "آخر تحديث للمهام: " + (S.updated ? stamp(S.updated) : "—") + syncNote;
+}
+
+function card(t){
+  var st = statusOf(t);
+  var notes = noteRows(t);
+  var last = notes.slice(-3);
+  var html = '<article class="task' + (isCancelling(t) ? " pend" : "") + '">';
+  html += '<div class="t-top"><div class="t-title">' + esc(t.title) + '</div>' + chipFor(t) + '</div>';
+
+  var where = t.progress || t.where || "";
+  if(where || t.next){
+    html += '<div class="where">';
+    if(where){ html += '<div class="lab">وصلت لفين</div><div class="val">' + esc(where) + '</div>'; }
+    if(t.next){ html += '<div class="next">الخطوة الجاية: ' + esc(t.next) + '</div>'; }
+    html += '</div>';
+  }
+  if(last.length){
+    html += '<div class="notes">';
+    last.forEach(function(n){
+      html += '<div class="note' + (n.pending ? " pend" : "") + '">' + esc(n.text) +
+        '<span class="nt">' + esc(shortStamp(n.t)) + (n.pending ? " · بانتظار مايا" : "") + '</span></div>';
+    });
+    html += '</div>';
+  }
+  var meta = [];
+  if(t.owner) meta.push(ownerLabel(t.owner));
+  if(t.since || t.owner_since) meta.push("من " + shortStamp(t.since || t.owner_since));
+  if(meta.length) html += '<div class="meta">' + esc(meta.join(" · ")) + '</div>';
+
+  html += '<div class="t-actions">';
+  html += '<button type="button" data-act="note" data-id="' + esc(t.id) + '" data-title="' + esc(t.title) + '">ضيف ملاحظة</button>';
+  if(st !== "cancelled") html += '<button type="button" class="danger" data-act="cancel" data-id="' + esc(t.id) + '" data-title="' + esc(t.title) + '">إلغاء المهمة</button>';
+  html += '</div></article>';
+  return html;
+}
+
+function renderReqs(){
+  var box = $("reqs");
+  var rs = (S.requests || []).slice(0, 8);
+  if(!rs.length){ box.innerHTML = '<div class="msg">مفيش طلبات لسه — أي حاجة بتكتبها فوق بتظهر هنا.</div>'; return; }
+  var kind = {ask:"طلب", note:"ملاحظة", add:"مهمة جديدة", cancel:"إلغاء"};
+  box.innerHTML = rs.map(function(r){
+    var applied = S.applied.indexOf(r.id) >= 0;
+    var body = r.text || r.task_title || "";
+    return '<div class="req"><span class="kind">' + esc(kind[r.type] || r.type) + '</span>' + esc(body) +
+      '<div class="rt">' + esc(shortStamp(r.ts)) + " · " + (applied ? "مايا نفّذتها" : "وصلت لمايا") + '</div></div>';
+  }).join("");
+}
+
+/* ==== الأفعال ==== */
+var pendingModal = null;
+
+function openModal(taskId, title){
+  pendingModal = {id:taskId, title:title};
+  $("modalTitle").textContent = "ملاحظة على: " + title;
+  $("modalText").value = "";
+  $("modal").hidden = false;
+  $("modalText").focus();
+}
+function closeModal(){ $("modal").hidden = true; pendingModal = null; }
+
+function submitNote(){
+  if(!pendingModal) return;
+  var text = $("modalText").value.trim();
+  if(!text){ toast("اكتب الملاحظة الأول", true); return; }
+  var btn = $("modalSend");
+  btn.disabled = true; btn.textContent = "بتبعت…";
+  send({type:"note", task_id:pendingModal.id, task_title:pendingModal.title, text:text})
+    .then(function(){ closeModal(); toast("الملاحظة وصلت لمايا ✓"); return load(); })
+    .catch(function(){ toast("مش وصلت. جرّب تاني بعد لحظة.", true); })
+    .then(function(){ btn.disabled = false; btn.textContent = "ابعتها لمايا"; });
+}
+
+function cancelTask(id, title){
+  if(!confirm("ألغي المهمة: " + title + "؟")) return;
+  toast("بيبعت الإلغاء…");
+  send({type:"cancel", task_id:id, task_title:title, text:"إلغاء: " + title})
+    .then(function(){ toast("طلب الإلغاء وصل لمايا ✓"); return load(); })
+    .catch(function(){ toast("مش وصل. جرّب تاني.", true); });
+}
+
+function submitAsk(){
+  var box = $("askBox");
+  var text = box.value.trim();
+  if(!text){ toast("اكتب طلبك الأول", true); return; }
+  var btn = $("askBtn");
+  btn.disabled = true; btn.textContent = "بتبعت لمايا…";
+  send({type:"ask", text:text})
+    .then(function(){ box.value = ""; toast("وصلت لمايا ✓"); return load(); })
+    .catch(function(){ toast("مش وصلت لمايا. جرّب تاني — المكتوب لسه في الخانة.", true); })
+    .then(function(){ btn.disabled = false; btn.textContent = "ابعتها لمايا"; });
+}
+
+function submitNew(){
+  var title = $("newTitle").value.trim();
+  var details = $("newDetails").value.trim();
+  if(!title){ toast("اكتب عنوان المهمة", true); return; }
+  var btn = $("newSend");
+  btn.disabled = true; btn.textContent = "بتبعت…";
+  send({type:"add", task_title:title, text:details ? (title + " — " + details) : title})
+    .then(function(){
+      $("newTitle").value = ""; $("newDetails").value = "";
+      $("newForm").hidden = true;
+      toast("المهمة وصلت لمايا ✓");
+      return load();
+    })
+    .catch(function(){ toast("مش وصلت. جرّب تاني.", true); })
+    .then(function(){ btn.disabled = false; btn.textContent = "ابعتها لمايا"; });
+}
+
+/* ==== ربط ==== */
+$("askForm").addEventListener("submit", function(e){ e.preventDefault(); submitAsk(); });
+$("newBtn").addEventListener("click", function(){ $("newForm").hidden = false; $("newTitle").focus(); });
+$("newCancel").addEventListener("click", function(){ $("newForm").hidden = true; });
+$("newForm").addEventListener("submit", function(e){ e.preventDefault(); submitNew(); });
+$("modalSend").addEventListener("click", submitNote);
+$("modalCancel").addEventListener("click", closeModal);
+$("refresh").addEventListener("click", function(){ load(); });
+$("tabs").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-tab]");
+  if(!b) return;
+  S.tab = b.getAttribute("data-tab");
+  [].forEach.call($("tabs").children, function(x){ x.classList.remove("on"); });
+  b.classList.add("on");
+  render();
+});
+$("list").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-act]");
+  if(!b) return;
+  var act = b.getAttribute("data-act");
+  var id = b.getAttribute("data-id");
+  var title = b.getAttribute("data-title") || "";
+  if(act === "note") openModal(id, title);
+  else if(act === "cancel") cancelTask(id, title);
+});
+
+function boot(){
+  if(!API || API.indexOf("http") !== 0){
+    document.body.classList.add("soon");
+    var box = $("askBox"), btn = $("askBtn");
+    box.disabled = true;
+    box.placeholder = "الخانة دي بتفتح قريب — لسه بظبّط الاتصال بمايا";
+    btn.disabled = true;
+    btn.textContent = "قريب";
+    $("footLine").textContent = "المهام دي بتتحدّث من عندي على طول. خانة الطلب والملاحظات بتفتح قريب.";
+    $("reqs").innerHTML = '<div class="msg">الطلبات هتظهر هنا أول ما المزامنة تفتح.</div>';
+  }
+}
+
+greet();
+boot();
+load();
+setInterval(function(){
+  if(document.visibilityState === "visible") load();
+}, 60000);
+
+})();
+</script>
+</body>
+</html>
