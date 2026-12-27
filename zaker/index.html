@@ -217,6 +217,43 @@ html[data-theme="dark"] .tf-h{color:#8fc7b1}
 html[data-theme="dark"] .w-ayah .tf{color:#c3cec9}
 .w-ayah .num{color:var(--gold);font-size:12px;direction:ltr}
 html[data-theme="dark"] .tf-text{color:#c3cec9}
+
+/* ---------- dhikr counter ---------- */
+#v-dhikr{padding-bottom:20px}
+#v-dhikr .d-banner{min-height:46px;display:grid;place-items:center;text-align:center;font-size:13.5px;font-weight:700;
+  color:var(--green);opacity:0;transform:translateY(4px);transition:opacity .28s,transform .28s;padding:0 16px}
+html[data-theme="dark"] #v-dhikr .d-banner{color:var(--gold-2)}
+#v-dhikr .d-banner.show{opacity:1;transform:none}
+.d-item{gap:7px}
+.d-item .lb{max-width:106px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.d-item .cv{direction:ltr;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.d-item.on .cv{color:rgba(255,255,255,.82)}
+.d-item.done:not(.on){border-color:rgba(24,91,70,.35);background:rgba(24,91,70,.07)}
+.d-text{margin:0 16px;padding:14px 16px}
+.d-text .q{font-size:18px;line-height:2;color:var(--ink);max-height:122px;overflow-y:auto;white-space:pre-wrap;word-break:break-word}
+html[data-theme="dark"] .d-text .q{color:#e8eee9}
+.d-text .src{margin-top:8px;font-size:11px;color:var(--muted);line-height:1.6;max-height:46px;overflow:hidden}
+.d-text .q.long{-webkit-mask-image:linear-gradient(180deg,#000 82%,rgba(0,0,0,.18));mask-image:linear-gradient(180deg,#000 82%,rgba(0,0,0,.18))}
+.d-ringwrap{position:relative;width:min(62vw,236px);aspect-ratio:1;margin:14px auto 0;display:grid;place-items:center}
+.d-ringwrap svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.d-ringwrap .track{stroke:rgba(24,91,70,.10)}
+html[data-theme="dark"] .d-ringwrap .track{stroke:rgba(255,255,255,.08)}
+.d-ringwrap .arc{stroke:var(--green);transition:stroke-dashoffset .32s ease}
+html[data-theme="dark"] .d-ringwrap .arc{stroke:#3f9c7d}
+.d-inner{position:relative;width:80%;height:80%;border-radius:50%;background:var(--card);border:1px solid var(--line);
+  box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.d-inner .num{font-size:clamp(34px,10vw,44px);font-weight:800;line-height:1;direction:ltr;font-variant-numeric:tabular-nums}
+.d-inner .goal{font-size:11.5px;color:var(--muted)}
+.d-inner .stage{margin-top:5px;font-size:10.5px;font-weight:700;color:var(--gold);padding:2px 9px;border-radius:999px;background:rgba(182,152,80,.14)}
+.d-actions{display:flex;align-items:center;justify-content:center;gap:18px;margin:12px 0 2px}
+.d-main{width:min(33vw,128px);aspect-ratio:1;border-radius:50%;color:#fff;font-size:19px;font-weight:800;display:grid;place-items:center;
+  background:radial-gradient(120% 120% at 30% 20%,#1d6a52,#12483a 70%,#0d3529);box-shadow:0 12px 30px rgba(24,91,70,.35);
+  transition:transform .12s ease}
+.d-main:active{transform:scale(.95)}
+.d-side{width:52px;height:52px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+  display:grid;place-items:center;color:var(--ink-2)}
+.d-side.on{background:var(--green);color:#fff;border-color:var(--green)}
+.d-stats{text-align:center;margin-top:10px}
 </style>
 </head>
 <body>
@@ -342,6 +379,37 @@ html[data-theme="dark"] .tf-text{color:#c3cec9}
     <div id="a-body" class="pad" style="padding-top:12px;padding-bottom:20px"></div>
   </section>
 
+  <!-- ============ DHIKR COUNTER ============ -->
+  <section class="view" id="v-dhikr">
+    <div class="topbar"><button class="icon-btn" data-back style="transform:scaleX(-1)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.4 7.2-4.8 4.8 4.8 4.8"/></svg></button><h1>عداد الأذكار</h1>
+      <button class="icon-btn" id="d-sound" aria-label="sound"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 9.6h3l4-3.2v11.2l-4-3.2h-3z"/><path d="M16 9.2a4 4 0 0 1 0 5.6"/><path d="M18.4 6.8a7.4 7.4 0 0 1 0 10.4"/></svg></button>
+    </div>
+    <div class="chips" id="d-tabs" style="padding-bottom:2px"></div>
+    <div class="chips" id="d-items" style="padding-top:0"></div>
+    <div class="d-banner" id="d-banner"></div>
+    <div class="card d-text">
+      <div class="q" id="d-text">—</div>
+      <div class="src" id="d-src"></div>
+    </div>
+    <div class="d-ringwrap">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="track" cx="100" cy="100" r="88" fill="none" stroke-width="8"/>
+        <circle class="arc" id="d-arc" cx="100" cy="100" r="88" fill="none" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+      </svg>
+      <div class="d-inner">
+        <div class="num" id="d-count">0</div>
+        <div class="goal" id="d-goal">من 33</div>
+        <div class="stage" id="d-stage">صافي</div>
+      </div>
+    </div>
+    <div class="d-actions">
+      <button class="d-side" id="d-undo" aria-label="undo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 8H15a4.4 4.4 0 0 1 0 8.8H8.4"/><path d="m11.6 5.2-3.2 2.8 3.2 2.8"/></svg></button>
+      <button class="d-main" id="d-say">اذكر</button>
+      <button class="d-side" id="d-reset" aria-label="reset"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 12a6.4 6.4 0 1 1-1.9-4.5"/><path d="M18.6 4.4v4h-4"/></svg></button>
+    </div>
+    <div class="muted d-stats" id="d-stats">—</div>
+  </section>
+
   <!-- ============ TASBIH ============ -->
   <section class="view" id="v-tasbih">
     <div class="topbar"><button class="icon-btn" data-back style="transform:scaleX(-1)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.4 7.2-4.8 4.8 4.8 4.8"/></svg></button><h1>السبحة</h1><button class="icon-btn" id="t-reset">↺</button></div>
@@ -419,7 +487,7 @@ html[data-theme="dark"] .tf-text{color:#c3cec9}
 <script src="quran.js"></script>
 <script src="adhkar.js"></script>
 <script src="bukhari.js"></script>
-<script src="web.js?v=0.4.11"></script>
-<script src="app.js?v=0.4.11"></script>
+<script src="web.js?v=0.5.0"></script>
+<script src="app.js?v=0.5.0"></script>
 </body>
 </html>
