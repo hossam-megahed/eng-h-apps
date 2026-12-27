@@ -58,6 +58,10 @@ a{color:var(--green);text-decoration:none}
 #splash .s-mark{position:absolute;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:8px;opacity:.92}
 #splash .s-mark img{width:28px;height:28px;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
 #splash .s-mark span{font-size:13px;color:rgba(255,255,255,.82);letter-spacing:.6px}
+#splash .s-top{display:flex;align-items:center;justify-content:center;margin-bottom:28px;opacity:.85;animation:sMarkIn .7s ease both}
+#splash .s-top img{width:42px;height:42px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.24)}
+@keyframes sMarkIn{from{opacity:0;transform:translateY(-6px)}to{opacity:.85;transform:none}}
+@media (prefers-reduced-motion:reduce){#splash .s-top{animation:none}}
 @keyframes sAyahIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#splash .s-ayah-wrap{animation:none}}
 
@@ -269,6 +273,7 @@ html[data-theme="dark"] .d-ringwrap .arc{stroke:#3f9c7d}
 </head>
 <body>
 <div id="splash" role="img" aria-label="أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ">
+  <div class="s-top"><img src="logo.webp" alt="" onerror="this.onerror=null;this.src=window.LOGO_FALLBACK"></div>
   <div class="s-ayah-wrap">
     <span class="s-orn" aria-hidden="true"></span>
     <p class="s-ayah">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</p>
@@ -505,7 +510,7 @@ html[data-theme="dark"] .d-ringwrap .arc{stroke:#3f9c7d}
 <script src="quran.js"></script>
 <script src="adhkar.js"></script>
 <script src="bukhari.js"></script>
-<script src="web.js?v=0.5.1"></script>
-<script src="app.js?v=0.5.1"></script>
+<script src="web.js?v=0.5.2"></script>
+<script src="app.js?v=0.5.2"></script>
 </body>
 </html>
