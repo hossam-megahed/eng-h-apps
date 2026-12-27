@@ -1799,10 +1799,52 @@ body.lang-en .chess-side { margin-left: 0; margin-right: 6px; }
 .fc-feed { text-align: center; font-size: 11px; font-weight: 700; color: #93A3BC; min-height: 14px; margin-top: 3px; }
 .fc-bar { display: flex; flex-direction: row; align-items: center; justify-content: space-between; margin-top: 2px; }
 .fc-moves { font-size: 10.5px; font-weight: 700; color: #8FA3C0; }
+/* ---------- nine men's morris (سيجة) ---------- */
+.mo-wrap { max-width: 400px; margin: 0 auto; padding: 2px 6px 6px; }
+.mo-top { display: flex; flex-direction: row; align-items: center; justify-content: space-between; height: 26px; }
+.mo-chip { display: flex; flex-direction: row; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 800; color: #C9D6E8; }
+.mo-chip b { font-size: 11.5px; font-weight: 900; color: #E8B84B; margin: 0 3px; }
+.mo-lb { font-size: 10px; font-weight: 700; color: #8FA3C0; }
+.mo-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.mo-dot0 { background: #EAF1FA; border: 1px solid #A8BDD4; }
+.mo-dot1 { background: #E8B84B; border: 1px solid #A97E1B; }
+.mo-board { display: block; width: 100%; max-width: 336px; margin: 4px auto 0; touch-action: manipulation; }
+.mo-line { fill: none; stroke: #35506E; stroke-width: 1.7; stroke-linecap: round; }
+.mo-hit { fill: transparent; }
+.mo-node { fill: #6E8AA8; }
+.mo-ring, .mo-capr, .mo-dest { opacity: 0; }
+.mo-piece { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.mo-pt.mo-occ .mo-piece { opacity: 1; }
+.mo-pt.mo-p0 .mo-piece { fill: #EAF1FA; stroke: #A8BDD4; stroke-width: .5; }
+.mo-pt.mo-p1 .mo-piece { fill: #E8B84B; stroke: #A97E1B; stroke-width: .5; }
+.mo-pt.mo-sel .mo-piece { stroke: #4ED07C; stroke-width: 1.5; }
+.mo-pt.mo-last .mo-ring { opacity: .8; fill: none; stroke: #4ED07C; stroke-width: 1.1; }
+.mo-pt.mo-hint .mo-ring { opacity: 1; fill: none; stroke: #E8B84B; stroke-width: 1.4; animation: moPulse 1s ease-in-out infinite; }
+.mo-pt.mo-dest .mo-dest { opacity: 1; fill: #4ED07C; }
+.mo-pt.mo-dest .mo-node { fill: #4ED07C; }
+.mo-pt.mo-cap .mo-capr { opacity: 1; fill: none; stroke: #E85D5D; stroke-width: 1.4; animation: moPulse .9s ease-in-out infinite; }
+.mo-pt.mo-in .mo-piece { animation: moIn .2s ease-out; }
+.mo-pt.mo-out .mo-piece { animation: moOut .22s ease-in forwards; }
+@keyframes moPulse { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+@keyframes moIn { from { opacity: .25; transform: scale(.35); } to { opacity: 1; transform: scale(1); } }
+@keyframes moOut { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.2); } }
+.mo-feed { text-align: center; font-size: 11px; font-weight: 700; color: #93A3BC; min-height: 15px; margin-top: 2px; }
+.theme-light .mo-line { stroke: #A9B8CC; }
+.theme-light .mo-node { fill: #8FA0B8; }
+.theme-light .mo-pt.mo-p0 .mo-piece { fill: #22303F; stroke: #101A26; }
+.theme-light .mo-pt.mo-p1 .mo-piece { fill: #D89A12; stroke: #A97E1B; }
+.theme-light .mo-chip { color: #33415A; }
+.theme-light .mo-chip b { color: #B8860B; }
+.theme-light .mo-lb { color: #5D6B82; }
+.theme-light .mo-feed { color: #5D6B82; }
+.theme-light .mo-dot0 { background: #22303F; border-color: #101A26; }
+.theme-light .mo-dot1 { background: #D89A12; border-color: #A97E1B; }
+.theme-light .mo-pt.mo-sel .mo-piece { stroke: #15803D; }
+.theme-light .mo-pt.mo-last .mo-ring { stroke: #15803D; }
+.theme-light .mo-pt.mo-hint .mo-ring { stroke: #B8860B; }
+.theme-light .mo-pt.mo-dest .mo-dest, .theme-light .mo-pt.mo-dest .mo-node { fill: #15803D; }
 /* a child margin must not escape the game screen and add a few pixels of page scroll */
 .app.app-game { overflow: hidden; }
-
-/* ---------- web (browser) frame: phone-width column on wide screens ---------- */
 @media (min-width: 560px) {
   html, body { background: #05090F; }
   .app { max-width: 440px; margin: 0 auto; min-height: 100vh; background: #070E1A;
