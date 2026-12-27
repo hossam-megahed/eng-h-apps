@@ -174,7 +174,7 @@
     var card = el("article", "app-card" + (featured ? " featured" : ""));
     var top = el("div", "top");
     var logo = el("img", "logo");
-    logo.src = asset(app.logo || "assets/stein-viewer-logo.jpg");
+    logo.src = asset(app.logo || "assets/stein-viewer-logo-62ff32da.png");
     logo.alt = loc(app.name) + " logo";
     logo.loading = "lazy";
     logo.width = featured ? 96 : 58; logo.height = featured ? 96 : 58;
