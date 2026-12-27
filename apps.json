@@ -1493,14 +1493,14 @@
         "education"
       ],
       "logo": "assets/zaker-logo.webp",
-      "version": "0.5.1",
-      "versionCode": 21,
+      "version": "0.5.2",
+      "versionCode": 22,
       "size": 854612,
       "released": "2026-12-28",
       "updated": "2026-12-28",
-      "file": "releases/Zaker-0.5.1.apk",
-      "fileName": "Zaker-0.5.1.apk",
-      "sha256": "5e88ded321d15a96db1ad02140d64c61aedd1b1f8e86e49bd2d4b93206e0aebd",
+      "file": "releases/Zaker-0.5.2.apk",
+      "fileName": "Zaker-0.5.2.apk",
+      "sha256": "fa7f423250efab677ab7a234cfc69cdc323b5899b6c39ec4603f4736b4007851",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -1528,14 +1528,12 @@
       },
       "whatsNew": {
         "ar": [
-          "شاشة افتتاح بآية «أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ» (الرعد ٢٨) مع اسم السورة",
-          "إصلاح: عرض الشاشة الأولى كان ممكن يتأخر لحظة على الأجهزة البطيئة",
-          "إذا لسا على 0.4.11 أو أقدم، لازم تشيل النسخة القديمة الأول — 0.5.0 و0.5.1 بنفس المفتاح"
+          "شاشة الافتتاح بقت فيها لوجو ذَكِر فوق الآية كمان، مع بقاء اللوجو والاسم تحت",
+          "إذا لسا على 0.4.11 أو أقدم، لازم تشيل النسخة القديمة الأول — 0.5.0 و0.5.1 و0.5.2 بنفس المفتاح"
         ],
         "en": [
-          "An opening screen with the verse \"Verily, in the remembrance of Allah do hearts find rest\" (Ar-Ra’d 28), with the surah name",
-          "Fix: the first screen could take a moment to appear on slower devices",
-          "If you are still on 0.4.11 or older, uninstall the old version first - 0.5.0 and 0.5.1 use the same key"
+          "The opening screen now shows the Zaker logo above the verse as well, with the logo and name still below",
+          "If you are still on 0.4.11 or older, uninstall the old version first - 0.5.0, 0.5.1 and 0.5.2 use the same key"
         ]
       },
       "requirements": {
@@ -1618,10 +1616,28 @@
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.5.1/Zaker-0.5.1.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.5.2/Zaker-0.5.2.apk",
       "releasePrefix": "Zaker-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/zaker/",
       "history": [
+        {
+          "version": "0.5.2",
+          "versionCode": 22,
+          "date": "2026-12-28",
+          "size": 854612,
+          "sha256": "fa7f423250efab677ab7a234cfc69cdc323b5899b6c39ec4603f4736b4007851",
+          "file": "releases/Zaker-0.5.2.apk",
+          "notes": {
+            "ar": [
+              "شاشة الافتتاح بقت فيها لوجو ذَكِر فوق الآية كمان، مع بقاء اللوجو والاسم تحت",
+              "إذا لسا على 0.4.11 أو أقدم، لازم تشيل النسخة القديمة الأول — 0.5.0 و0.5.1 و0.5.2 بنفس المفتاح"
+            ],
+            "en": [
+              "The opening screen now shows the Zaker logo above the verse as well, with the logo and name still below",
+              "If you are still on 0.4.11 or older, uninstall the old version first - 0.5.0, 0.5.1 and 0.5.2 use the same key"
+            ]
+          }
+        },
         {
           "version": "0.5.1",
           "versionCode": 21,
