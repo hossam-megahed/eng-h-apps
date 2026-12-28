@@ -169,14 +169,14 @@
         "languages"
       ],
       "logo": "assets/toha-logo-v2.png",
-      "version": "1.0.2",
-      "versionCode": 3,
-      "size": 2068529,
+      "version": "1.0.3",
+      "versionCode": 4,
+      "size": 2183290,
       "released": "2026-12-28",
       "updated": "2026-12-28",
-      "file": "releases/Toha-1.0.2.apk",
-      "fileName": "Toha-1.0.2.apk",
-      "sha256": "4e7bb1e2590178213caac1a9f872f689e48befbdc9498056722be1a45a5a0088",
+      "file": "releases/Toha-1.0.3.apk",
+      "fileName": "Toha-1.0.3.apk",
+      "sha256": "fd8ac34f99e33d8c174f53252658cade2e9a30cc5fe783c055535007ab60514c",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -206,15 +206,37 @@
       },
       "whatsNew": {
         "ar": [
-          "رسومات لكل قسم من الأقسام الـ١٥",
-          "أيقونة تطبيق تكيّفية جديدة (adaptive icon)، وهي كمان شاشة الافتتاح والأيقونة المفضّلة وأيقونة PWA وعلامة التطبيق من جوه"
+          "بوستر المهندس بقى شاشة الافتتاح في كل تشغيل",
+          "زرار «ابدأ» واختيار اللغة بقوا أزرار حقيقية فوق اللي مرسومين في البوستر",
+          "سطر «Powered by Stein Apps» في فوتر شاشة الافتتاح"
         ],
         "en": [
-          "Illustrations for each of the 15 sections",
-          "A new adaptive app icon, now also the splash mark, the favicon, the PWA icon and the in-app brand mark"
+          "His poster is now the opening screen on every launch",
+          "A real Get Started button and a language control sit over the drawn ones",
+          "A \"Powered by Stein Apps\" line in the opening screen footer"
         ]
       },
       "history": [
+        {
+          "version": "1.0.3",
+          "versionCode": 4,
+          "date": "2026-12-28",
+          "size": 2183290,
+          "sha256": "fd8ac34f99e33d8c174f53252658cade2e9a30cc5fe783c055535007ab60514c",
+          "file": "releases/Toha-1.0.3.apk",
+          "notes": {
+            "ar": [
+              "بوستر المهندس بقى شاشة الافتتاح في كل تشغيل",
+              "زرار «ابدأ» واختيار اللغة بقوا أزرار حقيقية فوق اللي مرسومين في البوستر",
+              "سطر «Powered by Stein Apps» في فوتر شاشة الافتتاح"
+            ],
+            "en": [
+              "His poster is now the opening screen on every launch",
+              "A real Get Started button and a language control sit over the drawn ones",
+              "A \"Powered by Stein Apps\" line in the opening screen footer"
+            ]
+          }
+        },
         {
           "version": "1.0.2",
           "versionCode": 3,
@@ -276,7 +298,7 @@
           "Tap Install, then open the app."
         ]
       },
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/toha-v1.0.2/Toha-1.0.2.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/toha-v1.0.3/Toha-1.0.3.apk",
       "releasePrefix": "Toha-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/toha/"
     },
