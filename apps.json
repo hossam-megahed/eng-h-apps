@@ -169,14 +169,14 @@
         "languages"
       ],
       "logo": "assets/toha-logo-v2.png",
-      "version": "1.0.4",
-      "versionCode": 5,
-      "size": 2187454,
+      "version": "1.1.0",
+      "versionCode": 6,
+      "size": 2545513,
       "released": "2026-12-28",
       "updated": "2026-12-28",
-      "file": "releases/Toha-1.0.4.apk",
-      "fileName": "Toha-1.0.4.apk",
-      "sha256": "599e72422836dfc1939649f74648eda6137d50d2f7f936d4b34b58f8f974cf27",
+      "file": "releases/Toha-1.1.0.apk",
+      "fileName": "Toha-1.1.0.apk",
+      "sha256": "a12b3a3f6f1f0dac94734bc52c6e1b68b3c9c935d4e6be36ea160bcc0d2c8298",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -206,17 +206,49 @@
       },
       "whatsNew": {
         "ar": [
-          "التابات السفلية وكل الأيقونات بقت بتستجيب للمس (كان فيه باج في الربط خلّاها ميتة)",
-          "النطق بقى بيستخدم صوت أندرويد اللي على الجهاز، فزرار «اسمع» بيشتغل أوفلاين",
-          "كل أيقونات الأقسام والتابات بقت مجموعة مرسومة بألوان البراند بدل الإيموجي"
+          "المنهج كامل: ١٠٢ نقطة قواعد من Pre-A1 لـ C2، كل نقطة بشرح عربي وأمثلة بصوت وتمرين قصير",
+          "القراءة بقت ٢٠ نص بكل المستويات، مع الضغط على أي كلمة لترجمتها",
+          "المفردات ٤٧٤ كلمة في ١٨ موضوع",
+          "ميداليات لكل مستوى وغرفة كؤوس: ٦ كؤوس مستويات و٧ كؤوس إنجازات مع نسبة تقدم واحتفال",
+          "سلسلة ٧ أيام وهدف يومي وأشرطة تقدم لكل مهارة",
+          "الاسم العربي بقى «توحة»"
         ],
         "en": [
-          "The bottom tabs and every icon now respond to taps (a binding bug had left them dead)",
-          "Speech now uses the device's own Android voice, so the listen buttons work offline",
-          "All section and tab icons are a drawn set in the brand colours instead of emoji"
+          "The full curriculum: 102 grammar points from Pre-A1 to C2, each with an Arabic explanation, voiced examples and a short exercise",
+          "Reading now has 20 texts across all levels, with tap any word to translate it",
+          "Vocabulary: 474 words across 18 topics",
+          "Medals for every level and a trophy room: 6 level trophies and 7 achievement trophies, with progress and a celebration",
+          "A 7-day streak, a daily goal and progress bars for each skill",
+          "The Arabic name is now توحة"
         ]
       },
       "history": [
+        {
+          "version": "1.1.0",
+          "versionCode": 6,
+          "date": "2026-12-28",
+          "size": 2545513,
+          "sha256": "a12b3a3f6f1f0dac94734bc52c6e1b68b3c9c935d4e6be36ea160bcc0d2c8298",
+          "file": "releases/Toha-1.1.0.apk",
+          "notes": {
+            "ar": [
+              "المنهج كامل: ١٠٢ نقطة قواعد من Pre-A1 لـ C2، كل نقطة بشرح عربي وأمثلة بصوت وتمرين قصير",
+              "القراءة بقت ٢٠ نص بكل المستويات، مع الضغط على أي كلمة لترجمتها",
+              "المفردات ٤٧٤ كلمة في ١٨ موضوع",
+              "ميداليات لكل مستوى وغرفة كؤوس: ٦ كؤوس مستويات و٧ كؤوس إنجازات مع نسبة تقدم واحتفال",
+              "سلسلة ٧ أيام وهدف يومي وأشرطة تقدم لكل مهارة",
+              "الاسم العربي بقى «توحة»"
+            ],
+            "en": [
+              "The full curriculum: 102 grammar points from Pre-A1 to C2, each with an Arabic explanation, voiced examples and a short exercise",
+              "Reading now has 20 texts across all levels, with tap any word to translate it",
+              "Vocabulary: 474 words across 18 topics",
+              "Medals for every level and a trophy room: 6 level trophies and 7 achievement trophies, with progress and a celebration",
+              "A 7-day streak, a daily goal and progress bars for each skill",
+              "The Arabic name is now توحة"
+            ]
+          }
+        },
         {
           "version": "1.0.4",
           "versionCode": 5,
@@ -318,7 +350,7 @@
           "Tap Install, then open the app."
         ]
       },
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/toha-v1.0.4/Toha-1.0.4.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/toha-v1.1.0/Toha-1.1.0.apk",
       "releasePrefix": "Toha-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/toha/"
     },
