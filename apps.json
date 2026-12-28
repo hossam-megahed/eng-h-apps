@@ -169,14 +169,14 @@
         "languages"
       ],
       "logo": "assets/toha-logo-v2.png",
-      "version": "1.5.2",
-      "versionCode": 20,
-      "size": 2877289,
+      "version": "1.6.0",
+      "versionCode": 21,
+      "size": 2901865,
       "released": "2026-12-28",
       "updated": "2026-12-28",
-      "file": "releases/Toha-1.5.2.apk",
-      "fileName": "Toha-1.5.2.apk",
-      "sha256": "ee88fe76d54b90d30b6e957ac9ea9eb7c8859e7165922a2043a5164299ae64f6",
+      "file": "releases/Toha-1.6.0.apk",
+      "fileName": "Toha-1.6.0.apk",
+      "sha256": "3b7bbea55ee85e98b7220012af4240ba7a86340bb64b2430bc7b2f85885d5f59",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -206,17 +206,37 @@
       },
       "whatsNew": {
         "ar": [
-          "أربع ألعاب كانت تظهر فارغة وأصبحت تعمل",
-          "العدادات أصبحت في الاتجاه الصحيح (كانت معكوسة)",
-          "ترجمة الكلمات داخل الألعاب"
+          "أُضيف مستوى A2 إلى المفردات: ٧٣٩ كلمة جديدة، وأصبح المجموع ١٦٩٢ كلمة في A1 وA2",
+          "البحث يغطي الآن المستويين A1 وA2",
+          "B1 إلى C1 ما زالت معلَّمة بأنها غير متاحة بعد"
         ],
         "en": [
-          "Four games that rendered empty now play",
-          "Counters now read in the right direction (they were mirrored)",
-          "Word translations inside the games"
+          "A2 vocabulary level added: 739 new words, 1,692 in total across A1 and A2",
+          "Search now covers both A1 and A2",
+          "B1 to C1 are still marked as not yet available"
         ]
       },
       "history": [
+        {
+          "version": "1.6.0",
+          "versionCode": 21,
+          "date": "2026-12-28",
+          "size": 2901865,
+          "sha256": "3b7bbea55ee85e98b7220012af4240ba7a86340bb64b2430bc7b2f85885d5f59",
+          "file": "releases/Toha-1.6.0.apk",
+          "notes": {
+            "ar": [
+              "أُضيف مستوى A2 إلى المفردات: ٧٣٩ كلمة جديدة، وأصبح المجموع ١٦٩٢ كلمة في A1 وA2",
+              "البحث يغطي الآن المستويين A1 وA2",
+              "B1 إلى C1 ما زالت معلَّمة بأنها غير متاحة بعد"
+            ],
+            "en": [
+              "A2 vocabulary level added: 739 new words, 1,692 in total across A1 and A2",
+              "Search now covers both A1 and A2",
+              "B1 to C1 are still marked as not yet available"
+            ]
+          }
+        },
         {
           "version": "1.5.2",
           "versionCode": 20,
@@ -498,7 +518,7 @@
           "Tap Install, then open the app."
         ]
       },
-      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/Toha-1.5.2.apk",
+      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/Toha-1.6.0.apk",
       "releasePrefix": "Toha-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/toha/"
     },
