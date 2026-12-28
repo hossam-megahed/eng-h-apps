@@ -1,5 +1,5 @@
 /* Stein Apps service worker: fresh HTML when online, offline shell as a fallback */
-const CACHE = "eng-h-apps-v85";
+const CACHE = "eng-h-apps-v86";
 const SHELL = [
   "./", "./index.html", "./apps.html", "./app.html", "./story.html", "./founder.html", "./developer.html", "./developer-en.html",
   "./ai.html", "./support.html", "./contact.html", "./privacy.html", "./terms.html",
@@ -18,21 +18,14 @@ self.addEventListener("install", function (event) {
   );
 });
 
-/* On a new version: drop every older cache, take over the open tabs, then reload
-   them once so a phone sitting on a stale shell lands on the new page. */
+/* New version: delete every older cache and take over the open pages. No forced
+   reload here: the page itself always comes from the network while online, so the
+   next load (or a pull to refresh) lands on the new version. */
 self.addEventListener("activate", function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
-    }).then(function () {
-      return self.clients.claim();
-    }).then(function () {
-      return self.clients.matchAll({ type: "window" }).then(function (list) {
-        return Promise.all(list.map(function (client) {
-          try { return client.navigate(client.url); } catch (e) { return null; }
-        }));
-      });
-    })
+    }).then(function () { return self.clients.claim(); })
   );
 });
 
