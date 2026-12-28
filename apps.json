@@ -169,14 +169,14 @@
         "languages"
       ],
       "logo": "assets/toha-logo-v2.png",
-      "version": "1.3.0",
-      "versionCode": 14,
-      "size": 2840425,
+      "version": "1.4.2",
+      "versionCode": 17,
+      "size": 2873193,
       "released": "2026-12-28",
       "updated": "2026-12-28",
-      "file": "releases/Toha-1.3.0.apk",
-      "fileName": "Toha-1.3.0.apk",
-      "sha256": "8a6ec6e27d7e01648cec18c5a521a57873154a2619cec2ac4d37ef288cec3218",
+      "file": "releases/Toha-1.4.2.apk",
+      "fileName": "Toha-1.4.2.apk",
+      "sha256": "f09ceff8ad604d6ac9b7a27b082fb962f746f3558823e7ee6a6e6e363a976104",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -206,21 +206,37 @@
       },
       "whatsNew": {
         "ar": [
-          "عالم ألعاب توحة: ٢٠ لعبة تعليمية تفاعلية في ثلاثة مستويات (المبتدئ / المستكشف / البطل)",
-          "كل لعبة بشرح صوتي من مس توحة",
-          "نجوم وXP بعد كل جولة",
-          "الألعاب شغّالة أوفلاين بالكامل",
-          "فصل إيميل المدرسة عن إيميل المطور"
+          "المفردات بقت بتبدأ بمستوى A1",
+          "زرار «أضف» بالعربي في مكانه الصح",
+          "كريدت Oxford لقائمة المفردات"
         ],
         "en": [
-          "Toha Kids Playland: 20 interactive learning games in three levels (Beginner, Explorer, Champion)",
-          "Every game is explained aloud by Ms. Toha",
-          "Stars and XP after every round",
-          "The games work fully offline",
-          "The school email is now separate from the developer email"
+          "Vocabulary now starts at A1 level",
+          "The Arabic «أضف» label sits where it should",
+          "An Oxford credit for the word list"
         ]
       },
       "history": [
+        {
+          "version": "1.4.2",
+          "versionCode": 17,
+          "date": "2026-12-28",
+          "size": 2873193,
+          "sha256": "f09ceff8ad604d6ac9b7a27b082fb962f746f3558823e7ee6a6e6e363a976104",
+          "file": "releases/Toha-1.4.2.apk",
+          "notes": {
+            "ar": [
+              "المفردات بقت بتبدأ بمستوى A1",
+              "زرار «أضف» بالعربي في مكانه الصح",
+              "كريدت Oxford لقائمة المفردات"
+            ],
+            "en": [
+              "Vocabulary now starts at A1 level",
+              "The Arabic «أضف» label sits where it should",
+              "An Oxford credit for the word list"
+            ]
+          }
+        },
         {
           "version": "1.3.0",
           "versionCode": 14,
@@ -444,7 +460,7 @@
           "Tap Install, then open the app."
         ]
       },
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/toha-v1.3.0/Toha-1.3.0.apk",
+      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/Toha-1.4.2.apk",
       "releasePrefix": "Toha-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/toha/"
     },
