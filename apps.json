@@ -1493,14 +1493,14 @@
         "education"
       ],
       "logo": "assets/zaker-logo.webp",
-      "version": "0.5.5",
-      "versionCode": 25,
+      "version": "0.5.6",
+      "versionCode": 26,
       "size": 854612,
       "released": "2026-12-28",
       "updated": "2026-12-28",
-      "file": "releases/Zaker-0.5.5.apk",
-      "fileName": "Zaker-0.5.5.apk",
-      "sha256": "7dc47dfbaf6081eb5a09893dd5827690f409d79b8af3c5efec28c3ef8225201a",
+      "file": "releases/Zaker-0.5.6.apk",
+      "fileName": "Zaker-0.5.6.apk",
+      "sha256": "3079e47aa764588ee8dc6ab7985c10d1f4eb9e34ad8592e43ae5cd2c2147c86b",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -1528,11 +1528,13 @@
       },
       "whatsNew": {
         "ar": [
-          "إصلاح تشغيل قارئين في نفس الوقت (المشغّل التالي كان بيبدأ قبل ما الحالي يتقفل)",
+          "إصلاح تشغيل قارئين في نفس الوقت (مشغّل قديم كان بيرجع يشتغل بعد تحريره)",
+          "الصوت بقى بيتوقف لما تقفل التطبيق",
           "إذا لسا على 0.4.11 أو أقدم، لازم تشيل النسخة القديمة الأول — 0.5.0 وما بعده بنفس المفتاح"
         ],
         "en": [
-          "Fix for two reciters playing at once: the next player started before the current one stopped",
+          "Fix for two reciters playing at once: an old player could start again after it was released",
+          "Audio now stops when you close the app",
           "If you are still on 0.4.11 or older, uninstall the old version first - 0.5.0 and later use the same key"
         ]
       },
@@ -1616,10 +1618,30 @@
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.5.5/Zaker-0.5.5.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.5.6/Zaker-0.5.6.apk",
       "releasePrefix": "Zaker-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/zaker/",
       "history": [
+        {
+          "version": "0.5.6",
+          "versionCode": 26,
+          "date": "2026-12-28",
+          "size": 854612,
+          "sha256": "3079e47aa764588ee8dc6ab7985c10d1f4eb9e34ad8592e43ae5cd2c2147c86b",
+          "file": "releases/Zaker-0.5.6.apk",
+          "notes": {
+            "ar": [
+              "إصلاح تشغيل قارئين في نفس الوقت (مشغّل قديم كان بيرجع يشتغل بعد تحريره)",
+              "الصوت بقى بيتوقف لما تقفل التطبيق",
+              "إذا لسا على 0.4.11 أو أقدم، لازم تشيل النسخة القديمة الأول — 0.5.0 وما بعده بنفس المفتاح"
+            ],
+            "en": [
+              "Fix for two reciters playing at once: an old player could start again after it was released",
+              "Audio now stops when you close the app",
+              "If you are still on 0.4.11 or older, uninstall the old version first - 0.5.0 and later use the same key"
+            ]
+          }
+        },
         {
           "version": "0.5.5",
           "versionCode": 25,
