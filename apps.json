@@ -81,6 +81,11 @@
       "id": "games",
       "ar": "الألعاب",
       "en": "Games"
+    },
+    {
+      "id": "languages",
+      "ar": "اللغات",
+      "en": "Languages"
     }
   ],
   "news": [
@@ -141,6 +146,120 @@
     }
   ],
   "apps": [
+    {
+      "id": "toha",
+      "name": {
+        "ar": "توهّا إنجليزي وورلد",
+        "en": "Toha English World"
+      },
+      "tagline": {
+        "ar": "إنجليزي من ما قبل A1 لحد C2، ومعاك مدرّسة ذكاء اصطناعي.",
+        "en": "English from Pre-A1 to C2, with an AI teacher beside you."
+      },
+      "shortDesc": {
+        "ar": "تطبيق تعلّم إنجليزي كامل: ١٥ قسم، مستويات من ما قبل A1 لحد C2، مدرّسة ذكاء اصطناعي، وقاموس أوفلاين، مع نقاط خبرة وشارات، وشغل أونلاين وأوفلاين.",
+        "en": "A complete English-learning app: 15 sections, levels from Pre-A1 to C2, an AI teacher, an offline dictionary, XP and badges, working online and offline."
+      },
+      "longDesc": {
+        "ar": "توهّا إنجليزي وورلد بياخدك من أول كلمة لحد C2. التطبيق مقسّم ١٥ قسم، والمحتوى متدرّج على مستويات ما قبل A1 وA1 وA2 وB1 وB2 وC1 وC2، فبتعرف دايمًا إنت فين واللي جاي إيه.\n\nالمحتوى اللي جوه النسخة دي: ٢٠ درس قواعد، ٤٣٤ كلمة، قاموس بيشتغل أوفلاين، ٨ نصوص قراءة، ٨ تدريبات استماع، ١٠ محادثات، ١٢ تدريب نطق، ٤ ألعاب، و٣ امتحانات. وفيه اختبار تحديد مستوى بيطلعلك خطة ٦ أسابيع على مقاسك.\n\nمعاك مدرّسة ذكاء اصطناعي بتشرح وبتصحّح، ونظام نقاط خبرة وشارات بيمشي معاك خطوة بخطوة. التطبيق شغّال أونلاين وأوفلاين، وبيحفظ تقدمك على جهازك.\n\nمبني بالذكاء الاصطناعي وهندسة الأوامر بإشراف المهندس حسام مجاهد.",
+        "en": "Toha English World takes you from your first word to C2. The app is split into 15 sections, and the content steps through Pre-A1, A1, A2, B1, B2, C1 and C2, so you always know where you are and what comes next.\n\nWhat this version contains: 20 grammar lessons, 434 words, an offline dictionary, 8 reading texts, 8 listening drills, 10 conversations, 12 pronunciation drills, 4 games and 3 exams. A placement test builds you a six-week plan.\n\nAn AI teacher explains and corrects, and an XP and badges system tracks your progress step by step. The app works online and offline, and keeps your progress on your device.\n\nBuilt with artificial intelligence and prompt engineering under Eng. Hossam Megahed."
+      },
+      "categories": [
+        "education",
+        "languages"
+      ],
+      "logo": "assets/toha-logo.png",
+      "version": "1.0.1",
+      "versionCode": 2,
+      "size": 677793,
+      "released": "2026-12-28",
+      "updated": "2026-12-28",
+      "file": "releases/Toha-1.0.1.apk",
+      "fileName": "Toha-1.0.1.apk",
+      "sha256": "f9d7727c9e45d729bec5877f5e03c6728c6e83cca9b50db3490f3c56646a9a94",
+      "os": {
+        "ar": "أندرويد 5.0 وأحدث",
+        "en": "Android 5.0 and newer"
+      },
+      "beta": false,
+      "features": {
+        "ar": [
+          "١٥ قسم ومستويات من ما قبل A1 لحد C2",
+          "٢٠ درس قواعد و٤٣٤ كلمة مع قاموس أوفلاين",
+          "٨ نصوص قراءة و٨ تدريبات استماع",
+          "١٠ محادثات و١٢ تدريب نطق",
+          "٤ ألعاب و٣ امتحانات",
+          "اختبار تحديد مستوى بخطة ٦ أسابيع",
+          "مدرّسة ذكاء اصطناعي بتشرح وتصحّح",
+          "نقاط خبرة وشارات، وشغل أونلاين وأوفلاين"
+        ],
+        "en": [
+          "15 sections, with levels from Pre-A1 to C2",
+          "20 grammar lessons and 434 words with an offline dictionary",
+          "8 reading texts and 8 listening drills",
+          "10 conversations and 12 pronunciation drills",
+          "4 games and 3 exams",
+          "A placement test that builds a six-week plan",
+          "An AI teacher that explains and corrects",
+          "XP and badges, working online and offline"
+        ]
+      },
+      "whatsNew": {
+        "ar": [
+          "الإصدار الأول — ٢٠ درس قواعد، ٤٣٤ كلمة، قاموس أوفلاين، ٨ نصوص قراءة، ٨ استماع، ١٠ محادثات، ١٢ تدريب نطق، ٤ ألعاب، ٣ امتحانات، واختبار تحديد مستوى بخطة ٦ أسابيع."
+        ],
+        "en": [
+          "First release - 20 grammar lessons, 434 words, an offline dictionary, 8 reading texts, 8 listening drills, 10 conversations, 12 pronunciation drills, 4 games, 3 exams, and a placement test with a six-week plan."
+        ]
+      },
+      "history": [
+        {
+          "version": "1.0.1",
+          "versionCode": 2,
+          "date": "2026-12-28",
+          "size": 677793,
+          "sha256": "f9d7727c9e45d729bec5877f5e03c6728c6e83cca9b50db3490f3c56646a9a94",
+          "file": "releases/Toha-1.0.1.apk",
+          "notes": {
+            "ar": [
+              "الإصدار الأول"
+            ],
+            "en": [
+              "First release"
+            ]
+          }
+        }
+      ],
+      "requirements": {
+        "ar": [
+          "أندرويد 5.0 (API 21) وأحدث",
+          "مساحة فارغة حوالي 700 كيلوبايت",
+          "مفيش صلاحيات حساسة: التطبيق بيشتغل على جهازك"
+        ],
+        "en": [
+          "Android 5.0 (API 21) and newer",
+          "About 700 KB of free space",
+          "No sensitive permissions: the app runs on your device"
+        ]
+      },
+      "install": {
+        "ar": [
+          "نزّل ملف APK من الزر أعلاه.",
+          "افتح الملف من إشعار التنزيل أو من مجلد التنزيلات.",
+          "إذا طلب الجهاز السماح بالتركيب من مصدر غير معروف، فعّل الإذن للتطبيق الذي تفتح منه الملف (المتصفح أو مدير الملفات)، ثم أكمل.",
+          "اضغط «تثبيت»، وبعدها افتح التطبيق."
+        ],
+        "en": [
+          "Download the APK from the button above.",
+          "Open the file from the download notification or your Downloads folder.",
+          "If Android asks about installing from an unknown source, allow it for the app you opened the file from (your browser or file manager), then continue.",
+          "Tap Install, then open the app."
+        ]
+      },
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/toha-v1.0.1/Toha-1.0.1.apk",
+      "releasePrefix": "Toha-",
+      "webUrl": "https://hossam-megahed.github.io/eng-h-apps/toha/"
+    },
     {
       "id": "hos-viewer",
       "name": {
