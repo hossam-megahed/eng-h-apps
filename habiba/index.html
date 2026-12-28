@@ -23,13 +23,18 @@
   --bg-2:#efe9dc;
   --card:#fffdf8;
   --text:#152b2a;
-  --muted:#5f7472;
+  --muted:#546967;
   --line:rgba(8,63,62,.14);
   --ok:#1f7a55;
   --ok-bg:rgba(31,122,85,.10);
   --no:#a8352f;
   --no-bg:rgba(168,53,47,.09);
   --shadow:0 6px 20px rgba(8,40,39,.09);
+  --hero-text:#10201f;
+  --hero-body:#33443f;
+  --hero-motto:#7a5f16;
+  --hero-glow:rgba(216,180,90,.22);
+  --hero-ring:rgba(8,63,62,.18);
   --radius:18px;
   --nav-h:62px;
   --font-scale:1;
@@ -43,6 +48,11 @@ html[data-theme="dark"]{
   --line:rgba(240,214,138,.16);
   --gold-soft:rgba(216,180,90,.14);
   --shadow:0 8px 24px rgba(0,0,0,.28);
+  --hero-text:#ffffff;
+  --hero-body:rgba(255,255,255,.92);
+  --hero-motto:#ffe6a6;
+  --hero-glow:rgba(240,214,138,.30);
+  --hero-ring:rgba(240,214,138,.6);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%}
@@ -153,17 +163,23 @@ h2.sec .rule{flex:1;height:1px;background:var(--line)}
 /* ---------------- home ---------------- */
 .hero{
   position:relative;border-radius:22px;overflow:hidden;margin-bottom:14px;
-  background:linear-gradient(150deg,var(--teal) 0%,var(--teal-2) 62%,#0f6b63 100%);
-  color:#fdf7e8;box-shadow:0 10px 26px rgba(4,45,44,.26);
+  background:linear-gradient(150deg,var(--bg-2) 0%,var(--card) 60%,var(--bg-2) 100%);
+  color:var(--hero-text);border:1px solid var(--line);
+  box-shadow:0 10px 26px rgba(4,45,44,.10);
 }
 .hero .glow{position:absolute;width:190px;height:190px;border-radius:50%;
-  background:radial-gradient(circle,rgba(240,214,138,.30),transparent 68%);top:-70px;inset-inline-end:-60px}
+  background:radial-gradient(circle,var(--hero-glow),transparent 68%);top:-70px;inset-inline-end:-60px}
 .hero .body{padding:16px 16px 14px;position:relative;display:flex;gap:12px;align-items:center}
 .hero img.ava{width:96px;height:96px;border-radius:20px;object-fit:cover;flex:0 0 auto;
-  box-shadow:0 0 0 2px rgba(240,214,138,.6),0 8px 18px rgba(0,0,0,.25)}
-.hero h2{margin:0 0 4px;font-size:1.06rem;color:#fdf7e8}
-.hero p{margin:0;font-size:.79rem;line-height:1.6;color:rgba(253,247,232,.88)}
-.hero .motto{margin-top:8px;font-size:.74rem;color:#f0d68a}
+  box-shadow:0 0 0 2px var(--hero-ring),0 8px 18px rgba(0,0,0,.18)}
+.hero h2{margin:0 0 4px;font-size:1.06rem;color:var(--hero-text)}
+.hero p{margin:0;font-size:.79rem;line-height:1.6;color:var(--hero-body)}
+.hero .motto{margin-top:8px;font-size:.74rem;color:var(--hero-motto)}
+/* day theme: dark text on the light card; night theme: white on the teal card */
+html[data-theme="dark"] .hero{
+  background:linear-gradient(150deg,var(--teal) 0%,var(--teal-2) 62%,#0f6b63 100%);
+  border-color:transparent;box-shadow:0 10px 26px rgba(4,45,44,.26);
+}
 .statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:10px 8px;text-align:center;box-shadow:var(--shadow)}
 .stat b{display:block;font-size:1.02rem;color:var(--teal-2)}
@@ -311,8 +327,8 @@ html[data-theme="dark"] .contact-row .ci{color:var(--gold-2)}
 .hide{display:none !important}
 
 /* ---------------- sourced media ---------------- */
-.thumb{width:54px;height:54px;border-radius:14px;object-fit:cover;flex:0 0 auto;border:1px solid var(--line);background:var(--bg-2)}
-.hero{width:100%;height:190px;object-fit:cover;border-radius:14px;display:block;background:var(--bg-2)}
+.mthumb{width:54px;height:54px;border-radius:14px;object-fit:cover;flex:0 0 auto;border:1px solid var(--line);background:var(--bg-2)}
+.photo{width:100%;height:190px;object-fit:cover;border-radius:14px;display:block;background:var(--bg-2)}
 .credit{font-size:.6rem;color:var(--muted);margin-top:6px;line-height:1.6;word-break:break-word}
 .credit a{color:inherit;text-decoration:underline}
 .vid{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
@@ -398,8 +414,8 @@ var HB = window.HB || {}; window.HB = HB; HB.data = HB.data || {};
 HB.data.meta = {
   name: { ar: 'دليل حبيبة للأدلة الجنائية', en: 'Habiba Forensic Guide' },
   short: { ar: 'دليل حبيبة', en: 'Habiba' },
-  version: '1.0.4',
-  build: 5,
+  version: '1.0.5',
+  build: 6,
   year: 2026,
   pkg: 'com.steinapps.habiba',
   tagline: { ar: 'استكشف العلم، اكتشف الأدلة، وافهم الحقيقة.', en: 'Explore the Science. Discover the Evidence. Understand the Truth.' },
@@ -1755,10 +1771,21 @@ window.HBMEDIA = {
     xp: 0, lessons: {}, cases: {}, instr: {}, medals: [], reports: {}, notes: [], nseq: 1,
     last: null, days: {}, best: { fp: 0, dna: 0, find: 0, master: 0 }
   };
+  var hasSavedTheme = false;
   try {
     var raw = localStorage.getItem(KEY);
-    if (raw) { var o = JSON.parse(raw); for (var k in o) if (o[k] !== undefined) S[k] = o[k]; }
+    if (raw) {
+      var o = JSON.parse(raw);
+      for (var k in o) if (o[k] !== undefined) S[k] = o[k];
+      hasSavedTheme = (o.theme === 'light' || o.theme === 'dark');
+    }
   } catch (e) {}
+  /* first run: follow the phone's own light/dark setting */
+  if (!hasSavedTheme) {
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) S.theme = 'dark';
+    } catch (e) {}
+  }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function L(o) { return o ? (o[S.lang] || o.ar || o.en || '') : ''; }
   function t(k) { var u = D.ui[k]; return u ? L(u) : k; }
@@ -2007,7 +2034,7 @@ window.HBMEDIA = {
       var done = S.lessons[lessonKey(s.id, i)];
       var li = (MD.lessonImg[s.id] || [])[i] || (MD.sectionImg[s.id] || '');
       return '<div class="lrow" data-act="go" data-href="/lesson/' + s.id + '/' + i + '">' +
-        mArt(li, 'thumb') + '<div class="t"><b>' + esc(L(l.t)) + '</b>' +
+        mArt(li, 'mthumb') + '<div class="t"><b>' + esc(L(l.t)) + '</b>' +
         '<div class="s">' + (S.lang === 'ar' ? 'درس ' : 'Lesson ') + (i + 1) + ' · ' + (done ? (S.lang === 'ar' ? 'مكتمل' : 'Completed') : (S.lang === 'ar' ? 'قصير واختبار' : 'short lesson and quiz')) + '</div></div>' +
         (done ? '<span class="chk">' + ic('check') + '</span>' : '') + '</div>';
     }).join('') + '</div>';
@@ -2023,7 +2050,7 @@ window.HBMEDIA = {
     var l = s.lessons[i]; if (!l) return V.disc(c);
     var h = head(L(l.t), L({ ar: s.ar, en: s.en }));
     var sk = (MD.lessonImg[s.id] || [])[i] || (MD.sectionImg[s.id] || '');
-    if (sk) h += '<div class="card" style="padding:10px">' + mArt(sk, 'hero') + mCredit(sk) + '</div>';
+    if (sk) h += '<div class="card" style="padding:10px">' + mArt(sk, 'photo') + mCredit(sk) + '</div>';
     h += habiba(esc(L(l.idea)), i === 0 ? 'pose-explain' : 'pose-study');
     h += '<div class="card"><div class="tiny muted">' + (S.lang === 'ar' ? 'مثال' : 'Example') + '</div>' +
       '<div class="lead">' + esc(L(l.example)) + '</div></div>';
@@ -2066,7 +2093,7 @@ window.HBMEDIA = {
   function mImg(k) { return k ? img('p-' + k) : ''; }
   function mArt(k, cls, style) {
     if (!k) return '';
-    return '<img class="' + (cls || 'thumb') + '" src="' + mImg(k) + '" alt=""' + (style ? ' style="' + style + '"' : '') + '>';
+    return '<img class="' + (cls || 'mthumb') + '" src="' + mImg(k) + '" alt=""' + (style ? ' style="' + style + '"' : '') + '>';
   }
   function mCredit(k) {
     var c = MD.credits[k]; if (!c) return '';
@@ -2111,7 +2138,7 @@ window.HBMEDIA = {
     h += '<div class="card" style="padding:4px 14px">' + D.instruments.map(function (x, i) {
       var done = S.instr[x.id];
       return '<div class="lrow" data-act="go" data-href="/instr/' + x.id + '">' +
-        mArt(x.id, 'thumb') + '<div class="t"><b>' + esc(L({ ar: x.ar, en: x.en })) + '</b>' +
+        mArt(x.id, 'mthumb') + '<div class="t"><b>' + esc(L({ ar: x.ar, en: x.en })) + '</b>' +
         '<div class="s">' + esc(L(x.fn)) + '</div></div>' +
         (done ? '<span class="chk">' + ic('check') + '</span>' : '') + '</div>';
     }).join('') + '</div>';
@@ -2123,7 +2150,7 @@ window.HBMEDIA = {
     var x = D.instruments.filter(function (y) { return y.id === c.a; })[0];
     if (!x) return V.lab();
     var h = head(L({ ar: x.ar, en: x.en }), x.en);
-    h += '<div class="card" style="padding:10px">' + mArt(x.id, 'hero') + mCredit(x.id) + '</div>';
+    h += '<div class="card" style="padding:10px">' + mArt(x.id, 'photo') + mCredit(x.id) + '</div>';
     h += '<div class="card">' +
       '<div class="kv"><div class="k">' + t('function') + '</div><div class="v">' + esc(L(x.fn)) + '</div></div>' +
       '<div class="kv"><div class="k">' + t('principle') + '</div><div class="v">' + esc(L(x.pr)) + '</div></div>' +
@@ -2163,7 +2190,7 @@ window.HBMEDIA = {
     h += '<div class="card" style="padding:4px 14px">' + D.cases.map(function (c) {
       var done = S.cases[c.id];
       return '<div class="lrow" data-act="go" data-href="/case/' + c.id + '">' +
-        mArt((MD.caseImg || {})[c.id], 'thumb') + '<div class="t"><b>' + esc(L({ ar: c.ar, en: c.en })) + '</b>' +
+        mArt((MD.caseImg || {})[c.id], 'mthumb') + '<div class="t"><b>' + esc(L({ ar: c.ar, en: c.en })) + '</b>' +
         '<div class="s">' + (S.lang === 'ar' ? 'قضية ' : 'Case ') + c.n + ' · ' + esc(L(c.story)).slice(0, 74) + '…</div></div>' +
         (done ? '<span class="chk">' + ic('check') + '</span>' : '') + '</div>';
     }).join('') + '</div>';
@@ -2176,7 +2203,7 @@ window.HBMEDIA = {
     if (!k) return V.cases();
     var h = head((S.lang === 'ar' ? 'قضية ' : 'Case ') + k.n + ' · ' + L({ ar: k.ar, en: k.en }), '');
     var ck = (MD.caseImg || {})[k.id];
-    if (ck) h += '<div class="card" style="padding:10px">' + mArt(ck, 'hero') + mCredit(ck) + '</div>';
+    if (ck) h += '<div class="card" style="padding:10px">' + mArt(ck, 'photo') + mCredit(ck) + '</div>';
     h += '<div class="card"><div class="lead">' + esc(L(k.story)) + '</div></div>';
     h += '<div class="card"><div class="tiny muted" style="margin-bottom:6px">' + t('evidence') + '</div>' +
       k.ev.map(function (e) {

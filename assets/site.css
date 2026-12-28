@@ -88,7 +88,7 @@ p{margin:0 0 1em}
 .stat b{display:block; font-size:1.9rem; line-height:1.1; letter-spacing:-.02em}
 .stat span{color:var(--muted); font-size:.86rem}
 .pill-beta{background:rgba(255,176,32,.14); border-color:rgba(255,176,32,.45); color:#FFB020}
-.dl-count{color:var(--muted); font-size:.8rem; flex-basis:100%; margin-top:6px; white-space:nowrap}
+.dl-count{color:var(--muted); font-size:.8rem}
 
 /* ---------- sections ---------- */
 .section{padding:40px 0}
@@ -114,7 +114,9 @@ p{margin:0 0 1em}
 .app-card .meta{display:flex; flex-wrap:wrap; gap:6px 10px; color:var(--muted); font-size:.82rem; margin:0}
 .pill{display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:999px; padding:3px 10px; font-size:.78rem; color:var(--muted); background:var(--panel-2)}
 .app-card .desc{margin:0; color:var(--muted); font-size:.9rem; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
-.app-card .foot{display:flex; gap:10px; align-items:center; margin-top:auto; padding-top:6px}
+.app-card .foot{display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; margin-top:auto; padding-top:6px}
+.app-card .foot>.btn{flex:0 0 auto; white-space:nowrap}
+.app-card .foot>.dl-count{flex:0 0 auto; margin:0; order:9; white-space:nowrap}
 .featured{grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px 26px; align-items:start; padding:24px;
   background:linear-gradient(135deg, rgba(0,140,255,.14), rgba(0,217,255,.06)); border:1px solid var(--line-strong)}
 .featured .top{grid-column:1; grid-row:1}
