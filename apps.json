@@ -161,8 +161,8 @@
         "en": "A complete English-learning app: 15 sections, levels from Pre-A1 to C2, an AI teacher, an offline dictionary, XP and badges, working online and offline."
       },
       "longDesc": {
-        "ar": "توحة إنجليزي وورلد بياخدك من أول كلمة لحد C2. التطبيق مقسّم ١٥ قسم، والمحتوى متدرّج على مستويات ما قبل A1 وA1 وA2 وB1 وB2 وC1 وC2، فبتعرف دايمًا إنت فين واللي جاي إيه.\n\nالمحتوى اللي جوه النسخة دي: ٢٠ درس قواعد، ٤٣٤ كلمة، قاموس بيشتغل أوفلاين، ٨ نصوص قراءة، ٨ تدريبات استماع، ١٠ محادثات، ١٢ تدريب نطق، ٤ ألعاب، و٣ امتحانات. وفيه اختبار تحديد مستوى بيطلعلك خطة ٦ أسابيع على مقاسك.\n\nمعاك مدرّسة ذكاء اصطناعي بتشرح وبتصحّح، ونظام نقاط خبرة وشارات بيمشي معاك خطوة بخطوة. التطبيق شغّال أونلاين وأوفلاين، وبيحفظ تقدمك على جهازك.\n\nمبني بالذكاء الاصطناعي وهندسة الأوامر بإشراف المهندس حسام مجاهد.",
-        "en": "Toha English World takes you from your first word to C2. The app is split into 15 sections, and the content steps through Pre-A1, A1, A2, B1, B2, C1 and C2, so you always know where you are and what comes next.\n\nWhat this version contains: 20 grammar lessons, 434 words, an offline dictionary, 8 reading texts, 8 listening drills, 10 conversations, 12 pronunciation drills, 4 games and 3 exams. A placement test builds you a six-week plan.\n\nAn AI teacher explains and corrects, and an XP and badges system tracks your progress step by step. The app works online and offline, and keeps your progress on your device.\n\nBuilt with artificial intelligence and prompt engineering under Eng. Hossam Megahed."
+        "ar": "توحة إنجليزي وورلد بياخدك من أول كلمة لحد C2. التطبيق مقسّم ١٥ قسم، والمحتوى متدرّج على مستويات ما قبل A1 وA1 وA2 وB1 وB2 وC1 وC2، فبتعرف دايمًا إنت فين واللي جاي إيه.\n\nالمحتوى اللي جوه النسخة دي: ١٠٢ نقطة قواعد من ما قبل A1 لحد C2، كل نقطة بشرح عربي وتمرين قصير، و٢٠ نص قراءة بكل المستويات مع الضغط على أي كلمة لترجمتها، و٤٧٤ كلمة في ١٨ موضوع، وقاموس بيشتغل أوفلاين.\n\nوفيه ميداليات لكل مستوى وغرفة كؤوس فيها ٦ كؤوس مستويات و٧ كؤوس إنجازات بنسبة تقدم واحتفال، وسلسلة ٧ أيام وهدف يومي وأشرطة تقدم لكل مهارة.\n\nمعاك مدرّسة ذكاء اصطناعي بتشرح وبتصحّح، والتطبيق شغّال أونلاين وأوفلاين وبيحفظ تقدمك على جهازك.\n\nمبني بالذكاء الاصطناعي وهندسة الأوامر بإشراف المهندس حسام مجاهد.",
+        "en": "Toha English World takes you from your first word to C2. The app is split into 15 sections, and the content steps through Pre-A1, A1, A2, B1, B2, C1 and C2, so you always know where you are and what comes next.\n\nWhat this version contains: 102 grammar points from Pre-A1 to C2, each with an Arabic explanation and a short drill, 20 reading texts across every level with tap a word to translate it, 474 words across 18 themes, and a dictionary that works offline.\n\nThere are medals for every level and a trophy room with 6 level trophies and 7 achievement trophies, with progress and a celebration, plus a 7-day streak, a daily goal and progress bars for each skill.\n\nAn AI teacher explains and corrects, and the app works online and offline while keeping your progress on your device.\n\nBuilt with artificial intelligence and prompt engineering under Eng. Hossam Megahed."
       },
       "categories": [
         "education",
@@ -327,12 +327,12 @@
       "requirements": {
         "ar": [
           "أندرويد 5.0 (API 21) وأحدث",
-          "مساحة فارغة حوالي 700 كيلوبايت",
+          "مساحة فارغة حوالي ٢.٤ ميجابايت",
           "مفيش صلاحيات حساسة: التطبيق بيشتغل على جهازك"
         ],
         "en": [
           "Android 5.0 (API 21) and newer",
-          "About 700 KB of free space",
+          "About 2.4 MB of free space",
           "No sensitive permissions: the app runs on your device"
         ]
       },
