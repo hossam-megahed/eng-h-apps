@@ -169,14 +169,14 @@
         "languages"
       ],
       "logo": "assets/toha-logo-v2.png",
-      "version": "1.2.0",
-      "versionCode": 9,
-      "size": 2557801,
+      "version": "1.2.2",
+      "versionCode": 11,
+      "size": 2725737,
       "released": "2026-12-28",
       "updated": "2026-12-28",
-      "file": "releases/Toha-1.2.0.apk",
-      "fileName": "Toha-1.2.0.apk",
-      "sha256": "b64cafd5e523b494fc428ac63c38bf7d9e715887debc33b1b17cdbaf7eac35ff",
+      "file": "releases/Toha-1.2.2.apk",
+      "fileName": "Toha-1.2.2.apk",
+      "sha256": "60a730d865f43ffcf4d33d60650551707dcc8428540af92cd92d555b77746232",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -206,23 +206,37 @@
       },
       "whatsNew": {
         "ar": [
-          "حساب طالب: تسجيل ودخول بالإيميل وكلمة السر، استعادة كلمة السر، الاسم والصورة، ووضع زائر بيشتغل أوفلاين",
-          "بريد توحة جوه التطبيق: وارد ومرسل مع صور وملفات",
-          "لوحة تحكم المعلمة (حساب المعلمة بس): عدادات و١٠ أدوات — امتحانات، دروس، إشعارات، نتائج، رسائل، بنك أسئلة، فصول، واجبات، منح كؤوس، تقارير",
-          "بنك أسئلة بتسع أنواع مع رفع صورة وصوت",
-          "امتحانات بوقت ومدة ودرجة نجاح وأسئلة عشوائية وتصحيح تلقائي",
-          "إشعارات وأذونات تُطلب عند الحاجة بس"
+          "إصلاح مشكلة الشاشة البيضا عند بدء التشغيل في 1.2.1 اللي كانت بتخلي التطبيق مش شغّال",
+          "العدادات بقت في الاتجاه الصح (كانت معكوسة)",
+          "صورة المعلمة الناقصة اتضافت"
         ],
         "en": [
-          "A student account: sign up and sign in with email and password, password recovery, name and photo, and a guest mode that works offline",
-          "Toha Mail inside the app: inbox and sent, with photos and files",
-          "A teacher dashboard (teacher accounts only): counters and 10 tools - exams, lessons, notifications, results, messages, question bank, classes, homework, trophy grants, reports",
-          "A question bank with nine question types, including image and audio upload",
-          "Exams with a time limit, a duration, a pass mark, randomised questions and automatic marking",
-          "Notifications and permissions are only requested when needed"
+          "Fixes the blank-screen startup failure in 1.2.1 that made the app unusable",
+          "The counters now read in the right direction (they were mirrored)",
+          "The missing teacher photo is back"
         ]
       },
       "history": [
+        {
+          "version": "1.2.2",
+          "versionCode": 11,
+          "date": "2026-12-28",
+          "size": 2725737,
+          "sha256": "60a730d865f43ffcf4d33d60650551707dcc8428540af92cd92d555b77746232",
+          "file": "releases/Toha-1.2.2.apk",
+          "notes": {
+            "ar": [
+              "إصلاح مشكلة الشاشة البيضا عند بدء التشغيل في 1.2.1 اللي كانت بتخلي التطبيق مش شغّال",
+              "العدادات بقت في الاتجاه الصح (كانت معكوسة)",
+              "صورة المعلمة الناقصة اتضافت"
+            ],
+            "en": [
+              "Fixes the blank-screen startup failure in 1.2.1 that made the app unusable",
+              "The counters now read in the right direction (they were mirrored)",
+              "The missing teacher photo is back"
+            ]
+          }
+        },
         {
           "version": "1.2.0",
           "versionCode": 9,
@@ -376,7 +390,7 @@
           "Tap Install, then open the app."
         ]
       },
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/toha-v1.2.0/Toha-1.2.0.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/toha-v1.2.2/Toha-1.2.2.apk",
       "releasePrefix": "Toha-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/toha/"
     },
