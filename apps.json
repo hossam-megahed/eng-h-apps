@@ -3200,6 +3200,108 @@
           "Your dashboard, in your pocket."
         ]
       }
+    },
+    {
+      "id": "stein-touch-blocker",
+      "name": {
+        "ar": "Stein Touch Blocker",
+        "en": "Stein Touch Blocker"
+      },
+      "tagline": {
+        "ar": "يقفل لمس الشاشة، وتفضل الشاشة والأزرار الفيزيائية شغالة.",
+        "en": "Locks the touchscreen while the display and the physical keys keep working."
+      },
+      "shortDesc": {
+        "ar": "تطبيق خفيف يمنع استجابة الشاشة للمس بطبقة شفافة فوقها، مع بقاء الشاشة مضاءة وأزرار الجهاز الفيزيائية تعمل: ستة أوضاع، وقفل مخفي بموضع تختاره، وخمس طرق للفتح.",
+        "en": "A light app that blocks the screen from responding to touch through a transparent overlay, while the display stays on and the phone's physical keys keep working: six modes, a hidden lock whose position you choose, and five ways to unlock."
+      },
+      "longDesc": {
+        "ar": "«Stein Touch Blocker» يمنع استجابة الشاشة للمس تمامًا أثناء تشغيله، مع بقاء الشاشة مضاءة وأزرار الجهاز الفيزيائية (اللوحة والاتجاهات) تعمل كالمعتاد. مفيد عندما تريد القراءة أو المشاهدة دون أن تحرّك لمسة عابرة الصفحة، أو عندما يمسك الهاتف طفل، أو عندما يعمل الجهاز كشاشة عرض.\n\nيعمل التطبيق بطبقة شفافة فوق التطبيقات وخدمة أمامية، وبدون روت. فيه ستة أوضاع، وقفل مخفي يمكنك تحديد موضعه على الشاشة، وخمس طرق للفتح. حجمه صغير جدًا، وواجهته عربي/إنجليزي. مبني بالذكاء الاصطناعي وهندسة الأوامر بإشراف المهندس حسام مجاهد.",
+        "en": "Stein Touch Blocker stops the screen from responding to touch while it is on, and keeps the display on and the phone's physical keys (the keypad and the directional keys) working as usual. It is useful when you want to read or watch without a stray touch moving the page, when a child is holding the phone, or when the device is being used as a display.\n\nIt works through a transparent overlay above other apps and a foreground service, with no root. It has six modes, a hidden lock whose position you can set on the screen, and five ways to unlock. It is very small, and the interface is Arabic/English. Built with artificial intelligence and prompt engineering under Eng. Hossam Megahed."
+      },
+      "categories": [
+        "utilities"
+      ],
+      "logo": "assets/stein-touch-blocker-logo.png",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "size": 133570,
+      "released": "2026-12-28",
+      "updated": "2026-12-28",
+      "file": "releases/SteinTouchBlocker-1.0.0.apk",
+      "fileName": "SteinTouchBlocker-1.0.0.apk",
+      "sha256": "5e5a46c4ba975bbfed50611211dd62576140e57422d4cbd95a33539bacda2c32",
+      "os": {
+        "ar": "أندرويد 7.0 وأحدث",
+        "en": "Android 7.0 and newer"
+      },
+      "beta": false,
+      "features": {
+        "ar": [
+          "يمنع استجابة الشاشة للمس بطبقة شفافة فوقها",
+          "الشاشة تفضل مضاءة والأزرار الفيزيائية تعمل",
+          "ستة أوضاع للقفل",
+          "قفل مخفي بموضع تحدده بنفسك على الشاشة",
+          "خمس طرق للفتح",
+          "بدون روت، وحجمه صغير جدًا",
+          "واجهة عربي وإنجليزي"
+        ],
+        "en": [
+          "Blocks the screen from responding to touch with a transparent overlay",
+          "The display stays on and the physical keys keep working",
+          "Six lock modes",
+          "A hidden lock at a position you set on the screen",
+          "Five ways to unlock",
+          "No root, and very small",
+          "Arabic and English interface"
+        ]
+      },
+      "whatsNew": {
+        "ar": [
+          "الإصدار الأول: يمنع اللمس بطبقة فوق الشاشة مع بقاء الشاشة والأزرار الفيزيائية تعمل، وستة أوضاع، وقفل مخفي بموضع قابل للتحديد، وخمس طرق للفتح."
+        ],
+        "en": [
+          "First release: blocks touch with an overlay while the screen and the physical keys keep working, six modes, a hidden lock with a configurable position, and five ways to unlock."
+        ]
+      },
+      "history": [
+        {
+          "version": "1.0.0",
+          "versionCode": 1,
+          "date": "2026-12-28",
+          "size": 133570,
+          "sha256": "5e5a46c4ba975bbfed50611211dd62576140e57422d4cbd95a33539bacda2c32",
+          "file": "releases/SteinTouchBlocker-1.0.0.apk"
+        }
+      ],
+      "requirements": {
+        "ar": [
+          "أندرويد 7.0 (API 24) وأحدث",
+          "صلاحية الرسم فوق التطبيقات (overlay) والخدمة الأمامية",
+          "مساحة فارغة حوالي 0.13 ميجابايت"
+        ],
+        "en": [
+          "Android 7.0 (API 24) and newer",
+          "Permission to draw over other apps (overlay) and a foreground service",
+          "About 0.13 MB of free space"
+        ]
+      },
+      "install": {
+        "ar": [
+          "نزّل ملف APK من الزر أعلاه.",
+          "افتح الملف من إشعار التنزيل أو من مجلد التنزيلات.",
+          "إذا طلب الجهاز السماح بالتركيب من مصدر غير معروف، فعّل الإذن للتطبيق الذي تفتح منه الملف (المتصفح أو مدير الملفات)، ثم أكمل.",
+          "اضغط «تثبيت»، وبعدها افتح التطبيق."
+        ],
+        "en": [
+          "Download the APK from the button above.",
+          "Open the file from the download notification or your Downloads folder.",
+          "If Android asks about installing from an unknown source, allow it for the app you opened the file from (your browser or file manager), then continue.",
+          "Tap Install, then open the app."
+        ]
+      },
+      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/SteinTouchBlocker-1.0.0.apk",
+      "releasePrefix": "SteinTouchBlocker-"
     }
   ]
 }
