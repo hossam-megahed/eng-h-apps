@@ -1493,14 +1493,14 @@
         "education"
       ],
       "logo": "assets/zaker-logo.webp",
-      "version": "0.5.2",
-      "versionCode": 22,
+      "version": "0.5.3",
+      "versionCode": 23,
       "size": 854612,
       "released": "2026-12-28",
       "updated": "2026-12-28",
-      "file": "releases/Zaker-0.5.2.apk",
-      "fileName": "Zaker-0.5.2.apk",
-      "sha256": "fa7f423250efab677ab7a234cfc69cdc323b5899b6c39ec4603f4736b4007851",
+      "file": "releases/Zaker-0.5.3.apk",
+      "fileName": "Zaker-0.5.3.apk",
+      "sha256": "1d5cac1f495ff0d529dfdd9024351dd4ac66291871d86ec12af5d86479a2b872",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -1528,12 +1528,12 @@
       },
       "whatsNew": {
         "ar": [
-          "شاشة الافتتاح بقت فيها لوجو ذَكِر فوق الآية كمان، مع بقاء اللوجو والاسم تحت",
-          "إذا لسا على 0.4.11 أو أقدم، لازم تشيل النسخة القديمة الأول — 0.5.0 و0.5.1 و0.5.2 بنفس المفتاح"
+          "شاشة الافتتاح: اللوجو العلوي أكبر مع اسم «ذَكِر» تحته",
+          "إذا لسا على 0.4.11 أو أقدم، لازم تشيل النسخة القديمة الأول — 0.5.0 وما بعده بنفس المفتاح"
         ],
         "en": [
-          "The opening screen now shows the Zaker logo above the verse as well, with the logo and name still below",
-          "If you are still on 0.4.11 or older, uninstall the old version first - 0.5.0, 0.5.1 and 0.5.2 use the same key"
+          "Opening screen: the top logo is bigger, with the Zaker wordmark under it",
+          "If you are still on 0.4.11 or older, uninstall the old version first - 0.5.0 and later use the same key"
         ]
       },
       "requirements": {
@@ -1616,10 +1616,28 @@
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.5.2/Zaker-0.5.2.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.5.3/Zaker-0.5.3.apk",
       "releasePrefix": "Zaker-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/zaker/",
       "history": [
+        {
+          "version": "0.5.3",
+          "versionCode": 23,
+          "date": "2026-12-28",
+          "size": 854612,
+          "sha256": "1d5cac1f495ff0d529dfdd9024351dd4ac66291871d86ec12af5d86479a2b872",
+          "file": "releases/Zaker-0.5.3.apk",
+          "notes": {
+            "ar": [
+              "شاشة الافتتاح: اللوجو العلوي أكبر مع اسم «ذَكِر» تحته",
+              "إذا لسا على 0.4.11 أو أقدم، لازم تشيل النسخة القديمة الأول — 0.5.0 وما بعده بنفس المفتاح"
+            ],
+            "en": [
+              "Opening screen: the top logo is bigger, with the Zaker wordmark under it",
+              "If you are still on 0.4.11 or older, uninstall the old version first - 0.5.0 and later use the same key"
+            ]
+          }
+        },
         {
           "version": "0.5.2",
           "versionCode": 22,
