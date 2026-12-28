@@ -169,14 +169,14 @@
         "languages"
       ],
       "logo": "assets/toha-logo-v2.png",
-      "version": "1.0.3",
-      "versionCode": 4,
-      "size": 2183290,
+      "version": "1.0.4",
+      "versionCode": 5,
+      "size": 2187454,
       "released": "2026-12-28",
       "updated": "2026-12-28",
-      "file": "releases/Toha-1.0.3.apk",
-      "fileName": "Toha-1.0.3.apk",
-      "sha256": "fd8ac34f99e33d8c174f53252658cade2e9a30cc5fe783c055535007ab60514c",
+      "file": "releases/Toha-1.0.4.apk",
+      "fileName": "Toha-1.0.4.apk",
+      "sha256": "599e72422836dfc1939649f74648eda6137d50d2f7f936d4b34b58f8f974cf27",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -206,17 +206,37 @@
       },
       "whatsNew": {
         "ar": [
-          "بوستر المهندس بقى شاشة الافتتاح في كل تشغيل",
-          "زرار «ابدأ» واختيار اللغة بقوا أزرار حقيقية فوق اللي مرسومين في البوستر",
-          "سطر «Powered by Stein Apps» في فوتر شاشة الافتتاح"
+          "التابات السفلية وكل الأيقونات بقت بتستجيب للمس (كان فيه باج في الربط خلّاها ميتة)",
+          "النطق بقى بيستخدم صوت أندرويد اللي على الجهاز، فزرار «اسمع» بيشتغل أوفلاين",
+          "كل أيقونات الأقسام والتابات بقت مجموعة مرسومة بألوان البراند بدل الإيموجي"
         ],
         "en": [
-          "His poster is now the opening screen on every launch",
-          "A real Get Started button and a language control sit over the drawn ones",
-          "A \"Powered by Stein Apps\" line in the opening screen footer"
+          "The bottom tabs and every icon now respond to taps (a binding bug had left them dead)",
+          "Speech now uses the device's own Android voice, so the listen buttons work offline",
+          "All section and tab icons are a drawn set in the brand colours instead of emoji"
         ]
       },
       "history": [
+        {
+          "version": "1.0.4",
+          "versionCode": 5,
+          "date": "2026-12-28",
+          "size": 2187454,
+          "sha256": "599e72422836dfc1939649f74648eda6137d50d2f7f936d4b34b58f8f974cf27",
+          "file": "releases/Toha-1.0.4.apk",
+          "notes": {
+            "ar": [
+              "التابات السفلية وكل الأيقونات بقت بتستجيب للمس (كان فيه باج في الربط خلّاها ميتة)",
+              "النطق بقى بيستخدم صوت أندرويد اللي على الجهاز، فزرار «اسمع» بيشتغل أوفلاين",
+              "كل أيقونات الأقسام والتابات بقت مجموعة مرسومة بألوان البراند بدل الإيموجي"
+            ],
+            "en": [
+              "The bottom tabs and every icon now respond to taps (a binding bug had left them dead)",
+              "Speech now uses the device's own Android voice, so the listen buttons work offline",
+              "All section and tab icons are a drawn set in the brand colours instead of emoji"
+            ]
+          }
+        },
         {
           "version": "1.0.3",
           "versionCode": 4,
@@ -298,7 +318,7 @@
           "Tap Install, then open the app."
         ]
       },
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/toha-v1.0.3/Toha-1.0.3.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/toha-v1.0.4/Toha-1.0.4.apk",
       "releasePrefix": "Toha-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/toha/"
     },
