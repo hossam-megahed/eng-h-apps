@@ -788,6 +788,10 @@ function audStart(s, a) {
   if (nativeAudio()) {
     try { N.audioStop(); } catch (e) {}   /* kill anything still alive before starting */
     N.audioPlay(JSON.stringify({ surah: AUD.surah, ayah: AUD.ayah, reciter: curReciter(), mode: S.audMode || 'online', speed: AUD.speed }));
+  } else if (window.ZakerNative) {
+    /* the app has no native player available: say so instead of opening a second path */
+    AUD.playing = false; renderABar(); toastMsg('تعذّر تشغيل التلاوة — أعد فتح التطبيق');
+    return;
   } else {
     webPlay();
   }
@@ -811,6 +815,7 @@ function webPrefetch() {
   } catch (e) {}
 }
 function webPlay() {
+  if (window.ZakerNative) return;   /* inside the app only the native service may play */
   try {
     audSilence(null);
     var el = mkAudio();
