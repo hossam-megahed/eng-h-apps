@@ -169,14 +169,14 @@
         "languages"
       ],
       "logo": "assets/toha-logo-v2.png",
-      "version": "1.4.2",
-      "versionCode": 17,
-      "size": 2873193,
+      "version": "1.5.0",
+      "versionCode": 18,
+      "size": 2877289,
       "released": "2026-12-28",
       "updated": "2026-12-28",
-      "file": "releases/Toha-1.4.2.apk",
-      "fileName": "Toha-1.4.2.apk",
-      "sha256": "f09ceff8ad604d6ac9b7a27b082fb962f746f3558823e7ee6a6e6e363a976104",
+      "file": "releases/Toha-1.5.0.apk",
+      "fileName": "Toha-1.5.0.apk",
+      "sha256": "42e6a7e3a5bd680eac54ac6e85c3e728f8264ec90c88ca237def6263e1e35705",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -206,17 +206,33 @@
       },
       "whatsNew": {
         "ar": [
-          "المفردات بقت بتبدأ بمستوى A1",
-          "زرار «أضف» بالعربي في مكانه الصح",
-          "كريدت Oxford لقائمة المفردات"
+          "ألعاب عالم توحة بقت بتسحب كلماتها من قائمة A1",
+          "بنك كلمات الألعاب بقى متصنّف بالصور"
         ],
         "en": [
-          "Vocabulary now starts at A1 level",
-          "The Arabic «أضف» label sits where it should",
-          "An Oxford credit for the word list"
+          "Playland games now draw their words from the A1 word list",
+          "The game word pool is tagged with pictures"
         ]
       },
       "history": [
+        {
+          "version": "1.5.0",
+          "versionCode": 18,
+          "date": "2026-12-28",
+          "size": 2877289,
+          "sha256": "42e6a7e3a5bd680eac54ac6e85c3e728f8264ec90c88ca237def6263e1e35705",
+          "file": "releases/Toha-1.5.0.apk",
+          "notes": {
+            "ar": [
+              "ألعاب عالم توحة بقت بتسحب كلماتها من قائمة A1",
+              "بنك كلمات الألعاب بقى متصنّف بالصور"
+            ],
+            "en": [
+              "Playland games now draw their words from the A1 word list",
+              "The game word pool is tagged with pictures"
+            ]
+          }
+        },
         {
           "version": "1.4.2",
           "versionCode": 17,
@@ -460,7 +476,7 @@
           "Tap Install, then open the app."
         ]
       },
-      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/Toha-1.4.2.apk",
+      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/Toha-1.5.0.apk",
       "releasePrefix": "Toha-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/toha/"
     },
