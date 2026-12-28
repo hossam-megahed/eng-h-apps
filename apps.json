@@ -169,14 +169,14 @@
         "languages"
       ],
       "logo": "assets/toha-logo-v2.png",
-      "version": "1.2.3",
-      "versionCode": 12,
-      "size": 2754409,
+      "version": "1.3.0",
+      "versionCode": 14,
+      "size": 2840425,
       "released": "2026-12-28",
       "updated": "2026-12-28",
-      "file": "releases/Toha-1.2.3.apk",
-      "fileName": "Toha-1.2.3.apk",
-      "sha256": "9d75a147ebf968dea3cb731b7e720b44d47e998d53f69d3e8df97bcf538a0035",
+      "file": "releases/Toha-1.3.0.apk",
+      "fileName": "Toha-1.3.0.apk",
+      "sha256": "8a6ec6e27d7e01648cec18c5a521a57873154a2619cec2ac4d37ef288cec3218",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -206,23 +206,45 @@
       },
       "whatsNew": {
         "ar": [
-          "شاشة «المطور» وشاشة «عن التطبيق» بنفس شكل باقي تطبيقات Stein Apps",
-          "سياسة خصوصية كاملة بالعربي والإنجليزي",
-          "زرار بيفتح مكتبة تطبيقات Stein Apps",
-          "سطر «Powered by Stein Apps» في شاشة الافتتاح بقى بيتضغط",
-          "إصلاح التباين في الواجهة",
-          "إصلاح كراش في شاشة البروفايل للمستخدمين اللي مالهمش حساب"
+          "عالم ألعاب توحة: ٢٠ لعبة تعليمية تفاعلية في ثلاثة مستويات (المبتدئ / المستكشف / البطل)",
+          "كل لعبة بشرح صوتي من مس توحة",
+          "نجوم وXP بعد كل جولة",
+          "الألعاب شغّالة أوفلاين بالكامل",
+          "فصل إيميل المدرسة عن إيميل المطور"
         ],
         "en": [
-          "A developer screen and an about screen matching the other Stein Apps apps",
-          "A full privacy policy in Arabic and English",
-          "A button that opens the Stein Apps library",
-          "The \"Powered by Stein Apps\" line on the opening screen is now tappable",
-          "A contrast fix across the interface",
-          "A crash fix on the profile screen for users with no account"
+          "Toha Kids Playland: 20 interactive learning games in three levels (Beginner, Explorer, Champion)",
+          "Every game is explained aloud by Ms. Toha",
+          "Stars and XP after every round",
+          "The games work fully offline",
+          "The school email is now separate from the developer email"
         ]
       },
       "history": [
+        {
+          "version": "1.3.0",
+          "versionCode": 14,
+          "date": "2026-12-28",
+          "size": 2840425,
+          "sha256": "8a6ec6e27d7e01648cec18c5a521a57873154a2619cec2ac4d37ef288cec3218",
+          "file": "releases/Toha-1.3.0.apk",
+          "notes": {
+            "ar": [
+              "عالم ألعاب توحة: ٢٠ لعبة تعليمية تفاعلية في ثلاثة مستويات (المبتدئ / المستكشف / البطل)",
+              "كل لعبة بشرح صوتي من مس توحة",
+              "نجوم وXP بعد كل جولة",
+              "الألعاب شغّالة أوفلاين بالكامل",
+              "فصل إيميل المدرسة عن إيميل المطور"
+            ],
+            "en": [
+              "Toha Kids Playland: 20 interactive learning games in three levels (Beginner, Explorer, Champion)",
+              "Every game is explained aloud by Ms. Toha",
+              "Stars and XP after every round",
+              "The games work fully offline",
+              "The school email is now separate from the developer email"
+            ]
+          }
+        },
         {
           "version": "1.2.3",
           "versionCode": 12,
@@ -422,7 +444,7 @@
           "Tap Install, then open the app."
         ]
       },
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/toha-v1.2.3/Toha-1.2.3.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/toha-v1.3.0/Toha-1.3.0.apk",
       "releasePrefix": "Toha-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/toha/"
     },
