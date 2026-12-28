@@ -1949,7 +1949,8 @@
         "utilities",
         "productivity"
       ],
-      "logo": "assets/stein-apps-logo-v3.png",
+      "logo": "assets/stein-apps-icon-192-v5-b2f5abbe.png",
+      "logoLarge": "assets/stein-apps-icon-512-v5-76bc11a2.png",
       "version": "1.0.2",
       "versionCode": 3,
       "size": 439636,

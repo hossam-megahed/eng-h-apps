@@ -1,11 +1,11 @@
 /* Stein Apps service worker: offline shell, fresh HTML when online */
-const CACHE = "eng-h-apps-v82";
+const CACHE = "eng-h-apps-v83";
 const SHELL = [
   "./", "./index.html", "./apps.html", "./app.html", "./story.html", "./founder.html", "./developer.html", "./developer-en.html",
   "./ai.html", "./support.html", "./contact.html", "./privacy.html", "./terms.html",
   "./404.html", "./apps.json", "./manifest.webmanifest", "./assets/site.css", "./assets/site.js",
-  "./assets/founder.jpg", "./assets/developer.jpg", "./assets/stein-viewer-logo-62ff32da.png", "./assets/stein-flash-logo-85aad1d0.png", "./assets/stein-weather-logo-0ac2d7b8.png", "./assets/stein-apps-logo-v3.png", "./assets/toha-logo-v2.png", "./assets/stein-badge.png", "./assets/icon-192-v4.png",
-  "./assets/icon-512-v4.png", "./assets/mark-80-v4.png", "./assets/mark-160-v4.png", "./assets/favicon-v4.svg", "./assets/brand-540-v4.webp", "./assets/og-v4.png"
+  "./assets/founder.jpg", "./assets/developer.jpg", "./assets/stein-viewer-logo-62ff32da.png", "./assets/stein-flash-logo-85aad1d0.png", "./assets/stein-weather-logo-0ac2d7b8.png", "./assets/stein-apps-icon-192-v5-b2f5abbe.png", "./assets/toha-logo-v2.png", "./assets/stein-badge.png", "./assets/icon-192-v4.png",
+  "./assets/icon-512-v4.png", "./assets/mark-96-v5-6c6ac0e5.png", "./assets/mark-192-v5-b2f5abbe.png", "./assets/favicon-v5-e1d1a975.svg", "./assets/brand-540-v5-6e94d253.webp", "./assets/og-v4.png"
 ];
 
 self.addEventListener("install", function (event) {
