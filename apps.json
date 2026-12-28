@@ -168,15 +168,15 @@
         "education",
         "languages"
       ],
-      "logo": "assets/toha-logo-v1.png",
-      "version": "1.0.1",
-      "versionCode": 2,
-      "size": 677793,
+      "logo": "assets/toha-logo-v2.png",
+      "version": "1.0.2",
+      "versionCode": 3,
+      "size": 2068529,
       "released": "2026-12-28",
       "updated": "2026-12-28",
-      "file": "releases/Toha-1.0.1.apk",
-      "fileName": "Toha-1.0.1.apk",
-      "sha256": "f9d7727c9e45d729bec5877f5e03c6728c6e83cca9b50db3490f3c56646a9a94",
+      "file": "releases/Toha-1.0.2.apk",
+      "fileName": "Toha-1.0.2.apk",
+      "sha256": "4e7bb1e2590178213caac1a9f872f689e48befbdc9498056722be1a45a5a0088",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -206,13 +206,33 @@
       },
       "whatsNew": {
         "ar": [
-          "الإصدار الأول — ٢٠ درس قواعد، ٤٣٤ كلمة، قاموس أوفلاين، ٨ نصوص قراءة، ٨ استماع، ١٠ محادثات، ١٢ تدريب نطق، ٤ ألعاب، ٣ امتحانات، واختبار تحديد مستوى بخطة ٦ أسابيع."
+          "رسومات لكل قسم من الأقسام الـ١٥",
+          "أيقونة تطبيق تكيّفية جديدة (adaptive icon)، وهي كمان شاشة الافتتاح والأيقونة المفضّلة وأيقونة PWA وعلامة التطبيق من جوه"
         ],
         "en": [
-          "First release - 20 grammar lessons, 434 words, an offline dictionary, 8 reading texts, 8 listening drills, 10 conversations, 12 pronunciation drills, 4 games, 3 exams, and a placement test with a six-week plan."
+          "Illustrations for each of the 15 sections",
+          "A new adaptive app icon, now also the splash mark, the favicon, the PWA icon and the in-app brand mark"
         ]
       },
       "history": [
+        {
+          "version": "1.0.2",
+          "versionCode": 3,
+          "date": "2026-12-28",
+          "size": 2068529,
+          "sha256": "4e7bb1e2590178213caac1a9f872f689e48befbdc9498056722be1a45a5a0088",
+          "file": "releases/Toha-1.0.2.apk",
+          "notes": {
+            "ar": [
+              "رسومات لكل قسم من الأقسام الـ١٥",
+              "أيقونة تطبيق تكيّفية جديدة (adaptive icon)، وهي كمان شاشة الافتتاح والأيقونة المفضّلة وأيقونة PWA وعلامة التطبيق من جوه"
+            ],
+            "en": [
+              "Illustrations for each of the 15 sections",
+              "A new adaptive app icon, now also the splash mark, the favicon, the PWA icon and the in-app brand mark"
+            ]
+          }
+        },
         {
           "version": "1.0.1",
           "versionCode": 2,
@@ -256,7 +276,7 @@
           "Tap Install, then open the app."
         ]
       },
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/toha-v1.0.1/Toha-1.0.1.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/toha-v1.0.2/Toha-1.0.2.apk",
       "releasePrefix": "Toha-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/toha/"
     },
