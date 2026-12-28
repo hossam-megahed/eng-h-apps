@@ -169,14 +169,14 @@
         "languages"
       ],
       "logo": "assets/toha-logo-v2.png",
-      "version": "1.7.0",
-      "versionCode": 22,
-      "size": 2930537,
+      "version": "1.8.0",
+      "versionCode": 23,
+      "size": 2983785,
       "released": "2026-12-28",
       "updated": "2026-12-28",
-      "file": "releases/Toha-1.7.0.apk",
-      "fileName": "Toha-1.7.0.apk",
-      "sha256": "9f6542d305658ee813fc821e1bfacbe89e99c3eebe90b960d24b833497c94626",
+      "file": "releases/Toha-1.8.0.apk",
+      "fileName": "Toha-1.8.0.apk",
+      "sha256": "bd0e650c4719792922e0a7048aab9b09c2fc90044e27ace11cd15119e8723f74",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -206,17 +206,37 @@
       },
       "whatsNew": {
         "ar": [
-          "أُضيف مستوى B1 إلى المفردات: ٦٨٩ كلمة جديدة، وأصبح المجموع ٢٣٨١ كلمة في A1 وA2 وB1",
-          "البحث يغطي الآن المستويات الثلاثة",
-          "B2 وC1 ما زالتا معلَّمتين بأنهما غير متاحتين بعد"
+          "أُضيف مستوى B2 إلى المفردات: ١٢٩٥ كلمة جديدة، وأصبح المجموع ٣٦٧٦ كلمة",
+          "قسم جديد للعبارات والجمل: ٢٧٦ جملة جاهزة في ١٢ بابًا، كل جملة بمعناها بالعربية وصوتها",
+          "C1 ما زالت معلَّمة بأنها غير متاحة بعد"
         ],
         "en": [
-          "B1 vocabulary level added: 689 new words, 2,381 in total across A1, A2 and B1",
-          "Search now covers all three levels",
-          "B2 and C1 are still marked as not yet available"
+          "B2 vocabulary level added: 1,295 new words, 3,676 in total",
+          "A new phrases and sentences section: 276 ready-to-use sentences in 12 categories, each with its Arabic meaning and audio",
+          "C1 is still marked as not yet available"
         ]
       },
       "history": [
+        {
+          "version": "1.8.0",
+          "versionCode": 23,
+          "date": "2026-12-28",
+          "size": 2983785,
+          "sha256": "bd0e650c4719792922e0a7048aab9b09c2fc90044e27ace11cd15119e8723f74",
+          "file": "releases/Toha-1.8.0.apk",
+          "notes": {
+            "ar": [
+              "أُضيف مستوى B2 إلى المفردات: ١٢٩٥ كلمة جديدة، وأصبح المجموع ٣٦٧٦ كلمة",
+              "قسم جديد للعبارات والجمل: ٢٧٦ جملة جاهزة في ١٢ بابًا، كل جملة بمعناها بالعربية وصوتها",
+              "C1 ما زالت معلَّمة بأنها غير متاحة بعد"
+            ],
+            "en": [
+              "B2 vocabulary level added: 1,295 new words, 3,676 in total",
+              "A new phrases and sentences section: 276 ready-to-use sentences in 12 categories, each with its Arabic meaning and audio",
+              "C1 is still marked as not yet available"
+            ]
+          }
+        },
         {
           "version": "1.7.0",
           "versionCode": 22,
@@ -538,7 +558,7 @@
           "Tap Install, then open the app."
         ]
       },
-      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/Toha-1.7.0.apk",
+      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/Toha-1.8.0.apk",
       "releasePrefix": "Toha-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/toha/"
     },
