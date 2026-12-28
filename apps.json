@@ -169,14 +169,14 @@
         "languages"
       ],
       "logo": "assets/toha-logo-v2.png",
-      "version": "1.10.0",
-      "versionCode": 25,
-      "size": 3041129,
+      "version": "1.13.0",
+      "versionCode": 28,
+      "size": 3057513,
       "released": "2026-12-28",
       "updated": "2026-12-28",
-      "file": "releases/Toha-1.10.0.apk",
-      "fileName": "Toha-1.10.0.apk",
-      "sha256": "c44e331369ed1afe25e18c4aa7b7fadb0389ef9eee690684684666bf07e4cd4f",
+      "file": "releases/Toha-1.13.0.apk",
+      "fileName": "Toha-1.13.0.apk",
+      "sha256": "28216e20d13fe516ccb287fca78c5b5631d5e7fab7021da42a1ddfbfa7fa286d",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -206,15 +206,41 @@
       },
       "whatsNew": {
         "ar": [
-          "أُضيف مستوى C1 إلى المفردات: ١٢٧٦ كلمة جديدة، وأصبح المجموع ٤٩٥٢ كلمة، والتطبيق بقى بيغطي A1 إلى C1",
-          "مكتبة القصص بقت ١٦ قصة، ومنها أول قصة بمستوى C1"
+          "القاموس الموسّع بقى بيغطي كل الحروف الستة والعشرين بـ١٢٩١ كلمة",
+          "مكتبة القصص بقت ٢٠ قصة",
+          "قسم العبارات والجمل وصل ٣٤٦ جملة، وباب جديد للإنترنت والموبايل",
+          "مستويات المفردات زي ما هي: A1 إلى C1، ٤٩٥٢ كلمة"
         ],
         "en": [
-          "C1 vocabulary level added: 1,276 new words, 4,952 in total, so the app now covers A1 to C1",
-          "The story library now holds 16 stories, including its first C1 story"
+          "The extended dictionary now spans all 26 letters with 1,291 words",
+          "The story library is now 20 stories",
+          "The phrases section reached 346 sentences, with a new internet-and-phones category",
+          "Vocabulary levels are unchanged: A1 to C1, 4,952 words"
         ]
       },
       "history": [
+        {
+          "version": "1.13.0",
+          "versionCode": 28,
+          "date": "2026-12-28",
+          "size": 3057513,
+          "sha256": "28216e20d13fe516ccb287fca78c5b5631d5e7fab7021da42a1ddfbfa7fa286d",
+          "file": "releases/Toha-1.13.0.apk",
+          "notes": {
+            "ar": [
+              "القاموس الموسّع بقى بيغطي كل الحروف الستة والعشرين بـ١٢٩١ كلمة",
+              "مكتبة القصص بقت ٢٠ قصة",
+              "قسم العبارات والجمل وصل ٣٤٦ جملة، وباب جديد للإنترنت والموبايل",
+              "مستويات المفردات زي ما هي: A1 إلى C1، ٤٩٥٢ كلمة"
+            ],
+            "en": [
+              "The extended dictionary now spans all 26 letters with 1,291 words",
+              "The story library is now 20 stories",
+              "The phrases section reached 346 sentences, with a new internet-and-phones category",
+              "Vocabulary levels are unchanged: A1 to C1, 4,952 words"
+            ]
+          }
+        },
         {
           "version": "1.10.0",
           "versionCode": 25,
@@ -596,7 +622,7 @@
           "Tap Install, then open the app."
         ]
       },
-      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/Toha-1.10.0.apk",
+      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/Toha-1.13.0.apk",
       "releasePrefix": "Toha-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/toha/"
     },
