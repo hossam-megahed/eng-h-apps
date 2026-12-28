@@ -1493,14 +1493,14 @@
         "education"
       ],
       "logo": "assets/zaker-logo.webp",
-      "version": "0.5.3",
-      "versionCode": 23,
+      "version": "0.5.4",
+      "versionCode": 24,
       "size": 854612,
       "released": "2026-12-28",
       "updated": "2026-12-28",
-      "file": "releases/Zaker-0.5.3.apk",
-      "fileName": "Zaker-0.5.3.apk",
-      "sha256": "1d5cac1f495ff0d529dfdd9024351dd4ac66291871d86ec12af5d86479a2b872",
+      "file": "releases/Zaker-0.5.4.apk",
+      "fileName": "Zaker-0.5.4.apk",
+      "sha256": "9c06cdaab83e517fa02283c53281f27d26ee17f1ea7c8a44ecde13574279fce3",
       "os": {
         "ar": "أندرويد 6.0 وأحدث",
         "en": "Android 6.0 and newer"
@@ -1528,11 +1528,11 @@
       },
       "whatsNew": {
         "ar": [
-          "شاشة الافتتاح: اللوجو العلوي أكبر مع اسم «ذَكِر» تحته",
+          "شاشة الافتتاح: سطر «Powered by Stein Apps» تحت التوقيع السفلي",
           "إذا لسا على 0.4.11 أو أقدم، لازم تشيل النسخة القديمة الأول — 0.5.0 وما بعده بنفس المفتاح"
         ],
         "en": [
-          "Opening screen: the top logo is bigger, with the Zaker wordmark under it",
+          "Opening screen: a \"Powered by Stein Apps\" line under the bottom signature",
           "If you are still on 0.4.11 or older, uninstall the old version first - 0.5.0 and later use the same key"
         ]
       },
@@ -1616,10 +1616,28 @@
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.5.3/Zaker-0.5.3.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/zaker-v0.5.4/Zaker-0.5.4.apk",
       "releasePrefix": "Zaker-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/zaker/",
       "history": [
+        {
+          "version": "0.5.4",
+          "versionCode": 24,
+          "date": "2026-12-28",
+          "size": 854612,
+          "sha256": "9c06cdaab83e517fa02283c53281f27d26ee17f1ea7c8a44ecde13574279fce3",
+          "file": "releases/Zaker-0.5.4.apk",
+          "notes": {
+            "ar": [
+              "شاشة الافتتاح: سطر «Powered by Stein Apps» تحت التوقيع السفلي",
+              "إذا لسا على 0.4.11 أو أقدم، لازم تشيل النسخة القديمة الأول — 0.5.0 وما بعده بنفس المفتاح"
+            ],
+            "en": [
+              "Opening screen: a \"Powered by Stein Apps\" line under the bottom signature",
+              "If you are still on 0.4.11 or older, uninstall the old version first - 0.5.0 and later use the same key"
+            ]
+          }
+        },
         {
           "version": "0.5.3",
           "versionCode": 23,
