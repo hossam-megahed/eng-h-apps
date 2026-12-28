@@ -1692,3 +1692,19 @@ I18N.ar.mo_hintline = 'الحركة المقترحة'; I18N.en.mo_hintline = 'Su
 I18N.ar.mo_turn = 'دورك'; I18N.en.mo_turn = 'your turn';
 I18N.ar.mo_hintshown = 'الحركة المقترحة بالأصفر'; I18N.en.mo_hintshown = 'The suggested move is marked in yellow';
 I18N.ar.mo_turn2 = 'دور اللاعب التاني'; I18N.en.mo_turn2 = 'Player 2 to move';
+
+I18N.ar.games.breaker = { n: 'كاسر الطوب', d: 'كرة ومضرب وحيطة طوب', r: 'كاسر الطوب: حرّك المضرب بإصبعك أو بالأسهم، واضغط عشان تطلق الكورة. الكورة بترتد من الحيطة والمضرب، وكل طوبة بتنكسر بضربة (الخضرا بضربتين والدهبي بتلاتة). فيه ٨ مستويات، وكل ما تخلص مستوى الكورة بتسرع. الحاجات اللي بتنزل من الطوب: سهم ↔ بيوسّع المضرب، و+ بتزوّد كورة تانية، وسهم لتحت بيبطّأ الكورة. عندك ٣ محاولات (٥ على السهل و٢ على الصعب)، ولو الكورة وقعت كلها بتخسر محاولة.' };
+I18N.en.games.breaker = { n: 'Brick Breaker', d: 'A ball, a paddle and a wall of bricks', r: 'Brick breaker: move the paddle with your finger or the arrow keys, and tap to launch the ball. The ball bounces off the walls and the paddle, and every brick takes a hit to break (green takes two, gold takes three). There are eight levels and the ball speeds up as you go. Drops from the bricks: the arrows widen the paddle, the plus adds another ball, and the down arrow slows the ball. You get three lives (five on easy, two on hard), and losing every ball costs a life.' };
+I18N.ar.br_level = 'المستوى'; I18N.en.br_level = 'Level';
+I18N.ar.br_score = 'النقاط'; I18N.en.br_score = 'Score';
+I18N.ar.br_lives = 'محاولات'; I18N.en.br_lives = 'lives';
+I18N.ar.br_lvl_of = 'مستوى'; I18N.en.br_lvl_of = 'Level';
+I18N.ar.br_tap = 'اضغط عشان تطلق الكورة'; I18N.en.br_tap = 'Tap to launch the ball';
+I18N.ar.br_tap2 = 'حرّك المضرب بإصبعك أو بالأسهم'; I18N.en.br_tap2 = 'Move the paddle with your finger or the arrow keys';
+I18N.ar.br_clear = 'خلصت المستوى'; I18N.en.br_clear = 'Level cleared';
+I18N.ar.br_next = 'المستوى اللي بعده جاي'; I18N.en.br_next = 'Next level coming up';
+I18N.ar.br_over = 'خلصت المحاولات'; I18N.en.br_over = 'Out of lives';
+I18N.ar.br_won = 'كسبت كل المستويات'; I18N.en.br_won = 'You cleared every level';
+I18N.ar.br_slow = 'كورة بطيئة'; I18N.en.br_slow = 'slow ball';
+I18N.ar.br_move = 'حرّك المضرب بإصبعك وخلّي الكورة في اللعب'; I18N.en.br_move = 'Move the paddle with your finger and keep the ball alive';
+I18N.ar.br_hint = 'خلّي الكورة تلمس طرف المضرب عشان تمشي بالجنب'; I18N.en.br_hint = 'Hit the ball with the edge of the paddle to send it sideways';

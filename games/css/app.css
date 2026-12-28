@@ -1843,6 +1843,17 @@ body.lang-en .chess-side { margin-left: 0; margin-right: 6px; }
 .theme-light .mo-pt.mo-last .mo-ring { stroke: #15803D; }
 .theme-light .mo-pt.mo-hint .mo-ring { stroke: #B8860B; }
 .theme-light .mo-pt.mo-dest .mo-dest, .theme-light .mo-pt.mo-dest .mo-node { fill: #15803D; }
+/* ---------- brick breaker ---------- */
+.br-wrap { max-width: 356px; margin: 0 auto; }
+.br-hud { display: flex; flex-direction: row; align-items: center; justify-content: space-between; margin-bottom: 6px; padding: 0 2px; }
+.br-tag { font-size: 11px; font-weight: 700; color: #8FA6C4; }
+.br-tag b { font-size: 12.5px; font-weight: 900; color: #E8B84B; margin: 0 3px; }
+.br-lives { display: flex; flex-direction: row; align-items: center; gap: 4px; }
+.br-heart { width: 10px; height: 10px; border-radius: 50%; background: #E85D5D; display: inline-block; }
+.br-heart-off { background: #33445C; }
+.br-canvas { display: block; width: 100%; border-radius: 16px; touch-action: none; background: #061020; }
+.theme-light .br-tag { color: #5D6B82; }
+.theme-light .br-tag b { color: #B8860B; }
 /* a child margin must not escape the game screen and add a few pixels of page scroll */
 .app.app-game { overflow: hidden; }
 @media (min-width: 560px) {

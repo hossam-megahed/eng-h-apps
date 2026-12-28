@@ -584,12 +584,12 @@
         "en": "Stein Games"
       },
       "tagline": {
-        "ar": "٦٩ لعبة. تطبيق واحد. من غير نت.",
-        "en": "69 games. One app. No internet."
+        "ar": "٧٠ لعبة. تطبيق واحد. من غير نت.",
+        "en": "70 games. One app. No internet."
       },
       "shortDesc": {
-        "ar": "تطبيق ألعاب كامل على جهازك: ٦٩ لعبة، شطرنج وسيجة وداما ودومينو وكوتشينة وأونو وسودوكو و2048 والثعبان والبلياردو وتنس الطاولة وأكتر، بتشتغل كلها من غير إنترنت، ومعاها عملات ونقاط خبرة ومهام يومية.",
-        "en": "A complete games app on your device: 69 games, chess, checkers, Seega (Nine Men's Morris), dominoes, cards, UNO, sudoku, 2048, snake, pool, table tennis and more, all working without internet, with coins, XP and daily missions."
+        "ar": "تطبيق ألعاب كامل على جهازك: ٧٠ لعبة، شطرنج وسيجة وداما ودومينو وكوتشينة وأونو وسودوكو و2048 والثعبان والبلياردو وتنس الطاولة وأكتر، بتشتغل كلها من غير إنترنت، ومعاها عملات ونقاط خبرة ومهام يومية.",
+        "en": "A complete games app on your device: 70 games, chess, checkers, Seega (Nine Men's Morris), dominoes, cards, UNO, sudoku, 2048, snake, pool, table tennis and more, all working without internet, with coins, XP and daily missions."
       },
       "longDesc": {
         "ar": "Stein Games بيفتح على مكتبة ألعاب كاملة جوه التطبيق: ألعاب سبورة وورق، ألعاب ذكاء وأرقام، وألعاب أركيد سريعة. مفيش أي صلاحية إنترنت في التطبيق، الصلاحية الوحيدة هي الاهتزاز، يعني كل حاجة بتشتغل على الجهاز ومفيش أي حاجة بتطلع منه.\n\nكل لعبة ليها مستويات صعوبة ووضع لشخصين على نفس الجهاز: الشطرنج والسيجة والداما والدومينو والكوتشينة والأونو والكونكت ٤ والسودوكو و2048 والذاكرة والثعبان والبلياردو والبولينج وتنس الطاولة والهوكي والجولف وكرة السلة وأكتر.\n\nفيه نظام تقدّم: عملات Stein Coins ونقاط خبرة ومستويات، مكافأة دخول يومي بالسلسلة، مهام يومية بتتصفر كل يوم، إنجازات، ومتجر أشكال للشخصية، كلها محفوظة على جهازك.\n\nاللعب الجماعي أونلاين وغرف الأصدقاء لسه مش في النسخة دي، والشاشة بتقول ده بوضوح. التطبيق مبني بالذكاء الاصطناعي وهندسة الأوامر بإشراف المهندس حسام مجاهد.",
@@ -599,14 +599,14 @@
         "games"
       ],
       "logo": "assets/stein-games-logo.png",
-      "version": "0.37.0",
-      "versionCode": 60,
-      "size": 1962054,
-      "released": "2026-12-27",
-      "updated": "2026-12-27",
-      "file": "releases/SteinGames-0.37.0.apk",
-      "fileName": "SteinGames-0.37.0.apk",
-      "sha256": "5d5c91b8e3cd9572739a8115ec9f14a700703b3e20a972b6cd96e6a9017d9bb1",
+      "version": "0.38.0",
+      "versionCode": 61,
+      "size": 1970322,
+      "released": "2026-12-28",
+      "updated": "2026-12-28",
+      "file": "releases/SteinGames-0.38.0.apk",
+      "fileName": "SteinGames-0.38.0.apk",
+      "sha256": "50953399c8f1644ecb0ac4c7d426bac78b42c45ac5bc46229661d7afa6e46994",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -632,13 +632,29 @@
       },
       "whatsNew": {
         "ar": [
-          "٦٩ لعبة جوه التطبيق، ومعاها لعبة سيجة (Nine Men's Morris) الجديدة"
+          "لعبة جديدة: كاسر الطوب (٨ مستويات، ٣ محاولات، باور-أبس) — إجمالي ٧٠ لعبة"
         ],
         "en": [
-          "69 games in the app, including the new Seega (Nine Men's Morris)"
+          "A new game: Brick Breaker (8 levels, 3 lives, power-ups) - 70 games in total"
         ]
       },
       "history": [
+        {
+          "version": "0.38.0",
+          "versionCode": 61,
+          "date": "2026-12-28",
+          "size": 1970322,
+          "sha256": "50953399c8f1644ecb0ac4c7d426bac78b42c45ac5bc46229661d7afa6e46994",
+          "file": "releases/SteinGames-0.38.0.apk",
+          "notes": {
+            "ar": [
+              "لعبة جديدة: كاسر الطوب (٨ مستويات، ٣ محاولات، باور-أبس) — إجمالي ٧٠ لعبة"
+            ],
+            "en": [
+              "A new game: Brick Breaker (8 levels, 3 lives, power-ups) - 70 games in total"
+            ]
+          }
+        },
         {
           "version": "0.37.0",
           "versionCode": 60,
@@ -682,7 +698,7 @@
           "Tap Install, then open the app."
         ]
       },
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/games-v0.37.0/SteinGames-0.37.0.apk",
+      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/games-v0.38.0/SteinGames-0.38.0.apk",
       "releasePrefix": "SteinGames-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/games/"
     },

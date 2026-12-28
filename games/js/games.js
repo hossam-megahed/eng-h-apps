@@ -71,7 +71,8 @@ Games.list = [
   { id: 'mastermind', icon: 'mastermind', cat: 'puzzle', modes: ['solo'], diff: true },
   { id: 'eights', icon: 'eights', cat: 'cards', modes: ['ai', 'two'], diff: true },
   { id: 'freecell', icon: 'freecell', cat: 'cards', modes: ['solo'], diff: false },
-  { id: 'morris', icon: 'morris', cat: 'board', modes: ['ai', 'two'], diff: true }
+  { id: 'morris', icon: 'morris', cat: 'board', modes: ['ai', 'two'], diff: true },
+  { id: 'breaker', icon: 'breaker', cat: 'arcade', modes: ['solo'], diff: true }
 ];
 
 (function () {
