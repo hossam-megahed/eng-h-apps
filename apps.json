@@ -655,7 +655,11 @@
       },
       "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/HabibaForensicGuide-1.0.4.apk",
       "releasePrefix": "HabibaForensicGuide-",
-      "webUrl": "https://hossam-megahed.github.io/eng-h-apps/habiba/"
+      "webUrl": "https://hossam-megahed.github.io/eng-h-apps/habiba/",
+      "os": {
+        "ar": "أندرويد 5.0 وأحدث",
+        "en": "Android 5.0 and newer"
+      }
     },
     {
       "id": "hos-viewer",
