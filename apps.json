@@ -1357,6 +1357,22 @@
           }
         },
         {
+          "version": "0.40.0",
+          "versionCode": 64,
+          "date": "2026-12-29",
+          "size": 1987086,
+          "sha256": "35aec45039bd486d73814efe11901742e45390017c798d907eaff9fb91172aa0",
+          "file": "releases/SteinGames-0.40.0.apk",
+          "notes": {
+            "ar": [
+              "أول لعبة جماعية: قنبلة الكلمات، والعدد بقى ٧٤ لعبة، وشريحة «الكل» بقت بتعرض عدد الألعاب الحقيقي."
+            ],
+            "en": [
+              "First party game: Word Bomb, the count became 74, and the \"All\" chip showed the real number of games."
+            ]
+          }
+        },
+        {
           "version": "0.39.1",
           "versionCode": 63,
           "date": "2026-12-29",
