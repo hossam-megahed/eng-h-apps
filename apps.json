@@ -670,14 +670,14 @@
         "education"
       ],
       "logo": "assets/habiba-logo.png",
-      "version": "1.0.4",
-      "versionCode": 5,
-      "size": 1876864,
-      "released": "2026-12-28",
-      "updated": "2026-12-28",
-      "file": "releases/HabibaForensicGuide-1.0.4.apk",
-      "fileName": "HabibaForensicGuide-1.0.4.apk",
-      "sha256": "044a639f9add8735c3e5914ab1c8e968b223dbf10bf2f3004a10d1d6ff563afb",
+      "version": "1.0.6",
+      "versionCode": 7,
+      "size": 1889152,
+      "released": "2026-12-29",
+      "updated": "2026-12-29",
+      "file": "releases/HabibaForensicGuide-1.0.6.apk",
+      "fileName": "HabibaForensicGuide-1.0.6.apk",
+      "sha256": "389b790e119528af5e44d41e486400b4055716a45e23d89dc14dc0203f524250",
       "beta": false,
       "features": {
         "ar": [
@@ -703,14 +703,10 @@
       },
       "whatsNew": {
         "ar": [
-          "أجهزة المعمل والتخصصات والقضايا والألعاب بقت كلها بصور حقيقية",
-          "٢٥ فيديو شرح مرتبط جوه الدروس",
-          "كل صورة بقت منسوبة لصاحبها وترخيصها، مع شاشة مصادر كاملة"
+          "٦٠ سؤال جديد في بنك أسئلة «اختبر نفسك»، سؤال إضافي في كل درس من الـ٢٤، والقاموس زاد من ٣٦ لـ٥٦ مصطلح."
         ],
         "en": [
-          "The lab instruments, disciplines, cases and games now each carry a real photograph",
-          "25 explainer videos linked inside the lessons",
-          "Every image is credited with its author and licence, with a full sources screen"
+          "60 new questions in a Test Yourself bank, a second question on all 24 lessons, and the glossary grown from 36 to 56 terms."
         ]
       },
       "history": [
@@ -759,7 +755,7 @@
           "Tap Install, then open the app."
         ]
       },
-      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/HabibaForensicGuide-1.0.4.apk",
+      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/HabibaForensicGuide-1.0.6.apk",
       "releasePrefix": "HabibaForensicGuide-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/habiba/",
       "os": {

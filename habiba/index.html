@@ -414,8 +414,8 @@ var HB = window.HB || {}; window.HB = HB; HB.data = HB.data || {};
 HB.data.meta = {
   name: { ar: 'دليل حبيبة للأدلة الجنائية', en: 'Habiba Forensic Guide' },
   short: { ar: 'دليل حبيبة', en: 'Habiba' },
-  version: '1.0.5',
-  build: 6,
+  version: '1.0.6',
+  build: 7,
   year: 2026,
   pkg: 'com.steinapps.habiba',
   tagline: { ar: 'استكشف العلم، اكتشف الأدلة، وافهم الحقيقة.', en: 'Explore the Science. Discover the Evidence. Understand the Truth.' },
@@ -1584,6 +1584,7 @@ HB.data.ui = {
   home: { ar: 'الرئيسية', en: 'Home' },
   learn: { ar: 'تعلّم', en: 'Learn' },
   lab: { ar: 'المعمل', en: 'Lab' },
+  quizTile: { ar: 'اختبر نفسك', en: 'Test yourself' },
   cases: { ar: 'القضايا', en: 'Cases' },
   profile: { ar: 'حسابي', en: 'Profile' },
   library: { ar: 'المكتبة', en: 'Library' },
@@ -1674,6 +1675,331 @@ HB.data.ui = {
   edited: { ar: 'آخر تعديل', en: 'Edited' },
   noteCount: { ar: 'ملاحظة', en: 'notes' }
 };
+</script>
+<script>/* =========================================================================
+   HABIBA FORENSIC GUIDE — question bank, second questions, extra glossary
+   All items are educational, tied to the lessons already in the app.
+   ========================================================================= */
+HB.data.qbank = [
+  /* ---- crime scene ---- */
+  {s:'crime-scene', q:{ar:'إيه أول خطوة لما تلاقي دليل في مسرح تدريبي؟',en:'What is the first step when you find an item at a training scene?'},
+   o:[{ar:'تصويره وتوثيق موضعه قبل اللمس',en:'Photograph it and record its position before touching'},{ar:'حمله فوراً للمعمل',en:'Carry it straight to the lab'},{ar:'وضعه في كيس بلاستيك مقفول',en:'Seal it in a plastic bag'}],a:0,
+   w:{ar:'الموضع والحالة معلومة تُفقد بمجرد الحركة.',en:'Position and condition are lost the moment the item moves.'}},
+  {s:'crime-scene', q:{ar:'سلسلة الحيازة بتسجّل إيه بالظبط؟',en:'What does the chain of custody actually record?'},
+   o:[{ar:'من حمل الدليل، وإمتى، وفين، وفي أي حالة',en:'Who held the item, when, where and in what condition'},{ar:'نتيجة التحليل النهائية فقط',en:'Only the final analysis result'},{ar:'رأي المحقق في القضية',en:'The investigator opinion about the case'}],a:0,
+   w:{ar:'هي سجل انتقال الدليل وحالته في كل خطوة.',en:'It is the record of the item handovers and its condition at each step.'}},
+  {s:'crime-scene', q:{ar:'إيه الفرق الأساسي بين الملاحظة والتفسير؟',en:'What is the basic difference between an observation and an interpretation?'},
+   o:[{ar:'الملاحظة تصف ما نراه، والتفسير يضيف سبباً',en:'An observation describes what is there; an interpretation adds a cause'},{ar:'الملاحظة أطول من التفسير',en:'An observation is longer than an interpretation'},{ar:'التفسير أدق من الملاحظة دائماً',en:'An interpretation is always more accurate'}],a:0,
+   w:{ar:'التفسير يضيف فاعلاً أو سبباً لم يُلاحظ بعد.',en:'An interpretation adds an actor or cause nobody observed.'}},
+  {s:'crime-scene', q:{ar:'فجوة في سجل الحيازة معناها إيه؟',en:'What does a gap in the custody record mean?'},
+   o:[{ar:'بتقلل قيمة الدليل مهما كان التحليل دقيقاً',en:'It weakens the evidence however precise the analysis'},{ar:'مفيش تأثير لو التحليل سليم',en:'No effect if the analysis was sound'},{ar:'بتلغي التحليل تلقائياً',en:'It automatically voids the analysis'}],a:0,
+   w:{ar:'الفجوة تفتح باب الشك في حالة الدليل.',en:'A gap opens doubt about the item condition.'}},
+  {s:'crime-scene', q:{ar:'ليه التوثيق قبل اللمس مش العكس؟',en:'Why document before touching rather than after?'},
+   o:[{ar:'لأن الموضع والحالة معلومة تتبدل بالحركة',en:'Because position and condition change once the item moves'},{ar:'لأن اللمس ممنوع قانوناً في كل الحالات',en:'Because touching is always illegal'},{ar:'لأن الصور أوضح بعد التغليف',en:'Because photos are clearer after packing'}],a:0,
+   w:{ar:'الحركة تغيّر ما تحاول تسجيله.',en:'Moving the item changes what you are recording.'}},
+  /* ---- fingerprints ---- */
+  {s:'fingerprints', q:{ar:'نمط القوس بيتعرف إزاي؟',en:'How is the arch pattern recognised?'},
+   o:[{ar:'خطوط ترتفع في الوسط ثم تنخفض',en:'Ridges rise in the middle then fall'},{ar:'خطوط تلتف حول مركز',en:'Ridges spiral round a centre'},{ar:'خطوط تنحني وتعود لجانب واحد',en:'Ridges curve back to one side'}],a:0,
+   w:{ar:'القوس موجة صاعدة ثم هابطة بلا التفاف.',en:'An arch is a rise and fall with no spiral.'}},
+  {s:'fingerprints', q:{ar:'نمط الحلقة بيوصف إزاي؟',en:'How is the loop described?'},
+   o:[{ar:'تنحني وتعود ناحية جانب واحد',en:'It curves and returns toward one side'},{ar:'دواير متحدة المركز',en:'Concentric circles'},{ar:'خطوط مستقيمة متوازية',en:'Straight parallel ridges'}],a:0,
+   w:{ar:'الحلقة تدخل من جانب وتخرج من نفس الجانب.',en:'A loop enters and leaves on the same side.'}},
+  {s:'fingerprints', q:{ar:'الدوامة شكلها إيه؟',en:'What does a whorl look like?'},
+   o:[{ar:'تلتف دائرية أو حلزونية حول مركز',en:'It turns in a circle or spiral round a centre'},{ar:'ترتفع في الوسط فقط',en:'It only rises in the middle'},{ar:'تنتهي بنهاية مفتوحة',en:'It ends in an open ridge ending'}],a:0,
+   w:{ar:'الدوامة ليها مركز واضح.',en:'A whorl has a clear centre.'}},
+  {s:'fingerprints', q:{ar:'تشابه نمط البصمة لوحده يثبت الهوية؟',en:'Does a matching pattern alone prove identity?'},
+   o:[{ar:'لا، لازم نقاط مميزة ومقارنة مرجعية',en:'No, distinguishing points and a reference comparison are needed'},{ar:'أيوه، النمط كافي',en:'Yes, the pattern is enough'},{ar:'أيوه، لو العينة واضحة',en:'Yes, if the print is clear'}],a:0,
+   w:{ar:'النمط فئة عامة يشترك فيها ملايين.',en:'A pattern is a broad class shared by millions.'}},
+  {s:'fingerprints', q:{ar:'جودة العينة بتأثر على إيه؟',en:'What does sample quality affect?'},
+   o:[{ar:'عدد النقاط المميزة القابلة للمقارنة',en:'The number of usable distinguishing points'},{ar:'نوع الحبر المستخدم',en:'The ink brand'},{ar:'مكان التصوير فقط',en:'Only the shooting location'}],a:0,
+   w:{ar:'عينة رديئة تعطي نقاطاً أقل وثقة أقل.',en:'A poor sample yields fewer points and less confidence.'}},
+  /* ---- dna ---- */
+  {s:'dna', q:{ar:'DNA بيحمل إيه؟',en:'What does DNA carry?'},
+   o:[{ar:'تعليمات بناء البروتينات',en:'Instructions for building proteins'},{ar:'الطاقة الجاهزة للخلية',en:'Ready energy for the cell'},{ar:'الدهون فقط',en:'Only fats'}],a:0,
+   w:{ar:'التسلسل يُقرأ لبناء البروتين.',en:'The sequence is read to build protein.'}},
+  {s:'dna', q:{ar:'وظيفة جهاز PCR إيه؟',en:'What does a PCR machine do?'},
+   o:[{ar:'يضاعف مقطع DNA مستهدف',en:'It amplifies a target DNA segment'},{ar:'يفصل الخلايا عن السائل',en:'It separates cells from liquid'},{ar:'يقيس الكتلة بدقة',en:'It measures mass precisely'}],a:0,
+   w:{ar:'دورات حرارية تكرر نسخ المقطع.',en:'Thermal cycles repeat copying of the segment.'}},
+  {s:'dna', q:{ar:'STR إيه طبيعتها؟',en:'What are STRs?'},
+   o:[{ar:'مواقع قصيرة متكررة تُقاس أطوالها',en:'Short repeated sites whose lengths are measured'},{ar:'بروتينات في الدم',en:'Proteins in blood'},{ar:'أنواع من الخلايا',en:'Types of cells'}],a:0,
+   w:{ar:'الاختلاف في عدد التكرارات هو ما يُقاس.',en:'The difference in repeat count is what is measured.'}},
+  {s:'dna', q:{ar:'ليه العينة المرجعية ضرورية؟',en:'Why is a reference sample needed?'},
+   o:[{ar:'لأن المقارنة تحتاج طرفاً معروفاً',en:'Because comparison needs a known side'},{ar:'لتحسين لون المخطط',en:'To improve the chart colour'},{ar:'لتقصير وقت التحليل',en:'To shorten the analysis time'}],a:0,
+   w:{ar:'بلا مرجع مفيش مقارنة.',en:'Without a reference there is nothing to compare.'}},
+  {s:'dna', q:{ar:'تطابق مخطط واحد معناه إيه؟',en:'What does one matching profile mean?'},
+   o:[{ar:'توافق مع مرجع، مش قصة كاملة',en:'Consistency with a reference, not the whole story'},{ar:'إثبات الفاعل',en:'Proof of who did it'},{ar:'نتيجة نهائية بلا مراجعة',en:'A final result needing no review'}],a:0,
+   w:{ar:'التوافق يحتاج سياقاً وباقي الأدلة.',en:'A match needs context and the rest of the evidence.'}},
+  /* ---- toxicology ---- */
+  {s:'toxicology', q:{ar:'الفحص الاستدلالي هدفه إيه؟',en:'What is a presumptive test for?'},
+   o:[{ar:'تضييق الاحتمالات بسرعة',en:'Narrowing the possibilities quickly'},{ar:'إثبات النتيجة نهائياً',en:'Proving the result conclusively'},{ar:'قياس التركيز بدقة',en:'Measuring concentration precisely'}],a:0,
+   w:{ar:'الاستدلالي يوجه، والتأكيدي يحسم.',en:'Presumptive guides; confirmatory decides.'}},
+  {s:'toxicology', q:{ar:'الفحص التأكيدي بيعتمد على إيه؟',en:'What does a confirmatory test rely on?'},
+   o:[{ar:'جهاز نوعي مثل GC-MS',en:'A specific instrument such as GC-MS'},{ar:'لون المحلول فقط',en:'The solution colour only'},{ar:'حاسة الشم',en:'Smell'}],a:0,
+   w:{ar:'التأكيد يحتاج قياساً نوعياً.',en:'Confirmation needs a specific measurement.'}},
+  {s:'toxicology', q:{ar:'التركيز لوحده يكفي للحكم؟',en:'Is a concentration value enough on its own?'},
+   o:[{ar:'لا، لازم سياق: الجرعة والوقت والحالة',en:'No, it needs context: dose, timing and condition'},{ar:'أيوه، الرقم يحسم',en:'Yes, the number decides'},{ar:'أيوه، لو الرقم عالي',en:'Yes, if the number is high'}],a:0,
+   w:{ar:'نفس التركيز يختلف معناه بين شخص وآخر.',en:'The same level means different things in different people.'}},
+  {s:'toxicology', q:{ar:'ليه العينة تُحفظ مبردة؟',en:'Why keep the sample refrigerated?'},
+   o:[{ar:'لأن بعض المواد تتغير مع الحرارة',en:'Because some substances change with heat'},{ar:'لتغيير لون العينة',en:'To change the sample colour'},{ar:'لتسريع التحليل',en:'To speed up the analysis'}],a:0,
+   w:{ar:'التغير الكيميائي يفسد القياس.',en:'Chemical change spoils the measurement.'}},
+  {s:'toxicology', q:{ar:'نتيجة موجبة في فحص استدلالي تعني؟',en:'A positive presumptive test means?'},
+   o:[{ar:'احتمال يحتاج تأكيداً',en:'A possibility that needs confirmation'},{ar:'إثبات نهائي',en:'Final proof'},{ar:'خطأ في الجهاز',en:'An instrument fault'}],a:0,
+   w:{ar:'الاستدلالي قد يتفاعل مع مواد مشابهة.',en:'A presumptive test can react to similar substances.'}},
+  /* ---- anatomy ---- */
+  {s:'anatomy', q:{ar:'النموذج التعليمي بيوضح إيه؟',en:'What does a training model show?'},
+   o:[{ar:'العلاقة بين الأجهزة والبنية',en:'The relation between systems and structure'},{ar:'سبب الوفاة',en:'The cause of death'},{ar:'زمن الوفاة',en:'The time of death'}],a:0,
+   w:{ar:'النموذج للبنية، مش للتشخيص.',en:'A model is about structure, not diagnosis.'}},
+  {s:'anatomy', q:{ar:'التصوير الطبي في سياق تدريبي بيفيد في إيه؟',en:'What is medical imaging useful for in training?'},
+   o:[{ar:'توضيح البنية الداخلية',en:'Showing internal structure'},{ar:'إثبات جريمة',en:'Proving a crime'},{ar:'تحديد المتهم',en:'Identifying a suspect'}],a:0,
+   w:{ar:'الصورة تعرض الشكل لا السبب.',en:'An image shows form, not cause.'}},
+  {s:'anatomy', q:{ar:'حد الاستنتاج الطبي إيه؟',en:'Where is the limit of medical inference?'},
+   o:[{ar:'يحتاج تقييماً متخصصاً وسياقاً',en:'It needs specialist assessment and context'},{ar:'مفيش حدود',en:'There are no limits'},{ar:'الصورة تكفي وحدها',en:'The image alone suffices'}],a:0,
+   w:{ar:'التفسير الطبي مسؤولية مختص.',en:'Medical interpretation is a specialist responsibility.'}},
+  {s:'anatomy', q:{ar:'ليه بندرس الأنسجة؟',en:'Why study tissues?'},
+   o:[{ar:'لأن بنيتها مرتبطة بوظيفتها',en:'Because structure is tied to function'},{ar:'لأنها أكبر من الأعضاء',en:'Because they are larger than organs'},{ar:'لأنها تُرى بالعين',en:'Because they are visible to the eye'}],a:0,
+   w:{ar:'الشكل يفسر الوظيفة.',en:'Form explains function.'}},
+  {s:'anatomy', q:{ar:'صورة أشعة لوحدها تحدد سبب الوفاة؟',en:'Can an X-ray alone determine cause of death?'},
+   o:[{ar:'لا، تحتاج فحصاً كاملاً وسياقاً',en:'No, it needs full examination and context'},{ar:'أيوه دائماً',en:'Yes, always'},{ar:'أيوه لو الصورة واضحة',en:'Yes, if the image is clear'}],a:0,
+   w:{ar:'الصورة جزء من صورة أكبر.',en:'An image is one piece of a larger picture.'}},
+  /* ---- entomology ---- */
+  {s:'entomology', q:{ar:'دورة حياة الحشرة تساعد في إيه؟',en:'What does an insect life cycle help with?'},
+   o:[{ar:'تقدير نطاق زمني',en:'Estimating a time range'},{ar:'تحديد اسم الضحية',en:'Naming the victim'},{ar:'قياس درجة الحرارة الحالية',en:'Measuring current temperature'}],a:0,
+   w:{ar:'مراحل النمو ترتبط بالزمن والحرارة.',en:'Development stages relate to time and temperature.'}},
+  {s:'entomology', q:{ar:'الحرارة بتأثر في إيه؟',en:'What does temperature affect?'},
+   o:[{ar:'سرعة نمو الحشرة',en:'The insect development rate'},{ar:'لون الحشرة',en:'The insect colour'},{ar:'عدد أرجلها',en:'Its number of legs'}],a:0,
+   w:{ar:'الدفء يسرّع النمو.',en:'Warmth speeds development.'}},
+  {s:'entomology', q:{ar:'التقدير الزمني يُعطى إزاي؟',en:'How is the time estimate given?'},
+   o:[{ar:'كنطاق محتمل',en:'As a probable range'},{ar:'كرقم واحد دقيق',en:'As one exact number'},{ar:'بدون ذكر حدود',en:'With no limits mentioned'}],a:0,
+   w:{ar:'البيانات البيئية تتفاوت، فالنطاق أصدق.',en:'Environmental data varies, so a range is honest.'}},
+  {s:'entomology', q:{ar:'غياب الحشرات معناه إيه؟',en:'What does the absence of insects mean?'},
+   o:[{ar:'مش دليل على غياب الوقت',en:'Not evidence about elapsed time'},{ar:'إن الجريمة حصلت حالاً',en:'That it just happened'},{ar:'إن المكان نضيف',en:'That the place is clean'}],a:0,
+   w:{ar:'الغياب له أسباب كثيرة.',en:'Absence has many causes.'}},
+  {s:'entomology', q:{ar:'إزاي تُقرأ مراحل النمو؟',en:'How are development stages read?'},
+   o:[{ar:'بترتيب المراحل وشكلها',en:'By their order and appearance'},{ar:'بلونها فقط',en:'By colour alone'},{ar:'بحجمها فقط',en:'By size alone'}],a:0,
+   w:{ar:'الترتيب والشكل هما المفتاح.',en:'Order and form are the key.'}},
+  /* ---- digital ---- */
+  {s:'digital', q:{ar:'البيانات الوصفية إيه هي؟',en:'What is metadata?'},
+   o:[{ar:'معلومات عن الملف مثل الوقت والجهاز',en:'Information about a file such as time and device'},{ar:'محتوى الملف نفسه',en:'The file contents themselves'},{ar:'كلمة مرور الملف',en:'The file password'}],a:0,
+   w:{ar:'وصف للملف لا محتواه.',en:'It describes the file, not its content.'}},
+  {s:'digital', q:{ar:'الـHash بيُستخدم في إيه؟',en:'What is a hash used for?'},
+   o:[{ar:'التحقق من إن الملف ما اتغيّرش',en:'Checking that a file has not changed'},{ar:'ضغط الملف',en:'Compressing a file'},{ar:'تشفير الملف',en:'Encrypting a file'}],a:0,
+   w:{ar:'بصمة رقمية للمحتوى.',en:'A digital fingerprint of the content.'}},
+  {s:'digital', q:{ar:'تغيير بايت واحد بيعمل إيه؟',en:'What does changing one byte do?'},
+   o:[{ar:'يغيّر الـHash تماماً',en:'Changes the hash completely'},{ar:'مفيش تغيير',en:'Nothing changes'},{ar:'يغيّر نصف الـHash',en:'Changes half the hash'}],a:0,
+   w:{ar:'أي تغيير ينتج بصمة مختلفة.',en:'Any change produces a different fingerprint.'}},
+  {s:'digital', q:{ar:'مؤشرات التلاعب تُعتبر إيه؟',en:'What are tampering indicators?'},
+   o:[{ar:'احتمال يحتاج تفسيراً',en:'A possibility that needs explanation'},{ar:'إثبات قاطع',en:'Conclusive proof'},{ar:'خطأ في النسخ',en:'A copying error'}],a:0,
+   w:{ar:'المؤشر يفتح سؤالاً ولا يغلقه.',en:'An indicator opens a question rather than closing it.'}},
+  {s:'digital', q:{ar:'نسخة العمل تُؤخذ من إيه؟',en:'What is a working copy taken from?'},
+   o:[{ar:'نسخة مطابقة موثقة، لا الأصل',en:'A verified duplicate, not the original'},{ar:'الأصل مباشرة',en:'The original directly'},{ar:'أي نسخة متاحة',en:'Any available copy'}],a:0,
+   w:{ar:'الأصل يُحفظ ولا يُستخدم للفحص.',en:'The original is preserved and not used for examination.'}},
+  /* ---- documents ---- */
+  {s:'documents', q:{ar:'الحبر والورق والطباعة تُفحص لأنها؟',en:'Why are ink, paper and print examined?'},
+   o:[{ar:'خصائص يمكن مقارنتها',en:'Properties that can be compared'},{ar:'سهلة التصوير',en:'Easy to photograph'},{ar:'رخيصة الثمن',en:'Cheap'}],a:0,
+   w:{ar:'الخصائص المادية تُقارن بمراجع.',en:'Physical properties are compared with references.'}},
+  {s:'documents', q:{ar:'التوقيع يُقارن بإيه؟',en:'What is a signature compared with?'},
+   o:[{ar:'نماذج مرجعية معتمدة',en:'Certified reference samples'},{ar:'أي توقيع مشابه',en:'Any similar signature'},{ar:'الذاكرة',en:'Memory'}],a:0,
+   w:{ar:'المرجع المعتمد هو أساس المقارنة.',en:'Certified references are the basis of comparison.'}},
+  {s:'documents', q:{ar:'اختلاف بسيط في التوقيع معناه؟',en:'What does a small difference in a signature mean?'},
+   o:[{ar:'قد يكون طبيعياً ويحتاج خبيراً',en:'It may be natural and needs an expert'},{ar:'تزوير مؤكد',en:'Certain forgery'},{ar:'لا معنى له',en:'It means nothing'}],a:0,
+   w:{ar:'التوقيع يتغير طبيعياً بالسرعة والقلم.',en:'Signatures vary with speed and pen.'}},
+  {s:'documents', q:{ar:'الملاحظة البصرية وحدها تثبت التزوير؟',en:'Does visual inspection alone prove forgery?'},
+   o:[{ar:'لا، تحتاج فحصاً ومرجعاً',en:'No, it needs examination and references'},{ar:'أيوه دائماً',en:'Yes, always'},{ar:'أيوه لو الورق قديم',en:'Yes, if the paper is old'}],a:0,
+   w:{ar:'العين ترى الشكل لا التركيب.',en:'The eye sees appearance, not composition.'}},
+  {s:'documents', q:{ar:'ترتيب الكتابة على الورق يُفحص إزاي؟',en:'How is writing order on paper examined?'},
+   o:[{ar:'بوسائل مخبرية وتكبير',en:'With laboratory methods and magnification'},{ar:'بالميل للضوء',en:'By tilting to the light'},{ar:'باللمس',en:'By touch'}],a:0,
+   w:{ar:'التقاطع بين الخطوط يُقرأ بالتكبير.',en:'Line intersections are read under magnification.'}},
+  /* ---- anthropology ---- */
+  {s:'anthropology', q:{ar:'العظام تعطي تقديرات لإيه؟',en:'What can bones estimate?'},
+   o:[{ar:'العمر والطول والجنس',en:'Age, stature and sex'},{ar:'اسم الشخص',en:'The person name'},{ar:'مهنة الشخص',en:'The person job'}],a:0,
+   w:{ar:'خصائص حيوية تُقدَّر من البنية.',en:'Biological traits estimated from structure.'}},
+  {s:'anthropology', q:{ar:'تقدير العمر من العظام يُعطى إزاي؟',en:'How is age from bone given?'},
+   o:[{ar:'كنطاق',en:'As a range'},{ar:'كرقم واحد',en:'As a single number'},{ar:'بحسب الطول',en:'By height alone'}],a:0,
+   w:{ar:'التفاوت الفردي يفرض نطاقاً.',en:'Individual variation forces a range.'}},
+  {s:'anthropology', q:{ar:'صفة واحدة كافية لتعريف شخص؟',en:'Is one trait enough to identify a person?'},
+   o:[{ar:'لا، الصفات تتشارك بين كثيرين',en:'No, traits are shared by many people'},{ar:'أيوه لو واضحة',en:'Yes, if it is clear'},{ar:'أيوه مع صورة',en:'Yes with a photo'}],a:0,
+   w:{ar:'التعريف يحتاج مجموعة صفات ومرجعاً.',en:'Identification needs a set of traits and a reference.'}},
+  {s:'anthropology', q:{ar:'الحوض بيفيد في تقدير إيه؟',en:'What is the pelvis useful for estimating?'},
+   o:[{ar:'الجنس',en:'Sex'},{ar:'الطول فقط',en:'Stature only'},{ar:'الوزن فقط',en:'Weight only'}],a:0,
+   w:{ar:'شكل الحوض يختلف بين الجنسين.',en:'Pelvic shape differs between sexes.'}},
+  {s:'anthropology', q:{ar:'الهيكل العظمي يحتاج إيه للتعرّف؟',en:'What does a skeleton need for identification?'},
+   o:[{ar:'مرجعاً مقارناً وسجلات',en:'Comparative references and records'},{ar:'صورة شخصية',en:'A portrait photo'},{ar:'شهادة شاهد',en:'A witness statement'}],a:0,
+   w:{ar:'المقارنة هي الطريق للتعرّف.',en:'Comparison is the route to identification.'}},
+  /* ---- odontology ---- */
+  {s:'odontology', q:{ar:'ترقيم الأسنان بيفيد في إيه؟',en:'What is dental numbering for?'},
+   o:[{ar:'توحيد وصف السجلات',en:'Standardising records'},{ar:'تحديد العمر بدقة تامة',en:'Exact age determination'},{ar:'قياس الطول',en:'Measuring height'}],a:0,
+   w:{ar:'الترقيم لغة مشتركة بين الفاحصين.',en:'Numbering is a shared language between examiners.'}},
+  {s:'odontology', q:{ar:'السجلات السنية تُستخدم في إيه؟',en:'What are dental records used for?'},
+   o:[{ar:'المقارنة والتعرّف',en:'Comparison and identification'},{ar:'تحديد سبب الوفاة',en:'Determining cause of death'},{ar:'قياس الوقت',en:'Measuring time'}],a:0,
+   w:{ar:'الترميمات والجذور بصمة شخصية.',en:'Restorations and roots form a personal pattern.'}},
+  {s:'odontology', q:{ar:'آثار العض تُفحص إزاي؟',en:'How are bite marks examined?'},
+   o:[{ar:'تُقاس وتُقارن بحذر',en:'Measured and compared with care'},{ar:'تُصوَّر فقط',en:'Photographed only'},{ar:'تُترك بلا توثيق',en:'Left undocumented'}],a:0,
+   w:{ar:'القياس والمقارنة هما الأساس.',en:'Measurement and comparison are the basis.'}},
+  {s:'odontology', q:{ar:'أشعة الأسنان تُقارن بإيه؟',en:'What is compared in dental X-rays?'},
+   o:[{ar:'شكل الجذور والترميمات',en:'Root shape and restorations'},{ar:'لون الأسنان',en:'Tooth colour'},{ar:'حجم الفم',en:'Mouth size'}],a:0,
+   w:{ar:'التفاصيل الداخلية هي المميزة.',en:'Internal detail is what distinguishes.'}},
+  {s:'odontology', q:{ar:'تطابق سجل سني واحد يكفي؟',en:'Is one matching dental record enough?'},
+   o:[{ar:'لا، يُقارن بمجموعة سجلات',en:'No, it is compared with a set of records'},{ar:'أيوه دائماً',en:'Yes, always'},{ar:'أيوه لو حديث',en:'Yes, if recent'}],a:0,
+   w:{ar:'التعرّف يبني على عدة نقاط.',en:'Identification builds on several points.'}},
+  /* ---- trace ---- */
+  {s:'trace', q:{ar:'الشعر والألياف تُفحص إزاي؟',en:'How are hair and fibres examined?'},
+   o:[{ar:'بالميكروسكوب لقياس خصائصها',en:'Under a microscope to measure properties'},{ar:'بالوزن فقط',en:'By weight only'},{ar:'باللون فقط',en:'By colour only'}],a:0,
+   w:{ar:'الخصائص تُقاس لا تُقدَّر بالنظر.',en:'Properties are measured, not guessed.'}},
+  {s:'trace', q:{ar:'خصائص مشتركة بين مواد كثيرة تعني؟',en:'What do properties shared by many materials mean?'},
+   o:[{ar:'تمييز أقل بين المصادر',en:'Less discrimination between sources'},{ar:'تمييز أعلى',en:'More discrimination'},{ar:'لا معنى',en:'Nothing'}],a:0,
+   w:{ar:'الخاصية العامة لا تحدد مصدراً.',en:'A common property does not fix a source.'}},
+  {s:'trace', q:{ar:'الزجاج يُقارن بقياس إيه؟',en:'What is measured to compare glass?'},
+   o:[{ar:'معامل الانكسار والكثافة',en:'Refractive index and density'},{ar:'اللون فقط',en:'Colour only'},{ar:'الوزن فقط',en:'Weight only'}],a:0,
+   w:{ar:'قياسات فيزيائية قابلة للتكرار.',en:'Repeatable physical measurements.'}},
+  {s:'trace', q:{ar:'التربة تُقارن بإيه؟',en:'What is soil compared by?'},
+   o:[{ar:'المعادن والحبيبات',en:'Minerals and grains'},{ar:'الرائحة',en:'Smell'},{ar:'اللون فقط',en:'Colour only'}],a:0,
+   w:{ar:'التركيب المعدني والحبيبي يميز العينة.',en:'Mineral and grain composition distinguishes a sample.'}},
+  {s:'trace', q:{ar:'أثر واحد بيحسم القضية؟',en:'Does a single trace settle a case?'},
+   o:[{ar:'لا، يضيّق الاحتمالات فقط',en:'No, it only narrows possibilities'},{ar:'أيوه دائماً',en:'Yes, always'},{ar:'أيوه لو نادر',en:'Yes, if rare'}],a:0,
+   w:{ar:'الأثر جزء من صورة، مش الصورة كلها.',en:'A trace is part of a picture, not the whole.'}},
+  /* ---- chemistry ---- */
+  {s:'chemistry', q:{ar:'ليه نفصل قبل ما نقيس؟',en:'Why separate before measuring?'},
+   o:[{ar:'لأن الخليط يعطي قراءة مختلطة',en:'Because a mixture gives a mixed reading'},{ar:'لتوفير الوقت',en:'To save time'},{ar:'لتغيير اللون',en:'To change the colour'}],a:0,
+   w:{ar:'الفصل يعزل المكوّن المطلوب.',en:'Separation isolates the component of interest.'}},
+  {s:'chemistry', q:{ar:'مصادر الخطأ تُذكر ليه؟',en:'Why list sources of error?'},
+   o:[{ar:'لتحديد ثقة النتيجة',en:'To state how much the result can be trusted'},{ar:'لتجميل التقرير',en:'To make the report look better'},{ar:'لإخفاء الضعف',en:'To hide weakness'}],a:0,
+   w:{ar:'الخطأ جزء من معنى القياس.',en:'Error is part of what a measurement means.'}},
+  {s:'chemistry', q:{ar:'تكرار القياس بيفيد في إيه؟',en:'What does repeating a measurement do?'},
+   o:[{ar:'يقلل أثر الخطأ العشوائي',en:'Reduces random error'},{ar:'يزيد الخطأ',en:'Increases error'},{ar:'مفيش فرق',en:'Makes no difference'}],a:0,
+   w:{ar:'التكرار يعطي متوسطاً أثبت.',en:'Repeats give a steadier average.'}},
+  {s:'chemistry', q:{ar:'التوثيق والمراجعة جزء من إيه؟',en:'Documentation and review are part of what?'},
+   o:[{ar:'صحة النتيجة نفسها',en:'The soundness of the result itself'},{ar:'الشكل فقط',en:'Appearance only'},{ar:'إجراء إداري بلا أثر',en:'A paperwork formality'}],a:0,
+   w:{ar:'نتيجة بلا سجل لا تُراجع.',en:'A result without a record cannot be reviewed.'}},
+  {s:'chemistry', q:{ar:'الاحتمال يُذكر إزاي؟',en:'How is probability reported?'},
+   o:[{ar:'مع النتيجة لا بدلاً منها',en:'Alongside the result, not instead of it'},{ar:'بدلاً من النتيجة',en:'Instead of the result'},{ar:'لا يُذكر',en:'Not at all'}],a:0,
+   w:{ar:'النتيجة والاحتمال معلومتان مختلفتان.',en:'A result and its probability are different facts.'}}
+];
+
+/* second question for every lesson, keyed by section then lesson index */
+HB.data.lessonQ2 = {
+  'crime-scene': [
+    {q:{ar:'أي الجمل دي ملاحظة؟',en:'Which sentence is an observation?'},
+     o:[{ar:'الزجاج مكسور على الأرض',en:'The glass is broken on the floor'},{ar:'حد كسر الزجاج',en:'Someone broke the glass'},{ar:'البيت اتسرق',en:'The house was robbed'}],a:0,
+     w:{ar:'وصف الحالة كما هي، بلا سبب ولا فاعل.',en:'It describes the state as it is, with no cause or actor.'}},
+    {q:{ar:'سلسلة الحيازة تبدأ إمتى؟',en:'When does the chain of custody begin?'},
+     o:[{ar:'من لحظة العثور على الدليل وتوثيقه',en:'From the moment the item is found and recorded'},{ar:'من لحظة وصوله المعمل',en:'When it reaches the lab'},{ar:'من لحظة المحاكمة',en:'At the trial'}],a:0,
+     w:{ar:'السجل يبدأ مع أول توثيق.',en:'The record starts with the first documentation.'}}
+  ],
+  'fingerprints': [
+    {q:{ar:'ثلاثة أنماط عامة للبصمة إيه هم؟',en:'What are the three general fingerprint patterns?'},
+     o:[{ar:'قوس، حلقة، دوامة',en:'Arch, loop, whorl'},{ar:'خط، دائرة، مثلث',en:'Line, circle, triangle'},{ar:'ناعم، خشن، مختلط',en:'Smooth, rough, mixed'}],a:0,
+     w:{ar:'التصنيف العام ثلاثة أنماط.',en:'The general classification has three patterns.'}},
+    {q:{ar:'الوضوح مختلف عن التكبير ليه؟',en:'Why is resolution different from magnification?'},
+     o:[{ar:'التكبير يكبّر الصورة، والوضوح يفصل التفاصيل',en:'Magnification enlarges; resolution separates detail'},{ar:'مفيش فرق',en:'There is no difference'},{ar:'الوضوح يكبّر أكثر',en:'Resolution magnifies more'}],a:0,
+     w:{ar:'صورة كبيرة بلا تفاصيل مش مفيدة.',en:'A big image without detail is not useful.'}}
+  ],
+  'dna': [
+    {q:{ar:'STR ب تُقاس إزاي؟',en:'How are STRs measured?'},
+     o:[{ar:'بأطوال المقاطع المتكررة',en:'By the lengths of repeated segments'},{ar:'بلون العينة',en:'By sample colour'},{ar:'بوزن الخلية',en:'By cell weight'}],a:0,
+     w:{ar:'عدد التكرارات يحدد الطول.',en:'The repeat count sets the length.'}},
+    {q:{ar:'عينة مختلطة تحتاج إيه؟',en:'What does a mixed sample need?'},
+     o:[{ar:'تفكيكاً لمكوّناتها قبل المقارنة',en:'Deconvolution before comparison'},{ar:'تصويراً فقط',en:'Only a photograph'},{ar:'تسخيناً',en:'Heating'}],a:0,
+     w:{ar:'الخليط يعطي قراءة مركبة.',en:'A mixture gives a combined reading.'}}
+  ],
+  'toxicology': [
+    {q:{ar:'GC-MS بيستخدم في إيه؟',en:'What is GC-MS used for?'},
+     o:[{ar:'فصل وقياس مواد متطايرة وتأكيدها',en:'Separating, measuring and confirming volatile substances'},{ar:'تكبير الخلايا',en:'Magnifying cells'},{ar:'فصل السوائل بالدوران',en:'Spinning liquids apart'}],a:0,
+     w:{ar:'فصل كروماتوغرافي ثم قياس كتلي.',en:'Chromatographic separation then mass measurement.'}},
+    {q:{ar:'العينة المرجعية في السموم إيه دورها؟',en:'What is the role of a reference sample in toxicology?'},
+     o:[{ar:'مقارنة العينة بها لاستبعاد الخلفية',en:'Comparing against it to rule out background'},{ar:'تخفيف العينة',en:'Diluting the sample'},{ar:'تلوين العينة',en:'Colouring the sample'}],a:0,
+     w:{ar:'الخلفية الطبيعية تُستبعد بالمقارنة.',en:'Natural background is excluded by comparison.'}}
+  ],
+  'anatomy': [
+    {q:{ar:'الأجهزة في الجسم بترتبط إزاي؟',en:'How do body systems relate?'},
+     o:[{ar:'كل جهاز يعمل مع غيره في وظائف مشتركة',en:'Each system works with others on shared functions'},{ar:'كل جهاز مستقل تماماً',en:'Each system is fully independent'},{ar:'الأجهزة لا علاقة لها بالبنية',en:'Systems have no link to structure'}],a:0,
+     w:{ar:'الجسم يعمل كنظام متكامل.',en:'The body works as an integrated system.'}},
+    {q:{ar:'الأنسجة تُرى إزاي؟',en:'How are tissues viewed?'},
+     o:[{ar:'بمقاطع رقيقة تحت الميكروسكوب',en:'Thin sections under a microscope'},{ar:'بالعين المجردة',en:'With the naked eye'},{ar:'بالميزان',en:'With a balance'}],a:0,
+     w:{ar:'المقطع الرقيق يكشف البنية.',en:'A thin section reveals structure.'}}
+  ],
+  'entomology': [
+    {q:{ar:'الحشرات في مسرح تدريبي تفيد في إيه؟',en:'What do insects at a training scene help with?'},
+     o:[{ar:'مؤشرات على الزمن والبيئة',en:'Indicators of time and environment'},{ar:'تحديد اسم الفاعل',en:'Naming the perpetrator'},{ar:'قياس الرطوبة فقط',en:'Only humidity'}],a:0,
+     w:{ar:'الحشرة مؤشر بيئي وزمني.',en:'An insect is an environmental and temporal indicator.'}},
+    {q:{ar:'ليه التقدير الزمني يتأثر بالبيئة؟',en:'Why does a time estimate depend on the environment?'},
+     o:[{ar:'لأن الحرارة والرطوبة تغيّر سرعة النمو',en:'Because heat and humidity change development speed'},{ar:'لأن الحشرات تتحرك',en:'Because insects move'},{ar:'لأن العدسة تكبر',en:'Because the lens magnifies'}],a:0,
+     w:{ar:'النمو مرتبط بظروف المكان.',en:'Development depends on local conditions.'}}
+  ],
+  'digital': [
+    {q:{ar:'الـHash بيتحسب إمتى؟',en:'When is a hash calculated?'},
+     o:[{ar:'عند الاستلام وقبل أي فحص',en:'On receipt, before any examination'},{ar:'بعد التعديل',en:'After editing'},{ar:'عند الحاجة فقط',en:'Only when needed'}],a:0,
+     w:{ar:'لازم بصمة قبل العمل على الملف.',en:'A fingerprint is needed before working on the file.'}},
+    {q:{ar:'البيانات الوصفية ممكن تكشف إيه؟',en:'What can metadata reveal?'},
+     o:[{ar:'وقت الإنشاء والجهاز المستخدم',en:'Creation time and the device used'},{ar:'كلمة المرور',en:'The password'},{ar:'محتوى الرسائل',en:'Message contents'}],a:0,
+     w:{ar:'الوصف يكشف ظروف الإنشاء.',en:'The description reveals creation circumstances.'}}
+  ],
+  'documents': [
+    {q:{ar:'التوقيع بيتقارن بإيه بالظبط؟',en:'What exactly is a signature compared with?'},
+     o:[{ar:'نماذج معتمدة لنفس الشخص',en:'Certified samples of the same person'},{ar:'توقيع شخص آخر',en:'Another person signature'},{ar:'صورة من الإنترنت',en:'An internet image'}],a:0,
+     w:{ar:'المقارنة تحتاج مرجعاً لنفس اليد.',en:'Comparison needs references from the same hand.'}},
+    {q:{ar:'الورق والحبر بيدّوا إيه؟',en:'What do paper and ink provide?'},
+     o:[{ar:'خصائص مادية قابلة للمقارنة',en:'Comparable physical properties'},{ar:'اسم الكاتب',en:'The writer name'},{ar:'زمن الجريمة',en:'The crime time'}],a:0,
+     w:{ar:'الخصائص المادية دليل مساعد.',en:'Physical properties are supporting evidence.'}}
+  ],
+  'anthropology': [
+    {q:{ar:'العمر من العظام يُقدَّر من إيه؟',en:'What is age from bone estimated from?'},
+     o:[{ar:'حالة المفاصل والالتحامات',en:'Joint condition and fusion'},{ar:'لون العظم',en:'Bone colour'},{ar:'طول الشعر',en:'Hair length'}],a:0,
+     w:{ar:'الالتحامات مؤشر عمري.',en:'Fusion is an age indicator.'}},
+    {q:{ar:'الطول يُقدَّر من إيه؟',en:'What is stature estimated from?'},
+     o:[{ar:'أطوال العظام الطويلة',en:'Lengths of long bones'},{ar:'عدد الأسنان',en:'Tooth count'},{ar:'حجم الجمجمة',en:'Skull size'}],a:0,
+     w:{ar:'العظام الطويلة تعطي تقديراً للطول.',en:'Long bones give a stature estimate.'}}
+  ],
+  'odontology': [
+    {q:{ar:'الترميمات والأشعة بتفيد في إيه؟',en:'What do restorations and X-rays help with?'},
+     o:[{ar:'المقارنة بسجلات سابقة',en:'Comparison with earlier records'},{ar:'تحديد سبب الوفاة',en:'Determining cause of death'},{ar:'قياس العمر بدقة',en:'Exact age measurement'}],a:0,
+     w:{ar:'السجل السني يُقارن بسجلات معروفة.',en:'A dental record is compared with known records.'}},
+    {q:{ar:'آثار العض تُوثَّق إزاي؟',en:'How are bite marks documented?'},
+     o:[{ar:'بالتصوير والقياس',en:'By photography and measurement'},{ar:'بالوصف الشفهي',en:'By verbal description'},{ar:'بالرسم الحر',en:'By freehand drawing'}],a:0,
+     w:{ar:'الصورة والقياس أساس المقارنة.',en:'Photo and measurement are the basis of comparison.'}}
+  ],
+  'trace': [
+    {q:{ar:'الشعر بيتقارن بإيه؟',en:'What is hair compared by?'},
+     o:[{ar:'الخصائص الظاهرية والتركيب',en:'Surface features and structure'},{ar:'اللون فقط',en:'Colour only'},{ar:'الطول فقط',en:'Length only'}],a:0,
+     w:{ar:'التركيب أدق من اللون.',en:'Structure is more telling than colour.'}},
+    {q:{ar:'ليه الألياف مش دليل قاطع لوحدها؟',en:'Why are fibres not conclusive alone?'},
+     o:[{ar:'لأن نفس الخصائص موجودة في منتجات كثيرة',en:'Because many products share the same properties'},{ar:'لأنها صغيرة',en:'Because they are small'},{ar:'لأنها لا تُصوَّر',en:'Because they cannot be photographed'}],a:0,
+     w:{ar:'الخصائص المشتركة تقلل التمييز.',en:'Shared properties reduce discrimination.'}}
+  ],
+  'chemistry': [
+    {q:{ar:'الفصل بيستخدم إيه؟',en:'What does separation rely on?'},
+     o:[{ar:'اختلاف خصائص المواد',en:'Differences in material properties'},{ar:'اللون',en:'Colour'},{ar:'الرائحة',en:'Smell'}],a:0,
+     w:{ar:'الاختلاف في الخاصية هو أساس الفصل.',en:'A property difference is the basis of separation.'}},
+    {q:{ar:'المراجعة المستقلة بتضيف إيه؟',en:'What does independent review add?'},
+     o:[{ar:'تحققاً من صحة النتيجة',en:'A check on the soundness of the result'},{ar:'سرعة أكبر',en:'More speed'},{ar:'تكلفة أقل',en:'Lower cost'}],a:0,
+     w:{ar:'المراجعة تكشف الخطأ قبل النشر.',en:'Review catches error before release.'}}
+  ]
+};
+
+HB.data.glossary2 = [
+  {ar:'AFIS',en:'AFIS',d:{ar:'نظام آلي لمقارنة البصمات بقاعدة بيانات.',en:'An automated system matching prints against a database.'}},
+  {ar:'CODIS',en:'CODIS',d:{ar:'قاعدة بيانات أمريكية لمخططات DNA.',en:'A US database of DNA profiles.'}},
+  {ar:'Luminol',en:'Luminol',d:{ar:'كاشف يضيء مع آثار الدم بعد التنظيف.',en:'A reagent that glows with traces of blood after cleaning.'}},
+  {ar:'Ninhydrin',en:'Ninhydrin',d:{ar:'كاشف يظهر بصمات على الورق بلون بنفسجي.',en:'A reagent that develops prints on paper in purple.'}},
+  {ar:'Kastle–Meyer',en:'Kastle-Meyer',d:{ar:'اختبار استدلالي للدم يتحول للوردي.',en:'A presumptive blood test that turns pink.'}},
+  {ar:'تشميع بالسيانوكريلات',en:'Cyanoacrylate fuming',d:{ar:'بخار يظهر البصمات على الأسطح غير المسامية.',en:'Vapour that develops prints on non-porous surfaces.'}},
+  {ar:'أليل',en:'Allele',d:{ar:'صورة بديلة للجين في موقع معين.',en:'An alternative form of a gene at a given locus.'}},
+  {ar:'موقع جيني',en:'Locus',d:{ar:'موضع محدد على الكروموسوم.',en:'A fixed position on a chromosome.'}},
+  {ar:'مخطط الرحلان',en:'Electropherogram',d:{ar:'رسم قمم يوضح أطوال المقاطع.',en:'A peak chart showing fragment lengths.'}},
+  {ar:'Y-STR',en:'Y-STR',d:{ar:'مقاطع على كروموسوم Y تتبع خط الأب.',en:'Markers on the Y chromosome following the paternal line.'}},
+  {ar:'DNA ميتوكوندري',en:'Mitochondrial DNA',d:{ar:'DNA من الميتوكوندريا يُورَّث من الأم.',en:'DNA from mitochondria, inherited from the mother.'}},
+  {ar:'مثبطات PCR',en:'PCR inhibitors',d:{ar:'مواد في العينة تعطّل التفاعل.',en:'Substances in a sample that block the reaction.'}},
+  {ar:'اختبار استدلالي',en:'Presumptive test',d:{ar:'فحص سريع يضيّق الاحتمالات.',en:'A quick test that narrows possibilities.'}},
+  {ar:'اختبار تأكيدي',en:'Confirmatory test',d:{ar:'فحص نوعي يحسم النتيجة.',en:'A specific test that settles the result.'}},
+  {ar:'الفاصل الزمني بعد الوفاة',en:'Postmortem interval',d:{ar:'المدة بين الوفاة واكتشاف الجثة.',en:'The time between death and discovery.'}},
+  {ar:'تصلب الموت',en:'Rigor mortis',d:{ar:'تصلب العضلات بعد الوفاة ثم زواله.',en:'Muscle stiffening after death and its later release.'}},
+  {ar:'تبقع الموت',en:'Livor mortis',d:{ar:'تجمع الدم في الأجزاء المنخفضة.',en:'Blood settling in the lowest parts of the body.'}},
+  {ar:'برودة الموت',en:'Algor mortis',d:{ar:'انخفاض حرارة الجسم بعد الوفاة.',en:'Body cooling after death.'}},
+  {ar:'حبوب اللقاح الجنائية',en:'Forensic palynology',d:{ar:'دراسة حبوب اللقاح لربط مكان بشخص.',en:'Studying pollen to link a place to a person.'}},
+  {ar:'مانع الكتابة',en:'Write blocker',d:{ar:'جهاز يمنع تغيير الوسيط أثناء النسخ.',en:'A device preventing changes to media during copying.'}}
+];
+
+/* merge the extra glossary into the library list */
+HB.data.glossary = HB.data.glossary.concat(HB.data.glossary2);
 </script>
 <script>/* =========================================================================
    HABIBA FORENSIC GUIDE — media: sourced images, credits, video links
@@ -1769,6 +2095,7 @@ window.HBMEDIA = {
   var S = {
     lang: 'ar', theme: 'light', font: 'm',
     xp: 0, lessons: {}, cases: {}, instr: {}, medals: [], reports: {}, notes: [], nseq: 1,
+    l2: {}, qb: {}, qseed: 0,
     last: null, days: {}, best: { fp: 0, dna: 0, find: 0, master: 0 }
   };
   var hasSavedTheme = false;
@@ -1825,6 +2152,7 @@ window.HBMEDIA = {
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>',
     check: '<path d="M5 12.5 10 17.5 19.5 7"/>',
     play: '<path d="M8.5 5.6v12.8L19 12z"/>',
+    quiz: '<circle cx="12" cy="12" r="8.5"/><path d="M8.4 12.3 11 14.9l4.8-5"/>',
     image: '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 17 5-4.6 4 3.6 2.6-2.2 3.4 3.2"/>',
     lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
     medal: '<path d="m12 3.6 2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.7-5 2.7.9-5.6-4-3.9 5.6-.8z"/>',
@@ -1987,6 +2315,7 @@ window.HBMEDIA = {
       { href: '/lab', ic: 'flask', k: 'lab', sub: D.instruments.length + ' ' + (S.lang === 'ar' ? 'جهاز' : 'instruments') },
       { href: '/cases', ic: 'cases', k: 'cases', sub: D.cases.length + ' ' + (S.lang === 'ar' ? 'قضية' : 'cases') },
       { href: '/games', ic: 'game', k: 'games', sub: S.lang === 'ar' ? '4 ألعاب قصيرة' : '4 short games' },
+      { href: '/quiz', ic: 'quiz', k: 'quizTile', sub: (D.qbank ? D.qbank.length : 0) + ' ' + (S.lang === 'ar' ? 'سؤال' : 'questions') },
       { href: '/library', ic: 'lib', k: 'library', sub: S.lang === 'ar' ? 'قاموس ومصادر' : 'glossary and sources' },
       { href: '/settings', ic: 'gear', k: 'settings', wide: 1, sub: S.lang === 'ar' ? 'اللغة والشكل والخصوصية' : 'language, theme and privacy' }
     ];
@@ -2060,8 +2389,36 @@ window.HBMEDIA = {
         return '<button class="opt" data-act="ans" data-i="' + k + '"><span class="mark">' + String.fromCharCode(65 + k) + '</span>' +
           '<span>' + esc(L(o)) + '</span></button>';
       }).join('') + '</div><div id="qfb"></div></div>';
+    var q2 = ((D.lessonQ2 || {})[s.id] || [])[i];
+    if (q2) {
+      h += '<div class="card"><div class="tiny muted">' + (S.lang === 'ar' ? 'سؤال إضافي' : 'One more question') + '</div>' +
+        '<div style="font-weight:700;font-size:.9rem;margin:6px 0 8px">' + esc(L(q2.q)) + '</div>' +
+        '<div id="quiz2">' + q2.o.map(function (o, k) {
+          return '<button class="opt" data-act="ans2" data-i="' + k + '"><span class="mark">' + String.fromCharCode(65 + k) + '</span>' +
+            '<span>' + esc(L(o)) + '</span></button>';
+        }).join('') + '</div><div id="qfb2"></div></div>';
+    }
     h += '<div id="lessonEnd"></div>';
     return h;
+  };
+  HB.answer2 = function (btn) {
+    var c = current();
+    var s = D.sections.filter(function (x) { return x.id === c.a; })[0];
+    if (!s) return;
+    var i = parseInt(c.b, 10) || 0;
+    var q2 = ((D.lessonQ2 || {})[s.id] || [])[i];
+    if (!q2) return;
+    var pick = parseInt(btn.getAttribute('data-i'), 10);
+    Array.prototype.forEach.call(document.querySelectorAll('#quiz2 .opt'), function (o, k) {
+      o.classList.remove('ok', 'no');
+      if (k === q2.a) o.classList.add('ok');
+      if (k === pick && pick !== q2.a) o.classList.add('no');
+    });
+    var ok = pick === q2.a, key = s.id + ':' + i;
+    if (ok && !S.l2[key]) { S.l2[key] = 1; addXP(5); }
+    save();
+    document.getElementById('qfb2').innerHTML = '<div class="fb ' + (ok ? 'ok' : 'no') + '"><b>' +
+      (ok ? t('correct') : t('wrong')) + '</b> — ' + esc(L(q2.w)) + '</div>';
   };
   window.HB_ANSWER = function (btn, i) {
     var c = current();
@@ -2275,11 +2632,14 @@ window.HBMEDIA = {
       { id: 'fp', ic: 'fingerprints', ar: 'تحدي البصمات', en: 'Fingerprint Challenge', d: { ar: 'حدد النوع: قوس، حلقة، دوامة', en: 'Name the pattern: arch, loop, whorl' } },
       { id: 'dna', ic: 'flask', ar: 'لغز الحمض النووي', en: 'DNA Puzzle', d: { ar: 'طابق القواعد النيتروجينية', en: 'Match the base pairs' } },
       { id: 'find', ic: 'cases', ar: 'لاقي الدليل', en: 'Find the Evidence', d: { ar: 'صنّف الأدلة: مادي، رقمي، بيولوجي', en: 'Classify: physical, digital, biological' } },
-      { id: 'master', ic: 'micro', ar: 'أستاذ المعمل', en: 'Lab Master', d: { ar: 'اختر الجهاز المناسب للمهمة', en: 'Choose the instrument for the task' } }
+      { id: 'master', ic: 'micro', ar: 'أستاذ المعمل', en: 'Lab Master', d: { ar: 'اختر الجهاز المناسب للمهمة', en: 'Choose the instrument for the task' } },
+      { id: 'quiz', ic: 'quiz', ar: 'اختبر نفسك', en: 'Test Yourself', d: { ar: 'عشرة أسئلة من كل التخصصات', en: 'Ten questions across all disciplines' }, href: '/quiz' }
     ];
     var h = '<h2 class="sec">' + t('games') + '<span class="rule"></span></h2>';
     h += '<div class="grid2">' + g.map(function (x) {
-      return '<button class="mini-card" data-act="go" data-href="/game/' + x.id + '"><span class="ic pic"><img src="' + mImg((MD.gameImg || {})[x.id]) + '" alt=""></span>' +
+      var pic = mImg((MD.gameImg || {})[x.id]);
+      return '<button class="mini-card" data-act="go" data-href="' + (x.href || ('/game/' + x.id)) + '"><span class="ic' + (pic ? ' pic' : '') + '">' +
+        (pic ? '<img src="' + pic + '" alt="">' : ic(x.ic)) + '</span>' +
         '<b>' + esc(L({ ar: x.ar, en: x.en })) + '</b><span>' + esc(L(x.d)) + '</span></button>';
     }).join('') + '</div>';
     h += '<div class="card" style="margin-top:12px"><div class="tiny muted">' + (S.lang === 'ar' ? 'أفضل نتيجة' : 'Best score') + '</div>' +
@@ -2422,6 +2782,58 @@ window.HBMEDIA = {
   };
 
   /* ---------------- LIBRARY ---------------- */
+  /* ---------------- QUESTION BANK ---------------- */
+  function quizPicks() {
+    var pool = D.qbank || [];
+    if (!pool.length) return [];
+    if (!S.qseed) { S.qseed = Math.floor(Math.random() * 100000) + 1; save(); }
+    var n = Math.min(10, pool.length), out = [], stride = 6;
+    for (var i = 0; i < n; i++) out.push((S.qseed + i * stride) % pool.length);
+    return out;
+  }
+  V.quiz = function () {
+    var pool = D.qbank || [];
+    var picks = quizPicks();
+    var h = '<h2 class="sec">' + (S.lang === 'ar' ? 'اختبر نفسك' : 'Test yourself') + '<span class="rule"></span></h2>';
+    h += habiba(esc(L({
+      ar: 'عشرة أسئلة من كل التخصصات، وكل مرة تختار عشرة تانيين. كل إجابة صحيحة بنقطة خبرة، والشرح بيظهر تحت السؤال.',
+      en: 'Ten questions across all disciplines, a different set each round. Every correct answer earns experience and the explanation appears under the question.'
+    })), 'pose-explain');
+    h += '<div class="card"><div class="spread"><div class="tiny muted">' + (S.lang === 'ar' ? 'الأسئلة في البنك' : 'Questions in the bank') + '</div>' +
+      '<span class="pill">' + pool.length + '</span></div>' +
+      '<div class="spread" style="margin-top:6px"><div class="tiny muted">' + (S.lang === 'ar' ? 'صح من اللي جاوبته' : 'Correct of answered') + '</div>' +
+      '<span class="pill" id="qscore">' + Object.keys(S.qb || {}).length + '</span></div></div>';
+    h += picks.map(function (qi, gi) {
+      var q = pool[qi];
+      var sec = D.sections.filter(function (x) { return x.id === q.s; })[0];
+      return '<div class="card" data-gi="' + gi + '"><div class="tiny muted">' + esc(sec ? L({ ar: sec.ar, en: sec.en }) : '') + '</div>' +
+        '<div style="font-weight:700;font-size:.9rem;margin:6px 0 8px">' + (gi + 1) + '. ' + esc(L(q.q)) + '</div>' +
+        '<div id="qo' + gi + '">' + q.o.map(function (o, k) {
+          return '<button class="opt" data-act="ansbank" data-g="' + gi + '" data-qi="' + qi + '" data-i="' + k + '">' +
+            '<span class="mark">' + String.fromCharCode(65 + k) + '</span><span>' + esc(L(o)) + '</span></button>';
+        }).join('') + '</div><div id="qfb' + gi + '"></div></div>';
+    }).join('');
+    h += '<button class="btn ghost block" data-act="go" data-href="/quiz">' + (S.lang === 'ar' ? 'عشرة أسئلة تانية' : 'Another ten questions') + '</button>';
+    return h;
+  };
+  HB.answerBank = function (btn) {
+    var gi = btn.getAttribute('data-g'), qi = parseInt(btn.getAttribute('data-qi'), 10);
+    var q = (D.qbank || [])[qi]; if (!q) return;
+    var pick = parseInt(btn.getAttribute('data-i'), 10);
+    Array.prototype.forEach.call(document.querySelectorAll('#qo' + gi + ' .opt'), function (o, k) {
+      o.classList.remove('ok', 'no');
+      if (k === q.a) o.classList.add('ok');
+      if (k === pick && pick !== q.a) o.classList.add('no');
+    });
+    var ok = pick === q.a;
+    if (ok && !S.qb[qi]) { S.qb[qi] = 1; addXP(10); }
+    save();
+    document.getElementById('qfb' + gi).innerHTML = '<div class="fb ' + (ok ? 'ok' : 'no') + '"><b>' +
+      (ok ? t('correct') : t('wrong')) + '</b> — ' + esc(L(q.w)) + '</div>';
+    var sc = document.getElementById('qscore');
+    if (sc) sc.textContent = Object.keys(S.qb || {}).length;
+  };
+
   V.library = function () {
     var h = '<h2 class="sec">' + t('library') + '<span class="rule"></span></h2>';
     h += '<div class="grid2">' +
@@ -2740,6 +3152,8 @@ window.HBMEDIA = {
       }
     }
     else if (a === 'ans') { HB_ANSWER(el, el.getAttribute('data-i')); }
+    else if (a === 'ans2') { HB.answer2(el); }
+    else if (a === 'ansbank') { HB.answerBank(el); }
     else if (a === 'ansinstr') { HB.answerInstr(el); }
     else if (a === 'anscase') { HB.answerCase(el); }
     else if (a === 'saverep') {
