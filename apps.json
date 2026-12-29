@@ -169,14 +169,14 @@
         "languages"
       ],
       "logo": "assets/toha-logo-v2.png",
-      "version": "1.16.0",
-      "versionCode": 31,
-      "size": 3077993,
+      "version": "1.17.0",
+      "versionCode": 32,
+      "size": 3151721,
       "released": "2026-12-29",
       "updated": "2026-12-29",
-      "file": "releases/Toha-1.16.0.apk",
-      "fileName": "Toha-1.16.0.apk",
-      "sha256": "8f85142353f4019f22e95cf6e211f3fc48e672d0affd6847ca0123810c93da4c",
+      "file": "releases/Toha-1.17.0.apk",
+      "fileName": "Toha-1.17.0.apk",
+      "sha256": "2a0fc685315b0ae8f69fe2d85968ee5d276454d10571cf6656bc11d72aec9775",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -206,13 +206,29 @@
       },
       "whatsNew": {
         "ar": [
-          "نظام مراجعة ذكي: كل كلمة بترجع لك في الوقت المناسب لها، والأزرار بقت تقول لك بالظبط الكلمة هترجع امتى (بكرة / 3 أيام / أطول)، وكارت طابور المراجعة بيوريك المستحق النهارده والمتأخر."
+          "صفحة التقدم بقت فيها رسوم بيانية: نقاطك في آخر ١٤ يوم، وشكل طابور المراجعة (مستحق النهارده / بيتعلم من جديد / مجدول بعدين)."
         ],
         "en": [
-          "Smarter review: every word comes back on its own schedule, the buttons now show exactly when the word returns (tomorrow / 3 days / longer), and a review-queue card shows what is due today and what is overdue."
+          "The progress screen now has charts: your XP over the last 14 days, and how the review queue breaks down (due today / relearning / scheduled later)."
         ]
       },
       "history": [
+        {
+          "version": "1.16.0",
+          "versionCode": 31,
+          "date": "2026-12-29",
+          "size": 3077993,
+          "sha256": "8f85142353f4019f22e95cf6e211f3fc48e672d0affd6847ca0123810c93da4c",
+          "file": "releases/Toha-1.16.0.apk",
+          "notes": {
+            "ar": [
+              "نظام مراجعة ذكي: كل كلمة بترجع لك في الوقت المناسب لها، والأزرار بقت تقول لك بالظبط الكلمة هترجع امتى (بكرة / 3 أيام / أطول)، وكارت طابور المراجعة بيوريك المستحق النهارده والمتأخر."
+            ],
+            "en": [
+              "Smarter review: every word comes back on its own schedule, the buttons now show exactly when the word returns (tomorrow / 3 days / longer), and a review-queue card shows what is due today and what is overdue."
+            ]
+          }
+        },
         {
           "version": "1.15.0",
           "versionCode": 30,
@@ -654,7 +670,7 @@
           "Tap Install, then open the app."
         ]
       },
-      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/Toha-1.16.0.apk",
+      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/Toha-1.17.0.apk",
       "releasePrefix": "Toha-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/toha/"
     },
