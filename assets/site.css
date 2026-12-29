@@ -333,7 +333,7 @@ html[data-lang="ar"] .blk[data-lang-block="en"], html[data-lang="en"] .blk[data-
 .dev-brandrow{display:flex; align-items:center; gap:10px; margin:0 0 10px}
 .dev-brandrow .role{margin:0}
 .founder-band .dev-mark{width:44px; height:44px; border:0; border-radius:50%; display:block; flex:0 0 auto}
-@media (max-width:640px){ .founder-band .dev-mark{width:36px; height:36px} .dev-brandrow{gap:8px} }
+@media (max-width:640px){ .founder-band .dev-mark{width:36px; height:36px} .dev-brandrow{flex-direction:column; align-items:flex-start; gap:6px} }
 .dev-app-links{list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:10px}
 .dev-app-links a{display:inline-block; border:1px solid var(--line); background:var(--panel); color:var(--ink); text-decoration:none; font-size:.9rem; padding:9px 16px; border-radius:999px; transition:all .18s}
 .dev-app-links a:hover{border-color:var(--line-strong); color:var(--blue)}
