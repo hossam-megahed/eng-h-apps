@@ -135,8 +135,9 @@ var Screens = (function () {
       var c = cats[i];
       var label = c === 'all' ? UI.t('cat_all') : (c === 'new' ? UI.t('badge_new') : UI.t('cat_' + c));
       if (label === 'cat_' + c) { label = c; }
+      var hnum = c === 'all' ? '<b class="hchip-n">' + Games.list.length + '</b>' : '';
       html += '<button type="button" class="hchip' + (homeFilter === c ? ' hchip-on' : '') + '" data-cat="' + c + '">' +
-        '<span class="hchip-ic">' + UI.icon('cat_' + c, 15) + '</span>' + UI.esc(label) + '</button>';
+        '<span class="hchip-ic">' + UI.icon('cat_' + c, 15) + '</span>' + UI.esc(label) + hnum + '</button>';
     }
     html += '</div>';
 
@@ -212,9 +213,10 @@ var Screens = (function () {
     var i;
     for (i = 0; i < cats.length; i++) {
       var lab = cats[i] === 'all' ? UI.t('cat_all') : (cats[i] === 'new' ? UI.t('badge_new') : UI.t('cat_' + cats[i]));
+      var gnum = cats[i] === 'all' ? '<b class="hchip-n">' + Games.list.length + '</b>' : '';
       html += '<button type="button" class="hchip' + (catFilter === cats[i] ? ' hchip-on' : '') +
         '" data-cat="' + cats[i] + '"><span class="hchip-ic">' + UI.icon('cat_' + cats[i], 15) + '</span>' +
-        UI.esc(lab) + '</button>';
+        UI.esc(lab) + gnum + '</button>';
     }
     html += '</div>';
     html += '<div class="hgrid mt10" id="allGames">';

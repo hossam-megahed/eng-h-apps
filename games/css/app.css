@@ -1843,6 +1843,9 @@ body.lang-en .chess-side { margin-left: 0; margin-right: 6px; }
 .theme-light .mo-pt.mo-last .mo-ring { stroke: #15803D; }
 .theme-light .mo-pt.mo-hint .mo-ring { stroke: #B8860B; }
 .theme-light .mo-pt.mo-dest .mo-dest, .theme-light .mo-pt.mo-dest .mo-node { fill: #15803D; }
+.hchip-n { font-size: 10.5px; font-weight: 900; color: #E8B84B; margin-inline-start: 4px; }
+.hchip-on .hchip-n { color: #0B1420; }
+
 /* ---------- brick breaker ---------- */
 .br-wrap { max-width: 356px; margin: 0 auto; }
 .br-hud { display: flex; flex-direction: row; align-items: center; justify-content: space-between; margin-bottom: 6px; padding: 0 2px; }
@@ -1921,6 +1924,27 @@ body.lang-en .chess-side { margin-left: 0; margin-right: 6px; }
 .theme-light .sc-chip { color: #5D6B82; }
 .theme-light .sc-slot { background: #EEF2F9; border-color: #DCE3EF; color: #16243A; }
 .theme-light .sc-tile { background: #FFFFFF; border-color: #DCE3EF; color: #16243A; }
+/* ---------- word bomb (party) ---------- */
+.wb-wrap { max-width: 400px; margin: 0 auto; padding: 6px 8px 10px; text-align: center; }
+.wb-score { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 12px; }
+.wb-t { font-size: 12.5px; font-weight: 900; color: #8FA3C0; padding: 4px 10px; border-radius: 10px; background: rgba(18,32,54,.6); }
+.wb-t.wb-on { color: #0B1420; background: #E8B84B; }
+.wb-vs { font-size: 10px; font-weight: 800; color: #5D6B82; }
+.wb-cat { font-size: 15px; font-weight: 900; color: #EAF1FA; margin: 16px 0 2px; min-height: 22px; }
+.wb-bomb { width: 148px; height: 148px; margin: 8px auto 2px; }
+.wb-bomb svg { width: 100%; height: 100%; display: block; }
+.wb-bomb.wb-hot svg { animation: wbPulse 1.1s ease-in-out infinite; }
+.wb-bomb.wb-hotter svg { animation: wbPulse .55s ease-in-out infinite; }
+.wb-bomb.wb-tick svg { animation: wbShake .26s linear infinite; }
+.wb-bomb.wb-boom svg { animation: wbBoom .5s ease-out; }
+@keyframes wbPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes wbShake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@keyframes wbBoom { from { transform: scale(1.22); filter: brightness(2.2); } to { transform: scale(1); } }
+.wb-turn { font-size: 13px; font-weight: 800; color: #7FB6FF; min-height: 20px; margin-top: 8px; }
+.wb-feed { font-size: 12px; font-weight: 800; color: #F07B7B; min-height: 18px; margin: 6px 0 12px; }
+.wb-go { width: 100%; }
+.theme-light .wb-t { color: #33415A; background: #EEF2F9; }
+.theme-light .wb-cat { color: #16243A; }
 /* a child margin must not escape the game screen and add a few pixels of page scroll */
 .app.app-game { overflow: hidden; }
 @media (min-width: 560px) {

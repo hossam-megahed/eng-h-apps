@@ -75,7 +75,8 @@ Games.list = [
   { id: 'breaker', icon: 'breaker', cat: 'arcade', modes: ['solo'], diff: true },
   { id: 'hangman', icon: 'hangman', cat: 'words', modes: ['solo'], diff: true },
   { id: 'wordsearch', icon: 'wordsearch', cat: 'words', modes: ['solo'], diff: true },
-  { id: 'scramble', icon: 'scramble', cat: 'words', modes: ['solo'], diff: true }
+  { id: 'scramble', icon: 'scramble', cat: 'words', modes: ['solo'], diff: true },
+  { id: 'wordbomb', icon: 'wordbomb', cat: 'party', modes: ['two'], diff: false }
 ];
 
 (function () {

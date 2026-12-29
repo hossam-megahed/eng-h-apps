@@ -1248,12 +1248,12 @@
         "en": "Stein Games"
       },
       "tagline": {
-        "ar": "٧٣ لعبة. تطبيق واحد. من غير نت.",
-        "en": "73 games. One app. No internet."
+        "ar": "٧٤ لعبة. تطبيق واحد. من غير نت.",
+        "en": "74 games. One app. No internet."
       },
       "shortDesc": {
-        "ar": "تطبيق ألعاب كامل على جهازك: ٧٣ لعبة، شطرنج وسيجة وداما ودومينو وكوتشينة وأونو وسودوكو و2048 والثعبان والبلياردو وتنس الطاولة وأكتر، بتشتغل كلها من غير إنترنت، ومعاها عملات ونقاط خبرة ومهام يومية.",
-        "en": "A complete games app on your device: 73 games, chess, checkers, Seega (Nine Men's Morris), dominoes, cards, UNO, sudoku, 2048, snake, pool, table tennis and more, all working without internet, with coins, XP and daily missions."
+        "ar": "تطبيق ألعاب كامل على جهازك: ٧٤ لعبة، شطرنج وسيجة وداما ودومينو وكوتشينة وأونو وسودوكو و2048 والثعبان والبلياردو وتنس الطاولة وأكتر، بتشتغل كلها من غير إنترنت، ومعاها عملات ونقاط خبرة ومهام يومية.",
+        "en": "A complete games app on your device: 74 games, chess, checkers, Seega (Nine Men's Morris), dominoes, cards, UNO, sudoku, 2048, snake, pool, table tennis and more, all working without internet, with coins, XP and daily missions."
       },
       "longDesc": {
         "ar": "Stein Games بيفتح على مكتبة ألعاب كاملة جوه التطبيق: ألعاب سبورة وورق، ألعاب ذكاء وأرقام، وألعاب أركيد سريعة. مفيش أي صلاحية إنترنت في التطبيق، الصلاحية الوحيدة هي الاهتزاز، يعني كل حاجة بتشتغل على الجهاز ومفيش أي حاجة بتطلع منه.\n\nكل لعبة ليها مستويات صعوبة ووضع لشخصين على نفس الجهاز: الشطرنج والسيجة والداما والدومينو والكوتشينة والأونو والكونكت ٤ والسودوكو و2048 والذاكرة والثعبان والبلياردو والبولينج وتنس الطاولة والهوكي والجولف وكرة السلة وأكتر.\n\nفيه نظام تقدّم: عملات Stein Coins ونقاط خبرة ومستويات، مكافأة دخول يومي بالسلسلة، مهام يومية بتتصفر كل يوم، إنجازات، ومتجر أشكال للشخصية، كلها محفوظة على جهازك.\n\nاللعب الجماعي أونلاين وغرف الأصدقاء لسه مش في النسخة دي، والشاشة بتقول ده بوضوح. التطبيق مبني بالذكاء الاصطناعي وهندسة الأوامر بإشراف المهندس حسام مجاهد.",
@@ -1264,14 +1264,14 @@
       ],
       "logo": "assets/stein-games-icon-192-14da7165.png",
       "logoLarge": "assets/stein-games-icon-512-60b6bef4.png",
-      "version": "0.39.1",
-      "versionCode": 63,
+      "version": "0.40.0",
+      "versionCode": 64,
       "size": 1987086,
       "released": "2026-12-29",
       "updated": "2026-12-29",
-      "file": "releases/SteinGames-0.39.1.apk",
-      "fileName": "SteinGames-0.39.1.apk",
-      "sha256": "bfbe629ef16419dec50d1f8e1d31fa567e600440d86db78647abc7666a92c46d",
+      "file": "releases/SteinGames-0.40.0.apk",
+      "fileName": "SteinGames-0.40.0.apk",
+      "sha256": "35aec45039bd486d73814efe11901742e45390017c798d907eaff9fb91172aa0",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -1297,13 +1297,29 @@
       },
       "whatsNew": {
         "ar": [
-          "٣ ألعاب كلمات جديدة: المشنقة، بحث عن الكلمات، وخربطة الحروف."
+          "أول لعبة جماعية: قنبلة الكلمات، والعدد بقى ٧٤ لعبة، وشريحة «الكل» بقت بتعرض عدد الألعاب الحقيقي."
         ],
         "en": [
-          "Three new word games: Hangman, Word Search and Word Scramble."
+          "First party game: Word Bomb, the count is now 74, and the \"All\" chip shows the real number of games."
         ]
       },
       "history": [
+        {
+          "version": "0.39.1",
+          "versionCode": 63,
+          "date": "2026-12-29",
+          "size": 1987086,
+          "sha256": "bfbe629ef16419dec50d1f8e1d31fa567e600440d86db78647abc7666a92c46d",
+          "file": "releases/SteinGames-0.39.1.apk",
+          "notes": {
+            "ar": [
+              "٣ ألعاب كلمات جديدة: المشنقة، بحث عن الكلمات، وخربطة الحروف."
+            ],
+            "en": [
+              "Three new word games: Hangman, Word Search and Word Scramble."
+            ]
+          }
+        },
         {
           "version": "0.38.0",
           "versionCode": 61,
@@ -1363,7 +1379,7 @@
           "Tap Install, then open the app."
         ]
       },
-      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/SteinGames-0.39.1.apk",
+      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/SteinGames-0.40.0.apk",
       "releasePrefix": "SteinGames-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/games/"
     },

@@ -32,6 +32,8 @@ var I18N = {
     cat_all: 'الكل',
     cat_board: 'لوحية',
     cat_puzzle: 'ذكاء',
+    cat_words: 'كلمات',
+    cat_party: 'جماعية',
     cat_arcade: 'أركيد',
     cat_cards: 'ورق',
     games_title: 'كل الألعاب',
@@ -240,6 +242,8 @@ var I18N = {
     cat_all: 'All',
     cat_board: 'Board',
     cat_puzzle: 'Puzzle',
+    cat_words: 'Words',
+    cat_party: 'Party',
     cat_arcade: 'Arcade',
     cat_cards: 'Cards',
     games_title: 'All games',
@@ -1746,3 +1750,22 @@ I18N.ar.sc_lose = 'خسرت'; I18N.en.sc_lose = 'You lost';
 I18N.ar.sc_solved = 'عرفت'; I18N.en.sc_solved = 'solved';
 I18N.ar.sc_of = 'من'; I18N.en.sc_of = 'of';
 I18N.ar.sc_cat_hint = 'الفئة'; I18N.en.sc_cat_hint = 'Category';
+
+I18N.ar.games.wordbomb = { n: 'قنبلة الكلمات', d: 'لعبة جماعية بموبايل واحد', r: 'قنبلة الكلمات: لعبة جماعية بموبايل واحد. الفئة بتظهر (فواكه، حيوانات، بلاد...) وكل واحد يقول كلمة من الفئة بسرعة ويسلّم الموبايل للي جنبه. الوقت مخفي، والقنبلة بتتسخن وبتنفض بسرعة قبل ما تنفجر. اللي في إيده الموبايل لما تنفجر بيخسر الجولة والفريق التاني بياخد نقطة. أول فريق يوصل ٣ نقاط بيكسب. الكلمات مش بتتصحح، الحكم بينكم.' };
+I18N.en.games.wordbomb = { n: 'Word Bomb', d: 'A party game on one phone', r: 'Word bomb: a party game on a single phone. A category appears (fruit, animals, countries and so on), everyone says a word from it quickly and passes the phone on. The timer is hidden, and the bomb gets hotter and shakes faster before it goes off. Whoever is holding the phone when it explodes loses the round and the other team scores. First team to three points wins. Words are not judged by the app, that is up to the table.' };
+I18N.ar.wb_team1 = 'الفريق الأول'; I18N.en.wb_team1 = 'Team A';
+I18N.ar.wb_team2 = 'الفريق التاني'; I18N.en.wb_team2 = 'Team B';
+I18N.ar.wb_vs = 'ضد'; I18N.en.wb_vs = 'v';
+I18N.ar.wb_say = 'قول كلمة من'; I18N.en.wb_say = 'Say a word from';
+I18N.ar.wb_turn = 'الدور على'; I18N.en.wb_turn = 'Now playing';
+I18N.ar.wb_pass = 'سلّم الموبايل'; I18N.en.wb_pass = 'Pass the phone';
+I18N.ar.wb_how = 'قولوا كلمة من الفئة وسلّموا الموبايل بسرعة'; I18N.en.wb_how = 'Say a word from the category and pass the phone fast';
+I18N.ar.wb_start = 'ابدأ'; I18N.en.wb_start = 'Start';
+I18N.ar.wb_ready = 'جاهز؟'; I18N.en.wb_ready = 'Ready?';
+I18N.ar.wb_play = 'قولوا كلمة وسلّموا'; I18N.en.wb_play = 'Say a word and pass';
+I18N.ar.wb_round = 'جولة'; I18N.en.wb_round = 'round';
+I18N.ar.wb_boom = 'انفجرت'; I18N.en.wb_boom = 'Boom';
+I18N.ar.wb_lost = 'خسر الجولة'; I18N.en.wb_lost = 'lost the round';
+I18N.ar.wb_wins = 'كسب'; I18N.en.wb_wins = 'wins';
+I18N.ar.wb_next = 'الجولة اللي بعدها'; I18N.en.wb_next = 'Next round';
+I18N.ar.wb_tip = 'سلّم الموبايل بسرعة، الوقت مش باين'; I18N.en.wb_tip = 'Pass the phone quickly, the timer is hidden';

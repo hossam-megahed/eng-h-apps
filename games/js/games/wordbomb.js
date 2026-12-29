@@ -46,7 +46,9 @@ Games.impl.wordbomb = {
       t0.className = 'wb-t' + (turn === 0 && phase === 'play' ? ' wb-on' : '');
       t1.className = 'wb-t' + (turn === 1 && phase === 'play' ? ' wb-on' : '');
       catEl.textContent = cat ? T('wb_say') + ' ' + WordBank.catName(cat, (Store.get().lang || 'ar') === 'ar' ? 'ar' : 'en') : '';
-      if (phase === 'ready') {
+      if (phase === 'boom') {
+        turnEl.textContent = '';
+      } else if (phase === 'ready') {
         turnEl.textContent = T('wb_how');
         goEl.textContent = T('wb_start');
         goEl.disabled = false;
@@ -72,7 +74,7 @@ Games.impl.wordbomb = {
     function startRound() {
       newCat();
       phase = 'play';
-      total = 14 + rnd(22);       /* the fuse is between 14 and 35 seconds */
+      total = 9 + rnd(12);        /* the fuse is between 9 and 20 seconds */
       left = total;
       ticked = 0;
       bombEl.className = 'wb-bomb';
@@ -117,7 +119,8 @@ Games.impl.wordbomb = {
         api.finish({
           outcome: 'win',
           title: teamName(1 - loser) + ' ' + T('wb_wins'),
-          sub: teams[0] + ' - ' + teams[1]
+          /* the shell rewrites a bare "a - b" into player labels, so the teams are named here */
+          sub: teamName(0) + ' ' + teams[0] + '  ·  ' + teamName(1) + ' ' + teams[1]
         });
         return;
       }
@@ -134,13 +137,10 @@ Games.impl.wordbomb = {
         startRound();
         return;
       }
-      /* pass the phone: the next team takes over with a fresh fuse */
+      /* pass the phone: the same fuse keeps burning, it never resets */
       turn = 1 - turn;
       SFX.play('flip');
       UI.vibrate(10);
-      total = 10 + rnd(20);
-      left = total;
-      bombEl.className = 'wb-bomb';
       render();
     };
 
