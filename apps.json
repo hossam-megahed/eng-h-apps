@@ -797,14 +797,14 @@
       ],
       "logo": "assets/hos-viewer-icon-192-718dbb96.png",
       "logoLarge": "assets/hos-viewer-icon-512-1102dde2.png",
-      "version": "3.11.0",
-      "versionCode": 41,
-      "size": 9353497,
-      "released": "2026-12-25",
-      "updated": "2026-12-27",
-      "file": "releases/SteinViewer-3.11.0.apk",
-      "fileName": "SteinViewer-3.11.0.apk",
-      "sha256": "5d418c4da510eba6db67e73c31021bae3807da493edc6614b2f75d893b474e72",
+      "version": "3.12.0",
+      "versionCode": 42,
+      "size": 9377857,
+      "released": "2026-12-29",
+      "updated": "2026-12-29",
+      "file": "releases/SteinViewer-3.12.0.apk",
+      "fileName": "SteinViewer-3.12.0.apk",
+      "sha256": "4c671b586fe1b84db701af0c90f0a07df17fe59c209c6914155762c23e803295",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -836,12 +836,10 @@
       },
       "whatsNew": {
         "ar": [
-          "ماسح مستندات بالكاميرا: صوّر الورقة والتطبيق يحوّلها لمستند واضح تقدر تقراه وتعدّله وتحفظه",
-          "OCR عربي: استخراج نص من الصور والمستندات الممسوحة بالعربي"
+          "شاشة افتتاح جديدة بصورة Stein Viewer الجديدة وتحتها Powered by Stein Apps، ونفس الصورة بقت شعار التطبيق جوه وبرّه. ملاحظة: النسخة دي بمفتاح توقيع جديد، فلازم تشيل النسخة القديمة الأول."
         ],
         "en": [
-          "Camera document scanner: photograph a page and the app turns it into a clean document you can read, edit and save",
-          "Arabic OCR: extract text from images and scanned documents in Arabic"
+          "New splash screen with the new Stein Viewer artwork and Powered by Stein Apps beneath it, and the same artwork is now the app icon inside and out. Note: this build uses a new signing key, so uninstall the old version first."
         ]
       },
       "history": [
@@ -1049,7 +1047,7 @@
           }
         }
       ],
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/v3.11.0/SteinViewer-3.11.0.apk",
+      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/SteinViewer-3.12.0.apk",
       "releasePrefix": "SteinViewer-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/viewer/",
       "notes": {
