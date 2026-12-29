@@ -829,14 +829,14 @@
       ],
       "logo": "assets/hos-viewer-icon-192-718dbb96.png",
       "logoLarge": "assets/hos-viewer-icon-512-1102dde2.png",
-      "version": "3.12.1",
-      "versionCode": 43,
-      "size": 9381953,
+      "version": "3.12.3",
+      "versionCode": 45,
+      "size": 9390145,
       "released": "2026-12-29",
       "updated": "2026-12-29",
-      "file": "releases/SteinViewer-3.12.1.apk",
-      "fileName": "SteinViewer-3.12.1.apk",
-      "sha256": "02f51a67196171ea2c194effa4ca99b353e90433ef5d271f67e1b6788f2df61e",
+      "file": "releases/SteinViewer-3.12.3.apk",
+      "fileName": "SteinViewer-3.12.3.apk",
+      "sha256": "ae251c081e6faa9c7c10f5cbecbeb3acb8615b85a41e0e515727e47041a66bc0",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -868,10 +868,10 @@
       },
       "whatsNew": {
         "ar": [
-          "شاشة افتتاح جديدة بصورة Stein Viewer الجديدة وتحتها Powered by Stein Apps، ونفس الصورة بقت شعار التطبيق جوه وبرّه. ملاحظة: النسخة دي بمفتاح توقيع جديد، فلازم تشيل النسخة القديمة الأول."
+          "شعار Stein Apps بقى جنب Powered by Stein Apps، واسم المطور اتشال من شاشة البدء وبقى في جزء المطور بس."
         ],
         "en": [
-          "New splash screen with the new Stein Viewer artwork and Powered by Stein Apps beneath it, and the same artwork is now the app icon inside and out. Note: this build uses a new signing key, so uninstall the old version first."
+          "The Stein Apps mark now sits beside Powered by Stein Apps, and the developer name is off the splash screen, kept in the developer section only."
         ]
       },
       "history": [
@@ -1079,7 +1079,7 @@
           }
         }
       ],
-      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/SteinViewer-3.12.1.apk",
+      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/SteinViewer-3.12.3.apk",
       "releasePrefix": "SteinViewer-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/viewer/",
       "notes": {
