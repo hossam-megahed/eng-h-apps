@@ -198,12 +198,14 @@
     card.appendChild(meta);
 
     var foot = el("div", "foot");
-    var dl = el("a", "btn btn-primary btn-sm");
-    dl.href = dlHref(app);
-    if (app.fileName) dl.setAttribute("download", app.fileName);
-    dl.appendChild(el("span", null, t("download")));
-    dl.appendChild(svgIcon("download"));
-    foot.appendChild(dl);
+    if (dlHref(app)) {
+      var dl = el("a", "btn btn-primary btn-sm");
+      dl.href = dlHref(app);
+      if (app.fileName) dl.setAttribute("download", app.fileName);
+      dl.appendChild(el("span", null, t("download")));
+      dl.appendChild(svgIcon("download"));
+      foot.appendChild(dl);
+    }
     if (webHref(app)) {
       var web = el("a", "btn btn-ghost btn-sm");
       web.href = webHref(app);
@@ -545,12 +547,14 @@
     head.appendChild(facts);
     var cta = el("div", "hero-cta");
     cta.style.marginTop = "16px";
-    var dl = el("a", "btn btn-primary");
-    dl.href = dlHref(app);
-    if (app.fileName) dl.setAttribute("download", app.fileName);
-    dl.appendChild(el("span", null, t("download") + " · " + fmtSize(app.size)));
-    dl.appendChild(svgIcon("download"));
-    cta.appendChild(dl);
+    if (dlHref(app)) {
+      var dl = el("a", "btn btn-primary");
+      dl.href = dlHref(app);
+      if (app.fileName) dl.setAttribute("download", app.fileName);
+      dl.appendChild(el("span", null, t("download") + (app.size ? " · " + fmtSize(app.size) : "")));
+      dl.appendChild(svgIcon("download"));
+      cta.appendChild(dl);
+    }
     if (webHref(app)) {
       var webLink = el("a", "btn btn-ghost");
       webLink.href = webHref(app);

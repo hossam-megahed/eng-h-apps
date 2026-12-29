@@ -806,6 +806,36 @@
       }
     },
     {
+      "id": "habiba-game",
+      "name": {
+        "ar": "حبيبة ومغامرات الأدلة الجنائية",
+        "en": "Habiba: Forensic Adventure"
+      },
+      "tagline": {
+        "ar": "لعبة تحقيق بمراحل: اجمعي الأدلة ووصلي للحقيقة.",
+        "en": "A stage-based detective game: collect the evidence, reach the truth."
+      },
+      "shortDesc": {
+        "ar": "لعبة مغامرات ثنائية الأبعاد من ١٠ مدن ومراحل: تلعبين فيها دور حبيبة، طالبة الأدلة الجنائية في جامعة المنصورة الجديدة، تجمعين الأدلة في المعمل وفي الميدان لحد ما توصلي لصاحب العينة المفقودة. والمهندس حسام هو اللي بترجعي له لما تحتاجي تلميح.",
+        "en": "A 2D adventure across 10 locations and stages: you play Habiba, a forensic-evidence student at New Mansoura University, gathering evidence in the lab and in the field to find who the missing sample belongs to. Eng. Hossam is the one she turns to for a hint."
+      },
+      "longDesc": {
+        "ar": "حبيبة ومغامرات الأدلة الجنائية لعبة مغامرات وتحقيق بمراحل، بطلتها حبيبة، طالبة الأدلة الجنائية في كلية العلوم بجامعة المنصورة الجديدة. كل مرحلة مدينة أو موقع جديد، وفيه عينة أو أثر محتاج تحقيق: بطاقة عينة، بصمة تدريبية، ملاحظة معمل، أو نمط أشرطة جينية، وعليك تقارني وتختاري الإجابة الصح.\n\nاللعب بيمشي بين خريطة المغامرات (١٠ مدن ومراحل) ومعمل الأدلة الجنائية، ومعاك دفتر أدلة بتجمعي فيه اللي لقيته، وتلميح لكل مهمة. والمهندس حسام هو الشخص اللي حبيبة بتلجأ له لما تحتاج مساعدة.\n\nاللعبة تشتغل من غير إنترنت، وكل صورها جوه الملف نفسه.\n\nEng. Hossam Megahed · مهندس الاتصالات والإلكترونيات · مؤسس Stein Apps",
+        "en": "Habiba: Forensic Adventure is a stage-based adventure and investigation game. The heroine is Habiba, a forensic-evidence student at the Faculty of Science, New Mansoura University. Each stage is a new city or location holding a sample or a trace to work out: a sample card, a training fingerprint, a lab note or a genetic band pattern, and you compare and pick the right answer.\n\nPlay moves between the adventure map (10 locations and stages) and the forensic laboratory, with an evidence notebook that keeps what you have found and a hint for every mission. Eng. Hossam is the person Habiba turns to when she needs help.\n\nThe game works offline, and every image is inside the file itself.\n\nEng. Hossam Megahed · Telecommunications & Electronics Engineer · Founder of Stein Apps"
+      },
+      "categories": [
+        "games"
+      ],
+      "logo": "assets/habiba-game-cover-86a514cd.png",
+      "webUrl": "https://hossam-megahed.github.io/eng-h-apps/habiba-game/",
+      "released": "2026-12-26",
+      "updated": "2026-12-29",
+      "os": {
+        "ar": "أي متصفح حديث، أونلاين أو دون إنترنت",
+        "en": "Any modern browser, online or offline"
+      }
+    },
+    {
       "id": "hos-viewer",
       "name": {
         "ar": "Stein Viewer",
