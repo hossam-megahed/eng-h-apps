@@ -514,7 +514,7 @@ TOHA.data.dev={
   linkedin:'https://www.linkedin.com/in/hossam-megahed-828a95177'
 };
 
-TOHA.data.meta={name:'Toha English World',version:'1.14.0',build:29,year:2026,pkg:'com.steinapps.toha'};
+TOHA.data.meta={name:'Toha English World',version:'1.15.0',build:30,year:2026,pkg:'com.steinapps.toha'};
 
 TOHA.data.levels=[
   {id:'preA1',ar:'ما قبل A1',en:'Pre-A1',c:'#8e6f7c'},
@@ -1549,8 +1549,21 @@ var TOHA=window.TOHA||{};window.TOHA=TOHA;
     return true;
   }
   function stop(){ try{ if(host()) host().stop(); }catch(e){} try{ synth&&synth.cancel(); }catch(e){} }
+  /* Honest report of the engine that will actually speak, and whether it works offline. */
+  function info(){
+    var h=host();
+    if(h && typeof h.voiceInfo==='function'){
+      try{
+        var raw=h.voiceInfo();
+        var o=JSON.parse(raw);
+        return {engine:(o.engine||'android')+' (Android TTS)', ready:!!o.ready, offline:!!o.offline, native:true};
+      }catch(e){}
+    }
+    var v=voices.length?voices[0]:null;
+    return {engine:(synth?(v?v.name:'browser voice'):'none'), ready:!!synth, offline:!!(synth && voices.length), native:false};
+  }
   function available(){ if(host()){ try{ return host().ready!==false; }catch(e){} } return !!synth; }
-  TOHA.speech={speak:speak,stop:stop,available:available,voices:function(){return voices;},pick:pick};
+  TOHA.speech={speak:speak,stop:stop,available:available,info:info,voices:function(){return voices;},pick:pick};
 })();
 
 </script>
@@ -3072,6 +3085,22 @@ var TOHA=window.TOHA||{};window.TOHA=TOHA;
   };
 
   /* ---------------- settings ---------------- */
+  TOHA.act.voiceinfo=function(){
+    var inf=TOHA.speech.info?TOHA.speech.info():{engine:'-',ready:false,offline:false};
+    var msg=inf.offline?L('الصوت شغال أوفلاين','The voice works offline'):(inf.ready?L('الصوت شغال بس ممكن يحتاج نت','The voice works but may need a network'):L('مفيش محرك صوت','No speech engine'));
+    TOHA.ui.toast(msg+' · '+inf.engine);
+    TOHA.render();
+  };
+  TOHA.act.voiceinstall=function(){
+    var h=window.AndroidHost;
+    if(h && typeof h.openTtsSettings==='function'){
+      if(h.openTtsSettings()) return;
+      TOHA.ui.toast(L('مش قادر أفتح إعدادات الصوت','Cannot open the speech settings'));
+      return;
+    }
+    TOHA.ui.toast(L('افتح إعدادات الصوت في الجهاز وثبّت أصوات إنجليزي أوفلاين','Open the device speech settings and install offline English voices'));
+  };
+
   V.settings=function(){
     var s=S(), st=s.settings;
     var html=head(t('settings'),L('التغييرات بتتحفظ فوراً','Changes save instantly'));
@@ -3092,7 +3121,20 @@ var TOHA=window.TOHA||{};window.TOHA=TOHA;
       '<div class="row"><button class="btn '+(st.accent==='en-US'?'':'soft')+'" data-act="setaccent" data-v="en-US">🇺🇸 American</button>'+
       '<button class="btn '+(st.accent==='en-GB'?'':'soft')+'" data-act="setaccent" data-v="en-GB">🇬🇧 British</button></div>'+
       '<div class="muted small" style="margin-top:6px">'+L('اللهجة بتغيّر صوت النطق نفسه، مش بس الاسم.','The accent changes the actual speech voice, not just the label.')+'</div>'+
-      '<button class="btn soft block" style="margin-top:8px" data-act="testvoice">🔊 '+L('جرّب الصوت','Test the voice')+'</button></div>';
+      '<button class="btn soft block" style="margin-top:8px" data-act="testvoice">🔊 '+L('جرّب الصوت','Test the voice')+'</button>'+
+      (function(){
+        var inf=TOHA.speech.info?TOHA.speech.info():{engine:'-',ready:false,offline:false};
+        var dot=inf.offline?'🟢':(inf.ready?'🟡':'🔴');
+        var state=inf.offline?L('شغال من غير إنترنت','Works without internet'):(inf.ready?L('شغال، بس محتاج نت لتأكيد الأصوات','Works, but may need a network for the voices'):L('مفيش محرك صوت على الجهاز','No speech engine on this device'));
+        return '<div style="margin-top:12px;border-top:1px solid rgba(0,0,0,.08);padding-top:10px">'+
+          '<b>'+L('الصوت الأوفلاين','Offline voice')+'</b>'+
+          '<div class="muted small" style="margin-top:4px">'+dot+' '+state+'</div>'+
+          '<div class="muted small">'+L('المحرك','Engine')+': <span class="ltr-val">'+esc(inf.engine)+'</span></div>'+
+          '<div class="row wrap" style="margin-top:8px">'+
+          '<button class="btn soft small" data-act="voiceinfo">🔄 '+L('افحص تاني','Check again')+'</button>'+
+          '<button class="btn soft small" data-act="voiceinstall">⬇️ '+L('ثبّت أصوات أوفلاين','Install offline voices')+'</button>'+
+          '</div></div>';
+      })()+'</div>';
 
     html+='<div class="card"><h3>'+t('rate')+'</h3><input type="range" min="0.5" max="1.4" step="0.05" value="'+(st.rate||0.9)+'" data-act="setrate">'+
       '<div class="row spread"><span class="muted small">'+t('slow')+'</span><span class="muted small">'+(st.rate||0.9)+'×</span><span class="muted small">'+t('fast')+'</span></div></div>';

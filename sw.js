@@ -1,5 +1,5 @@
 /* Stein Apps service worker: fresh HTML when online, offline shell as a fallback */
-const CACHE = "eng-h-apps-v91";
+const CACHE = "eng-h-apps-v92";
 const SHELL = [
   "./", "./index.html", "./apps.html", "./app.html", "./story.html", "./founder.html", "./developer.html", "./developer-en.html",
   "./ai.html", "./support.html", "./contact.html", "./privacy.html", "./terms.html",
