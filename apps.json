@@ -813,14 +813,14 @@
       ],
       "logo": "assets/hos-viewer-icon-192-718dbb96.png",
       "logoLarge": "assets/hos-viewer-icon-512-1102dde2.png",
-      "version": "3.12.0",
-      "versionCode": 42,
-      "size": 9377857,
+      "version": "3.12.1",
+      "versionCode": 43,
+      "size": 9381953,
       "released": "2026-12-29",
       "updated": "2026-12-29",
-      "file": "releases/SteinViewer-3.12.0.apk",
-      "fileName": "SteinViewer-3.12.0.apk",
-      "sha256": "4c671b586fe1b84db701af0c90f0a07df17fe59c209c6914155762c23e803295",
+      "file": "releases/SteinViewer-3.12.1.apk",
+      "fileName": "SteinViewer-3.12.1.apk",
+      "sha256": "02f51a67196171ea2c194effa4ca99b353e90433ef5d271f67e1b6788f2df61e",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -1063,7 +1063,7 @@
           }
         }
       ],
-      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/SteinViewer-3.12.0.apk",
+      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/SteinViewer-3.12.1.apk",
       "releasePrefix": "SteinViewer-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/viewer/",
       "notes": {
