@@ -1,0 +1,534 @@
+{
+  "note": "Apps hidden from the store at Hossam's request. Not read by the site. To restore, move the entry back into apps.json apps[] (keep its position at the top) and push.",
+  "hiddenAt": "2026-12-29",
+  "apps": [
+    {
+      "id": "toha",
+      "name": {
+        "ar": "توحة إنجليزي وورلد",
+        "en": "Toha English World"
+      },
+      "tagline": {
+        "ar": "المفردات من A1 إلى C1 تصدر مستوى بعد مستوى، والقواعد من ما قبل A1 إلى C2، مع مدرّسة ذكاء اصطناعي.",
+        "en": "Vocabulary from A1 to C1, released level by level; grammar from Pre-A1 to C2, with an AI teacher."
+      },
+      "shortDesc": {
+        "ar": "تطبيق لتعلّم الإنجليزية: خمسة عشر قسمًا، قواعد من ما قبل A1 إلى C2 ومفردات من A1 إلى C1 تصدر مستوى بعد مستوى، مدرّسة ذكاء اصطناعي، قاموس يعمل دون إنترنت، ونقاط خبرة وشارات، أونلاين ودون إنترنت.",
+        "en": "An English-learning app: fifteen sections, grammar from Pre-A1 to C2 and vocabulary from A1 to C1 released level by level, an AI teacher, an offline dictionary, XP and badges, online and offline."
+      },
+      "longDesc": {
+        "ar": "توحة إنجليزي وورلد تطبيق متكامل لتعلّم الإنجليزية: المفردات من A1 إلى C1 تصدر مستوى بعد مستوى، والقواعد من ما قبل A1 إلى C2، موزّعة على خمسة عشر قسمًا، فتعرف دائمًا مستواك وما يأتي بعده.\n\nالقواعد مشروحة بالعربية مع تمرين قصير على كل نقطة، والقراءة متاحة في جميع المستويات مع الضغط على أي كلمة لترجمتها، ومعها قاموس يعمل دون إنترنت. المفردات تتوسّع مع كل إصدار، وتصدر مستوى بعد مستوى من A1 إلى C1، ومصنّفة حسب المستوى والموضوع.\n\nويضم التطبيق ميداليات لكل مستوى وغرفة كؤوس: كؤوس للمستويات وكؤوس للإنجازات، مع نسبة تقدّم واحتفال عند كل كأس، وسلسلة سبعة أيام وهدف يومي وأشرطة تقدّم لكل مهارة.\n\nوترافقك مدرّسة ذكاء اصطناعي تشرح وتجيب عن الأسئلة، ويعمل التطبيق أونلاين ودون إنترنت، ويحفظ تقدّمك على جهازك.\n\nEng. Hossam Megahed · مهندس الاتصالات والإلكترونيات · مؤسس Stein Apps\n\nأبني تطبيقات صغيرة، سريعة، وتعمل بدون إنترنت.",
+        "en": "Toha English World is a complete English-learning app: vocabulary from A1 to C1, released level by level, and grammar from Pre-A1 to C2, spread across fifteen sections, so you always know your level and what comes next.\n\nGrammar is explained in Arabic with a short exercise for every point, reading is available at every level with tap any word to translate it, and a dictionary works offline. Vocabulary grows with every release and ships level by level from A1 to C1, grouped by level and topic.\n\nThe app includes medals for every level and a trophy room: trophies for levels and trophies for achievements, with progress and a celebration at each one, plus a seven-day streak, a daily goal and progress bars for every skill.\n\nAn AI teacher explains and answers questions. The app works online and offline, and keeps your progress on your device.\n\nEng. Hossam Megahed · Telecommunications & Electronics Engineer · Founder of Stein Apps\n\nI build small, fast apps that work offline."
+      },
+      "categories": [
+        "education",
+        "languages"
+      ],
+      "logo": "assets/toha-logo-v2.png",
+      "version": "1.17.0",
+      "versionCode": 32,
+      "size": 3151721,
+      "released": "2026-12-29",
+      "updated": "2026-12-29",
+      "file": "releases/Toha-1.17.0.apk",
+      "fileName": "Toha-1.17.0.apk",
+      "sha256": "2a0fc685315b0ae8f69fe2d85968ee5d276454d10571cf6656bc11d72aec9775",
+      "os": {
+        "ar": "أندرويد 5.0 وأحدث",
+        "en": "Android 5.0 and newer"
+      },
+      "beta": false,
+      "features": {
+        "ar": [
+          "١٥ قسم ومستويات من ما قبل A1 لحد C2",
+          "نقاط قواعد بشرح عربي وتمرين قصير، وقاموس يعمل دون إنترنت",
+          "نصوص قراءة في كل المستويات وتدريبات استماع",
+          "محادثات وتدريبات نطق",
+          "ألعاب وامتحانات",
+          "اختبار تحديد مستوى بخطة ٦ أسابيع",
+          "مدرّسة ذكاء اصطناعي تشرح وتجيب عن الأسئلة",
+          "نقاط خبرة وشارات، ويعمل أونلاين ودون إنترنت"
+        ],
+        "en": [
+          "15 sections, with levels from Pre-A1 to C2",
+          "Grammar points with an Arabic explanation and a short exercise, plus an offline dictionary",
+          "Reading texts at every level and listening drills",
+          "Conversations and pronunciation drills",
+          "Games and exams",
+          "A placement test that builds a six-week plan",
+          "An AI teacher that explains and answers questions",
+          "XP and badges, working online and offline"
+        ]
+      },
+      "whatsNew": {
+        "ar": [
+          "صفحة التقدم بقت فيها رسوم بيانية: نقاطك في آخر ١٤ يوم، وشكل طابور المراجعة (مستحق النهارده / بيتعلم من جديد / مجدول بعدين)."
+        ],
+        "en": [
+          "The progress screen now has charts: your XP over the last 14 days, and how the review queue breaks down (due today / relearning / scheduled later)."
+        ]
+      },
+      "history": [
+        {
+          "version": "1.16.0",
+          "versionCode": 31,
+          "date": "2026-12-29",
+          "size": 3077993,
+          "sha256": "8f85142353f4019f22e95cf6e211f3fc48e672d0affd6847ca0123810c93da4c",
+          "file": "releases/Toha-1.16.0.apk",
+          "notes": {
+            "ar": [
+              "نظام مراجعة ذكي: كل كلمة بترجع لك في الوقت المناسب لها، والأزرار بقت تقول لك بالظبط الكلمة هترجع امتى (بكرة / 3 أيام / أطول)، وكارت طابور المراجعة بيوريك المستحق النهارده والمتأخر."
+            ],
+            "en": [
+              "Smarter review: every word comes back on its own schedule, the buttons now show exactly when the word returns (tomorrow / 3 days / longer), and a review-queue card shows what is due today and what is overdue."
+            ]
+          }
+        },
+        {
+          "version": "1.15.0",
+          "versionCode": 30,
+          "date": "2026-12-29",
+          "size": 3077993,
+          "sha256": "9bf3329a27547d523509504362cd967d0dd4316aa4ff9a117a66cf4ffef3f08e",
+          "file": "releases/Toha-1.15.0.apk",
+          "notes": {
+            "ar": [
+              "الصوت الأوفلاين: التطبيق بقى بينطق الكلمات بصوت الموبايل نفسه بدون إنترنت، مع فحص بيقولك الصوت شغال أوفلاين ولا محتاج تحمّل أصوات، وزرار يوديك لإعدادات النطق."
+            ],
+            "en": [
+              "Offline voice: the app speaks through the phone's own speech engine with no internet, plus a status check that tells you whether offline voices are installed and a button that opens the speech settings."
+            ]
+          }
+        },
+        {
+          "version": "1.14.0",
+          "versionCode": 29,
+          "date": "2026-12-29",
+          "size": 3077993,
+          "sha256": "10d226153c3a62f2b8e1ec9907789340a5ed4bda00ecebdf5096e5e2fe18428f",
+          "file": "releases/Toha-1.14.0.apk",
+          "notes": {
+            "ar": [
+              "٩٦٥ كلمة جديدة في القاموس الموسّع، الإجمالي ٢٬٢٥٦ كلمة",
+              "قسمين جداد في العبارات والجمل: الأوراق والمصالح، ومواساة وتشجيع، الإجمالي ٣٩٦ عبارة في ١٧ قسم",
+              "قصتين جداد: A2 «الكوباية المكسورة» و C1 «مكتبة بلا فهرس»، الإجمالي ٢٢ قصة",
+              "تحديث كاش الأوفلاين عشان النسخة الجديدة تنزل تلقائي على الأجهزة اللي مركّبة التطبيق"
+            ],
+            "en": [
+              "965 new words in the extended dictionary, 2,256 total",
+              "Two new phrase categories: paperwork and errands, and comfort and support, 396 phrases across 17 categories",
+              "Two new graded stories: A2 \"The Broken Glass\" and C1 \"A Library Without an Index\", 22 stories total",
+              "Offline cache refreshed so installed copies update automatically"
+            ]
+          }
+        },
+        {
+          "version": "1.13.0",
+          "versionCode": 28,
+          "date": "2026-12-28",
+          "size": 3057513,
+          "sha256": "28216e20d13fe516ccb287fca78c5b5631d5e7fab7021da42a1ddfbfa7fa286d",
+          "file": "releases/Toha-1.13.0.apk",
+          "notes": {
+            "ar": [
+              "القاموس الموسّع بقى بيغطي كل الحروف الستة والعشرين بـ١٢٩١ كلمة",
+              "مكتبة القصص بقت ٢٠ قصة",
+              "قسم العبارات والجمل وصل ٣٤٦ جملة، وباب جديد للإنترنت والموبايل",
+              "مستويات المفردات زي ما هي: A1 إلى C1، ٤٩٥٢ كلمة"
+            ],
+            "en": [
+              "The extended dictionary now spans all 26 letters with 1,291 words",
+              "The story library is now 20 stories",
+              "The phrases section reached 346 sentences, with a new internet-and-phones category",
+              "Vocabulary levels are unchanged: A1 to C1, 4,952 words"
+            ]
+          }
+        },
+        {
+          "version": "1.10.0",
+          "versionCode": 25,
+          "date": "2026-12-28",
+          "size": 3041129,
+          "sha256": "c44e331369ed1afe25e18c4aa7b7fadb0389ef9eee690684684666bf07e4cd4f",
+          "file": "releases/Toha-1.10.0.apk",
+          "notes": {
+            "ar": [
+              "أُضيف مستوى C1 إلى المفردات: ١٢٧٦ كلمة جديدة، وأصبح المجموع ٤٩٥٢ كلمة، والتطبيق بقى بيغطي A1 إلى C1",
+              "مكتبة القصص بقت ١٦ قصة، ومنها أول قصة بمستوى C1"
+            ],
+            "en": [
+              "C1 vocabulary level added: 1,276 new words, 4,952 in total, so the app now covers A1 to C1",
+              "The story library now holds 16 stories, including its first C1 story"
+            ]
+          }
+        },
+        {
+          "version": "1.9.0",
+          "versionCode": 24,
+          "date": "2026-12-28",
+          "size": 2991977,
+          "sha256": "67d7d92c87b7d5a779766a43700bef689a7a129e9200c4f726bc285b93988e36",
+          "file": "releases/Toha-1.9.0.apk",
+          "notes": {
+            "ar": [
+              "أُضيف مستوى B2 إلى المفردات: ١٢٩٥ كلمة جديدة، وأصبح المجموع ٣٦٧٦ كلمة",
+              "قسم العبارات والجمل بقى ٣٠١ جملة في ١٣ بابًا، ومنها جمل مشهورة وأمثال مع قائلها",
+              "قسم جديد للقصص المتدرّجة: ١٢ قصة قصيرة أصلية من A1 إلى B2، كل قصة بترجمة قابلة للإظهار وسؤالين للفهم",
+              "C1 ما زالت معلَّمة بأنها غير متاحة بعد"
+            ],
+            "en": [
+              "B2 vocabulary level added: 1,295 new words, 3,676 in total",
+              "The phrases and sentences section now holds 301 sentences in 13 categories, including famous sentences and proverbs with their speakers",
+              "A new graded-stories section: 12 original short stories across A1 to B2, each with a translation toggle and two comprehension questions",
+              "C1 is still marked as not yet available"
+            ]
+          }
+        },
+        {
+          "version": "1.8.0",
+          "versionCode": 23,
+          "date": "2026-12-28",
+          "size": 2983785,
+          "sha256": "bd0e650c4719792922e0a7048aab9b09c2fc90044e27ace11cd15119e8723f74",
+          "file": "releases/Toha-1.8.0.apk",
+          "notes": {
+            "ar": [
+              "أُضيف مستوى B2 إلى المفردات: ١٢٩٥ كلمة جديدة، وأصبح المجموع ٣٦٧٦ كلمة",
+              "قسم جديد للعبارات والجمل: ٢٧٦ جملة جاهزة في ١٢ بابًا، كل جملة بمعناها بالعربية وصوتها",
+              "C1 ما زالت معلَّمة بأنها غير متاحة بعد"
+            ],
+            "en": [
+              "B2 vocabulary level added: 1,295 new words, 3,676 in total",
+              "A new phrases and sentences section: 276 ready-to-use sentences in 12 categories, each with its Arabic meaning and audio",
+              "C1 is still marked as not yet available"
+            ]
+          }
+        },
+        {
+          "version": "1.7.0",
+          "versionCode": 22,
+          "date": "2026-12-28",
+          "size": 2930537,
+          "sha256": "9f6542d305658ee813fc821e1bfacbe89e99c3eebe90b960d24b833497c94626",
+          "file": "releases/Toha-1.7.0.apk",
+          "notes": {
+            "ar": [
+              "أُضيف مستوى B1 إلى المفردات: ٦٨٩ كلمة جديدة، وأصبح المجموع ٢٣٨١ كلمة في A1 وA2 وB1",
+              "البحث يغطي الآن المستويات الثلاثة",
+              "B2 وC1 ما زالتا معلَّمتين بأنهما غير متاحتين بعد"
+            ],
+            "en": [
+              "B1 vocabulary level added: 689 new words, 2,381 in total across A1, A2 and B1",
+              "Search now covers all three levels",
+              "B2 and C1 are still marked as not yet available"
+            ]
+          }
+        },
+        {
+          "version": "1.6.0",
+          "versionCode": 21,
+          "date": "2026-12-28",
+          "size": 2901865,
+          "sha256": "3b7bbea55ee85e98b7220012af4240ba7a86340bb64b2430bc7b2f85885d5f59",
+          "file": "releases/Toha-1.6.0.apk",
+          "notes": {
+            "ar": [
+              "أُضيف مستوى A2 إلى المفردات: ٧٣٩ كلمة جديدة، وأصبح المجموع ١٦٩٢ كلمة في A1 وA2",
+              "البحث يغطي الآن المستويين A1 وA2",
+              "B1 إلى C1 ما زالت معلَّمة بأنها غير متاحة بعد"
+            ],
+            "en": [
+              "A2 vocabulary level added: 739 new words, 1,692 in total across A1 and A2",
+              "Search now covers both A1 and A2",
+              "B1 to C1 are still marked as not yet available"
+            ]
+          }
+        },
+        {
+          "version": "1.5.2",
+          "versionCode": 20,
+          "date": "2026-12-28",
+          "size": 2877289,
+          "sha256": "ee88fe76d54b90d30b6e957ac9ea9eb7c8859e7165922a2043a5164299ae64f6",
+          "file": "releases/Toha-1.5.2.apk",
+          "notes": {
+            "ar": [
+              "أربع ألعاب كانت تظهر فارغة وأصبحت تعمل",
+              "العدادات أصبحت في الاتجاه الصحيح (كانت معكوسة)",
+              "ترجمة الكلمات داخل الألعاب"
+            ],
+            "en": [
+              "Four games that rendered empty now play",
+              "Counters now read in the right direction (they were mirrored)",
+              "Word translations inside the games"
+            ]
+          }
+        },
+        {
+          "version": "1.5.0",
+          "versionCode": 18,
+          "date": "2026-12-28",
+          "size": 2877289,
+          "sha256": "42e6a7e3a5bd680eac54ac6e85c3e728f8264ec90c88ca237def6263e1e35705",
+          "file": "releases/Toha-1.5.0.apk",
+          "notes": {
+            "ar": [
+              "ألعاب عالم توحة بقت بتسحب كلماتها من قائمة A1",
+              "بنك كلمات الألعاب بقى متصنّف بالصور"
+            ],
+            "en": [
+              "Playland games now draw their words from the A1 word list",
+              "The game word pool is tagged with pictures"
+            ]
+          }
+        },
+        {
+          "version": "1.4.2",
+          "versionCode": 17,
+          "date": "2026-12-28",
+          "size": 2873193,
+          "sha256": "f09ceff8ad604d6ac9b7a27b082fb962f746f3558823e7ee6a6e6e363a976104",
+          "file": "releases/Toha-1.4.2.apk",
+          "notes": {
+            "ar": [
+              "المفردات بقت بتبدأ بمستوى A1",
+              "زرار «أضف» بالعربي في مكانه الصح",
+              "كريدت Oxford لقائمة المفردات"
+            ],
+            "en": [
+              "Vocabulary now starts at A1 level",
+              "The Arabic «أضف» label sits where it should",
+              "An Oxford credit for the word list"
+            ]
+          }
+        },
+        {
+          "version": "1.3.0",
+          "versionCode": 14,
+          "date": "2026-12-28",
+          "size": 2840425,
+          "sha256": "8a6ec6e27d7e01648cec18c5a521a57873154a2619cec2ac4d37ef288cec3218",
+          "file": "releases/Toha-1.3.0.apk",
+          "notes": {
+            "ar": [
+              "عالم ألعاب توحة: ٢٠ لعبة تعليمية تفاعلية في ثلاثة مستويات (المبتدئ / المستكشف / البطل)",
+              "كل لعبة بشرح صوتي من مس توحة",
+              "نجوم وXP بعد كل جولة",
+              "الألعاب شغّالة أوفلاين بالكامل",
+              "فصل إيميل المدرسة عن إيميل المطور"
+            ],
+            "en": [
+              "Toha Kids Playland: 20 interactive learning games in three levels (Beginner, Explorer, Champion)",
+              "Every game is explained aloud by Ms. Toha",
+              "Stars and XP after every round",
+              "The games work fully offline",
+              "The school email is now separate from the developer email"
+            ]
+          }
+        },
+        {
+          "version": "1.2.3",
+          "versionCode": 12,
+          "date": "2026-12-28",
+          "size": 2754409,
+          "sha256": "9d75a147ebf968dea3cb731b7e720b44d47e998d53f69d3e8df97bcf538a0035",
+          "file": "releases/Toha-1.2.3.apk",
+          "notes": {
+            "ar": [
+              "شاشة «المطور» وشاشة «عن التطبيق» بنفس شكل باقي تطبيقات Stein Apps",
+              "سياسة خصوصية كاملة بالعربي والإنجليزي",
+              "زرار بيفتح مكتبة تطبيقات Stein Apps",
+              "سطر «Powered by Stein Apps» في شاشة الافتتاح بقى بيتضغط",
+              "إصلاح التباين في الواجهة",
+              "إصلاح كراش في شاشة البروفايل للمستخدمين اللي مالهمش حساب"
+            ],
+            "en": [
+              "A developer screen and an about screen matching the other Stein Apps apps",
+              "A full privacy policy in Arabic and English",
+              "A button that opens the Stein Apps library",
+              "The \"Powered by Stein Apps\" line on the opening screen is now tappable",
+              "A contrast fix across the interface",
+              "A crash fix on the profile screen for users with no account"
+            ]
+          }
+        },
+        {
+          "version": "1.2.2",
+          "versionCode": 11,
+          "date": "2026-12-28",
+          "size": 2725737,
+          "sha256": "60a730d865f43ffcf4d33d60650551707dcc8428540af92cd92d555b77746232",
+          "file": "releases/Toha-1.2.2.apk",
+          "notes": {
+            "ar": [
+              "إصلاح مشكلة الشاشة البيضا عند بدء التشغيل في 1.2.1 اللي كانت بتخلي التطبيق مش شغّال",
+              "العدادات بقت في الاتجاه الصح (كانت معكوسة)",
+              "صورة المعلمة الناقصة اتضافت"
+            ],
+            "en": [
+              "Fixes the blank-screen startup failure in 1.2.1 that made the app unusable",
+              "The counters now read in the right direction (they were mirrored)",
+              "The missing teacher photo is back"
+            ]
+          }
+        },
+        {
+          "version": "1.2.0",
+          "versionCode": 9,
+          "date": "2026-12-28",
+          "size": 2557801,
+          "sha256": "b64cafd5e523b494fc428ac63c38bf7d9e715887debc33b1b17cdbaf7eac35ff",
+          "file": "releases/Toha-1.2.0.apk",
+          "notes": {
+            "ar": [
+              "حساب طالب: تسجيل ودخول بالإيميل وكلمة السر، استعادة كلمة السر، الاسم والصورة، ووضع زائر بيشتغل أوفلاين",
+              "بريد توحة جوه التطبيق: وارد ومرسل مع صور وملفات",
+              "لوحة تحكم المعلمة (حساب المعلمة بس): عدادات و١٠ أدوات — امتحانات، دروس، إشعارات، نتائج، رسائل، بنك أسئلة، فصول، واجبات، منح كؤوس، تقارير",
+              "بنك أسئلة بتسع أنواع مع رفع صورة وصوت",
+              "امتحانات بوقت ومدة ودرجة نجاح وأسئلة عشوائية وتصحيح تلقائي",
+              "إشعارات وأذونات تُطلب عند الحاجة بس"
+            ],
+            "en": [
+              "A student account: sign up and sign in with email and password, password recovery, name and photo, and a guest mode that works offline",
+              "Toha Mail inside the app: inbox and sent, with photos and files",
+              "A teacher dashboard (teacher accounts only): counters and 10 tools - exams, lessons, notifications, results, messages, question bank, classes, homework, trophy grants, reports",
+              "A question bank with nine question types, including image and audio upload",
+              "Exams with a time limit, a duration, a pass mark, randomised questions and automatic marking",
+              "Notifications and permissions are only requested when needed"
+            ]
+          }
+        },
+        {
+          "version": "1.1.0",
+          "versionCode": 6,
+          "date": "2026-12-28",
+          "size": 2545513,
+          "sha256": "a12b3a3f6f1f0dac94734bc52c6e1b68b3c9c935d4e6be36ea160bcc0d2c8298",
+          "file": "releases/Toha-1.1.0.apk",
+          "notes": {
+            "ar": [
+              "المنهج كامل: ١٠٢ نقطة قواعد من Pre-A1 لـ C2، كل نقطة بشرح عربي وأمثلة بصوت وتمرين قصير",
+              "القراءة بقت ٢٠ نص بكل المستويات، مع الضغط على أي كلمة لترجمتها",
+              "المفردات ٤٧٤ كلمة في ١٨ موضوع",
+              "ميداليات لكل مستوى وغرفة كؤوس: ٦ كؤوس مستويات و٧ كؤوس إنجازات مع نسبة تقدم واحتفال",
+              "سلسلة ٧ أيام وهدف يومي وأشرطة تقدم لكل مهارة",
+              "الاسم العربي بقى «توحة»"
+            ],
+            "en": [
+              "The full curriculum: 102 grammar points from Pre-A1 to C2, each with an Arabic explanation, voiced examples and a short exercise",
+              "Reading now has 20 texts across all levels, with tap any word to translate it",
+              "Vocabulary: 474 words across 18 topics",
+              "Medals for every level and a trophy room: 6 level trophies and 7 achievement trophies, with progress and a celebration",
+              "A 7-day streak, a daily goal and progress bars for each skill",
+              "The Arabic name is now توحة"
+            ]
+          }
+        },
+        {
+          "version": "1.0.4",
+          "versionCode": 5,
+          "date": "2026-12-28",
+          "size": 2187454,
+          "sha256": "599e72422836dfc1939649f74648eda6137d50d2f7f936d4b34b58f8f974cf27",
+          "file": "releases/Toha-1.0.4.apk",
+          "notes": {
+            "ar": [
+              "التابات السفلية وكل الأيقونات بقت بتستجيب للمس (كان فيه باج في الربط خلّاها ميتة)",
+              "النطق بقى بيستخدم صوت أندرويد اللي على الجهاز، فزرار «اسمع» بيشتغل أوفلاين",
+              "كل أيقونات الأقسام والتابات بقت مجموعة مرسومة بألوان البراند بدل الإيموجي"
+            ],
+            "en": [
+              "The bottom tabs and every icon now respond to taps (a binding bug had left them dead)",
+              "Speech now uses the device's own Android voice, so the listen buttons work offline",
+              "All section and tab icons are a drawn set in the brand colours instead of emoji"
+            ]
+          }
+        },
+        {
+          "version": "1.0.3",
+          "versionCode": 4,
+          "date": "2026-12-28",
+          "size": 2183290,
+          "sha256": "fd8ac34f99e33d8c174f53252658cade2e9a30cc5fe783c055535007ab60514c",
+          "file": "releases/Toha-1.0.3.apk",
+          "notes": {
+            "ar": [
+              "بوستر المهندس بقى شاشة الافتتاح في كل تشغيل",
+              "زرار «ابدأ» واختيار اللغة بقوا أزرار حقيقية فوق اللي مرسومين في البوستر",
+              "سطر «Powered by Stein Apps» في فوتر شاشة الافتتاح"
+            ],
+            "en": [
+              "His poster is now the opening screen on every launch",
+              "A real Get Started button and a language control sit over the drawn ones",
+              "A \"Powered by Stein Apps\" line in the opening screen footer"
+            ]
+          }
+        },
+        {
+          "version": "1.0.2",
+          "versionCode": 3,
+          "date": "2026-12-28",
+          "size": 2068529,
+          "sha256": "4e7bb1e2590178213caac1a9f872f689e48befbdc9498056722be1a45a5a0088",
+          "file": "releases/Toha-1.0.2.apk",
+          "notes": {
+            "ar": [
+              "رسومات لكل قسم من الأقسام الـ١٥",
+              "أيقونة تطبيق تكيّفية جديدة (adaptive icon)، وهي كمان شاشة الافتتاح والأيقونة المفضّلة وأيقونة PWA وعلامة التطبيق من جوه"
+            ],
+            "en": [
+              "Illustrations for each of the 15 sections",
+              "A new adaptive app icon, now also the splash mark, the favicon, the PWA icon and the in-app brand mark"
+            ]
+          }
+        },
+        {
+          "version": "1.0.1",
+          "versionCode": 2,
+          "date": "2026-12-28",
+          "size": 677793,
+          "sha256": "f9d7727c9e45d729bec5877f5e03c6728c6e83cca9b50db3490f3c56646a9a94",
+          "file": "releases/Toha-1.0.1.apk",
+          "notes": {
+            "ar": [
+              "الإصدار الأول"
+            ],
+            "en": [
+              "First release"
+            ]
+          }
+        }
+      ],
+      "requirements": {
+        "ar": [
+          "أندرويد 5.0 (API 21) وأحدث",
+          "مساحة فارغة حوالي ٢.٤ ميجابايت",
+          "مفيش صلاحيات حساسة: التطبيق بيشتغل على جهازك"
+        ],
+        "en": [
+          "Android 5.0 (API 21) and newer",
+          "About 2.4 MB of free space",
+          "No sensitive permissions: the app runs on your device"
+        ]
+      },
+      "install": {
+        "ar": [
+          "نزّل ملف APK من الزر أعلاه.",
+          "افتح الملف من إشعار التنزيل أو من مجلد التنزيلات.",
+          "إذا طلب الجهاز السماح بالتركيب من مصدر غير معروف، فعّل الإذن للتطبيق الذي تفتح منه الملف (المتصفح أو مدير الملفات)، ثم أكمل.",
+          "اضغط «تثبيت»، وبعدها افتح التطبيق."
+        ],
+        "en": [
+          "Download the APK from the button above.",
+          "Open the file from the download notification or your Downloads folder.",
+          "If Android asks about installing from an unknown source, allow it for the app you opened the file from (your browser or file manager), then continue.",
+          "Tap Install, then open the app."
+        ]
+      },
+      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/Toha-1.17.0.apk",
+      "releasePrefix": "Toha-",
+      "webUrl": "https://hossam-megahed.github.io/eng-h-apps/toha/"
+    }
+  ]
+}
