@@ -1,5 +1,5 @@
 /* Stein Games - boot, global error bar, native back bridge. ES5 only. */
-window.APP_VERSION = '0.40.0';
+window.APP_VERSION = '0.42.0';
 
 (function () {
   function errText(msg, src, line) {
