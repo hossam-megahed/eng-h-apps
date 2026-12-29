@@ -829,14 +829,14 @@
       ],
       "logo": "assets/hos-viewer-icon-192-718dbb96.png",
       "logoLarge": "assets/hos-viewer-icon-512-1102dde2.png",
-      "version": "3.12.5",
-      "versionCode": 47,
+      "version": "3.12.6",
+      "versionCode": 48,
       "size": 9390145,
       "released": "2026-12-29",
       "updated": "2026-12-29",
-      "file": "releases/SteinViewer-3.12.5.apk",
-      "fileName": "SteinViewer-3.12.5.apk",
-      "sha256": "abeacb58faecc6a7b274ccceb3b8e6001c8894c24bea544d015ecf655f0bf574",
+      "file": "releases/SteinViewer-3.12.6.apk",
+      "fileName": "SteinViewer-3.12.6.apk",
+      "sha256": "65206626a936992e45d618583fca2354bad97d9fee70aa716879a619864d762b",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -868,10 +868,10 @@
       },
       "whatsNew": {
         "ar": [
-          "شاشة بدء أنضف: Stein Viewer وتحتها شعار Stein Apps مع Powered by Stein Apps، والاسم والوصف الزيادة اتشالوا."
+          "شعار Stein Apps بقى في شاشة البدء بس، والشاشة الرئيسية رجعت زي ما كانت."
         ],
         "en": [
-          "Cleaner splash screen: Stein Viewer with the Stein Apps mark beside Powered by Stein Apps underneath it, and the extra name and tagline lines removed."
+          "The Stein Apps mark is now on the splash screen only, with the home screen back as it was."
         ]
       },
       "history": [
@@ -1079,7 +1079,7 @@
           }
         }
       ],
-      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/SteinViewer-3.12.5.apk",
+      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/SteinViewer-3.12.6.apk",
       "releasePrefix": "SteinViewer-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/viewer/",
       "notes": {
