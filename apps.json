@@ -169,14 +169,14 @@
         "languages"
       ],
       "logo": "assets/toha-logo-v2.png",
-      "version": "1.13.0",
-      "versionCode": 28,
-      "size": 3057513,
-      "released": "2026-12-28",
-      "updated": "2026-12-28",
-      "file": "releases/Toha-1.13.0.apk",
-      "fileName": "Toha-1.13.0.apk",
-      "sha256": "28216e20d13fe516ccb287fca78c5b5631d5e7fab7021da42a1ddfbfa7fa286d",
+      "version": "1.14.0",
+      "versionCode": 29,
+      "size": 3077993,
+      "released": "2026-12-29",
+      "updated": "2026-12-29",
+      "file": "releases/Toha-1.14.0.apk",
+      "fileName": "Toha-1.14.0.apk",
+      "sha256": "10d226153c3a62f2b8e1ec9907789340a5ed4bda00ecebdf5096e5e2fe18428f",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -206,19 +206,41 @@
       },
       "whatsNew": {
         "ar": [
-          "القاموس الموسّع بقى بيغطي كل الحروف الستة والعشرين بـ١٢٩١ كلمة",
-          "مكتبة القصص بقت ٢٠ قصة",
-          "قسم العبارات والجمل وصل ٣٤٦ جملة، وباب جديد للإنترنت والموبايل",
-          "مستويات المفردات زي ما هي: A1 إلى C1، ٤٩٥٢ كلمة"
+          "٩٦٥ كلمة جديدة في القاموس الموسّع، الإجمالي ٢٬٢٥٦ كلمة",
+          "قسمين جداد في العبارات والجمل: الأوراق والمصالح، ومواساة وتشجيع، الإجمالي ٣٩٦ عبارة في ١٧ قسم",
+          "قصتين جداد: A2 «الكوباية المكسورة» و C1 «مكتبة بلا فهرس»، الإجمالي ٢٢ قصة",
+          "تحديث كاش الأوفلاين عشان النسخة الجديدة تنزل تلقائي على الأجهزة اللي مركّبة التطبيق"
         ],
         "en": [
-          "The extended dictionary now spans all 26 letters with 1,291 words",
-          "The story library is now 20 stories",
-          "The phrases section reached 346 sentences, with a new internet-and-phones category",
-          "Vocabulary levels are unchanged: A1 to C1, 4,952 words"
+          "965 new words in the extended dictionary, 2,256 total",
+          "Two new phrase categories: paperwork and errands, and comfort and support, 396 phrases across 17 categories",
+          "Two new graded stories: A2 \"The Broken Glass\" and C1 \"A Library Without an Index\", 22 stories total",
+          "Offline cache refreshed so installed copies update automatically"
         ]
       },
       "history": [
+        {
+          "version": "1.13.0",
+          "versionCode": 28,
+          "date": "2026-12-28",
+          "size": 3057513,
+          "sha256": "28216e20d13fe516ccb287fca78c5b5631d5e7fab7021da42a1ddfbfa7fa286d",
+          "file": "releases/Toha-1.13.0.apk",
+          "notes": {
+            "ar": [
+              "القاموس الموسّع بقى بيغطي كل الحروف الستة والعشرين بـ١٢٩١ كلمة",
+              "مكتبة القصص بقت ٢٠ قصة",
+              "قسم العبارات والجمل وصل ٣٤٦ جملة، وباب جديد للإنترنت والموبايل",
+              "مستويات المفردات زي ما هي: A1 إلى C1، ٤٩٥٢ كلمة"
+            ],
+            "en": [
+              "The extended dictionary now spans all 26 letters with 1,291 words",
+              "The story library is now 20 stories",
+              "The phrases section reached 346 sentences, with a new internet-and-phones category",
+              "Vocabulary levels are unchanged: A1 to C1, 4,952 words"
+            ]
+          }
+        },
         {
           "version": "1.13.0",
           "versionCode": 28,
@@ -622,7 +644,7 @@
           "Tap Install, then open the app."
         ]
       },
-      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/Toha-1.13.0.apk",
+      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/Toha-1.14.0.apk",
       "releasePrefix": "Toha-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/toha/"
     },
