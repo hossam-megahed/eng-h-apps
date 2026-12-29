@@ -414,8 +414,8 @@ var HB = window.HB || {}; window.HB = HB; HB.data = HB.data || {};
 HB.data.meta = {
   name: { ar: 'دليل حبيبة للأدلة الجنائية', en: 'Habiba Forensic Guide' },
   short: { ar: 'دليل حبيبة', en: 'Habiba' },
-  version: '1.0.6',
-  build: 7,
+  version: '1.0.7',
+  build: 8,
   year: 2026,
   pkg: 'com.steinapps.habiba',
   tagline: { ar: 'استكشف العلم، اكتشف الأدلة، وافهم الحقيقة.', en: 'Explore the Science. Discover the Evidence. Understand the Truth.' },
@@ -2002,6 +2002,287 @@ HB.data.glossary2 = [
 HB.data.glossary = HB.data.glossary.concat(HB.data.glossary2);
 </script>
 <script>/* =========================================================================
+   HABIBA FORENSIC GUIDE — 1.0.7 content round
+   third lesson per discipline · 60 more bank questions · 20 more terms
+   Appended at load; nothing earlier is replaced.
+   ========================================================================= */
+(function () {
+  var D = HB.data;
+  var L3 = {
+    'crime-scene': {
+      t: { ar: 'التصوير والتوثيق المكاني', en: 'Photography and spatial documentation' },
+      idea: { ar: 'الصورة في المسرح التدريبي بتتحط في ترتيب: صورة عامة للمكان، بعدها متوسطة، وبعدها قريبة للدليل. ولازم علامة مقياس مع كل صورة قريبة، وإلا الحجم يبقى تخميناً. الترتيب نفسه جزء من التوثيق، لأن الصورة القريبة لوحدها تفقد مكانها.', en: 'Scene photographs are taken in an order: an overall view, then a mid view, then a close view of the item. Every close shot needs a scale in frame, otherwise size is a guess. The order is itself part of the record, because a close shot alone loses its place.' },
+      example: { ar: 'في غرفة تدريب فيها أثر قدم: صورة عامة للغرفة، صورة متوسطة توضح علاقة الأثر بالباب، صورة قريبة مع مسطرة. الصورة القريبة بلا مقياس لا تدعم مقارنة.', en: 'In a training room with a footwear mark: an overall shot, a mid shot showing the mark and the door, a close shot with a ruler. A close shot without a scale cannot support a comparison.' },
+      q: { ar: 'إيه اللي لازم يكون في الصورة القريبة للدليل؟', en: 'What must a close photograph of an item include?' },
+      opts: [{ ar: 'علامة مقياس توضح الحجم', en: 'A scale showing size' }, { ar: 'اسم المصور فقط', en: 'Only the photographer name' }, { ar: 'إضاءة خافتة', en: 'Dim lighting' }],
+      a: 0, why: { ar: 'بلا مقياس يبقى الحجم تخميناً.', en: 'Without a scale, size is a guess.' }
+    },
+    'fingerprints': {
+      t: { ar: 'تظهير البصمة الكامنة', en: 'Developing a latent print' },
+      idea: { ar: 'البصمة الكامنة مش ظاهرة، وبتتظهر بوسيلة تناسب السطح: الورق المسامي يفضل معاه النينهيدرين، والزجاج غير المسامي يفضل معاه المسحوق أو بخار السيانوكريلات. اختيار الوسيلة الغلط ممكن يبوّظ الأثر بدل ما يظهره.', en: 'A latent print is invisible until developed by a method that suits the surface: porous paper suits ninhydrin, non-porous glass suits powder or cyanoacrylate fuming. The wrong method can destroy the mark instead of revealing it.' },
+      example: { ar: 'كوباية زجاج في تدريب: مسحوق بفرشاة ناعمة ثم تصوير. ورقة في تدريب آخر: نينهيدرين في المعمل لأن المسحوق يلطّخ الورق.', en: 'A glass in one exercise: soft brush powder then photograph. Paper in another: ninhydrin in the lab, because powder smudges paper.' },
+      q: { ar: 'أي وسيلة أنسب لسطح ورقي في تدريب؟', en: 'Which method suits a paper surface in training?' },
+      opts: [{ ar: 'النينهيدرين', en: 'Ninhydrin' }, { ar: 'مسحوق الفرشاة', en: 'Brush powder' }, { ar: 'الماء', en: 'Water' }],
+      a: 0, why: { ar: 'الورق مسامي والنينهيدرين يتفاعل مع مكونات العرق.', en: 'Paper is porous and ninhydrin reacts with sweat components.' }
+    },
+    'dna': {
+      t: { ar: 'التلوث والضوابط', en: 'Contamination and controls' },
+      idea: { ar: 'عينة DNA حساسة: كلام أو لمس بسيط يقدر يضيف DNA غريب. عشان كده بندرج ضابطة سالبة (بلا DNA) مع كل مجموعة؛ لو ظهر فيها أثر يبقى التلوث من الشغل نفسه لا من العينة.', en: 'A DNA sample is sensitive: a word or a touch can add foreign DNA. So a negative control with no DNA travels with every batch; a signal in it means contamination came from the work, not the sample.' },
+      example: { ar: 'في تدريب، الضابطة السالبة ظهر فيها مخطط. الاستنتاج السليم: مجموعة الشغل ملوثة، والنتيجة تُعاد ولا تُنشر.', en: 'In a training run the negative control shows a profile. The sound conclusion: the batch is contaminated; the result is repeated, not reported.' },
+      q: { ar: 'لو الضابطة السالبة ظهر فيها أثر، معناه إيه؟', en: 'If the negative control shows a signal, what does it mean?' },
+      opts: [{ ar: 'تلوث في مجموعة الشغل', en: 'Contamination in the batch' }, { ar: 'العينة قوية', en: 'The sample is strong' }, { ar: 'الجهاز أسرع', en: 'The instrument is faster' }],
+      a: 0, why: { ar: 'الضابطة السالبة المفروض تفضل فاضية.', en: 'A negative control should stay empty.' }
+    },
+    'toxicology': {
+      t: { ar: 'اختيار العينة المناسبة', en: 'Choosing the right sample' },
+      idea: { ar: 'كل عينة ليها نافذة زمنية: الدم يوضح التعرض القريب، والبول فترة أطول، والشعر تاريخاً ممتداً. اختيار العينة الغلط يخلي السؤال بلا إجابة مهما كان الجهاز دقيقاً.', en: 'Each sample has a window: blood shows recent exposure, urine a longer period, hair an extended history. The wrong sample leaves the question unanswered however precise the instrument.' },
+      example: { ar: 'سؤال تدريبي عن تعرض حدث قبل شهرين: الدم مش مناسب، والشعر أنسب لأن النافذة أطول.', en: 'A training question about exposure two months ago: blood will not answer it; hair suits the longer window.' },
+      q: { ar: 'لتعرض حدث قبل شهرين، أنسب عينة؟', en: 'For exposure two months ago, which sample fits best?' },
+      opts: [{ ar: 'الشعر', en: 'Hair' }, { ar: 'الدم', en: 'Blood' }, { ar: 'اللعاب', en: 'Saliva' }],
+      a: 0, why: { ar: 'الشعر يحتفظ بالأثر فترة أطول.', en: 'Hair retains the trace longer.' }
+    },
+    'anatomy': {
+      t: { ar: 'أنماط الإصابة', en: 'Patterns of injury' },
+      idea: { ar: 'نمط الإصابة بيوصف الشكل: حافة مستوية تعطي إصابة بحدود واضحة، وسطح عريض يعطي كدمة منتشرة. الوصف شكلي، وتفسير السبب مسؤولية مختص، لأن أنماطاً مختلفة قد تتشابه.', en: 'An injury pattern describes form: a straight edge gives a clean-bordered injury, a broad surface a spread bruise. The description is about shape; explaining cause is a specialist matter, because different mechanisms can look alike.' },
+      example: { ar: 'في تدريب، كدمة مستطيلة تُوصف بأنها «كدمة بحدود مستقيمة على الساعد»، ولا تُنسب لعصا معينة بلا سياق.', en: 'In training a rectangular bruise is recorded as "a bruise with straight borders on the forearm", not tied to a particular stick without context.' },
+      q: { ar: 'وصف نمط الإصابة في التدريب يكون إزاي؟', en: 'How is an injury pattern described in training?' },
+      opts: [{ ar: 'بوصف الشكل والحدود', en: 'By shape and borders' }, { ar: 'بتحديد الأداة', en: 'By naming the weapon' }, { ar: 'بتحديد الفاعل', en: 'By naming the person' }],
+      a: 0, why: { ar: 'الوصف الشكلي يسبق أي تفسير.', en: 'Formal description comes before interpretation.' }
+    },
+    'entomology': {
+      t: { ar: 'الأنواع وتعاقبها', en: 'Species and succession' },
+      idea: { ar: 'مش كل حشرة تدل على نفس الشيء: أنواع مختلفة تظهر في مراحل مختلفة، وتعاقب الأنواع يعطي ترتيباً زمنياً نسبياً. القراءة تحتاج تعريف النوع أولاً، مش عدّ الحشرات.', en: 'Not every insect means the same thing: species arrive at different stages, and succession gives a relative sequence. Reading it needs species identification first, not counting.' },
+      example: { ar: 'في تدريب، أنواع من مرحلة متقدمة تشير إلى زمن أطول من أنواع المرحلة الأولى فقط.', en: 'In training, later-stage species indicate a longer interval than early-stage species alone.' },
+      q: { ar: 'أول خطوة في قراءة الحشرات؟', en: 'What is the first step in reading insects?' },
+      opts: [{ ar: 'تعريف النوع', en: 'Identifying the species' }, { ar: 'عدّ الأعداد', en: 'Counting them' }, { ar: 'قياس الحجم', en: 'Measuring size' }],
+      a: 0, why: { ar: 'بلا تعريف النوع مفيش قراءة زمنية.', en: 'Without species identification there is no time reading.' }
+    },
+    'digital': {
+      t: { ar: 'نسخ الوسيط وتوثيقه', en: 'Imaging media and recording it' },
+      idea: { ar: 'الوسيط الرقمي بيتنسخ نسخة مطابقة مع بصمة Hash لكل قطعة، ثم تُحفظ النسخة الأصلية. الفحص يبقى على النسخة، والبصمة تُحسب تاني في النهاية للتأكد إن النسخة ما اتغيرتش.', en: 'Digital media is imaged into an exact copy with a hash for each piece, then the original is stored. Examination happens on the copy, and the hash is recomputed at the end to show the copy did not change.' },
+      example: { ar: 'في تدريب: نسخة من وسيط، بصمة قبل الفحص وبصمة بعده، والبصمتان متطابقتان = النسخة سليمة.', en: 'In training: a media copy hashed before and after examination; identical hashes mean the copy is intact.' },
+      q: { ar: 'بماذا نتأكد أن نسخة الوسيط لم تتغير؟', en: 'How do we show an imaged copy did not change?' },
+      opts: [{ ar: 'بمقارنة بصمة Hash قبل وبعد', en: 'By comparing the hash before and after' }, { ar: 'بحجم الملف', en: 'By file size' }, { ar: 'بتاريخ التعديل', en: 'By the modified date' }],
+      a: 0, why: { ar: 'البصمة تكشف أي تغيير ولو بايت واحد.', en: 'The hash reveals any change, even one byte.' }
+    },
+    'documents': {
+      t: { ar: 'الآلة والطباعة', en: 'Machines and printing' },
+      idea: { ar: 'الوثيقة المطبوعة بتحمل آثار الآلة: نمط النقاط، عيوب ثابتة في الأسطوانة، ولون الحبر. العيوب الثابتة بتتكرر في أوراق نفس الآلة، وده اللي يسمح بالربط إذا توفرت نماذج مقارنة.', en: 'A printed document carries machine marks: dot pattern, recurring drum defects and ink colour. Repeating defects appear on sheets from the same machine, which allows linkage when comparison samples exist.' },
+      example: { ar: 'في تدريب، نفس العيب الصغير تكرر في موضع ثابت على ثلاث أوراق، فاقترح الربط بآلة واحدة مع الحاجة لنماذج مرجعية.', en: 'In training, the same small defect recurs in a fixed place on three sheets, suggesting one machine, with references still needed.' },
+      q: { ar: 'إيه اللي يربط وثيقة بآلة طباعة؟', en: 'What ties a document to a printing machine?' },
+      opts: [{ ar: 'عيوب ثابتة متكررة', en: 'Recurring fixed defects' }, { ar: 'لون الورق', en: 'Paper colour' }, { ar: 'حجم الورق', en: 'Paper size' }],
+      a: 0, why: { ar: 'العيب الثابت بصمة للآلة.', en: 'A fixed defect is the machine fingerprint.' }
+    },
+    'anthropology': {
+      t: { ar: 'ملامح الجمجمة والحدود', en: 'Skull features and their limits' },
+      idea: { ar: 'ملامح الجمجمة تعطي تقديرات عامة عن الأصل التقريبي والعمر، لكنها لا ترسم وجهاً. إعادة بناء الوجه في التدريب تُقدَّم كاحتمال شكلي، لا كصورة للشخص.', en: 'Skull features give broad estimates of ancestry and age, but they do not draw a face. Facial reconstruction in training is presented as a formal possibility, not a portrait.' },
+      example: { ar: 'نموذج تدريبي يعرض ثلاث إعادة بناء محتملة لنفس الجمجمة، والفرق بينها يوضح حدود الطريقة.', en: 'A training model shows three possible reconstructions of one skull; the differences show the method limits.' },
+      q: { ar: 'إعادة بناء الوجه تُقدَّم إزاي في التدريب؟', en: 'How is facial reconstruction presented in training?' },
+      opts: [{ ar: 'كاحتمال شكلي', en: 'As a formal possibility' }, { ar: 'كصورة مؤكدة', en: 'As a confirmed portrait' }, { ar: 'كإثبات هوية', en: 'As proof of identity' }],
+      a: 0, why: { ar: 'الطريقة تقديرية بطبيعتها.', en: 'The method is estimative by nature.' }
+    },
+    'odontology': {
+      t: { ar: 'تقدير العمر من الأسنان', en: 'Estimating age from teeth' },
+      idea: { ar: 'تكوّن الأسنان وبِليها يعطي مؤشرات عمرية: الأسنان اللبنية والدائمة تظهر في أزمنة معروفة، وتآكل السطح يزيد مع العمر. التقدير يُعطى كنطاق لأن التغذية والعادة يغيّران السرعة.', en: 'Tooth formation and wear give age indicators: primary and permanent teeth appear at known times, and surface wear increases with age. The estimate is a range, because diet and habit change the rate.' },
+      example: { ar: 'في تدريب، ضرس دائم مكتمل الجذور مع تآكل بسيط يعطي نطاقاً عمرياً، لا رقماً واحداً.', en: 'In training, a permanent molar with completed roots and light wear gives an age range, not one number.' },
+      q: { ar: 'تقدير العمر من الأسنان يُعطى إزاي؟', en: 'How is dental age given?' },
+      opts: [{ ar: 'كنطاق', en: 'As a range' }, { ar: 'كرقم دقيق', en: 'As an exact number' }, { ar: 'بحسب الطول', en: 'By height' }],
+      a: 0, why: { ar: 'التغذية والعادة تغيّر سرعة التآكل.', en: 'Diet and habit change the wear rate.' }
+    },
+    'trace': {
+      t: { ar: 'الانتقال والثبات', en: 'Transfer and persistence' },
+      idea: { ar: 'الأثر ينتقل عند التلامس، لكنه كذلك يتناقص: بيتساقط مع الحركة ويتأثر بالريح والغسل. كمية الأثر وموضعه يحكيان عن مدة بقائه، وده جزء من التفسير مش تفصيلة.', en: 'A trace transfers on contact and also fades: it falls away with movement and is affected by wind and washing. Amount and position speak to how long it has been there, which is part of the interpretation, not a detail.' },
+      example: { ar: 'في تدريب، ألياف قليلة على سطح خارجي معرّض للريح لا تُقرأ مثل ألياف كثيرة على سطح داخلي محمي.', en: 'In training, few fibres outdoors in wind do not read like many fibres on a protected indoor surface.' },
+      q: { ar: 'كمية الأثر وموضعه تدل على إيه؟', en: 'What do trace amount and position indicate?' },
+      opts: [{ ar: 'مدة البقاء وظروف المكان', en: 'Persistence and the conditions' }, { ar: 'اسم الفاعل', en: 'Who did it' }, { ar: 'وقت الجريمة بالدقيقة', en: 'The exact crime minute' }],
+      a: 0, why: { ar: 'البقاء يتأثر بالحركة والبيئة.', en: 'Persistence depends on movement and environment.' }
+    },
+    'chemistry': {
+      t: { ar: 'المنحنى والفراغ', en: 'The curve and the blank' },
+      idea: { ar: 'القياس الكمي بيعتمد على منحنى معايرة: حلول بتراكيز معروفة تُقاس أولاً ثم العينة. الفراغ يُطرح لأنه يمثل أثر المذيب والأدوات، وبلا منحنى يبقى الرقم بلا معنى.', en: 'Quantitative measurement rests on a calibration curve: known concentrations are measured first, then the sample. The blank is subtracted because it carries solvent and glassware, and without a curve a number means nothing.' },
+      example: { ar: 'في تدريب، قراءة 0.42 مقابل منحنى تعطي تركيزاً، ونفس الرقم بلا منحنى لا يعني شيئاً.', en: 'In training a reading of 0.42 against a curve yields a concentration; the same figure with no curve means nothing.' },
+      q: { ar: 'ليه نطرح قراءة الفراغ؟', en: 'Why subtract the blank?' },
+      opts: [{ ar: 'لأنه يمثل أثر المذيب والأدوات', en: 'It carries the solvent and glassware effect' }, { ar: 'لتسريع القياس', en: 'To speed the measurement' }, { ar: 'لتغيير اللون', en: 'To change the colour' }],
+      a: 0, why: { ar: 'الفراغ خلفية يجب استبعادها.', en: 'The blank is background to be removed.' }
+    }
+  };
+  D.sections.forEach(function (s) {
+    var l = L3[s.id];
+    if (l && s.lessons.length === 2) s.lessons.push(l);
+  });
+
+  var Q2 = {
+    'crime-scene': { q: { ar: 'ترتيب التصوير في التدريب يبدأ بإيه؟', en: 'How does the photo sequence start in training?' }, o: [{ ar: 'صورة عامة للمكان', en: 'An overall view of the place' }, { ar: 'صورة قريبة للدليل', en: 'A close shot of the item' }, { ar: 'صورة للفاعل', en: 'A shot of the person' }], a: 0, w: { ar: 'العام ثم المتوسط ثم القريب.', en: 'Overall, then mid, then close.' } },
+    'fingerprints': { q: { ar: 'بخار السيانوكريلات يناسب أي سطح؟', en: 'Cyanoacrylate fuming suits which surface?' }, o: [{ ar: 'غير المسامي', en: 'Non-porous' }, { ar: 'الورق', en: 'Paper' }, { ar: 'القماش', en: 'Cloth' }], a: 0, w: { ar: 'يُستخدم للأسطح الملساء غير المسامية.', en: 'It suits smooth non-porous surfaces.' } },
+    'dna': { q: { ar: 'لو ظهر تلوث، النتيجة تُعمل إيه؟', en: 'If contamination appears, what happens to the result?' }, o: [{ ar: 'تُعاد ولا تُنشر', en: 'It is repeated and not reported' }, { ar: 'تُنشر كما هي', en: 'It is reported as it is' }, { ar: 'تُضاف للعينة', en: 'It is added to the sample' }], a: 0, w: { ar: 'الضابطة الملوثة تلغي الثقة في الدفعة.', en: 'A contaminated control removes trust in the batch.' } },
+    'toxicology': { q: { ar: 'الدم يوضح أي نوع من التعرض؟', en: 'Blood reflects which kind of exposure?' }, o: [{ ar: 'التعرض القريب', en: 'Recent exposure' }, { ar: 'التاريخ الممتد', en: 'An extended history' }, { ar: 'لا شيء', en: 'Nothing' }], a: 0, w: { ar: 'نافذة الدم قصيرة.', en: 'The blood window is short.' } },
+    'anatomy': { q: { ar: 'الكدمة المنتشرة تدل شكلياً على إيه؟', en: 'A spread bruise suggests what, formally?' }, o: [{ ar: 'سطح عريض', en: 'A broad surface' }, { ar: 'حافة حادة', en: 'A sharp edge' }, { ar: 'حرارة عالية', en: 'High heat' }], a: 0, w: { ar: 'السطح العريض يوزع القوة.', en: 'A broad surface spreads the force.' } },
+    'entomology': { q: { ar: 'تعاقب الأنواع يعطي إيه؟', en: 'What does species succession give?' }, o: [{ ar: 'ترتيباً زمنياً نسبياً', en: 'A relative time sequence' }, { ar: 'اسم الضحية', en: 'The victim name' }, { ar: 'درجة الحرارة الحالية', en: 'Current temperature' }], a: 0, w: { ar: 'التعاقب يقرأ الترتيب لا الرقم.', en: 'Succession reads order, not a number.' } },
+    'digital': { q: { ar: 'الفحص الرقمي يتم على إيه؟', en: 'Examination happens on what?' }, o: [{ ar: 'النسخة المطابقة', en: 'The verified copy' }, { ar: 'الأصل', en: 'The original' }, { ar: 'أي نسخة', en: 'Any copy' }], a: 0, w: { ar: 'الأصل يُحفظ سليماً.', en: 'The original is kept intact.' } },
+    'documents': { q: { ar: 'ربط وثيقة بآلة يحتاج إيه؟', en: 'Tying a document to a machine needs what?' }, o: [{ ar: 'نماذج مقارنة', en: 'Comparison samples' }, { ar: 'شهادة شاهد', en: 'A witness' }, { ar: 'صورة فقط', en: 'Just a photo' }], a: 0, w: { ar: 'المقارنة تحتاج مرجعاً من نفس الآلة.', en: 'Comparison needs references from the same machine.' } },
+    'anthropology': { q: { ar: 'ملامح الجمجمة تعطي تقديراً لإيه؟', en: 'Skull features estimate what?' }, o: [{ ar: 'الأصل التقريبي والعمر', en: 'Broad ancestry and age' }, { ar: 'الاسم', en: 'The name' }, { ar: 'المهنة', en: 'The job' }], a: 0, w: { ar: 'تقديرات عامة لا هوية.', en: 'Broad estimates, not identity.' } },
+    'odontology': { q: { ar: 'تآكل الأسنان يزيد مع إيه؟', en: 'Tooth wear increases with what?' }, o: [{ ar: 'العمر والعادة', en: 'Age and habit' }, { ar: 'لون الضوء', en: 'Light colour' }, { ar: 'حجم الفم', en: 'Mouth size' }], a: 0, w: { ar: 'التآكل مؤشر عمري.', en: 'Wear is an age indicator.' } },
+    'trace': { q: { ar: 'الأثر يتناقص بسبب إيه؟', en: 'What reduces a trace?' }, o: [{ ar: 'الحركة والريح والغسل', en: 'Movement, wind and washing' }, { ar: 'التصوير', en: 'Photography' }, { ar: 'القياس', en: 'Measurement' }], a: 0, w: { ar: 'البقاء يتأثر بالظروف.', en: 'Persistence depends on conditions.' } },
+    'chemistry': { q: { ar: 'بلا منحنى معايرة، الرقم يعني إيه؟', en: 'Without a calibration curve, what does a number mean?' }, o: [{ ar: 'لا شيء محدداً', en: 'Nothing specific' }, { ar: 'التركيز مباشرة', en: 'The concentration directly' }, { ar: 'الكتلة', en: 'The mass' }], a: 0, w: { ar: 'المنحنى يربط القراءة بالتركيز.', en: 'The curve links reading to concentration.' } }
+  };
+  D.sections.forEach(function (s) {
+    if (Q2[s.id] && D.lessonQ2[s.id] && D.lessonQ2[s.id].length === 2) D.lessonQ2[s.id].push(Q2[s.id]);
+  });
+  window.__L3READY = true;
+})();
+</script>
+<script>/* 1.0.7 — 60 more bank questions (five per discipline) and 20 more terms */
+(function () {
+  var D = HB.data;
+  var MORE = [
+    {s:'crime-scene', q:{ar:'ليه بنأمّن المسرح قبل التصوير؟',en:'Why secure the scene before photographing?'},
+     o:[{ar:'لمنع تغيير الحالة',en:'To stop the state changing'},{ar:'لتسريع العمل',en:'To speed the work'},{ar:'لتوفير الإضاءة',en:'To save lighting'}],a:0,w:{ar:'كل داخل يضيف أثراً أو يزيل آخر.',en:'Every entrant adds or removes traces.'}},
+    {s:'crime-scene', q:{ar:'رسم المسرح بيفيد في إيه؟',en:'What is a scene sketch for?'},
+     o:[{ar:'ربط المواضع بمقياس',en:'Linking positions with scale'},{ar:'استبدال الصور',en:'Replacing photographs'},{ar:'تحديد المتهم',en:'Identifying a suspect'}],a:0,w:{ar:'الرسم يوضح العلاقات المكانية.',en:'A sketch shows spatial relations.'}},
+    {s:'crime-scene', q:{ar:'خطر الفرضية المسبقة إيه؟',en:'What is the risk of an early hypothesis?'},
+     o:[{ar:'تشوف بس اللي يؤكدها',en:'You only see what confirms it'},{ar:'تسرّع العمل',en:'It speeds the work'},{ar:'تقلل التكلفة',en:'It cuts cost'}],a:0,w:{ar:'التحيّز يوجّه الملاحظة.',en:'Bias steers observation.'}},
+    {s:'crime-scene', q:{ar:'تغليف الدليل بيحمي من إيه؟',en:'What does packaging protect the item from?'},
+     o:[{ar:'الفقد والتلوث',en:'Loss and contamination'},{ar:'الضوء فقط',en:'Light only'},{ar:'الوزن',en:'Weight'}],a:0,w:{ar:'التغليف يحفظ الحالة.',en:'Packaging preserves condition.'}},
+    {s:'crime-scene', q:{ar:'الدليل المادي بلا توثيق قيمته؟',en:'What is physical evidence worth without records?'},
+     o:[{ar:'تقل جداً لأن أصله غير موثق',en:'Little, its origin is unrecorded'},{ar:'لا تتأثر',en:'Unaffected'},{ar:'تزيد',en:'Increases'}],a:0,w:{ar:'التوثيق يعطي الدليل أصله.',en:'Records give the item provenance.'}},
+    {s:'fingerprints', q:{ar:'البصمة على سطح غير مسامي تُظهر بـ؟',en:'How is a print on a non-porous surface developed?'},
+     o:[{ar:'مسحوق أو بخار',en:'Powder or fuming'},{ar:'النينهيدرين',en:'Ninhydrin'},{ar:'الماء',en:'Water'}],a:0,w:{ar:'الأسطح الملساء تفضل معاها المساحيق.',en:'Smooth surfaces suit powders.'}},
+    {s:'fingerprints', q:{ar:'عدد النقاط المميزة يحدد إيه؟',en:'What does the number of distinguishing points decide?'},
+     o:[{ar:'قوة المقارنة',en:'The strength of the comparison'},{ar:'لون البصمة',en:'The print colour'},{ar:'حجم الورق',en:'Paper size'}],a:0,w:{ar:'النقاط أساس التمييز.',en:'Points are the basis of discrimination.'}},
+    {s:'fingerprints', q:{ar:'بصمة جزئية جداً تُقرأ إزاي؟',en:'How is a very partial print handled?'},
+     o:[{ar:'تُوصف بحدودها بلا مبالغة',en:'Described within its limits'},{ar:'تُكمل بالتخمين',en:'Completed by guessing'},{ar:'تُهمل دائماً',en:'Always discarded'}],a:0,w:{ar:'الحدود جزء من الاستنتاج.',en:'Limits are part of the conclusion.'}},
+    {s:'fingerprints', q:{ar:'البصمة المرجعية تُؤخذ إزاي؟',en:'How is a reference print taken?'},
+     o:[{ar:'بضغط منضبط وحبر مناسب',en:'Controlled pressure and proper ink'},{ar:'بأي طريقة',en:'Any way'},{ar:'من صورة قديمة',en:'From an old photo'}],a:0,w:{ar:'المرجع لازم يكون واضحاً.',en:'The reference must be clear.'}},
+    {s:'fingerprints', q:{ar:'هل تتغير البصمة مع الزمن؟',en:'Do prints change with time?'},
+     o:[{ar:'النمط ثابت والجروح قد تغيّره',en:'The pattern is stable; scars may alter it'},{ar:'تتغير كل شهر',en:'They change monthly'},{ar:'تختفي بعد سنة',en:'They vanish after a year'}],a:0,w:{ar:'النمط يتكوّن مبكراً ويثبت.',en:'The pattern forms early and stays.'}},
+    {s:'dna', q:{ar:'كمية DNA قليلة تعني إيه؟',en:'What does a very low DNA amount mean?'},
+     o:[{ar:'نتيجة أضعف تحتاج حذراً',en:'A weaker result needing caution'},{ar:'نتيجة أقوى',en:'A stronger result'},{ar:'لا نتيجة أبداً',en:'No result at all'}],a:0,w:{ar:'العينات الضعيفة تُفسَّر بحذر.',en:'Low-template samples are read cautiously.'}},
+    {s:'dna', q:{ar:'مقارنة عينة بمرجع تحتاج إيه؟',en:'What does comparing a sample to a reference need?'},
+     o:[{ar:'نفس المواقع المقاسة',en:'The same loci measured'},{ar:'نفس الوزن',en:'The same weight'},{ar:'نفس اللون',en:'The same colour'}],a:0,w:{ar:'المقارنة تحتاج مواقع مشتركة.',en:'Comparison needs shared loci.'}},
+    {s:'dna', q:{ar:'عينة من شخصين تعطي؟',en:'A sample from two people gives?'},
+     o:[{ar:'مخططاً مركباً يحتاج تفكيكاً',en:'A mixed profile needing interpretation'},{ar:'مخططاً بسيطاً',en:'One simple profile'},{ar:'لا شيء',en:'Nothing'}],a:0,w:{ar:'الخليط يظهر كقمم متعددة.',en:'A mixture shows multiple peaks.'}},
+    {s:'dna', q:{ar:'تجفيف العينة بيفيد في إيه؟',en:'What does drying a sample help with?'},
+     o:[{ar:'تقليل التلف والتلوث',en:'Reducing degradation and contamination'},{ar:'زيادة الكمية',en:'Increasing the amount'},{ar:'تغيير النوع',en:'Changing the type'}],a:0,w:{ar:'الرطوبة تسرّع التلف.',en:'Moisture speeds degradation.'}},
+    {s:'dna', q:{ar:'DNA مش بيحدد إيه؟',en:'What does DNA not establish?'},
+     o:[{ar:'كيف حدث الفعل ومتى',en:'How or when an act happened'},{ar:'المصدر',en:'The source'},{ar:'المقارنة',en:'The comparison'}],a:0,w:{ar:'DNA يربط مصدراً لا فعلاً.',en:'DNA links a source, not an act.'}},
+    {s:'toxicology', q:{ar:'العينة تُؤخذ إمتى؟',en:'When is the sample taken?'},
+     o:[{ar:'في أقرب وقت مع توثيق الوقت',en:'As early as possible with the time recorded'},{ar:'بعد يوم',en:'A day later'},{ar:'بعد التحليل',en:'After analysis'}],a:0,w:{ar:'الوقت يؤثر في التركيز.',en:'Time affects concentration.'}},
+    {s:'toxicology', q:{ar:'الفحص الاستدلالي الموجب يستدعي؟',en:'A positive presumptive test calls for?'},
+     o:[{ar:'فحصاً تأكيدياً',en:'A confirmatory test'},{ar:'حذف العينة',en:'Discarding the sample'},{ar:'نشر النتيجة',en:'Publishing the result'}],a:0,w:{ar:'التأكيد يمنع الخطأ.',en:'Confirmation prevents error.'}},
+    {s:'toxicology', q:{ar:'اختلاف التركيز بين شخصين يعني؟',en:'Different concentrations in two people mean?'},
+     o:[{ar:'اختلاف السياق: الوزن والوقت',en:'Different context: weight and timing'},{ar:'أحدهما كاذب',en:'One is lying'},{ar:'الجهاز تالف',en:'The instrument is broken'}],a:0,w:{ar:'نفس الرقم يختلف معناه.',en:'The same number means different things.'}},
+    {s:'toxicology', q:{ar:'العينة تُعرَّف إزاي؟',en:'How is a sample identified?'},
+     o:[{ar:'بملصق موثق ومختوم',en:'A recorded, sealed label'},{ar:'بالشكل',en:'By appearance'},{ar:'بالحجم',en:'By volume'}],a:0,w:{ar:'التعريف يمنع الخلط.',en:'Identification prevents mix-ups.'}},
+    {s:'toxicology', q:{ar:'النتيجة السالبة تعني؟',en:'A negative result means?'},
+     o:[{ar:'لا يوجد ما يُكشف بالطريقة المستخدمة',en:'Nothing detected by the method used'},{ar:'لا تعرض أبداً',en:'No exposure ever'},{ar:'الجهاز تعطّل',en:'The instrument failed'}],a:0,w:{ar:'الحد يعتمد على حساسية الطريقة.',en:'The limit depends on method sensitivity.'}},
+    {s:'anatomy', q:{ar:'النموذج التعليمي مش بديل عن إيه؟',en:'A training model is not a substitute for what?'},
+     o:[{ar:'الفحص المتخصص',en:'Specialist examination'},{ar:'الصورة',en:'A photograph'},{ar:'الرسم',en:'A drawing'}],a:0,w:{ar:'النموذج توضيحي لا تشخيصي.',en:'A model illustrates, it does not diagnose.'}},
+    {s:'anatomy', q:{ar:'الأنسجة تُفحص بشرائح ليه؟',en:'Why examine tissue in sections?'},
+     o:[{ar:'لرؤية البنية الداخلية',en:'To see internal structure'},{ar:'لتقليل الحجم',en:'To reduce size'},{ar:'لتغيير اللون',en:'To change colour'}],a:0,w:{ar:'المقطع يكشف التركيب.',en:'A section reveals composition.'}},
+    {s:'anatomy', q:{ar:'الوصف التشريحي يبدأ بإيه؟',en:'How does anatomical description start?'},
+     o:[{ar:'بالموضع والشكل',en:'With position and form'},{ar:'بالسبب',en:'With the cause'},{ar:'بالفاعل',en:'With the person'}],a:0,w:{ar:'الوصف قبل التفسير.',en:'Description precedes interpretation.'}},
+    {s:'anatomy', q:{ar:'التصوير الطبي يُقرأ بـ؟',en:'Medical imaging is read with?'},
+     o:[{ar:'مقارنة بمرجع طبيعي',en:'Comparison to a normal reference'},{ar:'تخمين',en:'Guessing'},{ar:'الشم',en:'Smell'}],a:0,w:{ar:'المقارنة تعطي معنى للصورة.',en:'Comparison gives the image meaning.'}},
+    {s:'anatomy', q:{ar:'الفرق بين الوصف والتشخيص؟',en:'What separates description from diagnosis?'},
+     o:[{ar:'الوصف يذكر ما يُرى والتشخيص يفسّره',en:'Description states what is seen; diagnosis interprets'},{ar:'مفيش فرق',en:'No difference'},{ar:'التشخيص أسهل',en:'Diagnosis is easier'}],a:0,w:{ar:'الخلط ينتج استنتاجاً ضعيفاً.',en:'Mixing them weakens the conclusion.'}},
+    {s:'entomology', q:{ar:'الحشرات تتأثر بالبيئة إزاي؟',en:'How are insects affected by environment?'},
+     o:[{ar:'الحرارة والرطوبة تغيّر النمو',en:'Heat and humidity change development'},{ar:'الضوء فقط',en:'Light only'},{ar:'لا تتأثر',en:'Not at all'}],a:0,w:{ar:'الظروف تحدد السرعة.',en:'Conditions set the rate.'}},
+    {s:'entomology', q:{ar:'عينة الحشرات تُجمع إزاي؟',en:'How are insect samples collected?'},
+     o:[{ar:'بتوثيق الموضع والمرحلة',en:'With position and stage recorded'},{ar:'بدون توثيق',en:'Without records'},{ar:'بالغسل',en:'By washing'}],a:0,w:{ar:'الموضع والمرحلة أساس القراءة.',en:'Position and stage are the basis.'}},
+    {s:'entomology', q:{ar:'التقدير الزمني يعتمد على؟',en:'A time estimate relies on?'},
+     o:[{ar:'بيانات نمو معروفة',en:'Known development data'},{ar:'عدد الحشرات فقط',en:'Insect count only'},{ar:'لون الحشرة',en:'Insect colour'}],a:0,w:{ar:'بيانات النمو هي المرجع.',en:'Development data is the reference.'}},
+    {s:'entomology', q:{ar:'مشاهدة نوع واحد تعني؟',en:'Seeing one species means?'},
+     o:[{ar:'صورة جزئية تحتاج غيرها',en:'A partial picture needing more'},{ar:'نتيجة كاملة',en:'A full conclusion'},{ar:'لا معنى',en:'Nothing'}],a:0,w:{ar:'الأنواع المتعددة تعطي الترتيب.',en:'Multiple species give the sequence.'}},
+    {s:'entomology', q:{ar:'حد الاستنتاج في الحشرات؟',en:'What is the limit of insect inference?'},
+     o:[{ar:'نطاق زمني لا لحظة',en:'A time range, not a moment'},{ar:'لحظة دقيقة',en:'An exact moment'},{ar:'اسم الفاعل',en:'Who did it'}],a:0,w:{ar:'البيانات تعطي مدى.',en:'The data gives a span.'}},
+    {s:'digital', q:{ar:'سلسلة الحيازة الرقمية تسجل إيه؟',en:'What does a digital chain of custody record?'},
+     o:[{ar:'من تعامل مع الوسيط ومتى',en:'Who handled the media and when'},{ar:'لون الجهاز',en:'Device colour'},{ar:'سرعة الشبكة',en:'Network speed'}],a:0,w:{ar:'كل تعامل يُسجل.',en:'Every handling is recorded.'}},
+    {s:'digital', q:{ar:'الملف يُقارن إزاي؟',en:'How is a file compared?'},
+     o:[{ar:'ببصمة الملف نفسه',en:'By the hash of the file itself'},{ar:'بالحجم فقط',en:'By size only'},{ar:'بالتاريخ فقط',en:'By date only'}],a:0,w:{ar:'البصمة تحدد الملف بعينه.',en:'The hash pins the exact file.'}},
+    {s:'digital', q:{ar:'نسخة العمل تُحفظ فين؟',en:'Where is the working copy kept?'},
+     o:[{ar:'وسيط مستقل موثق',en:'On separate, recorded media'},{ar:'نفس الجهاز',en:'On the same device'},{ar:'بلا تسجيل',en:'Unrecorded'}],a:0,w:{ar:'الاستقلال يحفظ سلامة النسخة.',en:'Separation keeps the copy sound.'}},
+    {s:'digital', q:{ar:'وقت البيانات الوصفية موثوق دائماً؟',en:'Is the metadata timestamp always reliable?'},
+     o:[{ar:'لا، يعتمد على إعداد الجهاز',en:'No, it depends on device settings'},{ar:'أيوه دائماً',en:'Yes, always'},{ar:'لا يوجد وقت',en:'There is no time'}],a:0,w:{ar:'ساعة الجهاز قد تكون غير مضبوطة.',en:'A device clock can be wrong.'}},
+    {s:'digital', q:{ar:'غياب مؤشرات التلاعب يعني؟',en:'Absence of tampering indicators means?'},
+     o:[{ar:'لا يعني الجزم بالسلامة',en:'It does not prove integrity'},{ar:'سلامة مؤكدة',en:'Confirmed integrity'},{ar:'خطأ في الفحص',en:'An examination error'}],a:0,w:{ar:'الغياب ليس إثباتاً.',en:'Absence is not proof.'}},
+    {s:'documents', q:{ar:'التوقيع يُقارن بإيه أولاً؟',en:'What comes first when comparing signatures?'},
+     o:[{ar:'مرجع معتمد من نفس الشخص',en:'Certified references from the same person'},{ar:'أي توقيع',en:'Any signature'},{ar:'خط اليد العام',en:'General handwriting'}],a:0,w:{ar:'المرجع شرط المقارنة.',en:'A reference is the condition for comparison.'}},
+    {s:'documents', q:{ar:'الأحبار تُقارن بـ؟',en:'Inks are compared by?'},
+     o:[{ar:'التركيب واللون والذوبان',en:'Composition, colour and solubility'},{ar:'الوزن',en:'Weight'},{ar:'الرائحة',en:'Smell'}],a:0,w:{ar:'خصائص كيميائية قابلة للقياس.',en:'Measurable chemical properties.'}},
+    {s:'documents', q:{ar:'ورق قديم مع كتابة حديثة يعني؟',en:'Old paper with recent writing suggests?'},
+     o:[{ar:'احتمالاً يحتاج فحصاً',en:'A possibility needing examination'},{ar:'تزويراً مؤكداً',en:'Certain forgery'},{ar:'لا شيء',en:'Nothing'}],a:0,w:{ar:'الاحتمال ليس حكماً.',en:'A possibility is not a ruling.'}},
+    {s:'documents', q:{ar:'الوثيقة الرقمية تُفحص بـ؟',en:'How is a digital document examined?'},
+     o:[{ar:'البيانات الوصفية والبصمة',en:'Metadata and hash'},{ar:'اللون فقط',en:'Colour only'},{ar:'الوزن',en:'Weight'}],a:0,w:{ar:'الوصف والبصمة أثران رقميان.',en:'Metadata and hash are digital traces.'}},
+    {s:'documents', q:{ar:'حد الفحص البصري؟',en:'What is the limit of visual examination?'},
+     o:[{ar:'لا يثبت التركيب',en:'It does not establish composition'},{ar:'يثبت كل شيء',en:'It proves everything'},{ar:'لا قيمة له',en:'It has no value'}],a:0,w:{ar:'العين ترى الشكل لا المادة.',en:'The eye sees form, not material.'}},
+    {s:'anthropology', q:{ar:'العظام تقدّر العمر بـ؟',en:'Bones estimate age through?'},
+     o:[{ar:'الالتحام والتآكل',en:'Fusion and wear'},{ar:'اللون',en:'Colour'},{ar:'الوزن',en:'Weight'}],a:0,w:{ar:'مؤشرات بنيوية.',en:'Structural indicators.'}},
+    {s:'anthropology', q:{ar:'المرجع المقارن ضروري ليه؟',en:'Why is a comparative reference needed?'},
+     o:[{ar:'لأن التقدير نسبي',en:'Because estimates are relative'},{ar:'لتسريع العمل',en:'To speed the work'},{ar:'للتجميل',en:'For appearance'}],a:0,w:{ar:'المقارنة تعطي معنى.',en:'Comparison gives meaning.'}},
+    {s:'anthropology', q:{ar:'صفة واحدة تُستخدم إزاي؟',en:'How is a single trait used?'},
+     o:[{ar:'كمؤشر لا كهوية',en:'As an indicator, not an identity'},{ar:'كهوية مؤكدة',en:'As confirmed identity'},{ar:'لا تُستخدم',en:'Not used'}],a:0,w:{ar:'الصفات تتشارك بين كثيرين.',en:'Traits are shared widely.'}},
+    {s:'anthropology', q:{ar:'الهيكل الناقص يعني؟',en:'An incomplete skeleton means?'},
+     o:[{ar:'تقديراً أوسع',en:'A wider estimate'},{ar:'نتيجة أدق',en:'A sharper result'},{ar:'لا نتيجة',en:'No result'}],a:0,w:{ar:'نقص البيانات يوسّع النطاق.',en:'Missing data widens the range.'}},
+    {s:'anthropology', q:{ar:'التوثيق في الأنثروبولوجيا يشمل؟',en:'Documentation in anthropology includes?'},
+     o:[{ar:'الصور والقياسات',en:'Photographs and measurements'},{ar:'الرأي فقط',en:'Opinion only'},{ar:'الاسم',en:'The name'}],a:0,w:{ar:'القياس أساس التقدير.',en:'Measurement is the basis.'}},
+    {s:'odontology', q:{ar:'السجلات السنية تُقارن بـ؟',en:'Dental records are compared with?'},
+     o:[{ar:'أشعة وترميمات سابقة',en:'Earlier X-rays and restorations'},{ar:'صور حديثة فقط',en:'Recent photos only'},{ar:'شهادة',en:'Testimony'}],a:0,w:{ar:'المقارنة تحتاج سجلاً سابقاً.',en:'Comparison needs an earlier record.'}},
+    {s:'odontology', q:{ar:'الأسنان تظهر إمتى؟',en:'When do teeth appear?'},
+     o:[{ar:'في أزمنة معروفة',en:'At known times'},{ar:'عشوائياً',en:'Randomly'},{ar:'بعد البلوغ',en:'After puberty'}],a:0,w:{ar:'التوقيت مرجع عمري.',en:'Timing is an age reference.'}},
+    {s:'odontology', q:{ar:'آثار العض تُقارن بحذر ليه؟',en:'Why are bite marks compared cautiously?'},
+     o:[{ar:'لأن الجلد يتغير ويتشوه',en:'Skin changes and distorts'},{ar:'لأنها صغيرة',en:'Because they are small'},{ar:'لأنها لا تُصوَّر',en:'Because they cannot be photographed'}],a:0,w:{ar:'التشوه يقلل الدقة.',en:'Distortion reduces precision.'}},
+    {s:'odontology', q:{ar:'ترقيم الأسنان يوحّد إيه؟',en:'What does dental numbering standardise?'},
+     o:[{ar:'وصف المواضع',en:'Describing positions'},{ar:'الألوان',en:'Colours'},{ar:'الأحجام',en:'Sizes'}],a:0,w:{ar:'لغة مشتركة بين الفاحصين.',en:'A shared language.'}},
+    {s:'odontology', q:{ar:'الترميمات تفيد في التعرّف ليه؟',en:'Why do restorations help identification?'},
+     o:[{ar:'لأنها خاصة بكل شخص',en:'Because they are individual'},{ar:'لأنها رخيصة',en:'Because they are cheap'},{ar:'لأنها قديمة',en:'Because they are old'}],a:0,w:{ar:'نمط الترميم شخصي.',en:'A restoration pattern is personal.'}},
+    {s:'trace', q:{ar:'الألياف تُقارن بـ؟',en:'Fibres are compared by?'},
+     o:[{ar:'اللون والتركيب والقطر',en:'Colour, structure and diameter'},{ar:'الرائحة',en:'Smell'},{ar:'الوزن',en:'Weight'}],a:0,w:{ar:'خصائص قابلة للقياس.',en:'Measurable properties.'}},
+    {s:'trace', q:{ar:'الشعر من نفس الشخص يتشابه؟',en:'Do hairs from one person match?'},
+     o:[{ar:'غالباً، لكن ليس كبصمة DNA',en:'Often, but not like DNA'},{ar:'دائماً تماماً',en:'Always exactly'},{ar:'لا يتشابه أبداً',en:'Never'}],a:0,w:{ar:'التشابه لا يرقى لتمييز فردي.',en:'Similarity is not individual discrimination.'}},
+    {s:'trace', q:{ar:'الزجاج يُربط بـ؟',en:'Glass is linked by?'},
+     o:[{ar:'خصائص فيزيائية مقاسة',en:'Measured physical properties'},{ar:'اللون فقط',en:'Colour only'},{ar:'الصوت',en:'Sound'}],a:0,w:{ar:'القياس أساس الربط.',en:'Measurement is the basis of linkage.'}},
+    {s:'trace', q:{ar:'التربة تُجمع إزاي؟',en:'How is soil collected?'},
+     o:[{ar:'عينات مرجعية من المواضع',en:'Reference samples from the spots'},{ar:'عينة واحدة',en:'One sample'},{ar:'بلا توثيق',en:'Without records'}],a:0,w:{ar:'المرجع من نفس المكان ضروري.',en:'References from the same place are needed.'}},
+    {s:'trace', q:{ar:'أثر واحد يكفي للحكم؟',en:'Is one trace enough to decide?'},
+     o:[{ar:'لا، يضيّق الاحتمال',en:'No, it narrows the possibilities'},{ar:'أيوه دائماً',en:'Yes, always'},{ar:'أيوه لو قديم',en:'Yes, if old'}],a:0,w:{ar:'الأثر جزء من الدليل.',en:'A trace is one part of the evidence.'}},
+    {s:'chemistry', q:{ar:'الفراغ يمثل إيه؟',en:'What does the blank represent?'},
+     o:[{ar:'أثر المذيب والأدوات',en:'The solvent and glassware effect'},{ar:'العينة نفسها',en:'The sample itself'},{ar:'خطأ الجهاز فقط',en:'Instrument error only'}],a:0,w:{ar:'الفراغ خلفية تُطرح.',en:'The blank is background to subtract.'}},
+    {s:'chemistry', q:{ar:'منحنى المعايرة يُبنى إزاي؟',en:'How is a calibration curve built?'},
+     o:[{ar:'بتراكيز معروفة متدرجة',en:'With graded known concentrations'},{ar:'بعينة واحدة',en:'With one sample'},{ar:'بالتخمين',en:'By guessing'}],a:0,w:{ar:'التدرج يعطي مرجعاً.',en:'A gradient gives the reference.'}},
+    {s:'chemistry', q:{ar:'حد الكشف يعني؟',en:'What does the limit of detection mean?'},
+     o:[{ar:'أقل كمية يمكن تمييزها',en:'The smallest amount distinguishable'},{ar:'أعلى تركيز',en:'The highest concentration'},{ar:'زمن التحليل',en:'Analysis time'}],a:0,w:{ar:'تحت الحد لا يُدّعى وجود شيء.',en:'Below it nothing is claimed.'}},
+    {s:'chemistry', q:{ar:'الموجب الكاذب يعني؟',en:'A false positive means?'},
+     o:[{ar:'إشارة من غير المادة المستهدفة',en:'A signal from something other than the target'},{ar:'خطأ حسابي',en:'An arithmetic error'},{ar:'عينة قوية',en:'A strong sample'}],a:0,w:{ar:'النوعية تحمي من الموجب الكاذب.',en:'Specificity guards against false positives.'}},
+    {s:'chemistry', q:{ar:'الفصل ثم القياس ليه؟',en:'Why separate then measure?'},
+     o:[{ar:'الفصل يعزل والقياس يحدد',en:'Separation isolates; measurement quantifies'},{ar:'العكس أسهل',en:'The reverse is easier'},{ar:'مفيش فرق',en:'No difference'}],a:0,w:{ar:'الخليط يشوش القياس.',en:'A mixture confuses the measurement.'}}
+  ];
+  D.qbank = D.qbank.concat(MORE);
+  D.glossary3 = [
+    {ar:'عينة مرجعية',en:'Exemplar',d:{ar:'عينة معروفة المصدر تُقارن بها المجهولة.',en:'A known-source sample used for comparison.'}},
+    {ar:'عينة موضع سؤال',en:'Questioned sample',d:{ar:'العينة المجهولة المطلوب فحصها.',en:'The unknown sample under examination.'}},
+    {ar:'سطح حامل',en:'Substrate',d:{ar:'السطح الذي يوجد عليه الأثر.',en:'The surface an item sits on.'}},
+    {ar:'ضابطة سالبة',en:'Negative control',d:{ar:'عينة بلا المادة المستهدفة لكشف التلوث.',en:'A sample with no target, to detect contamination.'}},
+    {ar:'ضابطة موجبة',en:'Positive control',d:{ar:'عينة بها المادة المستهدفة للتأكد أن الفحص يعمل.',en:'A sample with the target, showing the test works.'}},
+    {ar:'منحنى معايرة',en:'Calibration curve',d:{ar:'علاقة بين القراءة والتركيز المعروف.',en:'The relation between reading and known concentration.'}},
+    {ar:'حد الكشف',en:'Limit of detection',d:{ar:'أقل كمية يمكن تمييزها عن الخلفية.',en:'The smallest amount distinguishable from background.'}},
+    {ar:'النوعية',en:'Specificity',d:{ar:'قدرة الفحص على تمييز المادة المستهدفة.',en:'A test ability to single out the target.'}},
+    {ar:'الحساسية',en:'Sensitivity',d:{ar:'قدرة الفحص على كشف الكميات الصغيرة.',en:'A test ability to detect small amounts.'}},
+    {ar:'موجب كاذب',en:'False positive',d:{ar:'إشارة إيجابية من غير المادة المستهدفة.',en:'A positive signal from something other than the target.'}},
+    {ar:'تكرار الأليل',en:'Allele frequency',d:{ar:'مدى شيوع أليل في مجموعة سكانية.',en:'How common an allele is in a population.'}},
+    {ar:'احتمال التطابق العشوائي',en:'Random match probability',d:{ar:'احتمال أن يشترك شخص آخر في نفس المخطط.',en:'The chance another person shares the profile.'}},
+    {ar:'تلوث',en:'Contamination',d:{ar:'دخول مادة غريبة إلى العينة أو الدفعة.',en:'Foreign material entering a sample or batch.'}},
+    {ar:'كمية DNA ضئيلة',en:'Low template DNA',d:{ar:'عينة قليلة الكمية تحتاج تفسيراً حذراً.',en:'A very small sample needing cautious interpretation.'}},
+    {ar:'تبادل لوكار',en:'Locard exchange',d:{ar:'كل تلامس يترك أثراً ويأخذ أثراً.',en:'Every contact leaves and takes a trace.'}},
+    {ar:'ثبات الأثر',en:'Persistence',d:{ar:'مدة بقاء الأثر على السطح.',en:'How long a trace remains on a surface.'}},
+    {ar:'بطاقة البصمات العشر',en:'Ten-print card',d:{ar:'بطاقة تحمل بصمات الأصابع العشرة للمقارنة.',en:'A card of all ten prints for comparison.'}},
+    {ar:'قائمة البصمات',en:'Hash manifest',d:{ar:'قائمة بصمات لكل ملف في نسخة رقمية.',en:'A list of hashes for every file in a digital copy.'}},
+    {ar:'وسم جغرافي',en:'Geotag',d:{ar:'إحداثيات مضمّنة في ملف صورة.',en:'Coordinates embedded in an image file.'}},
+    {ar:'مقارنة مرجعية',en:'Reference comparison',d:{ar:'فحص عينة معروفة مع مجهولة بنفس الطريقة.',en:'Examining a known and an unknown sample the same way.'}}
+  ];
+  D.glossary = D.glossary.concat(D.glossary3);
+})();
+</script>
+<script>/* =========================================================================
    HABIBA FORENSIC GUIDE — media: sourced images, credits, video links
    Images: Wikimedia Commons, licence checked on each file page.
    ========================================================================= */
@@ -2787,7 +3068,7 @@ window.HBMEDIA = {
     var pool = D.qbank || [];
     if (!pool.length) return [];
     if (!S.qseed) { S.qseed = Math.floor(Math.random() * 100000) + 1; save(); }
-    var n = Math.min(10, pool.length), out = [], stride = 6;
+    var n = Math.min(10, pool.length), out = [], stride = Math.max(1, Math.floor(pool.length / n));
     for (var i = 0; i < n; i++) out.push((S.qseed + i * stride) % pool.length);
     return out;
   }
