@@ -529,6 +529,167 @@
       "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/Toha-1.17.0.apk",
       "releasePrefix": "Toha-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/toha/"
+    },
+    {
+      "id": "habiba",
+      "name": {
+        "ar": "دليل حبيبة للأدلة الجنائية",
+        "en": "Habiba Forensic Guide"
+      },
+      "tagline": {
+        "ar": "تطبيق لتعليم الأدلة الجنائية، بالعربية، ويعمل دون إنترنت.",
+        "en": "A forensic-science teaching app, in Arabic, working offline."
+      },
+      "shortDesc": {
+        "ar": "تطبيق تعليمي للأدلة الجنائية: موسوعة لأجهزة المعمل بصور حقيقية، وتخصصات بدروس واختبارات، وقضايا تطبيقية، ودفتر ملاحظات، وألعاب. يعمل دون إنترنت، وكل صورة فيه مفتوحة الترخيص ومنسوبة لصاحبها.",
+        "en": "A forensic-science teaching app: a lab-instruments encyclopedia with real photographs, disciplines with lessons and quizzes, cases, a notebook and games. Works offline, and every image is openly licensed and credited."
+      },
+      "longDesc": {
+        "ar": "دليل حبيبة للأدلة الجنائية تطبيق تعليمي لطلاب الأدلة الجنائية، بالعربية، يجمع المادة في مكان واحد ويعمل دون إنترنت.\n\nيضم التطبيق موسوعة لأجهزة المعمل بصور حقيقية وشرح لكل جهاز، وتخصصات لكل منها دروس واختبارات، وقضايا تطبيقية، ودفتر ملاحظات، وألعاب.\n\nوداخل الدروس فيديوهات شرح مرتبطة، وكل صورة في التطبيق مفتوحة الترخيص ومنسوبة إلى صاحبها، مع شاشة مصادر كاملة.",
+        "en": "Habiba Forensic Guide is a teaching app for forensic-science students, in Arabic, gathering the material in one place and working offline.\n\nIt carries a lab-instruments encyclopedia with real photographs and an explanation for each instrument, disciplines with lessons and quizzes, applied cases, a notebook and games.\n\nThe lessons link to explainer videos, and every image in the app is openly licensed and credited to its author, with a full sources screen."
+      },
+      "categories": [
+        "education"
+      ],
+      "logo": "assets/habiba-logo.png",
+      "version": "1.0.7",
+      "versionCode": 8,
+      "size": 1905536,
+      "released": "2026-12-29",
+      "updated": "2026-12-29",
+      "file": "releases/HabibaForensicGuide-1.0.7.apk",
+      "fileName": "HabibaForensicGuide-1.0.7.apk",
+      "sha256": "4b14df953c3e5319bc7eea20b4fb4aad04c575ef67cd50166d589aa5c15f8240",
+      "beta": false,
+      "features": {
+        "ar": [
+          "موسوعة أجهزة المعمل بصور حقيقية",
+          "تخصصات بدروس واختبارات",
+          "قضايا تطبيقية",
+          "دفتر ملاحظات",
+          "ألعاب",
+          "فيديوهات شرح داخل الدروس",
+          "يعمل دون إنترنت",
+          "كل صورة مفتوحة الترخيص ومنسوبة لصاحبها، مع شاشة مصادر"
+        ],
+        "en": [
+          "A lab-instruments encyclopedia with real photographs",
+          "Disciplines with lessons and quizzes",
+          "Applied cases",
+          "A notebook",
+          "Games",
+          "Explainer videos inside the lessons",
+          "Works offline",
+          "Every image openly licensed and credited, with a sources screen"
+        ]
+      },
+      "whatsNew": {
+        "ar": [
+          "٨٤ سؤال جديد: بنك الأسئلة بقى ١٢٠ سؤال، وكل تخصص بقى فيه ٣ دروس بسؤالين لكل درس، والقاموس زاد لـ٧٦ مصطلح."
+        ],
+        "en": [
+          "84 new questions: the bank now holds 120, every discipline has three lessons with two questions each, and the glossary grew to 76 terms."
+        ]
+      },
+      "history": [
+        {
+          "version": "1.0.6",
+          "versionCode": 7,
+          "date": "2026-12-29",
+          "size": 1889152,
+          "sha256": "389b790e119528af5e44d41e486400b4055716a45e23d89dc14dc0203f524250",
+          "file": "releases/HabibaForensicGuide-1.0.6.apk",
+          "notes": {
+            "ar": [
+              "٦٠ سؤال جديد في بنك أسئلة «اختبر نفسك»، سؤال إضافي في كل درس من الـ٢٤، والقاموس زاد من ٣٦ لـ٥٦ مصطلح."
+            ],
+            "en": [
+              "60 new questions in a Test Yourself bank, a second question on all 24 lessons, and the glossary grown from 36 to 56 terms."
+            ]
+          }
+        },
+        {
+          "version": "1.0.4",
+          "versionCode": 5,
+          "date": "2026-12-28",
+          "size": 1876864,
+          "sha256": "044a639f9add8735c3e5914ab1c8e968b223dbf10bf2f3004a10d1d6ff563afb",
+          "file": "releases/HabibaForensicGuide-1.0.4.apk",
+          "notes": {
+            "ar": [
+              "أجهزة المعمل والتخصصات والقضايا والألعاب بقت كلها بصور حقيقية",
+              "٢٥ فيديو شرح مرتبط جوه الدروس",
+              "كل صورة بقت منسوبة لصاحبها وترخيصها، مع شاشة مصادر كاملة"
+            ],
+            "en": [
+              "The lab instruments, disciplines, cases and games now each carry a real photograph",
+              "25 explainer videos linked inside the lessons",
+              "Every image is credited with its author and licence, with a full sources screen"
+            ]
+          }
+        }
+      ],
+      "requirements": {
+        "ar": [
+          "مساحة فارغة حوالي ٢ ميجابايت",
+          "التطبيق يعمل دون إنترنت؛ الفيديوهات مرتبطة بمصادرها فبتحتاج اتصال وقت المشاهدة"
+        ],
+        "en": [
+          "About 2 MB of free space",
+          "The app works offline; the videos link to their sources, so they need a connection to watch"
+        ]
+      },
+      "install": {
+        "ar": [
+          "نزّل ملف APK من الزر أعلاه.",
+          "افتح الملف من إشعار التنزيل أو من مجلد التنزيلات.",
+          "إذا طلب الجهاز السماح بالتركيب من مصدر غير معروف، فعّل الإذن للتطبيق الذي تفتح منه الملف (المتصفح أو مدير الملفات)، ثم أكمل.",
+          "اضغط «تثبيت»، وبعدها افتح التطبيق."
+        ],
+        "en": [
+          "Download the APK from the button above.",
+          "Open the file from the download notification or your Downloads folder.",
+          "If Android asks about installing from an unknown source, allow it for the app you opened the file from (your browser or file manager), then continue.",
+          "Tap Install, then open the app."
+        ]
+      },
+      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/HabibaForensicGuide-1.0.7.apk",
+      "releasePrefix": "HabibaForensicGuide-",
+      "webUrl": "https://hossam-megahed.github.io/eng-h-apps/habiba/",
+      "os": {
+        "ar": "أندرويد 5.0 وأحدث",
+        "en": "Android 5.0 and newer"
+      }
+    },
+    {
+      "id": "habiba-game",
+      "name": {
+        "ar": "حبيبة ومغامرات الأدلة الجنائية",
+        "en": "Habiba: Forensic Adventure"
+      },
+      "tagline": {
+        "ar": "لعبة تحقيق بمراحل: اجمعي الأدلة ووصلي للحقيقة.",
+        "en": "A stage-based detective game: collect the evidence, reach the truth."
+      },
+      "shortDesc": {
+        "ar": "لعبة مغامرات ثنائية الأبعاد من ١٠ مدن ومراحل: تلعبين فيها دور حبيبة، طالبة الأدلة الجنائية في جامعة المنصورة الجديدة، تجمعين الأدلة في المعمل وفي الميدان لحد ما توصلي لصاحب العينة المفقودة. والمهندس حسام هو اللي بترجعي له لما تحتاجي تلميح.",
+        "en": "A 2D adventure across 10 locations and stages: you play Habiba, a forensic-evidence student at New Mansoura University, gathering evidence in the lab and in the field to find who the missing sample belongs to. Eng. Hossam is the one she turns to for a hint."
+      },
+      "longDesc": {
+        "ar": "حبيبة ومغامرات الأدلة الجنائية لعبة مغامرات وتحقيق بمراحل، بطلتها حبيبة، طالبة الأدلة الجنائية في كلية العلوم بجامعة المنصورة الجديدة. كل مرحلة مدينة أو موقع جديد، وفيه عينة أو أثر محتاج تحقيق: بطاقة عينة، بصمة تدريبية، ملاحظة معمل، أو نمط أشرطة جينية، وعليك تقارني وتختاري الإجابة الصح.\n\nاللعب بيمشي بين خريطة المغامرات (١٠ مدن ومراحل) ومعمل الأدلة الجنائية، ومعاك دفتر أدلة بتجمعي فيه اللي لقيته، وتلميح لكل مهمة. والمهندس حسام هو الشخص اللي حبيبة بتلجأ له لما تحتاج مساعدة.\n\nاللعبة تشتغل من غير إنترنت، وكل صورها جوه الملف نفسه.\n\nEng. Hossam Megahed · مهندس الاتصالات والإلكترونيات · مؤسس Stein Apps",
+        "en": "Habiba: Forensic Adventure is a stage-based adventure and investigation game. The heroine is Habiba, a forensic-evidence student at the Faculty of Science, New Mansoura University. Each stage is a new city or location holding a sample or a trace to work out: a sample card, a training fingerprint, a lab note or a genetic band pattern, and you compare and pick the right answer.\n\nPlay moves between the adventure map (10 locations and stages) and the forensic laboratory, with an evidence notebook that keeps what you have found and a hint for every mission. Eng. Hossam is the person Habiba turns to when she needs help.\n\nThe game works offline, and every image is inside the file itself.\n\nEng. Hossam Megahed · Telecommunications & Electronics Engineer · Founder of Stein Apps"
+      },
+      "categories": [
+        "games"
+      ],
+      "logo": "assets/habiba-game-icon-c9e28995.png",
+      "webUrl": "https://hossam-megahed.github.io/eng-h-apps/habiba-game/",
+      "released": "2026-12-26",
+      "updated": "2026-12-29",
+      "os": {
+        "ar": "أي متصفح حديث، أونلاين أو دون إنترنت",
+        "en": "Any modern browser, online or offline"
+      }
     }
   ]
 }
