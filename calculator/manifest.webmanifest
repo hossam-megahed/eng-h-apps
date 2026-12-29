@@ -1,7 +1,7 @@
 {
   "name": "Stein Calculator",
   "short_name": "Calculator",
-  "description": "حاسبة شاملة: حساب، تحويل وحدات، عملات، سجل، وحاسبات جاهزة.",
+  "description": "حاسبة علمية دقيقة: دوال، ذاكرة، وسجل.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -11,7 +11,17 @@
   "dir": "rtl",
   "lang": "ar",
   "icons": [
-    {"src": "../assets/stein-calculator-logo.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "../assets/stein-calculator-logo.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "../assets/stein-calculator-icon-658248ae.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/stein-calculator-icon-658248ae.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

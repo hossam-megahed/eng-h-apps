@@ -1,0 +1,27 @@
+{
+  "name": "Stein Alarm",
+  "short_name": "Alarm",
+  "description": "منبّه ومؤقت وساعة إيقاف.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070E1A",
+  "theme_color": "#070E1A",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "../assets/stein-alarm-icon-08f89c46.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/stein-alarm-icon-08f89c46.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

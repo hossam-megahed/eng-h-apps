@@ -1621,62 +1621,72 @@
         "en": "Stein Alarm"
       },
       "tagline": {
-        "ar": "منبه دقيق، مؤقت، وأصوات نوم.",
-        "en": "A precise alarm, a timer, and sleep sounds."
+        "ar": "منبّه ومؤقت وساعة إيقاف، بتشتغل والتطبيق مقفول.",
+        "en": "Alarms, a timer and a stopwatch that work with the app closed."
       },
       "shortDesc": {
-        "ar": "منبه بيشتغل في ميعاده بالظبط: تنبيه قبل المنبه بعشر دقايق، مؤقت، وأصوات نوم تساعدك تنام، والمنبهات بترجع تلقائيًا بعد ما التليفون يتقفل ويشتغل.",
-        "en": "An alarm that rings exactly on time: a ten minute heads-up before it, a timer, sleep sounds to help you fall asleep, and alarms that come back by themselves after the phone restarts."
+        "ar": "منبّهات بالوقت والاسم وأيام التكرار والتأجيل، ومؤقت وساعة إيقاف. المنبّه بيشتغل والتطبيق مقفول وبيرجع لوحده بعد إعادة تشغيل الموبايل. أندرويد محتاج إذنين عشان المنبّه يشتغل صح — منبّهات مضبوطة وإشعارات — ولازم تفتح التطبيق مرة واحدة وتديهم.",
+        "en": "Alarms with a time, a label, repeat days and snooze, plus a timer and a stopwatch. Alarms fire with the app closed and come back by themselves after a reboot. Android needs two permissions for the alarm to be reliable, exact alarms and notifications, and you have to open the app once to grant them."
       },
       "longDesc": {
-        "ar": "Stein Alarm منبه بسيط ومباشر: ضيف منبهاتك وبترن في ميعادها بالظبط، والتطبيق بيديك تنبيه قبل المنبه بعشر دقايق عشان تبقى جاهز. فيه مؤقت مستقل، وقسم أصوات نوم بيشتغل وانت نايم، والمنبهات بتترجع لوحدها بعد إعادة تشغيل التليفون عشان ما تضيعش.\n\nالواجهة عربي/إنجليزي، والتطبيق شغال أوفلاين. مبني بالذكاء الاصطناعي وهندسة الأوامر بإشراف المهندس حسام مجاهد.",
-        "en": "Stein Alarm is a simple, direct alarm: add your alarms and they ring exactly on time, with a ten minute heads-up before each one so you are ready. There is a separate timer and a sleep-sounds section for when you are going to bed, and alarms are restored by themselves after a restart so none go missing.\n\nThe interface is Arabic/English and the app works offline. Built with artificial intelligence and prompt engineering under Eng. Hossam Megahed."
+        "ar": "Stein Alarm فيه تلات شاشات: المنبهات، المؤقت، والساعة (ساعة إيقاف بلفات).\n\nفي المنبهات تحدد الوقت، وتكتب اسم للمنبّه، وتختار أيام التكرار (مرة واحدة، كل يوم، أو أيام معيّنة)، وتحدد مدة التأجيل بالدقايق. المنبّه بيشتغل والتطبيق مقفول، وشاشته بتطلع فوق أي تطبيق تاني، وبيرجع لوحده بعد إعادة تشغيل الموبايل. والمؤقت بيكمّل الصوت والتطبيق مقفول، والساعة بتسجّل اللفات.\n\nعشان ده يشتغل مظبوط، أندرويد محتاج إذنين: المنبّهات المضبوطة (من غيرها النظام ممكن يأخّر المنبّه دقايق في وضع توفير الطاقة) والإشعارات (عشان شاشة المنبّه تطلع). التطبيق بيطلبهم، ولازم تفتحه مرة واحدة وتديهم. وبعد كده مفيش أي إذن تاني: مفيش كاميرا ولا مايك ولا موقع ولا إنترنت ولا إعلانات.",
+        "en": "Stein Alarm has three screens: alarms, timer, and a clock with a stopwatch that records laps.\n\nIn alarms you pick the time, give the alarm a label, choose repeat days (once, every day, or chosen days) and set the snooze length in minutes. The alarm fires with the app closed, its screen comes up over any other app, and it comes back by itself after a reboot. The timer keeps ringing with the app closed, and the stopwatch records laps.\n\nFor that to work properly Android needs two permissions: exact alarms (without it the system may delay an alarm by minutes in battery saver) and notifications (so the alarm screen appears). The app asks for them, and you have to open it once to grant them. After that there is no other permission: no camera, no microphone, no location, no internet, no ads."
       },
       "categories": [
         "productivity",
         "utilities"
       ],
-      "logo": "assets/stein-alarm-logo.png",
-      "version": "1.0.1",
-      "versionCode": 2,
-      "size": 1230077,
-      "released": "2026-12-27",
-      "updated": "2026-12-27",
-      "file": "releases/SteinAlarm-1.0.1.apk",
-      "fileName": "SteinAlarm-1.0.1.apk",
-      "sha256": "3a9efc52d77ca6016dd438371781691d75baf2ebba3a9d9647d467b0286e1739",
+      "logo": "assets/stein-alarm-icon-08f89c46.png",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "size": 948455,
+      "released": "2026-12-29",
+      "updated": "2026-12-29",
+      "file": "releases/SteinAlarm-1.0.0.apk",
+      "fileName": "SteinAlarm-1.0.0.apk",
+      "sha256": "3c071e1ae65e192c3d92a7807900674227c1895a807b59614610d63508c887e6",
       "os": {
-        "ar": "أندرويد 6.0 وأحدث",
-        "en": "Android 6.0 and newer"
+        "ar": "أندرويد 5.0 وأحدث",
+        "en": "Android 5.0 and newer"
       },
       "beta": false,
       "features": {
         "ar": [
-          "منبهات بترن في ميعادها بالظبط",
-          "تنبيه قبل المنبه بعشر دقايق",
-          "مؤقت مستقل",
-          "أصوات نوم بتشتغل وانت نايم",
-          "المنبهات بترجع لوحدها بعد إعادة تشغيل التليفون",
-          "واجهة عربي وإنجليزي، وشغال أوفلاين"
+          "منبّهات بالوقت والاسم وأيام التكرار والتأجيل",
+          "المؤقت والساعة مع تسجيل اللفات",
+          "المنبّه بيشتغل والتطبيق مقفول، وبيرجع لوحده بعد إعادة التشغيل",
+          "شاشة المنبّه بتطلع فوق أي تطبيق تاني",
+          "صفحة أذونات جوّه التطبيق بتقول المطلوب وإيه اللي مفعّل",
+          "واجهة عربي وإنجليزي، ليلي ونهاري",
+          "مفيش إنترنت ولا تتبّع ولا إعلانات"
         ],
         "en": [
-          "Alarms that ring exactly on time",
-          "A ten minute heads-up before an alarm",
-          "A separate timer",
-          "Sleep sounds for when you go to bed",
-          "Alarms restored by themselves after a restart",
-          "Arabic and English interface, works offline"
+          "Alarms with a time, a label, repeat days and snooze",
+          "A timer and a stopwatch with laps",
+          "Alarms fire with the app closed and come back after a reboot",
+          "The alarm screen comes up over any other app",
+          "A permissions page inside the app showing what is needed and what is on",
+          "Arabic and English interface, dark and light",
+          "No internet, no tracking, no ads"
         ]
       },
       "whatsNew": {
         "ar": [
-          "النسخة الأولى على الموقع: منبه دقيق، تنبيه قبل المنبه بعشر دقايق، مؤقت، وأصوات نوم"
+          "النسخة الأولى: منبّهات بأيام تكرار وتأجيل، مؤقت، وساعة إيقاف، مع صفحة أذونات واضحة"
         ],
         "en": [
-          "First release on the site: a precise alarm, a ten minute heads-up, a timer and sleep sounds"
+          "First release: alarms with repeat days and snooze, a timer and a stopwatch, with a clear permissions page"
         ]
       },
       "history": [
+        {
+          "version": "1.0.0",
+          "versionCode": 1,
+          "date": "2026-12-29",
+          "size": 948455,
+          "sha256": "3c071e1ae65e192c3d92a7807900674227c1895a807b59614610d63508c887e6",
+          "file": "releases/SteinAlarm-1.0.0.apk"
+        },
         {
           "version": "1.0.1",
           "versionCode": 2,
@@ -1688,14 +1698,18 @@
       ],
       "requirements": {
         "ar": [
-          "أندرويد 6.0 (API 23) وأحدث",
-          "إذن المنبهات والإشعارات عشان يرن في ميعاده",
-          "مساحة فارغة حوالي 1.2 ميجابايت"
+          "أندرويد 5.0 (API 21) وأحدث",
+          "إذن المنبّهات المضبوطة (SCHEDULE_EXACT_ALARM) وإذن الإشعارات (POST_NOTIFICATIONS): لازم تفتح التطبيق مرة واحدة وتديهم",
+          "أذونات تانية بيستخدمها النظام للصوت والاهتزاز والتشغيل بعد إعادة التشغيل",
+          "مفيش كاميرا ولا مايك ولا موقع ولا إنترنت",
+          "مساحة فارغة حوالي 950 كيلوبايت"
         ],
         "en": [
-          "Android 6.0 (API 23) and newer",
-          "Alarm and notification permissions so it can ring on time",
-          "About 1.2 MB of free space"
+          "Android 5.0 (API 21) and newer",
+          "Exact alarms (SCHEDULE_EXACT_ALARM) and notifications (POST_NOTIFICATIONS): you have to open the app once and grant them",
+          "Other permissions the system uses for sound, vibration and starting after a reboot",
+          "No camera, microphone, location or internet",
+          "About 950 KB of free space"
         ]
       },
       "install": {
@@ -1712,8 +1726,9 @@
           "Tap Install, then open the app."
         ]
       },
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/alarm-v1.0.1/SteinAlarm-1.0.1.apk",
-      "releasePrefix": "SteinAlarm-"
+      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/SteinAlarm-1.0.0.apk",
+      "releasePrefix": "SteinAlarm-",
+      "webUrl": "https://hossam-megahed.github.io/eng-h-apps/alarm/"
     },
     {
       "id": "stein-calculator",
@@ -1722,30 +1737,30 @@
         "en": "Stein Calculator"
       },
       "tagline": {
-        "ar": "حاسبة شاملة: حساب، تحويل وحدات، وحاسبات جاهزة.",
-        "en": "One calculator: arithmetic, unit conversion and ready-made tools."
+        "ar": "حاسبة علمية: دوال، ذاكرة، وسجل بكل عملية.",
+        "en": "A scientific calculator: functions, memory and a history of every calculation."
       },
       "shortDesc": {
-        "ar": "حاسبة شاملة: الحساب العادي، تحويل الوحدات، أسعار العملات، سجل بكل العمليات، حاسبات جاهزة (خصم، بنزين، كهرباء، تقسيط، تقسيم الفاتورة، العمر)، وتقدر تصوّر مسألة بالكاميرا والتطبيق يقراها.",
-        "en": "One calculator: everyday arithmetic, unit conversion, currency rates, a history of every calculation, ready-made calculators (discount, fuel, electricity, instalments, bill split, age), and you can photograph an expression and let the app read it."
+        "ar": "حاسبة علمية كاملة: sin وcos وtan وln وlog والجذور والأسس والمضروب والنسبة، ثوابت π وe، زاوية DEG/RAD، زر INV، ذاكرة M+ وM− وMC وMR، وسجل بكل عملية. الحساب العشري بيتحسب بأرقام صحيحة عشان يطلع مظبوط، وأي نتيجة مقرّبة بتظهر بعلامة ≈.",
+        "en": "A full scientific calculator: sin, cos, tan, ln, log, roots, powers, factorial and percent, the constants pi and e, DEG/RAD angle, an INV key, M+/M−/MC/MR memory and a history of every calculation. Decimal maths runs on exact integers so it comes out right, and any rounded result is marked with ≈."
       },
       "longDesc": {
-        "ar": "Stein Calculator حاسبة كاملة في تطبيق واحد: شاشة الحساب العادي ببتعامل مع المسائل المركّبة، شاشة تحويل بين الوحدات (طول، وزن، حجم، حرارة، مساحة، سرعة وغيرها)، وشاشة أسعار عملات، وشاشة سجل بكل عملية حسبتها عشان ترجع لها في أي وقت.\n\nوفيها حاسبات جاهزة للاستخدام اليومي: الخصم، استهلاك البنزين، فاتورة الكهرباء، التقسيط، تقسيم الفاتورة بين الناس، وحساب العمر. ولو المسألة مكتوبة على ورقة، صوّرها بالكاميرا والتطبيق بيقراها ويحسبها.\n\nالتطبيق شغال أوفلاين (أسعار العملات محتاجة نت عشان تتحدّث)، والواجهة عربي/إنجليزي. مبني بالذكاء الاصطناعي وهندسة الأوامر بإشراف المهندس حسام مجاهد.",
-        "en": "Stein Calculator is a complete calculator in one app: an arithmetic screen that handles compound expressions, a unit converter (length, weight, volume, temperature, area, speed and more), a currency screen, and a history screen that keeps every calculation so you can come back to it later.\n\nThere are ready-made calculators for everyday use too: discount, fuel consumption, electricity bill, instalments, splitting a bill between people, and age. And when an expression is written on paper, photograph it with the camera and the app reads it and works it out.\n\nThe app works offline (currency rates need the internet to refresh), and the interface is Arabic/English. Built with artificial intelligence and prompt engineering under Eng. Hossam Megahed."
+        "ar": "Stein Calculator حاسبة علمية مبنية على محرّك بيقرا المعادلة كاملة مش زر ورا زر: تكتب التعبير زي ما هو، وتقدر ترجع تعدّل فيه، وبيتحسب بالقواعد المعتادة.\n\nفيه الدوال المثلثية sin وcos وtan بالدرجات أو الراديان، واللوغاريتمات ln وlog، والجذور والأسس والمضروب والنسبة، والثوابت π وe، وزر INV، وذاكرة كاملة M+ وM− وMC وMR، وسجل بكل عملية حسبتها تقدر ترجع لها في أي وقت.\n\nالحساب العشري شغال بأرقام صحيحة (BigInt) عشان الجمع والضرب والقسمة يطلعوا دقيقين، وأي نتيجة بتتقرب بتظهر بعلامة ≈. مفيش مكتبات خارجية، مفيش إعلانات، ومفيش أي طلب إنترنت. الواجهة عربي وإنجليزي، ومظهر ليلي ونهاري.",
+        "en": "Stein Calculator is a scientific calculator built on an engine that reads the whole expression, not one button after another: you type it as it is, edit it, and it is worked out by the usual rules.\n\nIt has sin, cos and tan in degrees or radians, ln and log, roots, powers, factorial and percent, the constants pi and e, an INV key, full M+, M−, MC and MR memory, and a history of every calculation you can come back to.\n\nDecimal maths runs on exact integers (BigInt) so addition, multiplication and division are exact, and any rounded result is marked with ≈. No external libraries, no ads, and no network request of any kind. Arabic and English interface, dark and light themes."
       },
       "categories": [
         "utilities",
         "productivity"
       ],
-      "logo": "assets/stein-calculator-logo.png",
-      "version": "1.0.1",
-      "versionCode": 2,
-      "size": 119734,
-      "released": "2026-12-27",
-      "updated": "2026-12-27",
-      "file": "releases/SteinCalculator-1.0.1.apk",
-      "fileName": "SteinCalculator-1.0.1.apk",
-      "sha256": "c545b3c3ab3b8335b93519546f434aed9d3bf7037835ad1baa813f68cc61e3c6",
+      "logo": "assets/stein-calculator-icon-658248ae.png",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "size": 841831,
+      "released": "2026-12-29",
+      "updated": "2026-12-29",
+      "file": "releases/SteinCalculator-1.0.0.apk",
+      "fileName": "SteinCalculator-1.0.0.apk",
+      "sha256": "44d90568a7c95d7647a0304399e7c70f0324acc2289c5916aa4eb8e21be84378",
       "os": {
         "ar": "أندرويد 5.0 وأحدث",
         "en": "Android 5.0 and newer"
@@ -1753,33 +1768,41 @@
       "beta": false,
       "features": {
         "ar": [
-          "حساب عادي بمسائل مركّبة",
-          "تحويل وحدات: طول، وزن، حجم، حرارة، مساحة، سرعة وغيرها",
-          "أسعار عملات",
-          "سجل بكل العمليات اللي حسبتها",
-          "حاسبات جاهزة: خصم، بنزين، كهرباء، تقسيط، تقسيم فاتورة، العمر",
-          "تصوير مسألة بالكاميرا والتطبيق يقراها ويحسبها",
-          "واجهة عربي وإنجليزي، وشغال أوفلاين"
+          "تعبير كامل بيتحسب مرة واحدة، مش زر ورا زر",
+          "دوال مثلثية sin وcos وtan بالدرجات أو الراديان",
+          "ln وlog والجذور والأسس والمضروب والنسبة",
+          "الثوابت π وe وزر INV",
+          "ذاكرة M+ وM− وMC وMR وسجل بكل عملية",
+          "حساب عشري بأرقام صحيحة، والنتيجة المقرّبة بعلامة ≈",
+          "واجهة عربي وإنجليزي، ليلي ونهاري، وشغال أوفلاين"
         ],
         "en": [
-          "Arithmetic with compound expressions",
-          "Unit conversion: length, weight, volume, temperature, area, speed and more",
-          "Currency rates",
-          "A history of every calculation you made",
-          "Ready-made calculators: discount, fuel, electricity, instalments, bill split, age",
-          "Photograph an expression and let the app read and solve it",
-          "Arabic and English interface, works offline"
+          "A whole expression worked out at once, not one button after another",
+          "sin, cos and tan in degrees or radians",
+          "ln, log, roots, powers, factorial and percent",
+          "The constants pi and e, and an INV key",
+          "M+, M−, MC and MR memory, and a history of every calculation",
+          "Exact-integer decimal maths, with ≈ on rounded results",
+          "Arabic and English interface, dark and light, works offline"
         ]
       },
       "whatsNew": {
         "ar": [
-          "النسخة الأولى على الموقع: الحساب، تحويل الوحدات، أسعار العملات، السجل، والحاسبات الجاهزة"
+          "النسخة الأولى من الحاسبة العلمية الجديدة: محرّك بيقرا التعبير كامل، دوال وذاكرة وسجل، وواجهة عربي/إنجليزي"
         ],
         "en": [
-          "First release on the site: arithmetic, unit conversion, currency rates, history and the ready-made calculators"
+          "First release of the new scientific calculator: a full expression engine, functions, memory and history, with an Arabic/English interface"
         ]
       },
       "history": [
+        {
+          "version": "1.0.0",
+          "versionCode": 1,
+          "date": "2026-12-29",
+          "size": 841831,
+          "sha256": "44d90568a7c95d7647a0304399e7c70f0324acc2289c5916aa4eb8e21be84378",
+          "file": "releases/SteinCalculator-1.0.0.apk"
+        },
         {
           "version": "1.0.1",
           "versionCode": 2,
@@ -1792,13 +1815,13 @@
       "requirements": {
         "ar": [
           "أندرويد 5.0 (API 21) وأحدث",
-          "الكاميرا اختيارية لقراءة مسألة مصوّرة، والإنترنت لتحديث أسعار العملات فقط",
-          "مساحة فارغة حوالي 120 كيلوبايت"
+          "مفيش أي إذن مطلوب، ومفيش إنترنت",
+          "مساحة فارغة حوالي 850 كيلوبايت"
         ],
         "en": [
           "Android 5.0 (API 21) and newer",
-          "The camera is optional, for reading a photographed expression; the internet is only for refreshing currency rates",
-          "About 120 KB of free space"
+          "No permissions requested and no internet",
+          "About 850 KB of free space"
         ]
       },
       "install": {
@@ -1815,7 +1838,7 @@
           "Tap Install, then open the app."
         ]
       },
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/calculator-v1.0.1/SteinCalculator-1.0.1.apk",
+      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/SteinCalculator-1.0.0.apk",
       "releasePrefix": "SteinCalculator-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/calculator/"
     },
@@ -1826,85 +1849,83 @@
         "en": "Stein Notes"
       },
       "tagline": {
-        "ar": "ملاحظات ومذكرات صوتية وقوائم، كلها على جهازك.",
-        "en": "Notes, voice memos and lists, all on your device."
+        "ar": "ملاحظات سريعة بتتحفظ لوحدها على جهازك.",
+        "en": "Quick notes that save themselves on your device."
       },
       "shortDesc": {
-        "ar": "اكتب ملاحظات ومذكرات صوتية وقوائم مهام وتسوق، واضبط تذكيرات، واقفل الملاحظات بالبصمة، واستخرج نص من الصور، وصدّر PDF، وحط ملاحظاتك على الشاشة الرئيسية. كله بيشتغل بدون إنترنت.",
-        "en": "Write notes, voice memos, task and shopping lists; set reminders, lock notes with your fingerprint, pull text out of images, export PDF, and put your notes on the home screen. Everything works without internet."
+        "ar": "اكتب الملاحظة وخلاص: بتتحفظ لوحدها في ملف جوّه التطبيق على جهازك. تثبيت للمهم فوق، بحث في كل الملاحظات، وعدّاد كلمات وحروف. مفيش حساب، مفيش مزامنة، مفيش إنترنت، ومفيش أي إذن مطلوب.",
+        "en": "Write the note and that is it: it saves itself into a file inside the app on your device. Pin what matters to the top, search every note, and see a word and character count. No account, no sync, no internet, and no permission requested."
       },
       "longDesc": {
-        "ar": "Stein Notes مكان واحد لكل حاجة عايز تكتبها: ملاحظات نصية، مذكرات صوتية بتتسجل بالمايك، وقوائم فيها عناصر بتعلّم عليها واحدة واحدة.\n\nتقدر تضبط تذكير على أي ملاحظة، وتقفل ملاحظة معيّنة بالبصمة أو بقفل الشاشة عشان تفضل خاصة، وتصوّر ورقة أو صورة والتطبيق يستخرج النص منها (OCR)، وتصدّر الملاحظة PDF.\n\nوفيه ودجت على الشاشة الرئيسية عشان تلاقي ملاحظاتك بسرعة، والتطبيق بيشتغل على الجهاز بدون إنترنت ومفيش حاجة بتترفع لأي مكان. وفيه خصائص ذكاء اصطناعي اختيارية (تلخيص وتصحيح) بتشتغل بمفتاح API بتاعك وانت اللي بتفعّلها، ومقفولة افتراضيًا.\n\nمبني بالذكاء الاصطناعي وهندسة الأوامر بإشراف المهندس حسام مجاهد.",
-        "en": "Stein Notes is one place for everything you want to write down: text notes, voice memos recorded from the mic, and lists whose items you tick off one by one.\n\nYou can set a reminder on any note, lock a particular note behind your fingerprint or the screen lock so it stays private, photograph a page or an image and let the app pull the text out (OCR), and export a note as PDF.\n\nThere is a home screen widget so you find your notes fast, the app runs on the device without internet, and nothing is uploaded anywhere. Optional AI features (summarising and correcting) run on your own API key and you turn them on yourself, they are off by default.\n\nBuilt with artificial intelligence and prompt engineering under Eng. Hossam Megahed."
+        "ar": "Stein Notes تطبيق ملاحظات سريع: قائمة بكل ملاحظاتك، واللي بتثبّتها بتفضل فوق. فيه بحث في كل الملاحظات، وعدّاد كلمات وحروف وانت بتكتب، وتأكيد قبل أي حذف.\n\nكل ملاحظة بتتحفظ لوحدها في ملف جوّه التطبيق على جهازك أول ما تكتب، من غير زر حفظ: مفيش حساب، مفيش مزامنة، مفيش إنترنت، ومفيش أي إذن مطلوب. الواجهة عربي وإنجليزي، ومظهر ليلي ونهاري.",
+        "en": "Stein Notes is a fast notes app: a list of all your notes, and whatever you pin stays at the top. There is search across every note, a word and character count while you write, and a confirmation before anything is deleted.\n\nEvery note saves itself into a file inside the app on your device as you type, with no save button: no account, no sync, no internet, and no permission requested. Arabic and English interface, dark and light themes."
       },
       "categories": [
         "productivity",
         "documents"
       ],
-      "logo": "assets/stein-notes-logo.png",
+      "logo": "assets/stein-notes-icon-4cb265bb.png",
       "version": "1.0.0",
       "versionCode": 1,
-      "size": 8006422,
-      "released": "2026-12-27",
-      "updated": "2026-12-27",
+      "size": 821351,
+      "released": "2026-12-29",
+      "updated": "2026-12-29",
       "file": "releases/SteinNotes-1.0.0.apk",
       "fileName": "SteinNotes-1.0.0.apk",
-      "sha256": "729e5ae1a930fbbc0f58c1088313d36e20192f09ad3ebc7708b33861fa308f76",
+      "sha256": "360035b468fcac59e002355f0e4607d7fe376205c76e1cd46d3e284f25cef333",
       "os": {
-        "ar": "أندرويد 7.0 وأحدث",
-        "en": "Android 7.0 and newer"
+        "ar": "أندرويد 5.0 وأحدث",
+        "en": "Android 5.0 and newer"
       },
       "beta": false,
       "features": {
         "ar": [
-          "ملاحظات نصية وقوائم مهام وتسوق بعناصر بتعلّم عليها",
-          "مذكرات صوتية وإملاء بالصوت",
-          "تذكيرات على الملاحظات",
-          "قفل ملاحظة بالبصمة أو بقفل الشاشة",
-          "استخراج نص من الصور (OCR)",
-          "تصدير الملاحظة PDF",
-          "ودجت على الشاشة الرئيسية",
-          "شغال بدون إنترنت، وخصائص الذكاء الاصطناعي اختيارية بمفتاحك"
+          "ملاحظات سريعة بعنوان ونص",
+          "حفظ تلقائي أول ما تكتب، من غير زر حفظ",
+          "تثبيت الملاحظات المهمة فوق",
+          "بحث في كل الملاحظات",
+          "عدّاد كلمات وحروف",
+          "كل حاجة على جهازك: مفيش حساب ولا مزامنة ولا إنترنت",
+          "مفيش أي إذن مطلوب، وواجهة عربي/إنجليزي بليلي ونهاري"
         ],
         "en": [
-          "Text notes plus task and shopping lists with tickable items",
-          "Voice memos and dictation",
-          "Reminders on notes",
-          "Lock a note behind your fingerprint or screen lock",
-          "Text extraction from images (OCR)",
-          "Export a note as PDF",
-          "A home screen widget",
-          "Works offline; the AI features are optional and use your own key"
+          "Quick notes with a title and a body",
+          "Saves itself as you type, no save button",
+          "Pin the important notes to the top",
+          "Search across every note",
+          "A word and character count",
+          "Everything on your device: no account, no sync, no internet",
+          "No permission requested, and an Arabic/English interface with dark and light"
         ]
       },
       "whatsNew": {
         "ar": [
-          "النسخة الأولى على الموقع: ملاحظات وقوائم ومذكرات صوتية وتذكيرات وقفل بالبصمة واستخراج نص من الصور وتصدير PDF وودجت"
+          "النسخة الأولى: ملاحظات بحفظ تلقائي، تثبيت، بحث، وعدّاد كلمات وحروف"
         ],
         "en": [
-          "First release on the site: notes, lists, voice memos, reminders, fingerprint lock, text from images, PDF export and a widget"
+          "First release: notes with autosave, pinning, search and a word and character count"
         ]
       },
       "history": [
         {
           "version": "1.0.0",
           "versionCode": 1,
-          "date": "2026-12-27",
-          "size": 8006422,
-          "sha256": "729e5ae1a930fbbc0f58c1088313d36e20192f09ad3ebc7708b33861fa308f76",
+          "date": "2026-12-29",
+          "size": 821351,
+          "sha256": "360035b468fcac59e002355f0e4607d7fe376205c76e1cd46d3e284f25cef333",
           "file": "releases/SteinNotes-1.0.0.apk"
         }
       ],
       "requirements": {
         "ar": [
-          "أندرويد 7.0 (API 24) وأحدث",
-          "المايك للمذكرات الصوتية، والكاميرا اختيارية لاستخراج النص من صورة",
-          "مساحة فارغة حوالي 8 ميجابايت"
+          "أندرويد 5.0 (API 21) وأحدث",
+          "مفيش أي إذن مطلوب، ومفيش إنترنت",
+          "مساحة فارغة حوالي 820 كيلوبايت"
         ],
         "en": [
-          "Android 7.0 (API 24) and newer",
-          "The mic for voice memos; the camera is optional, for pulling text out of an image",
-          "About 8 MB of free space"
+          "Android 5.0 (API 21) and newer",
+          "No permissions requested and no internet",
+          "About 820 KB of free space"
         ]
       },
       "install": {
@@ -1921,7 +1942,7 @@
           "Tap Install, then open the app."
         ]
       },
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/notes-v1.0.0/SteinNotes-1.0.0.apk",
+      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/SteinNotes-1.0.0.apk",
       "releasePrefix": "SteinNotes-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/notes/"
     },
@@ -1932,85 +1953,91 @@
         "en": "Stein Tools"
       },
       "tagline": {
-        "ar": "صندوق أدوات في جيبك: قياس، بوصلة، ميزان، QR.",
-        "en": "A toolbox in your pocket: measure, compass, level, QR."
+        "ar": "تمانِي أدوات موبايل في تطبيق واحد، كلها على الجهاز.",
+        "en": "Eight phone tools in one app, all on the device."
       },
       "shortDesc": {
-        "ar": "صندوق أدوات للشغل اليومي: مولد وقراءة QR، بوصلة، ميزان مائي، مسطرة، قياس زوايا، قياس مسافة وسرعة، عدسة مكبّرة، ومولّد نغمات، كلها من غير إنترنت.",
-        "en": "A toolbox for everyday work: a QR generator and reader, a compass, a spirit level, a ruler, an angle meter, distance and speed measurement, a magnifier and a tone generator, all without internet."
+        "ar": "مسطرة، ميزان، بوصلة، منقلة، فلاش، مكبّر، مقياس صوت، ومحوّل وحدات. تلاتة منهم بس بيطلبوا إذن: الفلاش والمكبّر بيطلبوا الكاميرا، ومقياس الصوت بيطلب المايك، وكل واحد بيطلب لما تفتحه. الخمسة التانية مش بتطلب أي حاجة. مفيش إنترنت ولا تتبّع ولا إعلانات.",
+        "en": "A ruler, level, compass, protractor, flashlight, magnifier, sound meter and unit converter. Only three of them ask for a permission: the flashlight and the magnifier ask for the camera, the sound meter asks for the microphone, and each one asks when you open it. The other five ask for nothing. No internet, no tracking, no ads."
       },
       "longDesc": {
-        "ar": "Stein Tools مجموعة أدوات صغيرة بتحتاجها في الشغل والبيت: مولّد QR وقراءة أكواد QR بالكاميرا، بوصلة، ميزان مائي بالاكسيليروميتر، مسطرة على الشاشة، قياس زوايا، قياس مسافة وسرعة، عدسة مكبّرة بتستخدم الكاميرا، ومولّد نغمات وصوت للاختبار.\n\nكل أداة في شاشة لوحدها وبسيطة، والتطبيق شغال أوفلاين. مبني بالذكاء الاصطناعي وهندسة الأوامر بإشراف المهندس حسام مجاهد.",
-        "en": "Stein Tools is a set of small tools you need at work and at home: a QR generator and a QR reader that uses the camera, a compass, a spirit level driven by the accelerometer, an on-screen ruler, an angle meter, distance and speed measurement, a magnifier that uses the camera, and a tone and sound generator for testing.\n\nEach tool has its own simple screen, and the app works offline. Built with artificial intelligence and prompt engineering under Eng. Hossam Megahed."
+        "ar": "Stein Tools ثماني أدوات في تطبيق واحد: المسطرة بالسنتيمتر، الميزان لميل الأفقي، البوصلة لاتجاه الشمال، المنقلة لقياس الزوايا، الفلاش بكشاف الكاميرا، المكبّر بالكاميرا، مقياس الصوت بالديسيبل، ومحوّل وحدات (طول، وزن، حرارة، مساحة، حجم، سرعة، بيانات، وقت).\n\nالأذونات واضحة ومحدودة: الكاميرا بتتطلب بس لما تفتح الفلاش أو المكبّر، والمايك بس لما تفتح مقياس الصوت، وكل أداة بتطلب إذنها وقت ما تفتحها مش قبلها. الخمسة التانية (المسطرة والميزان والبوصلة والمنقلة ومحوّل الوحدات) مش بتطلب أي إذن.\n\nكل أداة شغالة على الجهاز: مفيش إنترنت، مفيش تتبّع، مفيش إعلانات. وقيم مقياس الصوت تقديرية ومقاسة على مرجع داخلي، مش معايرة علمية.",
+        "en": "Stein Tools is eight tools in one app: a ruler in centimetres, a level for flatness, a compass for north, a protractor for angles, a flashlight using the camera torch, a magnifier using the camera, a sound meter in decibels, and a unit converter (length, weight, temperature, area, volume, speed, data, time).\n\nThe permissions are clear and narrow: the camera is asked for only when you open the flashlight or the magnifier, the microphone only when you open the sound meter, and each tool asks for its own permission when you open it, not before. The other five (ruler, level, compass, protractor, unit converter) ask for nothing.\n\nEvery tool runs on the device: no internet, no tracking, no ads. The sound meter readings are estimates measured against an internal reference, not a scientific calibration."
       },
       "categories": [
         "utilities",
         "engineering"
       ],
-      "logo": "assets/stein-tools-logo.png",
+      "logo": "assets/stein-tools-icon-4c40f731.png",
       "version": "1.0.0",
       "versionCode": 1,
-      "size": 702214,
-      "released": "2026-12-27",
-      "updated": "2026-12-27",
+      "size": 845927,
+      "released": "2026-12-29",
+      "updated": "2026-12-29",
       "file": "releases/SteinTools-1.0.0.apk",
       "fileName": "SteinTools-1.0.0.apk",
-      "sha256": "0c030f00ea4b3adc7b4c76c717ce984acbf136f650be4f23f9ad0176a3f1d4f1",
+      "sha256": "20dbcfaf66fe8e4911a328fba9beb99dac8fb0dd1c98cdb6cb58cabb707ea1f2",
       "os": {
-        "ar": "أندرويد 8.0 وأحدث",
-        "en": "Android 8.0 and newer"
+        "ar": "أندرويد 5.0 وأحدث",
+        "en": "Android 5.0 and newer"
       },
       "beta": false,
       "features": {
         "ar": [
-          "مولّد أكواد QR وقراءتها بالكاميرا",
-          "بوصلة",
-          "ميزان مائي (بالمستشعر)",
-          "مسطرة على الشاشة وقياس زوايا",
-          "قياس مسافة وسرعة",
-          "عدسة مكبّرة بالكاميرا",
-          "مولّد نغمات وصوت",
-          "شغال أوفلاين"
+          "مسطرة بالسنتيمتر",
+          "ميزان لميل الأفقي",
+          "بوصلة لاتجاه الشمال",
+          "منقلة لقياس الزوايا",
+          "فلاش بكشاف الكاميرا",
+          "مكبّر بالكاميرا",
+          "مقياس الصوت بالديسيبل (قيم تقديرية)",
+          "محوّل وحدات: طول، وزن، حرارة، مساحة، حجم، سرعة، بيانات، وقت",
+          "الأذونات: الكاميرا للفلاش والمكبّر بس، والمايك لمقياس الصوت بس — كل أداة بتطلب وقت ما تفتحها",
+          "كل الأدوات شغالة على الجهاز: مفيش إنترنت، مفيش تتبّع، مفيش إعلانات"
         ],
         "en": [
-          "QR code generator and a camera QR reader",
-          "Compass",
-          "Spirit level (sensor based)",
-          "On-screen ruler and an angle meter",
-          "Distance and speed measurement",
-          "A camera magnifier",
-          "A tone and sound generator",
-          "Works offline"
+          "Ruler in centimetres",
+          "Level for flatness",
+          "Compass for north",
+          "Protractor for angles",
+          "Flashlight using the camera torch",
+          "Magnifier using the camera",
+          "Sound meter in decibels (estimated values)",
+          "Unit converter: length, weight, temperature, area, volume, speed, data, time",
+          "Permissions: camera for the flashlight and the magnifier only, microphone for the sound meter only, each asked when you open it",
+          "Every tool runs on the device: no internet, no tracking, no ads"
         ]
       },
       "whatsNew": {
         "ar": [
-          "النسخة الأولى على الموقع: QR، بوصلة، ميزان، مسطرة، زوايا، مسافة وسرعة، مكبّرة، ونغمات"
+          "النسخة الأولى: ثماني أدوات في تطبيق واحد، والأذونات بتتطلب وقت فتح الأداة بس"
         ],
         "en": [
-          "First release on the site: QR, compass, level, ruler, angles, distance and speed, magnifier and tones"
+          "First release: eight tools in one app, with permissions asked only when you open the tool"
         ]
       },
       "history": [
         {
           "version": "1.0.0",
           "versionCode": 1,
-          "date": "2026-12-27",
-          "size": 702214,
-          "sha256": "0c030f00ea4b3adc7b4c76c717ce984acbf136f650be4f23f9ad0176a3f1d4f1",
+          "date": "2026-12-29",
+          "size": 845927,
+          "sha256": "20dbcfaf66fe8e4911a328fba9beb99dac8fb0dd1c98cdb6cb58cabb707ea1f2",
           "file": "releases/SteinTools-1.0.0.apk"
         }
       ],
       "requirements": {
         "ar": [
-          "أندرويد 8.0 (API 26) وأحدث",
-          "الكاميرا لأدوات QR والمكبّرة، والمستشعرات للبوصلة والميزان",
-          "مساحة فارغة حوالي 700 كيلوبايت"
+          "أندرويد 5.0 (API 21) وأحدث",
+          "إذن الكاميرا للفلاش والمكبّر، وإذن المايك لمقياس الصوت: كل أداة بتطلب إذنها لما تفتحها، والخمسة التانية مش بتطلب حاجة",
+          "مفيش إنترنت ولا موقع ولا تتبّع",
+          "مساحة فارغة حوالي 850 كيلوبايت"
         ],
         "en": [
-          "Android 8.0 (API 26) and newer",
-          "The camera for the QR and magnifier tools, the sensors for the compass and level",
-          "About 700 KB of free space"
+          "Android 5.0 (API 21) and newer",
+          "Camera for the flashlight and the magnifier, microphone for the sound meter: each tool asks when you open it, and the other five ask for nothing",
+          "No internet, no location, no tracking",
+          "About 850 KB of free space"
         ]
       },
       "install": {
@@ -2027,7 +2054,7 @@
           "Tap Install, then open the app."
         ]
       },
-      "downloadUrl": "https://github.com/hossam-megahed/eng-h-apps/releases/download/tools-v1.0.0/SteinTools-1.0.0.apk",
+      "downloadUrl": "https://hossam-megahed.github.io/eng-h-apps/releases/SteinTools-1.0.0.apk",
       "releasePrefix": "SteinTools-",
       "webUrl": "https://hossam-megahed.github.io/eng-h-apps/tools/"
     },

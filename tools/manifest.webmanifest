@@ -1,7 +1,7 @@
 {
   "name": "Stein Tools",
   "short_name": "Tools",
-  "description": "صندوق أدوات ذكي: QR، بوصلة، ميزان، مسطرة، زوايا، مسافة، مكبّرة، نغمات، ضوضاء، اختبارات وسرعة الإنترنت.",
+  "description": "ثماني أدوات موبايل شغالة أوفلاين.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -11,7 +11,17 @@
   "dir": "rtl",
   "lang": "ar",
   "icons": [
-    {"src": "../assets/stein-tools-logo.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "../assets/stein-tools-logo.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "../assets/stein-tools-icon-4c40f731.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/stein-tools-icon-4c40f731.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
