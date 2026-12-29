@@ -1708,3 +1708,41 @@ I18N.ar.br_won = 'كسبت كل المستويات'; I18N.en.br_won = 'You clear
 I18N.ar.br_slow = 'كورة بطيئة'; I18N.en.br_slow = 'slow ball';
 I18N.ar.br_move = 'حرّك المضرب بإصبعك وخلّي الكورة في اللعب'; I18N.en.br_move = 'Move the paddle with your finger and keep the ball alive';
 I18N.ar.br_hint = 'خلّي الكورة تلمس طرف المضرب عشان تمشي بالجنب'; I18N.en.br_hint = 'Hit the ball with the edge of the paddle to send it sideways';
+
+I18N.ar.games.hangman = { n: 'المشنقة', d: 'خمّن الكلمة حرف حرف', r: 'المشنقة: كلمة مستخبية وفيه تلميح بفئتها (فاكهة، حيوان، بلد...). اختار حرف من الكيبورد: لو موجود بيظهر في مكانه، ولو مش موجود بيترسم جزء من الشكل. لو خلصت المحاولات بتظهر الكلمة وبتنتقل للي بعدها. ٥ كلمات في اللعبة، وبتكسب لو عرفت ٣ على الأقل. الصعب بيقلل المحاولات، والسهل بيزوّدها.' };
+I18N.en.games.hangman = { n: 'Hangman', d: 'Guess the word one letter at a time', r: 'Hangman: a hidden word with a hint from its category (fruit, animal, country and so on). Pick a letter from the keyboard: if it is in the word it appears in place, and if not another part of the figure is drawn. Run out of tries and the word is shown before the next one. Five words a game, and three of them wins it. Hard gives fewer tries, easy gives more.' };
+I18N.ar.hm_round = 'كلمة'; I18N.en.hm_round = 'Word';
+I18N.ar.hm_left = 'محاولات'; I18N.en.hm_left = 'tries';
+I18N.ar.hm_ask = 'اختار حرف'; I18N.en.hm_ask = 'Pick a letter';
+I18N.ar.hm_won = 'كسبت'; I18N.en.hm_won = 'solved';
+I18N.ar.hm_solved = 'عرفت الكلمة'; I18N.en.hm_solved = 'You got the word';
+I18N.ar.hm_missed = 'الكلمة كانت'; I18N.en.hm_missed = 'The word was';
+I18N.ar.hm_win = 'كسبت اللعبة'; I18N.en.hm_win = 'You won the game';
+I18N.ar.hm_lose = 'خسرت اللعبة'; I18N.en.hm_lose = 'You lost the game';
+I18N.ar.hm_of = 'من'; I18N.en.hm_of = 'of';
+I18N.ar.hm_hint_used = 'التلميح اتاخد في الكلمة دي'; I18N.en.hm_hint_used = 'The hint is used for this word';
+I18N.ar.hm_hint_gave = 'جرّب حرف'; I18N.en.hm_hint_gave = 'Try the letter';
+
+I18N.ar.games.wordsearch = { n: 'بحث عن الكلمات', d: 'لاقي الكلمات المخبية في المربع', r: 'بحث عن الكلمات: مربع حروف فيه كلمات مخبية في أي اتجاه (أفقي، رأسي، وميل على المتوسط والصعب). اسحب بإصبعك من أول حرف لآخر حرف والكلمة هتتعلّم لو صح. الكلمات المطلوبة مكتوبة تحت المربع وبتتشطب لما تلاقيها. التلميح بيقوللك الكلمة الجاية وبيعلّم أول حرف بتاعها.' };
+I18N.en.games.wordsearch = { n: 'Word Search', d: 'Find the hidden words in the grid', r: 'Word search: a grid of letters with words hidden in any direction (across, down, and diagonally on medium and hard). Drag from the first letter to the last and the word is marked if it is right. The words to find are listed under the grid and get crossed off as you find them. The hint names the next word and marks its first letter.' };
+I18N.ar.ws_find = 'دوّر على'; I18N.en.ws_find = 'Find';
+I18N.ar.ws_drag = 'اسحب على الحروف عشان تعلّم الكلمة'; I18N.en.ws_drag = 'Drag across the letters to mark a word';
+I18N.ar.ws_all = 'لاقيت كل الكلمات'; I18N.en.ws_all = 'You found every word';
+I18N.ar.ws_win = 'كسبت'; I18N.en.ws_win = 'You won';
+I18N.ar.ws_time = 'الوقت'; I18N.en.ws_time = 'Time';
+I18N.ar.ws_hints = 'تلميحات'; I18N.en.ws_hints = 'hints';
+I18N.ar.ws_hint = 'دوّر على'; I18N.en.ws_hint = 'Look for';
+
+I18N.ar.games.scramble = { n: 'خربطة الحروف', d: 'رتّب الحروف قبل ما الوقت يخلص', r: 'خربطة الحروف: كلمة اتلخبطت حروفها، وفيه تلميح بفئتها (فاكهة، حيوان، بلد...). اضغط على الحروف بالترتيب عشان تكوّن الكلمة، ولو غلطت الحروف بترجع مكانها. عندك وقت محدود لكل كلمة (٦٠ ثانية سهل، ٤٠ متوسط، ٢٥ صعب)، وفيه عدد تخطيات. ٦ كلمات في اللعبة، وبتكسب لو عرفت ٤.' };
+I18N.en.games.scramble = { n: 'Word Scramble', d: 'Put the letters back in order', r: 'Word scramble: the letters of a word are mixed up, with a hint from its category (fruit, animal, country and so on). Tap the letters in order to build the word, and a wrong try sends the letters back. Each word has a time limit (60 seconds on easy, 40 on medium, 25 on hard) and you get a few skips. Six words a game, and four of them wins it.' };
+I18N.ar.sc_word = 'كلمة'; I18N.en.sc_word = 'Word';
+I18N.ar.sc_build = 'رتّب الحروف بالترتيب'; I18N.en.sc_build = 'Tap the letters in order';
+I18N.ar.sc_skip = 'تخطي'; I18N.en.sc_skip = 'Skip';
+I18N.ar.sc_skips = 'تخطيات'; I18N.en.sc_skips = 'skips';
+I18N.ar.sc_got = 'عرفت الكلمة'; I18N.en.sc_got = 'You got it';
+I18N.ar.sc_was = 'الكلمة كانت'; I18N.en.sc_was = 'The word was';
+I18N.ar.sc_win = 'كسبت'; I18N.en.sc_win = 'You won';
+I18N.ar.sc_lose = 'خسرت'; I18N.en.sc_lose = 'You lost';
+I18N.ar.sc_solved = 'عرفت'; I18N.en.sc_solved = 'solved';
+I18N.ar.sc_of = 'من'; I18N.en.sc_of = 'of';
+I18N.ar.sc_cat_hint = 'الفئة'; I18N.en.sc_cat_hint = 'Category';

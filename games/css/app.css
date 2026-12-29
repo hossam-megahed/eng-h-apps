@@ -1854,6 +1854,73 @@ body.lang-en .chess-side { margin-left: 0; margin-right: 6px; }
 .br-canvas { display: block; width: 100%; border-radius: 16px; touch-action: none; background: #061020; }
 .theme-light .br-tag { color: #5D6B82; }
 .theme-light .br-tag b { color: #B8860B; }
+/* ---------- hangman ---------- */
+.hm-wrap { max-width: 400px; margin: 0 auto; padding: 2px 6px 6px; }
+.hm-top { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 6px; height: 22px; }
+.hm-chip { font-size: 10.5px; font-weight: 800; color: #8FA3C0; }
+.hm-chip b { color: #E8B84B; font-size: 11.5px; }
+.hm-cat { color: #7FB6FF; font-weight: 900; }
+.hm-art { display: block; width: 100%; max-width: 152px; height: auto; margin: 4px auto 0; }
+.hm-frame path { stroke: #4A6484; stroke-width: 4; fill: none; stroke-linecap: round; }
+.hm-part { opacity: 0; }
+.hm-part path, .hm-part circle { stroke: #E8B84B; stroke-width: 4; fill: none; stroke-linecap: round; }
+.hm-part.hm-drawn { opacity: 1; animation: hmPop .18s ease-out; }
+.hm-part .hm-eye { fill: #E8B84B; stroke: none; }
+@keyframes hmPop { from { opacity: .2; transform: scale(.85); } to { opacity: 1; transform: none; } }
+.hm-word { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 10px 0 12px; min-height: 42px; }
+.hm-slot { min-width: 30px; height: 40px; border-radius: 7px 7px 0 0; background: rgba(18,32,54,.55); border-bottom: 2px solid #35506E; display: flex; align-items: center; justify-content: center; font-size: 21px; font-weight: 900; color: #EAF1FA; }
+.hm-slot.hm-on { border-bottom-color: #4ED07C; }
+.hm-word.hm-solved .hm-slot { color: #4ED07C; border-bottom-color: #4ED07C; }
+.hm-keys { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.hm-key { height: 34px; border-radius: 8px; border: 1px solid #2B4260; background: #122036; color: #EAF1FA; font-size: 15px; font-weight: 800; padding: 0; }
+.hm-key:disabled { opacity: .55; }
+.hm-key.hm-good { background: #14532D; border-color: #2E8B57; color: #CFF7DD; opacity: 1; }
+.hm-key.hm-bad { background: #3A1A1A; border-color: #7A2E2E; color: #F0AFAF; opacity: 1; }
+.theme-light .hm-chip { color: #5D6B82; }
+.theme-light .hm-chip b { color: #B8860B; }
+.theme-light .hm-frame path { stroke: #9FB0C6; }
+.theme-light .hm-slot { color: #16243A; background: #EEF2F9; border-bottom-color: #C3CFE0; }
+.theme-light .hm-key { background: #EEF2F9; border-color: #DCE3EF; color: #16243A; }
+.theme-light .hm-key.hm-good { background: #D6F5E0; border-color: #7CC79A; color: #14532D; }
+.theme-light .hm-key.hm-bad { background: #FBE0E0; border-color: #E0A0A0; color: #7A2E2E; }
+/* ---------- word search ---------- */
+.ws-wrap { max-width: 400px; margin: 0 auto; padding: 2px 6px 6px; }
+.ws-top { display: flex; flex-direction: row; align-items: center; justify-content: space-between; height: 20px; padding: 0 2px; }
+.ws-chip { font-size: 10.5px; font-weight: 800; color: #8FA3C0; }
+.ws-grid { display: grid; gap: 3px; max-width: 330px; margin: 6px auto 8px; }
+.ws-cell { border-radius: 6px; border: 1px solid #23364F; background: #122036; color: #EAF1FA; font-size: 15px; font-weight: 800; padding: 0; display: flex; align-items: center; justify-content: center; }
+.ws-cell.ws-sel { background: #1E4E86; border-color: #4EA0F5; }
+.ws-cell.ws-found { background: #14532D; border-color: #2E8B57; color: #CFF7DD; }
+.ws-cell.ws-hint { border-color: #E8B84B; box-shadow: 0 0 0 2px rgba(232,184,75,.55); }
+.ws-list { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 0 2px; }
+.ws-word { font-size: 11px; font-weight: 800; color: #C9D6E8; padding: 2px 8px; border-radius: 10px; background: rgba(78,155,245,.12); }
+.ws-word.ws-done { color: #4ED07C; text-decoration: line-through; background: rgba(78,208,124,.12); }
+.theme-light .ws-chip { color: #5D6B82; }
+.theme-light .ws-cell { background: #EEF2F9; border-color: #DCE3EF; color: #16243A; }
+.theme-light .ws-cell.ws-sel { background: #CFE2FA; border-color: #4EA0F5; }
+.theme-light .ws-cell.ws-found { background: #D6F5E0; border-color: #7CC79A; color: #14532D; }
+.theme-light .ws-word { color: #33415A; background: #EEF2F9; }
+/* ---------- word scramble ---------- */
+.sc-wrap { max-width: 400px; margin: 0 auto; padding: 2px 6px 6px; }
+.sc-top { display: flex; flex-direction: row; align-items: center; justify-content: space-between; height: 20px; padding: 0 2px; }
+.sc-chip { font-size: 10.5px; font-weight: 800; color: #8FA3C0; }
+.sc-cat { color: #7FB6FF; font-weight: 900; }
+.sc-time { font-weight: 900; color: #E8B84B; font-size: 12px; }
+.sc-time.sc-low { color: #F07B7B; }
+.sc-slots { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 30px 0 14px; }
+.sc-slot { min-width: 38px; height: 48px; border-radius: 9px; border: 1px solid #23364F; background: rgba(18,32,54,.6); color: #EAF1FA; font-size: 23px; font-weight: 900; padding: 0 7px; }
+.sc-slot.sc-full { background: #1B2C46; border-color: #3A5474; }
+.sc-slot.sc-bad { background: #3A1A1A; border-color: #7A2E2E; color: #F0AFAF; }
+.sc-slots.sc-ok .sc-slot { background: #14532D; border-color: #2E8B57; color: #CFF7DD; }
+.sc-slots.sc-miss .sc-slot { background: #3A1A1A; border-color: #7A2E2E; color: #F0AFAF; }
+.sc-tiles { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 7px; margin-bottom: 16px; }
+.sc-tile { min-width: 44px; height: 50px; border-radius: 10px; border: 1px solid #2B4260; background: linear-gradient(180deg,#1B2C46,#122036); color: #EAF1FA; font-size: 23px; font-weight: 900; padding: 0 9px; box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+.sc-tile.sc-used { opacity: .28; }
+.sc-bar { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 10px; }
+.sc-skipn { font-size: 10.5px; font-weight: 800; color: #8FA3C0; }
+.theme-light .sc-chip { color: #5D6B82; }
+.theme-light .sc-slot { background: #EEF2F9; border-color: #DCE3EF; color: #16243A; }
+.theme-light .sc-tile { background: #FFFFFF; border-color: #DCE3EF; color: #16243A; }
 /* a child margin must not escape the game screen and add a few pixels of page scroll */
 .app.app-game { overflow: hidden; }
 @media (min-width: 560px) {
